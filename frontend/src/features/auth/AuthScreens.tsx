@@ -14,18 +14,18 @@ import { useAuth } from "./AuthProvider";
 
 const emailField = z
   .string()
-  .min(1, sq.auth.required)
+  .min(1, sq.auth.required(sq.auth.email))
   .email(sq.auth.emailInvalid);
 
 const loginSchema = z.object({
   email: emailField,
-  password: z.string().min(1, sq.auth.required),
+  password: z.string().min(1, sq.auth.required(sq.auth.password)),
 });
 
 const registerSchema = z.object({
-  fullName: z.string().trim().min(1, sq.auth.required),
+  fullName: z.string().trim().min(1, sq.auth.required(sq.auth.fullName)),
   email: emailField,
-  password: z.string().min(1, sq.auth.required),
+  password: z.string().min(1, sq.auth.required(sq.auth.password)),
 });
 
 type LoginValues = z.infer<typeof loginSchema>;

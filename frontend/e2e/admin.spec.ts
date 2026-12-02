@@ -18,11 +18,11 @@ async function csrfHeaders(request: APIRequestContext): Promise<Record<string, s
 
 async function signIn(page: Page, email: string): Promise<void> {
   await page.goto("/login");
-  await page.getByLabel("Email").fill(email);
+  await page.getByLabel("Adresa e email-it").fill(email);
   await page.getByLabel("Fjalëkalimi").fill(PASSWORD);
-  await page.getByRole("button", { name: "Hyr" }).click();
+  await page.getByRole("button", { name: "Hyr në llogari" }).click();
   // Wait for the signed-in portal before any navigation, or a goto can race the login request.
-  await expect(page.getByRole("heading", { name: "Kërkesat e mia" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Aplikimet e mia" })).toBeVisible();
 }
 
 test.beforeAll(async ({ playwright }) => {
@@ -54,24 +54,24 @@ test("admin adds two fields by keyboard, publishes them, and the portal shows th
   browser,
 }, testInfo) => {
   await signIn(page, adminEmail);
-  await expect(page.getByRole("heading", { name: "Kërkesat e mia" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Aplikimet e mia" })).toBeVisible();
   await page.goto("/admin/form");
-  await expect(page.getByRole("heading", { name: "Formulari i kërkesës" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Dizajneri i formularit" })).toBeVisible();
   await expect(page.getByText("Formulari nuk ka ende fusha.")).toBeVisible();
 
   // Keyboard only: focus the palette entry, press Enter.
   await page.getByRole("button", { name: /^Tekst\b/ }).focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("status")).toHaveText("Fusha u shtua dhe u zgjodh.");
-  await page.getByRole("textbox", { name: "Etiketa", exact: true }).fill("Emri i plotë");
+  await page.getByRole("textbox", { name: "Titulli i pyetjes", exact: true }).fill("Emri i plotë");
   await page.getByRole("switch", { name: "Fushë e detyrueshme" }).click();
 
-  await page.getByRole("button", { name: /^Listë zgjedhjesh/ }).click();
-  await page.getByRole("textbox", { name: "Etiketa", exact: true }).fill("Mbulesa");
-  const optionLabels = page.getByRole("textbox", { name: "Emri i opsionit", exact: true });
+  await page.getByRole("button", { name: /^Menu rënëse/ }).click();
+  await page.getByRole("textbox", { name: "Titulli i pyetjes", exact: true }).fill("Mbulesa");
+  const optionLabels = page.getByRole("textbox", { name: "Emërtimi i zgjedhjes", exact: true });
   await optionLabels.nth(0).fill("Bazë");
   await optionLabels.nth(1).fill("Plus");
-  await page.getByRole("textbox", { name: "Shtesa (EUR)", exact: true }).nth(1).fill("25.00");
+  await page.getByRole("textbox", { name: "Çmimi", exact: true }).nth(1).fill("25.00");
   await expect(page.getByText(/25[.,]00/).first()).toBeVisible();
 
   // The publish bar counts the honest diff against the published version (none yet: two additions).
@@ -79,12 +79,12 @@ test("admin adds two fields by keyboard, publishes them, and the portal shows th
   await page.getByRole("button", { name: "Ruaj draftin" }).click();
   await expect(page.getByRole("status")).toHaveText("Draftit u ruajt.");
 
-  await page.getByRole("button", { name: "Publiko", exact: true }).click();
+  await page.getByRole("button", { name: "Publiko drejtpërdrejt", exact: true }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByText("Fushë e re: Emri i plotë")).toBeVisible();
   await expect(dialog.getByText("Fushë e re: Mbulesa")).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath("publish-confirm-light.png") });
-  await dialog.getByRole("button", { name: "Publiko formularin" }).click();
+  await dialog.getByRole("button", { name: "Publiko ndryshimet" }).click();
   await expect(page.getByRole("status")).toHaveText("Formulari u publikua.");
   await expect(page.getByText("Versioni", { exact: false }).first()).toBeVisible();
 
@@ -93,10 +93,10 @@ test("admin adds two fields by keyboard, publishes them, and the portal shows th
   const client = await clientContext.newPage();
   await client.goto("/register");
   await client.getByLabel("Emri i plotë").fill("Klient Test");
-  await client.getByLabel("Email").fill(clientEmail);
+  await client.getByLabel("Adresa e email-it").fill(clientEmail);
   await client.getByLabel("Fjalëkalimi").fill(PASSWORD);
-  await client.getByRole("button", { name: "Regjistrohu" }).click();
-  await expect(client.getByRole("heading", { name: "Kërkesat e mia" })).toBeVisible();
+  await client.getByRole("button", { name: "Krijo llogarinë e të siguruarit" }).click();
+  await expect(client.getByRole("heading", { name: "Aplikimet e mia" })).toBeVisible();
   await client.goto("/submissions/new");
   await expect(client.getByText("Emri i plotë")).toBeVisible();
   await expect(client.getByText("Mbulesa")).toBeVisible();
@@ -133,10 +133,10 @@ test("a submission opens from the admin table at a deep link that survives reloa
   const client = await clientContext.newPage();
   await client.goto("/register");
   await client.getByLabel("Emri i plotë").fill("Deep Link Klient");
-  await client.getByLabel("Email").fill(`deep.${run}@example.test`);
+  await client.getByLabel("Adresa e email-it").fill(`deep.${run}@example.test`);
   await client.getByLabel("Fjalëkalimi").fill(PASSWORD);
-  await client.getByRole("button", { name: "Regjistrohu" }).click();
-  await expect(client.getByRole("heading", { name: "Kërkesat e mia" })).toBeVisible();
+  await client.getByRole("button", { name: "Krijo llogarinë e të siguruarit" }).click();
+  await expect(client.getByRole("heading", { name: "Aplikimet e mia" })).toBeVisible();
 
   const schema = await (await client.request.get("/api/schema")).json();
   const headers = await csrfHeaders(client.request);
@@ -163,7 +163,7 @@ test("a submission opens from the admin table at a deep link that survives reloa
   await expect(page.getByRole("heading", { name: submission.reference_code })).toBeVisible();
   await expect(page.getByText("Pa shënime.")).toBeVisible();
   await page.goBack();
-  await expect(page.getByRole("heading", { name: "Kërkesat" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Aplikimet dhe raportet" })).toBeVisible();
 });
 
 // The populated part needs at least one submission. The deep link test above creates one, so run this file whole.
@@ -194,7 +194,7 @@ test("the submissions table shows loading, error, empty and populated states", a
     route.fulfill({ status: 200, contentType: "application/json", body: "[]" }),
   );
   await empty.goto("/admin/submissions");
-  await expect(empty.getByText("Nuk ka ende kërkesa nga klientët.")).toBeVisible();
+  await expect(empty.getByText("Asnjë aplikim nuk përputhet me filtrin aktual.")).toBeVisible();
   await empty.screenshot({ path: testInfo.outputPath("table-empty-light.png") });
   await empty.close();
 
@@ -255,12 +255,12 @@ test("every admin screen renders its title, fits 360px, and the settings save pe
   await signIn(page, adminEmail);
   await page.setViewportSize({ width: 360, height: 800 });
   const screens: [string, string][] = [
-    ["/admin", "Pasqyra"],
+    ["/admin", "Analitika e operacioneve"],
     ["/admin/analytics", "Analitika"],
-    ["/admin/users", "Përdoruesit"],
-    ["/admin/emails", "Emailet"],
-    ["/admin/logs", "Logjet"],
-    ["/admin/settings", "Cilësimet"],
+    ["/admin/users", "Lista e përdoruesve"],
+    ["/admin/emails", "Verifikimi i email-eve dhe shabllonet"],
+    ["/admin/logs", "SMTP dhe regjistrat e sistemit"],
+    ["/admin/settings", "Faqja dhe identiteti"],
   ];
   for (const [path, title] of screens) {
     await page.goto(path);
@@ -272,10 +272,10 @@ test("every admin screen renders its title, fits 360px, and the settings save pe
   }
 
   await page.goto("/admin/settings");
-  const headline = page.getByRole("textbox", { name: "Titulli i portalit", exact: true });
+  const headline = page.getByRole("textbox", { name: "Titulli kryesor mirëseardhës", exact: true });
   await headline.fill(`Titull ${run}`);
-  await page.getByRole("button", { name: "Ruaj cilësimet" }).click();
-  await expect(page.getByRole("status")).toHaveText("Cilësimet u ruajtën.");
+  await page.getByRole("button", { name: "Ruaj cilësimet e faqes" }).click();
+  await expect(page.getByRole("status")).toHaveText("Cilësimet e faqes u ruajtën dhe u sinkronizuan në kohë reale.");
   await page.reload();
-  await expect(page.getByRole("textbox", { name: "Titulli i portalit", exact: true })).toHaveValue(`Titull ${run}`);
+  await expect(page.getByRole("textbox", { name: "Titulli kryesor mirëseardhës", exact: true })).toHaveValue(`Titull ${run}`);
 });

@@ -68,26 +68,26 @@ test("register, see a live price, submit, and view own submission", async ({ pag
 
   await page.goto("/register");
   await page.getByLabel("Emri i plotë").fill("Ana Test");
-  await page.getByLabel("Email").fill(applicantEmail);
+  await page.getByLabel("Adresa e email-it").fill(applicantEmail);
   await page.getByLabel("Fjalëkalimi").fill(PASSWORD);
-  await page.getByRole("button", { name: "Regjistrohu" }).click();
-  await expect(page.getByRole("heading", { name: "Kërkesat e mia" })).toBeVisible();
-  await expect(page.getByText("Nuk ke ende kërkesa.")).toBeVisible();
+  await page.getByRole("button", { name: "Krijo llogarinë e të siguruarit" }).click();
+  await expect(page.getByRole("heading", { name: "Aplikimet e mia" })).toBeVisible();
+  await expect(page.getByText("Nuk u gjet asnjë aplikim")).toBeVisible();
 
-  await page.getByRole("link", { name: "Krijo kërkesën e parë" }).click();
+  await page.getByRole("link", { name: "Fillo aplikimin e parë" }).click();
   await expect(page).toHaveURL(/\/submissions\/new$/);
   await page.getByLabel("Emri").fill("Ana Test");
   await page.getByRole("combobox", { name: "Mbulesa" }).click();
   await page.getByRole("option", { name: "Plus" }).click();
 
   // The price comes from /api/quote. Wait for the server answer, not a client-side sum.
-  const quote = page.getByRole("complementary", { name: "Çmimi i vlerësuar" });
+  const quote = page.getByRole("complementary", { name: "Llogaritja e ofertës në kohë reale" });
   await expect(quote.getByText(/€\s?25[.,]00/).first()).toBeVisible();
-  await page.getByRole("button", { name: "Dërgo kërkesën" }).click();
+  await page.getByRole("button", { name: "Dorëzo aplikimin e sigurimit" }).click();
 
   await expect(page).toHaveURL(/\/submissions\/\d+$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("VC");
-  await expect(page.getByText("Në pritje")).toBeVisible();
+  await expect(page.getByText("Në shqyrtim")).toBeVisible();
 });
 
 test("portal has no horizontal scroll at 360px", async ({ page }) => {
@@ -108,14 +108,14 @@ test("every portal screen fits 360px and renders in light and dark", async ({ pa
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/register");
   await page.getByLabel("Emri i plotë").fill("Bora Test");
-  await page.getByLabel("Email").fill(email);
+  await page.getByLabel("Adresa e email-it").fill(email);
   await page.getByLabel("Fjalëkalimi").fill(PASSWORD);
-  await page.getByRole("button", { name: "Regjistrohu" }).click();
-  await expect(page.getByRole("heading", { name: "Kërkesat e mia" })).toBeVisible();
+  await page.getByRole("button", { name: "Krijo llogarinë e të siguruarit" }).click();
+  await expect(page.getByRole("heading", { name: "Aplikimet e mia" })).toBeVisible();
   const listOverflow = await overflowPx(page);
 
   await page.goto("/submissions/new");
-  await expect(page.getByRole("heading", { name: "Kërkesë e re" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Aplikim i ri për policë sigurimi" })).toBeVisible();
   const newOverflow = await overflowPx(page);
   await page.screenshot({ path: testInfo.outputPath("new-360-light.png"), fullPage: true });
   await page.evaluate(() => (document.documentElement.dataset.theme = "dark"));

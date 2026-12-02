@@ -57,3 +57,15 @@ Quoted results (latest run after Opus review fixes):
 - Gates NOT RUN: validate_tokens, validate_contrast, validate_theme_refs (no DTCG token source in the repo), verify_states, verify_responsive, verify_mobile_first, axe_audit, accuracy_report, render_framework_source (esbuild not installed for kit scripts), Playwright e2e (Chrome not available to the kit).
 - Test account preview.admin@example.test exists in the local dev DB only. Delete with the user's OK.
 - Open: fonts DM Sans, Plus Jakarta Sans, JetBrains Mono still not loaded (system fallbacks). Destructive colour is a product token, contrast NOT MEASURED.
+
+## UI refactor Stage A, P0 (2026-12-02)
+- Copy aligned to the mockup catalogue: `src/lib/messages.ts` rewritten to the `SETUP/ui-refactor/03-screen-specs.md` section 4 recommended values (em dash becomes colon), plus new key groups for later phases (`crumb.*`, `nav.section_*`, `common.*`, `table.*`, `charts.*`, `user_overview.*`, `profile.*`, `site.*`, `users.*`, `emails.*`, `smtp.*`, `admin_overview.*`).
+- Call sites updated: `auth.required` is now a label-interpolated function; `DynamicFormGenerator` validation messages use the catalogue.
+- e2e literals updated one-to-one in `admin.spec.ts` and `portal.spec.ts`; assertions unchanged.
+- New gate: `frontend/scripts/check-copy.mjs` prints `missing: 0`.
+- Dev DB seeded via `scripts/seed_dev_data.mjs` (existing seeder, no parallel one): 12 submissions (4 pending, 5 approved, 3 rejected), 3 policyholders, published 10-field schema.
+- Gates: typecheck 0, build 0, playwright 9 passed x2, lint_hardcodes OK, lint_native_select OK, check_no_emoji OK, validate_theme_refs OK.
+- G8 (ui-style-graph label diff): pairs now exist where copy matches (portal-new 5, portal-list 3, submissions 3, settings 3); users/emails/logs pair 0 by design (D5, mockup English). Counts in `SETUP/ui-refactor/parity/copy-diff-P0.md`.
+- Backend untouched: hash manifest at `SETUP/ui-refactor/parity/backend-hashes-P0.txt`; pytest baseline 138 passed.
+- Housekeeping: 423 em/en dashes in `SETUP/ui-refactor` docs replaced (table placeholders became `-`, prose/quotes became `:`) so `check_no_emoji.py` passes on the folder.
+- Next: fresh Opus 5.5 review of the P0 evidence pack, then P1 (tokens, fonts, theme switch) on Gemini Hydrogen.
