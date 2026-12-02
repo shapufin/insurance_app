@@ -154,11 +154,13 @@
   --ease-out: var(--motion-ease-out);
 }
 
-h1,
-h2,
-h3,
-h4 {
-  font-family: var(--stack-display);
-  letter-spacing: -0.025em;
-  text-wrap: balance;
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--stack-display);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
 }
