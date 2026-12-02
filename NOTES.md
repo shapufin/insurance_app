@@ -79,3 +79,17 @@ Quoted results (latest run after Opus review fixes):
 - Round 2 FAIL: form.val_required/val_checkbox/val_option were unlisted keys and val_required had no caller; reviewer also could not read gates/*.log. Fixed: all three keys deleted, DynamicFormGenerator uses auth.required(label) everywhere; gate output embedded in review/P0/gate-output.md.
 - Round 3 verdict: PASS. Doc nits fixed after (gates/ path wording, hash comparison output appended to gate-output.md, copy-diff-P0.md relabelled revision 3).
 - P0 closed. Commits: fb4f73a (copy alignment), a8a7f57 (round 1 fixes), 33c9b5c (round 2 fixes).
+
+## UI refactor Stage A, P1 (2026-12-02)
+- Self-hosted fonts live: `src/styles/fonts.css` with three `@font-face` blocks (`font-display: swap`, latin unicode-range covering Albanian ë/ç), imported in `main.tsx` before `tokens.css`. Files in `public/fonts/` (62,724 + 31,432 + 27,348 bytes + OFL.txt). Italic DM Sans deliberately not shipped: mockup uses no italics.
+- Tokens added to `tokens.css` (light + dark) and mapped into `@theme inline`: `--surface-inset`, `--text-muted`, `--border-hover`, `--control-track`, `--action-primary-tint`, `--focus-ring-halo`, `--feedback-error-border`, `--feedback-success`, `--feedback-warning`, `--surface-scrim`, `--size-radius-sm`, `--size-radius-pill`, `--shadow-btn-primary`, `--shadow-btn-secondary`, `--shadow-tab-active`, `--motion-micro`, `--motion-page`, `--motion-ease-out`, `--control-height-md` (2.25rem), `--control-height-sm` (2rem), plus `--chart-*` aliases (D3). Destructive palette unchanged (step 5).
+- Headings `h1`-`h4`: display stack, `letter-spacing: -0.025em`, `text-wrap: balance`. Root stays 16px (mockup 15px = 6.25% larger rem; IMPLEMENTATION-NOTES.md section 1).
+- Theme switch: `src/lib/theme.ts` (`getInitialTheme`/`applyTheme`/`useTheme`, localStorage `vc_theme`, `documentElement.dataset.theme`, matchMedia fallback), applied before `createRoot`. No `dark:` utilities anywhere; e2e `data-theme` sets are not overwritten (attribute written only on init/toggle).
+- Gates: typecheck 0, build 0, playwright 9 passed x2, validate_theme_refs OK (109 tokens), lint_hardcodes OK, lint_native_select OK, check_no_emoji OK.
+- Contrast (contrast.py, new text tokens vs `--surface`/`--surface-page`):
+  - `--text-muted` light: 4.83:1 / 4.63:1 AA pass. Dark: 3.80:1 / 4.04:1, below AA normal 4.5:1; passes large-text AA (3.0:1) and UI graphics. Restrict `--text-muted` in dark theme to non-text or large text.
+  - `--feedback-success` light: 3.30:1 / 3.16:1, below AA normal; passes large-text AA only (fails large AAA). Restrict to non-text/large text in light theme.
+  - `--feedback-warning` light: 3.19:1 / 3.05:1, same restriction.
+  - Dark `--feedback-success` 10.55:1/11.22:1 and `--feedback-warning` 11.01:1/11.71:1: full pass.
+  - Values are the mockup's own (01-design-system.md table); kept as specified, usage restricted per plan step 9.
+- Browser check (orchestrator): `/login` at 1440px, all three families `document.fonts` status loaded; ë/ç strings render in DM Sans and Plus Jakarta Sans. Screenshot `SETUP/ui-refactor/screenshots/P1-login-1440.png`.
