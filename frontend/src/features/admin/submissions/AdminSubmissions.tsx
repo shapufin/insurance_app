@@ -11,6 +11,9 @@ import { Button } from "../../../components/ui/Button";
 import { Card } from "../../../components/ui/Card";
 import { EmptyState } from "../../../components/ui/EmptyState";
 import { PageHeader } from "../../../components/ui/PageHeader";
+import { Skeleton } from "../../../components/ui/Skeleton";
+import { StatusChip } from "../../../components/ui/StatusChip";
+import { Table, TBody, Td, THead, Th, Tr } from "../../../components/ui/Table";
 
 type SubmissionOut = components["schemas"]["SubmissionOut"];
 
@@ -22,19 +25,11 @@ const statusText: Record<string, string> = {
   rejected: sq.status.rejected,
 };
 
-// Status is carried by icon plus words in a bordered chip. A rejection also takes the error tone.
-function StatusCell({ status }: { status: string }) {
+// Status is carried by icon plus words. A rejection takes the error tone, pending the warning tone.
+function SubmissionStatus({ status }: { status: string }) {
+  const tone = status === "approved" ? "success" : status === "rejected" ? "error" : "warning";
   const Icon = status === "approved" ? CircleCheck : status === "rejected" ? CircleX : Clock;
-  const tone =
-    status === "rejected"
-      ? "border-feedback-error bg-feedback-error-subtle text-feedback-error"
-      : "border-border-strong bg-surface-subtle text-text-primary";
-  return (
-    <span className={`inline-flex h-6 items-center gap-1.5 rounded-md border px-2 text-xs font-medium ${tone}`}>
-      <Icon aria-hidden={true} className="size-3.5 shrink-0" />
-      {statusText[status] ?? status}
-    </span>
-  );
+  return <StatusChip tone={tone} icon={Icon}>{statusText[status] ?? status}</StatusChip>;
 }
 
 // The admin table. Page size is 50. The server returns one extra row to learn whether a next page exists.
@@ -58,7 +53,16 @@ export function AdminSubmissionsPage() {
     <section aria-labelledby="submissions-title" className="flex flex-col gap-6">
       <PageHeader id="submissions-title" title={sq.admin.submissions.title} description={sq.admin.submissions.subtitle} />
 
-      {query.isPending ? <p className="text-sm text-text-secondary">{sq.admin.submissions.loading}</p> : null}
+      {query.isPending ? (
+        <div className="flex flex-col gap-3">
+          <p className="text-sm text-text-secondary">{sq.admin.submissions.loading}</p>
+          <div className="flex flex-col gap-2">
+            <Skeleton className="h-11" />
+            <Skeleton className="h-11" />
+            <Skeleton className="h-11" />
+          </div>
+        </div>
+      ) : null}
       {query.isError ? <Alert>{sq.admin.submissions.error}</Alert> : null}
 
       {query.isSuccess && query.data.length === 0 ? (
@@ -67,64 +71,49 @@ export function AdminSubmissionsPage() {
           title={sq.admin.submissions.empty}
           body={sq.admin.submissions.emptyHint}
           action={
-            <Link
-              to="/admin/form"
-              className="inline-flex min-h-11 items-center rounded-md bg-action-primary px-4 text-sm font-medium text-action-primary-text hover:bg-action-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
-            >
-              {sq.admin.submissions.emptyAction}
-            </Link>
+            <Button asChild>
+              <Link to="/admin/form">{sq.admin.submissions.emptyAction}</Link>
+            </Button>
           }
         />
       ) : null}
 
       {query.isSuccess && query.data.length > 0 ? (
         <>
-          <div className="overflow-x-auto rounded-lg border border-border bg-surface shadow-card">
-            <table className="w-full min-w-[22rem] border-collapse text-start">
-              <thead className="sticky top-0 z-10 bg-surface">
-                <tr className="text-sm text-text-secondary">
-                  <th scope="col" className="h-10 px-4 text-start font-medium">
-                    {sq.admin.submissions.columns.reference}
-                  </th>
-                  <th scope="col" className="h-10 px-4 text-start font-medium">
-                    {sq.admin.submissions.columns.status}
-                  </th>
-                  <th scope="col" className="h-10 px-4 text-end font-medium">
-                    {sq.admin.submissions.columns.price}
-                  </th>
-                  <th scope="col" aria-sort="descending" className="hidden h-10 px-4 text-end font-medium md:table-cell">
-                    <span className="inline-flex items-center gap-1">
-                      {sq.admin.submissions.columns.created}
-                      <ArrowDown aria-hidden={true} className="size-3.5" />
-                    </span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {query.data.slice(0, PAGE_SIZE).map((row) => (
-                  <tr key={row.id} className="transition-colors duration-fast ease-standard hover:bg-surface-subtle motion-reduce:transition-none">
-                    <td className="min-h-10 px-4 py-2">
-                      <Link
-                        to={`/admin/submissions/${row.id}`}
-                        className="font-mono text-sm tabular-nums text-text-primary underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
-                      >
-                        {row.reference_code}
-                      </Link>
-                    </td>
-                    <td className="px-4 py-2">
-                      <StatusCell status={row.status} />
-                    </td>
-                    <td className="px-4 py-2 text-end font-mono text-sm tabular-nums text-text-primary">
-                      {formatMoney(row.calculated_price)}
-                    </td>
-                    <td className="hidden px-4 py-2 text-end font-mono text-sm tabular-nums text-text-secondary md:table-cell">
-                      {formatDateTime(row.created_at)}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <Table className="min-w-88">
+            <THead>
+              <Th>{sq.admin.submissions.columns.reference}</Th>
+              <Th>{sq.admin.submissions.columns.status}</Th>
+              <Th numeric>{sq.admin.submissions.columns.price}</Th>
+              <Th numeric aria-sort="descending" className="hidden md:table-cell">
+                <span className="inline-flex items-center gap-1">
+                  {sq.admin.submissions.columns.created}
+                  <ArrowDown aria-hidden={true} className="size-3.5" />
+                </span>
+              </Th>
+            </THead>
+            <TBody>
+              {query.data.slice(0, PAGE_SIZE).map((row) => (
+                <Tr key={row.id}>
+                  <Td>
+                    <Link
+                      to={`/admin/submissions/${row.id}`}
+                      className="font-mono text-sm tabular-nums text-text-primary underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                    >
+                      {row.reference_code}
+                    </Link>
+                  </Td>
+                  <Td>
+                    <SubmissionStatus status={row.status} />
+                  </Td>
+                  <Td numeric>{formatMoney(row.calculated_price)}</Td>
+                  <Td numeric className="hidden text-text-secondary md:table-cell">
+                    {formatDateTime(row.created_at)}
+                  </Td>
+                </Tr>
+              ))}
+            </TBody>
+          </Table>
           <nav aria-label={sq.admin.submissions.page(page)} className="flex items-center justify-between gap-3">
             <Button variant="secondary" disabled={page <= 1} onClick={() => goTo(page - 1)}>
               {sq.admin.submissions.newer}
@@ -188,7 +177,7 @@ export function AdminSubmissionDetailPage() {
         <Card>
           <dt className="text-sm text-text-secondary">{d.status}</dt>
           <dd className="text-3xl">
-            <StatusCell status={row.status} />
+            <SubmissionStatus status={row.status} />
           </dd>
         </Card>
       </dl>

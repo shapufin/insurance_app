@@ -10,7 +10,12 @@ import { Alert } from "../../../components/ui/Alert";
 import { Button } from "../../../components/ui/Button";
 import { Card } from "../../../components/ui/Card";
 import { EmptyState } from "../../../components/ui/EmptyState";
+import { KpiStrip } from "../../../components/ui/KpiStrip";
 import { PageHeader } from "../../../components/ui/PageHeader";
+import { Skeleton } from "../../../components/ui/Skeleton";
+import { StatusChip } from "../../../components/ui/StatusChip";
+import { Table, TBody, Td, THead, Th, Tr } from "../../../components/ui/Table";
+import { TextareaField } from "../../../components/ui/TextareaField";
 import { TextField } from "../../../components/ui/TextField";
 
 type UserOut = components["schemas"]["UserOut"];
@@ -30,39 +35,15 @@ const u = sq.admin.screens.users;
 const l = sq.admin.screens.logs;
 const st = sq.admin.screens.settings;
 
-// Shared table shape: a bordered card, sticky header, row dividers only, numbers right, text left.
-const tableShell = "overflow-x-auto rounded-lg border border-border bg-surface shadow-card";
-const thClass = "h-10 px-4 text-start text-sm font-medium text-text-secondary";
-const tdClass = "px-4 py-3 text-sm text-text-primary";
-const rowClass = "transition-colors duration-fast ease-standard hover:bg-surface-subtle motion-reduce:transition-none";
-
-// A chip with a full hairline and an icon; status is never carried by colour alone.
-function Chip({ icon: Icon, children }: { icon: typeof CircleCheck; children: string }) {
+// Status is icon plus text in the shared chip; never carried by colour alone.
+function ActiveChip({ active, activeText, inactiveText }: { active: boolean; activeText: string; inactiveText: string }) {
   return (
-    <span className="inline-flex h-6 items-center gap-1.5 rounded-md border border-border-strong bg-surface-subtle px-2 text-xs font-medium text-text-primary">
-      <Icon aria-hidden="true" className="size-3.5" />
-      {children}
-    </span>
+    <StatusChip tone={active ? "success" : "neutral"} icon={active ? CircleCheck : CircleSlash}>
+      {active ? activeText : inactiveText}
+    </StatusChip>
   );
 }
 
-// Lead number: one large figure per screen, with a quieter sibling beside it.
-function LeadStat({ label, value, sibling }: { label: string; value: number; sibling?: { label: string; value: number } }) {
-  return (
-    <div className="grid gap-4 lg:grid-cols-3">
-      <Card className="lg:col-span-2">
-        <p className="text-sm font-medium text-text-secondary">{label}</p>
-        <p className="font-display text-6xl font-semibold tabular-nums leading-none text-text-primary">{value}</p>
-      </Card>
-      {sibling ? (
-        <Card className="justify-center">
-          <p className="text-sm font-medium text-text-secondary">{sibling.label}</p>
-          <p className="font-display text-3xl font-semibold tabular-nums text-text-primary">{sibling.value}</p>
-        </Card>
-      ) : null}
-    </div>
-  );
-}
 
 export function UsersPage() {
   const queryClient = useQueryClient();
@@ -85,7 +66,16 @@ export function UsersPage() {
   return (
     <section aria-labelledby="users-title" className="flex flex-col gap-8">
       <PageHeader id="users-title" title={u.title} description={u.subtitle} />
-      {query.isPending ? <p className="text-sm text-text-secondary">{u.loading}</p> : null}
+      {query.isPending ? (
+        <div className="flex flex-col gap-3">
+          <p className="text-sm text-text-secondary">{u.loading}</p>
+          <div className="flex flex-col gap-2">
+            <Skeleton className="h-11" />
+            <Skeleton className="h-11" />
+            <Skeleton className="h-11" />
+          </div>
+        </div>
+      ) : null}
       {query.isError ? <Alert>{u.error}</Alert> : null}
       {error ? <Alert>{error}</Alert> : null}
       {query.isSuccess && rows.length === 0 ? (
@@ -93,33 +83,33 @@ export function UsersPage() {
       ) : null}
       {query.isSuccess && rows.length > 0 ? (
         <>
-          <LeadStat label={u.totalLabel} value={rows.length} sibling={{ label: u.adminLabel, value: admins }} />
-          <div className={tableShell}>
-            <table className="w-full min-w-128 border-collapse text-start">
-              <thead className="sticky top-0 z-10 bg-surface">
-                <tr className="border-b border-border-strong">
-                  <th scope="col" className={thClass}>{u.columns.name}</th>
-                  <th scope="col" className={thClass}>{u.columns.email}</th>
-                  <th scope="col" className={thClass}>{u.columns.role}</th>
-                  <th scope="col" className={thClass}>{u.columns.status}</th>
-                  <th scope="col" className={thClass}>{u.columns.action}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {rows.map((user) => (
-                  <tr key={user.id} className={rowClass}>
-                    <td className={tdClass}>{user.full_name || "-"}</td>
-                    <td className="px-4 py-3 font-mono text-sm tabular-nums text-text-primary [overflow-wrap:anywhere]">
-                      {user.email}
-                    </td>
-                    <td className={tdClass}>{u.roles[user.role as "user" | "admin"] ?? user.role}</td>
-                    <td className="px-4 py-3">
-                      <Chip icon={user.is_active ? CircleCheck : CircleSlash}>
-                        {user.is_active ? u.active : u.inactive}
-                      </Chip>
-                    </td>
-                    <td className="px-4 py-2">
-                      <div className="flex flex-wrap gap-2">
+          <KpiStrip
+            items={[
+              { label: u.totalLabel, value: rows.length },
+              { label: u.adminLabel, value: admins },
+            ]}
+          />
+          <Table className="min-w-128">
+            <THead>
+              <Th>{u.columns.name}</Th>
+              <Th>{u.columns.email}</Th>
+              <Th>{u.columns.role}</Th>
+              <Th>{u.columns.status}</Th>
+              <Th>{u.columns.action}</Th>
+            </THead>
+            <TBody>
+              {rows.map((user) => (
+                <Tr key={user.id}>
+                  <Td>{user.full_name || "-"}</Td>
+                  <Td className="font-mono tabular-nums break-all">
+                    {user.email}
+                  </Td>
+                  <Td>{u.roles[user.role as "user" | "admin"] ?? user.role}</Td>
+                  <Td>
+                    <ActiveChip active={user.is_active} activeText={u.active} inactiveText={u.inactive} />
+                  </Td>
+                  <Td>
+                    <div className="flex flex-wrap gap-2">
                         <Button
                           variant="secondary"
                           loading={patch.isPending && patch.variables?.id === user.id}
@@ -138,12 +128,11 @@ export function UsersPage() {
                           {user.role === "admin" ? u.makeUser : u.makeAdmin}
                         </Button>
                       </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                  </Td>
+                </Tr>
+              ))}
+            </TBody>
+          </Table>
         </>
       ) : null}
     </section>
@@ -157,40 +146,45 @@ export function LogsPage() {
   return (
     <section aria-labelledby="logs-title" className="flex flex-col gap-8">
       <PageHeader id="logs-title" title={l.title} description={l.subtitle} />
-      {query.isPending ? <p className="text-sm text-text-secondary">{l.loading}</p> : null}
+      {query.isPending ? (
+        <div className="flex flex-col gap-3">
+          <p className="text-sm text-text-secondary">{l.loading}</p>
+          <div className="flex flex-col gap-2">
+            <Skeleton className="h-11" />
+            <Skeleton className="h-11" />
+            <Skeleton className="h-11" />
+          </div>
+        </div>
+      ) : null}
       {query.isError ? <Alert>{l.error}</Alert> : null}
       {query.isSuccess && rows.length === 0 ? <EmptyState icon={ScrollText} title={l.empty} body={l.subtitle} /> : null}
       {query.isSuccess && rows.length > 0 ? (
         <>
-          <LeadStat label={l.totalLabel} value={rows.length} />
-          <div className={tableShell}>
-            <table className="w-full min-w-160 border-collapse text-start">
-              <thead className="sticky top-0 z-10 bg-surface">
-                <tr className="border-b border-border-strong">
-                  <th scope="col" className={thClass}>{l.columns.when}</th>
-                  <th scope="col" className={thClass}>{l.columns.actor}</th>
-                  <th scope="col" className={thClass}>{l.columns.category}</th>
-                  <th scope="col" className={thClass}>{l.columns.action}</th>
-                  <th scope="col" className={thClass}>{l.columns.level}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {rows.map((row) => (
-                  <tr key={row.id} className={rowClass}>
-                    <td className="whitespace-nowrap px-4 py-3 font-mono text-sm tabular-nums text-text-secondary">
-                      {formatDateTime(row.created_at)}
-                    </td>
-                    <td className="px-4 py-3 font-mono text-sm text-text-primary [overflow-wrap:anywhere]">
-                      {row.actor_email || "-"}
-                    </td>
-                    <td className={tdClass}>{row.category}</td>
-                    <td className="px-4 py-3 font-mono text-sm text-text-primary">{row.action}</td>
-                    <td className={tdClass}>{row.level}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <KpiStrip items={[{ label: l.totalLabel, value: rows.length }]} />
+          <Table className="min-w-160">
+            <THead>
+              <Th numeric>{l.columns.when}</Th>
+              <Th>{l.columns.actor}</Th>
+              <Th>{l.columns.category}</Th>
+              <Th>{l.columns.action}</Th>
+              <Th>{l.columns.level}</Th>
+            </THead>
+            <TBody>
+              {rows.map((row) => (
+                <Tr key={row.id}>
+                  <Td numeric className="whitespace-nowrap text-text-secondary">
+                    {formatDateTime(row.created_at)}
+                  </Td>
+                  <Td className="font-mono tabular-nums break-all">
+                    {row.actor_email || "-"}
+                  </Td>
+                  <Td>{row.category}</Td>
+                  <Td className="font-mono tabular-nums">{row.action}</Td>
+                  <Td>{row.level}</Td>
+                </Tr>
+              ))}
+            </TBody>
+          </Table>
         </>
       ) : null}
     </section>
@@ -231,7 +225,8 @@ export function SettingsPage() {
   const field = (key: keyof SiteSettings) => ({
     label: st.fields[key],
     value: draft[key],
-    onChange: (event: ChangeEvent<HTMLInputElement>) => setDraft({ ...draft, [key]: event.target.value }),
+    onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+      setDraft({ ...draft, [key]: event.target.value }),
   });
 
   return (
@@ -242,16 +237,16 @@ export function SettingsPage() {
           <h2 className="text-lg font-semibold text-text-primary">{st.groups.identity}</h2>
           <div className="grid gap-5 sm:grid-cols-2">
             <TextField {...field("site_name")} required />
-            <TextField {...field("site_tagline")} />
+            <TextareaField {...field("site_tagline")} />
           </div>
         </Card>
         <Card>
           <h2 className="text-lg font-semibold text-text-primary">{st.groups.copy}</h2>
           <div className="grid gap-5 sm:grid-cols-2">
             <TextField {...field("portal_headline")} />
-            <TextField {...field("portal_description")} />
+            <TextareaField {...field("portal_description")} />
             <div className="sm:col-span-2">
-              <TextField {...field("footer_note")} />
+              <TextareaField {...field("footer_note")} />
             </div>
           </div>
         </Card>

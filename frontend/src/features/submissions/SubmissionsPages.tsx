@@ -7,6 +7,7 @@ import { queryKeys } from "../../lib/queryKeys";
 import { sq } from "../../lib/messages";
 import { FileText } from "lucide-react";
 import { Alert } from "../../components/ui/Alert";
+import { Button } from "../../components/ui/Button";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { PageHeader } from "../../components/ui/PageHeader";
 
@@ -37,12 +38,9 @@ export function SubmissionsListPage() {
       <PageHeader
         title={sq.list.title}
         actions={
-          <Link
-            to="/submissions/new"
-            className="inline-flex min-h-control items-center rounded-md bg-action-primary px-4 text-sm font-medium text-action-primary-text hover:bg-action-primary-hover active:bg-action-primary-active focus-visible:outline-(length:--width-focus-ring) focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
-          >
-            {sq.nav.newSubmission}
-          </Link>
+          <Button asChild>
+            <Link to="/submissions/new">{sq.nav.newSubmission}</Link>
+          </Button>
         }
       />
 
@@ -52,12 +50,9 @@ export function SubmissionsListPage() {
           title={sq.list.empty}
           body={sq.list.emptyHint}
           action={
-            <Link
-              to="/submissions/new"
-              className="inline-flex min-h-control items-center rounded-md bg-action-primary px-4 text-sm font-medium text-action-primary-text hover:bg-action-primary-hover active:bg-action-primary-active focus-visible:outline-(length:--width-focus-ring) focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
-            >
-              {sq.list.emptyAction}
-            </Link>
+            <Button asChild>
+              <Link to="/submissions/new">{sq.list.emptyAction}</Link>
+            </Button>
           }
         />
       ) : (

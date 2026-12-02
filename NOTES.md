@@ -93,3 +93,14 @@ Quoted results (latest run after Opus review fixes):
   - Dark `--feedback-success` 10.55:1/11.22:1 and `--feedback-warning` 11.01:1/11.71:1: full pass.
   - Values are the mockup's own (01-design-system.md table); kept as specified, usage restricted per plan step 9.
 - Browser check (orchestrator): `/login` at 1440px, all three families `document.fonts` status loaded; ë strings render in DM Sans and Plus Jakarta Sans (ç absent from /login copy; covered by the same unicode-range). Screenshot `SETUP/ui-refactor/screenshots/P1-login-1440.png`.
+
+## UI refactor Stage A, P2 (2026-12-03)
+- Base primitives rebuilt per `01-design-system.md` section 2: `Button` (sizes sm/md/lg/icon, `asChild` via Radix `Slot.Root`, loading spinner), `TextField`/`SelectField`/`TextareaField` (control-height step-down, focus ring + halo, hover `--border-hover`), `PageHeader` (text-2xl, bordered option), `Card` (padding 5|6, header slot).
+- New primitives, each with a call site: `Table` (THead renders own tr; `numeric` prop), `StatusChip`, `Dialog` (Radix modal, `--dialog-max-h` 88vh), `Switch` (Radix), `IconButton` (on Button size=icon; `text-feedback-error!` for destructive), `Tabs` (+`tabsTriggerClass` for P3 link segments), `Skeleton`, `KpiStrip` (per-item computed border dividers).
+- Tokens added: `--control-height-lg` (2.5rem), `--control-height-textarea` (5.5rem), `--dialog-max-h` (88vh) + `@theme` spacing mappings.
+- Call-site adoptions beyond named swaps (required by the exit check): KpiStrip for LeadStat on users/logs, Skeleton pending states, Tabs on EmailsPage (logs/templates), TextareaField for the three settings textareas, Table in EmailsPage/OpsPages/OverviewPages.
+- Bug class to remember: `cn()` joins classes without tailwind-merge; two classes setting the same property resolve by Tailwind's CSS order, not class order. `Th numeric` and IconButton destructive both hit this; fixed with single conditional classes / `!` suffix. Deferred nit: `Td` `text-text-secondary` overrides rely on generation order (P9: tailwind-merge or a `tone` prop).
+- Deferred Opus nits for later phases: Button loading-via-disabled dims the button (predates P2), secondary Button lacks `hover:border-border-hover`, `aria-disabled` IconButton keeps hover/active backgrounds, Switch h-5 track under 24px target (unmeasured), field error-border/gap inconsistencies (`border-feedback-error` vs `-destructive`, `gap-1` vs `gap-2`), `max-h-[var(--dialog-max-h)]` could be `max-h-(--dialog-max-h)`.
+- Gates: typecheck 0, build 0, playwright 9 passed x2 (59.7s/59.5s), theme-refs OK (117 tokens, 46 files), lint_hardcodes OK, lint_native_select OK, check_no_emoji OK (src + SETUP).
+- Opus 5.5 review: PASS on round 3 (rounds 1-2 FAIL, findings fixed). Pack at `SETUP/ui-refactor/review/P2/`.
+- Spec deviation recorded: `SETUP/ui-refactor/parity/deviations.md` (mockup `text-[13px]` labels -> `text-sm`).

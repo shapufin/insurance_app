@@ -7,6 +7,10 @@ import { CircleCheck, CircleX, FileText, Inbox, Mail } from "lucide-react";
 import { Alert } from "../../../components/ui/Alert";
 import { EmptyState } from "../../../components/ui/EmptyState";
 import { PageHeader } from "../../../components/ui/PageHeader";
+import { Skeleton } from "../../../components/ui/Skeleton";
+import { StatusChip } from "../../../components/ui/StatusChip";
+import { Table, TBody, Td, THead, Th, Tr } from "../../../components/ui/Table";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "../../../components/ui/Tabs";
 
 type TemplateOut = { key: string; subject_template: string; body_template: string; is_active: boolean; updated_at: string };
 type EmailLogOut = {
@@ -22,41 +26,6 @@ type EmailLogOut = {
 
 const e = sq.admin.screens.emails;
 // Captured means SMTP is not configured: the mail was stored, not sent. Shown as its own state.
-const thClass = "h-10 px-4 text-start text-sm font-medium text-text-secondary";
-const tdClass = "px-4 py-3 text-sm text-text-primary";
-const tableWrap = "overflow-x-auto rounded-lg border border-border bg-surface shadow-card";
-const rowClass = "transition-colors duration-fast ease-standard hover:bg-surface-subtle motion-reduce:transition-none";
-const monoClass = "font-mono text-sm tabular-nums";
-const chipClass =
-  "inline-flex h-6 items-center gap-1.5 rounded-md border border-border-strong bg-surface-subtle px-2 text-xs font-medium text-text-primary";
-const chipErrorClass =
-  "inline-flex h-6 items-center gap-1.5 rounded-md border border-feedback-error bg-feedback-error-subtle px-2 text-xs font-medium text-feedback-error";
-
-function StatusChip({ status }: { status: string }) {
-  if (status === "sent") {
-    return (
-      <span className={chipClass}>
-        <CircleCheck aria-hidden="true" className="size-3.5 shrink-0" />
-        {e.statusSent}
-      </span>
-    );
-  }
-  if (status === "captured") {
-    return (
-      <span className={chipClass}>
-        <Inbox aria-hidden="true" className="size-3.5 shrink-0" />
-        {e.statusCaptured}
-      </span>
-    );
-  }
-  return (
-    <span className={chipErrorClass}>
-      <CircleX aria-hidden="true" className="size-3.5 shrink-0" />
-      {e.statusFailed}
-    </span>
-  );
-}
-
 // Read-only for now. Template editing and SMTP settings are open items in SETUP/phase-6.md.
 export function EmailsPage() {
   const templates = useQuery({
@@ -69,81 +38,103 @@ export function EmailsPage() {
   });
 
   return (
-    <section aria-labelledby="emails-title" className="flex flex-col gap-10">
+    <section aria-labelledby="emails-title" className="flex flex-col gap-6">
       <PageHeader id="emails-title" title={e.title} description={e.subtitle} />
 
-      <section aria-labelledby="templates-title" className="flex flex-col gap-3">
-        <h2 id="templates-title" className="text-base font-semibold text-text-primary">{e.templates}</h2>
-        {templates.isPending ? <p className="text-sm text-text-secondary">{e.loading}</p> : null}
-        {templates.isError ? <Alert>{e.error}</Alert> : null}
-        {templates.isSuccess && templates.data.length === 0 ? (
-          <EmptyState icon={FileText} title={e.emptyTemplates} body={e.subtitle} />
-        ) : null}
-        {templates.isSuccess && templates.data.length > 0 ? (
-          <div className={tableWrap}>
-            <table className="w-full min-w-md border-collapse text-start">
-              <thead className="sticky top-0 z-10 bg-surface">
-                <tr>
-                  <th scope="col" className={thClass}>{e.columns.template}</th>
-                  <th scope="col" className={thClass}>{e.columns.subject}</th>
-                  <th scope="col" className={thClass}>{e.columns.status}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {templates.data.map((t) => (
-                  <tr key={t.key} className={rowClass}>
-                    <td className={`${tdClass} ${monoClass}`}>{t.key}</td>
-                    <td className={tdClass}>{t.subject_template}</td>
-                    <td className={tdClass}>
-                      <span className={chipClass}>
-                        {t.is_active ? <CircleCheck aria-hidden="true" className="size-3.5 shrink-0" /> : <CircleX aria-hidden="true" className="size-3.5 shrink-0" />}
-                        {t.is_active ? e.active : e.inactive}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ) : null}
-      </section>
+      <Tabs defaultValue="logs">
+        <TabsList aria-label={e.title}>
+          <TabsTrigger value="logs">
+            {sq.emails.tab_logs}
+            {logs.data ? ` (${logs.data.length})` : ""}
+          </TabsTrigger>
+          <TabsTrigger value="templates">
+            {sq.emails.tab_templates}
+            {templates.data ? ` (${templates.data.length})` : ""}
+          </TabsTrigger>
+        </TabsList>
 
-      <section aria-labelledby="sent-title" className="flex flex-col gap-3">
-        <h2 id="sent-title" className="text-base font-semibold text-text-primary">{e.logs}</h2>
-        {logs.isPending ? <p className="text-sm text-text-secondary">{e.loading}</p> : null}
-        {logs.isError ? <Alert>{e.error}</Alert> : null}
-        {logs.isSuccess && logs.data.length === 0 ? (
-          <EmptyState icon={Mail} title={e.emptyLogs} body={e.subtitle} />
-        ) : null}
-        {logs.isSuccess && logs.data.length > 0 ? (
-          <div className={tableWrap}>
-            <table className="w-full min-w-2xl border-collapse text-start">
-              <thead className="sticky top-0 z-10 bg-surface">
-                <tr>
-                  <th scope="col" className={thClass}>{e.columns.to}</th>
-                  <th scope="col" className={thClass}>{e.columns.template}</th>
-                  <th scope="col" className={thClass}>{e.columns.subject}</th>
-                  <th scope="col" className={thClass}>{e.columns.status}</th>
-                  <th scope="col" className={thClass}>{e.columns.sent}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
+        <TabsContent value="logs">
+          {logs.isPending ? (
+            <div className="flex flex-col gap-3">
+              <p className="text-sm text-text-secondary">{e.loading}</p>
+              <div className="flex flex-col gap-2">
+                <Skeleton className="h-11" />
+                <Skeleton className="h-11" />
+                <Skeleton className="h-11" />
+              </div>
+            </div>
+          ) : null}
+          {logs.isError ? <Alert>{e.error}</Alert> : null}
+          {logs.isSuccess && logs.data.length === 0 ? (
+            <EmptyState icon={Mail} title={e.emptyLogs} body={e.subtitle} />
+          ) : null}
+          {logs.isSuccess && logs.data.length > 0 ? (
+            <Table className="min-w-2xl">
+              <THead>
+                <Th>{e.columns.to}</Th>
+                <Th>{e.columns.template}</Th>
+                <Th>{e.columns.subject}</Th>
+                <Th>{e.columns.status}</Th>
+                <Th numeric>{e.columns.sent}</Th>
+              </THead>
+              <TBody>
                 {logs.data.map((row) => (
-                  <tr key={row.id} className={rowClass}>
-                    <td className={`${tdClass} ${monoClass} break-all`}>{row.recipient_email}</td>
-                    <td className={`${tdClass} ${monoClass}`}>{row.template_key}</td>
-                    <td className={tdClass}>{row.subject}</td>
-                    <td className={tdClass}>
-                      <StatusChip status={row.status} />
-                    </td>
-                    <td className={`${tdClass} ${monoClass} whitespace-nowrap text-text-secondary`}>{formatDateTime(row.created_at)}</td>
-                  </tr>
+                  <Tr key={row.id}>
+                    <Td className="font-mono tabular-nums break-all">{row.recipient_email}</Td>
+                    <Td className="font-mono tabular-nums">{row.template_key}</Td>
+                    <Td>{row.subject}</Td>
+                    <Td>
+                      <StatusChip tone={row.status === "sent" ? "success" : row.status === "captured" ? "neutral" : "error"} icon={row.status === "sent" ? CircleCheck : row.status === "captured" ? Inbox : CircleX}>
+                        {row.status === "sent" ? e.statusSent : row.status === "captured" ? e.statusCaptured : e.statusFailed}
+                      </StatusChip>
+                    </Td>
+                    <Td numeric className="whitespace-nowrap text-text-secondary">{formatDateTime(row.created_at)}</Td>
+                  </Tr>
                 ))}
-              </tbody>
-            </table>
-          </div>
-        ) : null}
-      </section>
+              </TBody>
+            </Table>
+          ) : null}
+        </TabsContent>
+
+        <TabsContent value="templates">
+          {templates.isPending ? (
+            <div className="flex flex-col gap-3">
+              <p className="text-sm text-text-secondary">{e.loading}</p>
+              <div className="flex flex-col gap-2">
+                <Skeleton className="h-11" />
+                <Skeleton className="h-11" />
+                <Skeleton className="h-11" />
+              </div>
+            </div>
+          ) : null}
+          {templates.isError ? <Alert>{e.error}</Alert> : null}
+          {templates.isSuccess && templates.data.length === 0 ? (
+            <EmptyState icon={FileText} title={e.emptyTemplates} body={e.subtitle} />
+          ) : null}
+          {templates.isSuccess && templates.data.length > 0 ? (
+            <Table className="min-w-md">
+              <THead>
+                <Th>{e.columns.template}</Th>
+                <Th>{e.columns.subject}</Th>
+                <Th>{e.columns.status}</Th>
+              </THead>
+              <TBody>
+                {templates.data.map((t) => (
+                  <Tr key={t.key}>
+                    <Td className="font-mono tabular-nums">{t.key}</Td>
+                    <Td>{t.subject_template}</Td>
+                    <Td>
+                      <StatusChip tone={t.is_active ? "success" : "neutral"} icon={t.is_active ? CircleCheck : CircleX}>
+                        {t.is_active ? e.active : e.inactive}
+                      </StatusChip>
+                    </Td>
+                  </Tr>
+                ))}
+              </TBody>
+            </Table>
+          ) : null}
+        </TabsContent>
+      </Tabs>
     </section>
   );
 }

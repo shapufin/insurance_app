@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUp, ChevronDown, Trash2 } from "lucide-react";
-import type { ReactNode } from "react";
+import { Button } from "../../../components/ui/Button";
+import { IconButton } from "../../../components/ui/IconButton";
 import { sq } from "../../../lib/messages";
 import { OPTION_TYPES, type DraftField } from "./draft";
 
@@ -27,13 +28,9 @@ export function FieldCanvas({ fields, selectedUid, errors, onSelect, onMove, onR
         </h2>
         <p className="text-base font-medium text-text-primary">{sq.admin.form.canvasEmpty}</p>
         <p className="text-sm text-text-secondary">{sq.admin.form.canvasEmptyHint}</p>
-        <button
-          type="button"
-          onClick={onAddFirst}
-          className="mt-2 inline-flex min-h-11 items-center rounded-md bg-action-primary px-4 text-sm font-medium text-action-primary-text hover:bg-action-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
-        >
+        <Button onClick={onAddFirst} className="mt-2">
           {sq.admin.form.paletteTitle}
-        </button>
+        </Button>
       </section>
     );
   }
@@ -107,38 +104,6 @@ function errorText(kind: "label" | "money" | "options"): string {
   if (kind === "label") return sq.admin.form.labelRequired;
   if (kind === "money") return sq.admin.form.priceInvalid;
   return sq.admin.form.optionsEmpty;
-}
-
-function IconButton({
-  label,
-  icon,
-  onClick,
-  disabled,
-  destructive,
-}: {
-  label: string;
-  icon: ReactNode;
-  onClick: () => void;
-  disabled?: boolean;
-  destructive?: boolean;
-}) {
-  // aria-disabled, not disabled: a disabled button drops keyboard focus, so the user loses their place.
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      title={label}
-      aria-disabled={disabled || undefined}
-      onClick={() => {
-        if (!disabled) onClick();
-      }}
-      className={`inline-flex size-11 items-center justify-center rounded-md border border-border-strong bg-surface hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring active:translate-y-px aria-disabled:cursor-not-allowed aria-disabled:opacity-50 ${
-        destructive ? "text-feedback-error" : "text-text-primary"
-      }`}
-    >
-      {icon}
-    </button>
-  );
 }
 
 function Preview({ field }: { field: DraftField }) {

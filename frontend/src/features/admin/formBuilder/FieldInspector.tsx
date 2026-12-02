@@ -3,6 +3,7 @@ import { formatMoney } from "../../../lib/format";
 import { sq } from "../../../lib/messages";
 import { Button } from "../../../components/ui/Button";
 import { SelectField } from "../../../components/ui/SelectField";
+import { Switch } from "../../../components/ui/Switch";
 import { TextField } from "../../../components/ui/TextField";
 import {
   FIELD_PRICE_TYPES,
@@ -74,23 +75,11 @@ export function FieldInspector({
           <span id="required-label" className="text-sm font-medium text-text-primary">
             {sq.admin.form.requiredToggle}
           </span>
-          <button
-            type="button"
-            role="switch"
-            aria-checked={field.required}
+          <Switch
+            checked={field.required}
+            onCheckedChange={(checked) => onPatch({ required: checked })}
             aria-labelledby="required-label"
-            onClick={() => onPatch({ required: !field.required })}
-            className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ${
-              field.required ? "border-action-primary bg-action-primary" : "border-border-strong bg-surface-subtle"
-            }`}
-          >
-            <span
-              aria-hidden={true}
-              className={`inline-block size-5 rounded-full transition-transform duration-150 ${
-                field.required ? "translate-x-6 bg-action-primary-text" : "translate-x-1 bg-text-secondary"
-              }`}
-            />
-          </button>
+          />
         </div>
       </div>
 

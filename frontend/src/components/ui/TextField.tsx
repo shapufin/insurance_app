@@ -8,6 +8,13 @@ type Props = InputHTMLAttributes<HTMLInputElement> & {
   hint?: ReactNode;
 };
 
+const inputBase =
+  "block h-control w-full min-w-0 rounded-md border bg-surface px-3 text-sm text-text-primary sm:h-control-md " +
+  "placeholder:text-text-muted " +
+  "transition-colors duration-fast ease-standard motion-reduce:transition-none " +
+  "focus-visible:border-focus-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring-halo " +
+  "disabled:cursor-not-allowed disabled:opacity-60";
+
 export const TextField = forwardRef<HTMLInputElement, Props>(function TextField(
   { label, error, hint, className, id, ...rest },
   ref,
@@ -28,12 +35,8 @@ export const TextField = forwardRef<HTMLInputElement, Props>(function TextField(
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy || undefined}
         className={cn(
-          "block min-h-control w-full min-w-0 rounded-md border bg-surface px-3 text-base text-text-primary",
-          "placeholder:text-text-secondary",
-          "transition-colors duration-fast ease-standard motion-reduce:transition-none",
-          "focus-visible:outline-(length:--width-focus-ring) focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
-          "disabled:cursor-not-allowed disabled:opacity-50",
-          error ? "border-feedback-destructive" : "border-border-strong hover:border-text-secondary",
+          inputBase,
+          error ? "border-feedback-destructive" : "border-border-strong hover:border-border-hover",
           className,
         )}
         {...rest}

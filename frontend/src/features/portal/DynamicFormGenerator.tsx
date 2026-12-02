@@ -3,6 +3,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm, type Resolver } from "react-hook-form";
 import { z, type ZodType } from "zod";
 import type { components } from "../../types/api";
+import { Button } from "../../components/ui/Button";
 import { SelectField } from "../../components/ui/SelectField";
 import { TextField } from "../../components/ui/TextField";
 import { sq } from "../../lib/messages";
@@ -156,14 +157,9 @@ export function DynamicFormGenerator({
         );
       })}
       {footer}
-      <button
-        type="submit"
-        disabled={submitting}
-        aria-busy={submitting || undefined}
-        className="inline-flex min-h-11 items-center justify-center rounded-md bg-action-primary px-4 text-sm font-medium text-action-primary-text hover:bg-action-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring active:translate-y-px"
-      >
+      <Button type="submit" loading={submitting}>
         {submitting ? sq.form.submitting : submitLabel}
-      </button>
+      </Button>
     </form>
   );
 }

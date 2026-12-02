@@ -8,6 +8,7 @@ import { sq } from "../../../lib/messages";
 import { Alert } from "../../../components/ui/Alert";
 import { Card } from "../../../components/ui/Card";
 import { PageHeader } from "../../../components/ui/PageHeader";
+import { Table, TBody, Td, THead, Th, Tr } from "../../../components/ui/Table";
 
 type SubmissionOut = components["schemas"]["SubmissionOut"];
 
@@ -120,37 +121,33 @@ export function AnalyticsPage() {
           <p className="text-sm text-text-secondary">
             {s.total}: <span className="font-mono tabular-nums text-text-primary">{formatMoney(sumText)}</span>
           </p>
-          <div className="overflow-x-auto rounded-lg border border-border bg-surface shadow-card">
-            <table className="w-full min-w-96 border-collapse text-start">
-              <thead>
-                <tr className="border-b border-border-strong text-sm text-text-secondary">
-                  <th scope="col" className="h-10 px-4 text-start font-medium">{s.status}</th>
-                  <th scope="col" className="h-10 px-4 text-end font-medium">{s.count}</th>
-                  <th scope="col" className="h-10 px-4 text-start font-medium">{s.share}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {statusOrder.map((status) => {
-                  const count = rows.filter((r) => r.status === status).length;
-                  const share = Math.round((count / total) * 100);
-                  return (
-                    <tr key={status} className="border-b border-border last:border-b-0">
-                      <td className="px-4 py-3 text-sm text-text-primary">{statusLabel(status)}</td>
-                      <td className="px-4 py-3 text-end font-mono text-sm tabular-nums text-text-primary">{count}</td>
-                      <td className="px-4 py-3">
-                        <span className="flex items-center gap-3">
-                          <span aria-hidden={true} className="block h-2 w-24 max-w-full rounded-full bg-surface-subtle">
-                            <span className="block h-2 rounded-full bg-action-primary" style={{ width: `${share}%` }} />
-                          </span>
-                          <span className="font-mono text-sm tabular-nums text-text-secondary">{share}%</span>
+          <Table className="min-w-96">
+            <THead>
+              <Th>{s.status}</Th>
+              <Th numeric>{s.count}</Th>
+              <Th>{s.share}</Th>
+            </THead>
+            <TBody>
+              {statusOrder.map((status) => {
+                const count = rows.filter((r) => r.status === status).length;
+                const share = Math.round((count / total) * 100);
+                return (
+                  <Tr key={status}>
+                    <Td>{statusLabel(status)}</Td>
+                    <Td numeric>{count}</Td>
+                    <Td>
+                      <span className="flex items-center gap-3">
+                        <span aria-hidden={true} className="block h-2 w-24 max-w-full rounded-full bg-surface-subtle">
+                          <span className="block h-2 rounded-full bg-action-primary" style={{ width: `${share}%` }} />
                         </span>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+                        <span className="font-mono text-sm tabular-nums text-text-secondary">{share}%</span>
+                      </span>
+                    </Td>
+                  </Tr>
+                );
+              })}
+            </TBody>
+          </Table>
         </>
       )}
     </section>

@@ -1,6 +1,6 @@
-import { Dialog } from "radix-ui";
 import { useState } from "react";
 import { Button } from "../../../components/ui/Button";
+import { Dialog } from "../../../components/ui/Dialog";
 import { sq } from "../../../lib/messages";
 import type { Change } from "./draft";
 
@@ -60,38 +60,35 @@ export function PublishBar({ version, changes, unsaved, blocked, empty, busy, me
                 {busy === "publishing" ? sq.admin.form.publishing : sq.admin.form.publish}
               </Button>
             </Dialog.Trigger>
-            <Dialog.Portal>
-              <Dialog.Overlay className="fixed inset-0 z-50 bg-surface-page/80" />
-              <Dialog.Content className="fixed inset-x-4 top-1/2 z-50 mx-auto flex max-h-[80dvh] max-w-md -translate-y-1/2 flex-col gap-4 overflow-y-auto rounded-lg border border-border-strong bg-surface p-6">
-                <Dialog.Title className="font-display text-xl font-semibold text-text-primary">
-                  {sq.admin.form.confirmTitle}
-                </Dialog.Title>
-                <Dialog.Description className="text-sm text-text-secondary">
-                  {sq.admin.form.confirmBody}
-                </Dialog.Description>
-                <ul className="flex flex-col divide-y divide-border rounded-md border border-border">
-                  {changes.map((change, index) => (
-                    <li key={`${change.kind}-${index}`} className="px-3 py-2 text-sm text-text-primary">
-                      {changeText[change.kind](change.label)}
-                    </li>
-                  ))}
-                </ul>
-                <div className="flex flex-wrap justify-end gap-3">
-                  <Dialog.Close asChild>
-                    <Button variant="secondary">{sq.admin.form.confirmCancel}</Button>
-                  </Dialog.Close>
-                  <Button
-                    onClick={() => {
-                      setConfirming(false);
-                      onPublish();
-                    }}
-                  >
-                    {sq.admin.form.confirmAction}
-                  </Button>
-                </div>
-              </Dialog.Content>
-            </Dialog.Portal>
-          </Dialog.Root>
+            <Dialog.Content>
+              <Dialog.Title>
+                {sq.admin.form.confirmTitle}
+              </Dialog.Title>
+              <Dialog.Description>
+                {sq.admin.form.confirmBody}
+              </Dialog.Description>
+              <ul className="flex flex-col divide-y divide-border rounded-md border border-border">
+                {changes.map((change, index) => (
+                  <li key={`${change.kind}-${index}`} className="px-3 py-2 text-sm text-text-primary">
+                    {changeText[change.kind](change.label)}
+                  </li>
+                ))}
+              </ul>
+              <div className="flex flex-wrap justify-end gap-3">
+                <Dialog.Close asChild>
+                  <Button variant="secondary">{sq.admin.form.confirmCancel}</Button>
+                </Dialog.Close>
+                <Button
+                  onClick={() => {
+                    setConfirming(false);
+                    onPublish();
+                  }}
+                >
+                  {sq.admin.form.confirmAction}
+                </Button>
+              </div>
+            </Dialog.Content>
+            </Dialog.Root>
         </div>
       </div>
     </div>
