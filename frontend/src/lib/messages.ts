@@ -54,9 +54,6 @@ export const sq = {
     submitted: (code: string, price: string) => `Aplikimi ${code} u dorëzua (${price}).`,
     selectPlaceholder: "Zgjidhni një opsion",
     choice: { yes: "Po", no: "Jo" },
-    val_required: "është fushë e detyrueshme.",
-    val_checkbox: "duhet të zgjidhet për të vazhduar.",
-    val_option: "Ju lutemi zgjidhni një opsion të vlefshëm nga lista.",
   },
   detail: {
     back: "Kthehu te kërkesat",

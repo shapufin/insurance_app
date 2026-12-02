@@ -20,13 +20,13 @@ export function buildResolver(fields: SchemaField[]) {
     const required = sq.auth.required(field.label);
     if (field.field_type === "boolean" || field.field_type === "checkbox") {
       shape[field.field_key] = field.required
-        ? z.boolean().refine((v) => v === true, { message: `${field.label} ${sq.form.val_checkbox}` })
+        ? z.boolean().refine((v) => v === true, { message: required })
         : z.boolean();
       continue;
     }
     if (field.field_type === "select" || field.field_type === "radio" || field.field_type === "price_tier") {
       const allowed = (field.options ?? []).map((o) => o.value);
-      const base = z.string().refine((v) => v === "" || allowed.includes(v), { message: sq.form.val_option });
+      const base = z.string().refine((v) => v === "" || allowed.includes(v), { message: required });
       shape[field.field_key] = field.required ? base.refine((v) => v !== "", { message: required }) : base;
       continue;
     }
