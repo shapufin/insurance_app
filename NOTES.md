@@ -74,3 +74,8 @@ Quoted results (latest run after Opus review fixes):
 - Opus 5.5 review verdict: FAIL. Fixed: removed key groups beyond the plan list (apply.*, user_subs.*, fb.*, extra common.*, duplicate form.*); dropped English "(Dropdown)" from typeNames.select; login heading now "Hyrje në" + appName; passwordHint corrected to 8 chars (backend MinimumLengthValidator); added seed/pytest/typecheck logs to the evidence pack.
 - Spec deviations recorded in 03-screen-specs.md: typeNames.select without "(Dropdown)", passwordHint 8 not 6.
 - Gates re-run green: typecheck 0, build 0, playwright 9 passed x2 (53.6s/53.8s), pytest 138 passed, all lint gates OK, check-copy missing: 0.
+
+## UI refactor Stage A, P0 review rounds 2-3 (2026-12-02)
+- Round 2 FAIL: form.val_required/val_checkbox/val_option were unlisted keys and val_required had no caller; reviewer also could not read gates/*.log. Fixed: all three keys deleted, DynamicFormGenerator uses auth.required(label) everywhere; gate output embedded in review/P0/gate-output.md.
+- Round 3 verdict: PASS. Doc nits fixed after (gates/ path wording, hash comparison output appended to gate-output.md, copy-diff-P0.md relabelled revision 3).
+- P0 closed. Commits: fb4f73a (copy alignment), a8a7f57 (round 1 fixes), 33c9b5c (round 2 fixes).
