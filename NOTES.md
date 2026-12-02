@@ -92,4 +92,4 @@ Quoted results (latest run after Opus review fixes):
   - `--feedback-warning` light: 3.19:1 / 3.05:1, same restriction.
   - Dark `--feedback-success` 10.55:1/11.22:1 and `--feedback-warning` 11.01:1/11.71:1: full pass.
   - Values are the mockup's own (01-design-system.md table); kept as specified, usage restricted per plan step 9.
-- Browser check (orchestrator): `/login` at 1440px, all three families `document.fonts` status loaded; ë/ç strings render in DM Sans and Plus Jakarta Sans. Screenshot `SETUP/ui-refactor/screenshots/P1-login-1440.png`.
+- Browser check (orchestrator): `/login` at 1440px, all three families `document.fonts` status loaded; ë strings render in DM Sans and Plus Jakarta Sans (ç absent from /login copy; covered by the same unicode-range). Screenshot `SETUP/ui-refactor/screenshots/P1-login-1440.png`.
