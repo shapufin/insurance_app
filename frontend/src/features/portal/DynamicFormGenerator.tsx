@@ -17,7 +17,7 @@ export type FormValues = Record<string, string | boolean>;
 export function buildResolver(fields: SchemaField[]) {
   const shape: Record<string, ZodType> = {};
   for (const field of fields) {
-    const required = `${field.label} ${sq.form.val_required}`;
+    const required = sq.auth.required(field.label);
     if (field.field_type === "boolean" || field.field_type === "checkbox") {
       shape[field.field_key] = field.required
         ? z.boolean().refine((v) => v === true, { message: `${field.label} ${sq.form.val_checkbox}` })

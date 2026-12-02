@@ -69,3 +69,8 @@ Quoted results (latest run after Opus review fixes):
 - Backend untouched: hash manifest at `SETUP/ui-refactor/parity/backend-hashes-P0.txt`; pytest baseline 138 passed.
 - Housekeeping: 423 em/en dashes in `SETUP/ui-refactor` docs replaced (table placeholders became `-`, prose/quotes became `:`) so `check_no_emoji.py` passes on the folder.
 - Next: fresh Opus 5.5 review of the P0 evidence pack, then P1 (tokens, fonts, theme switch) on Gemini Hydrogen.
+
+## UI refactor Stage A, P0 review round 1 (2026-12-02)
+- Opus 5.5 review verdict: FAIL. Fixed: removed key groups beyond the plan list (apply.*, user_subs.*, fb.*, extra common.*, duplicate form.*); dropped English "(Dropdown)" from typeNames.select; login heading now "Hyrje në" + appName; passwordHint corrected to 8 chars (backend MinimumLengthValidator); added seed/pytest/typecheck logs to the evidence pack.
+- Spec deviations recorded in 03-screen-specs.md: typeNames.select without "(Dropdown)", passwordHint 8 not 6.
+- Gates re-run green: typecheck 0, build 0, playwright 9 passed x2 (53.6s/53.8s), pytest 138 passed, all lint gates OK, check-copy missing: 0.

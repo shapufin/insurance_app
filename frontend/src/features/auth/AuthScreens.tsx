@@ -90,7 +90,7 @@ export function LoginPage() {
   const { errors, isSubmitting } = form.formState;
   return (
     <AuthLayout
-      title={sq.auth.loginTitle}
+      title={`${sq.auth.loginTitle} ${sq.appName}`}
       footer={
         <p className="text-sm text-text-secondary">
           <Link className="font-medium text-text-primary underline underline-offset-4" to="/register">
