@@ -1,0 +1,54 @@
+import { forwardRef, useId, type InputHTMLAttributes, type ReactNode } from "react";
+import { CircleAlert } from "lucide-react";
+import { cn } from "../../lib/cn";
+
+type Props = InputHTMLAttributes<HTMLInputElement> & {
+  label: string;
+  error?: string;
+  hint?: ReactNode;
+};
+
+export const TextField = forwardRef<HTMLInputElement, Props>(function TextField(
+  { label, error, hint, className, id, ...rest },
+  ref,
+) {
+  const generated = useId();
+  const inputId = id ?? generated;
+  const errorId = `${inputId}-error`;
+  const hintId = `${inputId}-hint`;
+  const describedBy = [error ? errorId : null, hint ? hintId : null].filter(Boolean).join(" ");
+  return (
+    <div className="flex min-w-0 flex-col gap-2">
+      <label htmlFor={inputId} className="text-sm font-medium text-text-primary">
+        {label}
+      </label>
+      <input
+        ref={ref}
+        id={inputId}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={describedBy || undefined}
+        className={cn(
+          "block min-h-control w-full min-w-0 rounded-md border bg-surface px-3 text-base text-text-primary",
+          "placeholder:text-text-secondary",
+          "transition-colors duration-fast ease-standard motion-reduce:transition-none",
+          "focus-visible:outline-(length:--width-focus-ring) focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
+          "disabled:cursor-not-allowed disabled:opacity-50",
+          error ? "border-feedback-destructive" : "border-border-strong hover:border-text-secondary",
+          className,
+        )}
+        {...rest}
+      />
+      {hint ? (
+        <p id={hintId} className="text-sm text-text-secondary">
+          {hint}
+        </p>
+      ) : null}
+      {error ? (
+        <p id={errorId} className="flex items-start gap-2 text-sm text-feedback-destructive">
+          <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+          <span>{error}</span>
+        </p>
+      ) : null}
+    </div>
+  );
+});

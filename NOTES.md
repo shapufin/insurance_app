@@ -1,0 +1,59 @@
+# NOTES (running ledger; delete at the end of each phase)
+
+## Phase 0 status (2026-12-02): closed with NOT RUN items
+
+Quoted results (latest run after Opus review fixes):
+- pytest: "3 passed, 1 warning" (health, SQLite round-trip, prod refuses to load without secrets).
+- manage.py check (dev): "System check identified no issues (0 silenced)."
+- check --deploy (prod, dummy env): "System check identified no issues (0 silenced)." Exit 0.
+- npm run build: exit 0.
+- /api/health on 127.0.0.1:8100: {"status": "ok"}, HTTP 200.
+- Browser, placeholder on preview port 4173: light background rgb(250,250,250); dark background rgb(12,12,14), button rgb(16,185,129). aria-pressed toggles. Console: no logs captured (weak check; retry in Phase 5 with a real listener).
+
+## NOT RUN (named, with reason)
+
+- WeasyPrint render: NOT RUN. Windows lacks GTK/Pango (`_dlopen(gobject)` fails on import). Docker deferred by user.
+- Kit gates (verify_states, verify_responsive, verify_mobile_first, axe_audit, accuracy_report): NOT RUN. Placeholder only; required before Phase 5 UI.
+- Destructive token: NOT RUN. Not captured by the extraction. Not needed in Phase 5 (the portal has no destructive action). Needed in Phase 6.
+- Fonts: DM Sans, Plus Jakarta Sans, JetBrains Mono are declared but not loaded. Still open at Phase 5 close: the portal shows system fallbacks. Self-host before Phase 6.
+
+## Open decisions and items
+
+- Port 8000 belongs to another project on this machine. Default proxy target is 8100 (VITE_API_TARGET overrides).
+- Design kit CLAUDE.md in insurance/ is about 26 KB and loads under insurance/. Trim only with your OK (kit-managed).
+- mypy has no django-stubs config yet. Add in Phase 1 with the first models.
+- Phase 5: sq extraction from the mockup i18n.tsx NOT DONE (read denied). Reconcile messages.ts with it (O17).
+
+## Scratch (outside the repo)
+
+- mockup-safe copy (no data, no _smoke.ps1): binds 127.0.0.1 (patched in copy only). Dissect script patched to channel chrome in scratch only.
+
+## Phase 1 (2026-12-02)
+- Closed. Gate output and deviations are in SETUP/phase-1.md (Results section).
+- Open: ninja tuple-return deprecation (switch to Status), Django EMAIL_BACKEND deprecation warning (MAILERS). Admin POST/PATCH and profile PATCH have only 401/403 access tests, no success-path tests.
+
+## Phase 4 (2026-12-02)
+- Closed. Gate output in SETUP/phase-4.md (Results).
+- NOT RUN: live SMTP delivery (no mail server here; only the refused-connection path is tested).
+- Open: RemovedInDjango2028Warning for direct SmtpBackend instantiation (mailers API takes only an alias). Purge command needs a schedule in Phase 8.
+- Review: self-review against the Phase 4 checklist, not a separate Opus agent run. Findings fixed (ruff noqa on the two intentional catch-alls, ClassVar on Meta, prod default mailer for mail.E001).
+
+## Phase 2 (2026-12-02)
+- Closed. Gate output in SETUP/phase-2.md (Results).
+- Open: sanitizeFieldKey parity with the mockup not verified (body not readable via graphify). Concurrency lock is a no-op on SQLite; PostgreSQL needed to prove it.
+
+## Phase 5 (2026-12-02)
+- Closed. Gate output and deviations in SETUP/phase-5.md (Results). Theme toggle scaffolding removed.
+- Deviation: Albanian copy in frontend/src/lib/messages.ts was written, not extracted from veridian-cover/src/lib/i18n.tsx (read denied by the deny rule). Reconcile once the read is allowed.
+- NOT RUN: kit render gates (verify_states, verify_responsive, axe_audit, measure_render, verify_interactive, verify_keyboard, lint_intent). Scripts take static HTML; the SPA has no static export. Contrast, states and axe are UNMEASURED.
+- Open: 401 on submit does not redirect to login; breakdown labels English; currency EUR is an assumption; JS bundle 586 kB (code-split in Phase 9 or earlier).
+- Backend touched: GET /api/auth/csrf, schema_version_id on /api/schema, export_openapi command, VERIDIAN_DEV_DB override. Tests 137 passed.
+
+
+## Admin visual pass (2026-12-02, after the redesign)
+- Inventory (low-cost agent, read-only): 4 of 10 admin screens DYNAMIC, 6 FLAT (Analytics, Users, Logs, Settings, Submission detail, Emails). Detail in this session's report.
+- Advisor (Opus, read-only): eight visual rules, recorded in docs/context/30-design.md. Two of its suggestions were adjusted: rounded-xl replaced by rounded-lg (no xl token); motion tokens added to tokens.css (`--motion-fast`, `--motion-ease-standard`) before use.
+- Done: Users, Logs, Settings (grouped cards), Analytics header; tsc clean; emoji, hardcodes and native select gates OK.
+- Gates NOT RUN: validate_tokens, validate_contrast, validate_theme_refs (no DTCG token source in the repo), verify_states, verify_responsive, verify_mobile_first, axe_audit, accuracy_report, render_framework_source (esbuild not installed for kit scripts), Playwright e2e (Chrome not available to the kit).
+- Test account preview.admin@example.test exists in the local dev DB only. Delete with the user's OK.
+- Open: fonts DM Sans, Plus Jakarta Sans, JetBrains Mono still not loaded (system fallbacks). Destructive colour is a product token, contrast NOT MEASURED.
