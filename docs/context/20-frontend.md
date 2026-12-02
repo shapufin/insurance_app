@@ -1,7 +1,7 @@
 # Frontend
 
 last_verified: 2026-12-02
-verified_by: npx playwright test -> 9 passed (x2, Stage A P1); npm run build -> exit 0; npm run typecheck -> exit 0; node scripts/check-copy.mjs -> missing: 0; validate_theme_refs.py -> OK (109 tokens)
+verified_by: npx playwright test -> 9 passed (x2, Stage A P1); npm run build -> exit 0; npm run typecheck -> exit 0; node scripts/check-copy.mjs -> missing: 0; validate_theme_refs.py -> OK (112 tokens)
 
 - Location: `frontend/`. Versions are pinned in `frontend/package.json` (exact). Do not add `--legacy-peer-deps`.
 - Dev port 5173 (strictPort). API and media are proxied to the backend on 8100 (`vite.config.ts`).
