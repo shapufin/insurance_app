@@ -305,6 +305,7 @@ export const sq = {
     menu: "Hap menynë",
     role_admin: "Administrator",
     role_user: "I siguruar",
+    required: "E detyrueshme",
   },
   crumb: {
     admin_overview: "Administrimi / Analitika",

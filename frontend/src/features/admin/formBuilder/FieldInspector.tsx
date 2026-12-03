@@ -2,6 +2,7 @@ import { Plus, Trash2 } from "lucide-react";
 import { formatMoney } from "../../../lib/format";
 import { sq } from "../../../lib/messages";
 import { Button } from "../../../components/ui/Button";
+import { Card } from "../../../components/ui/Card";
 import { SelectField } from "../../../components/ui/SelectField";
 import { Switch } from "../../../components/ui/Switch";
 import { TextField } from "../../../components/ui/TextField";
@@ -38,11 +39,13 @@ export function FieldInspector({
 }: Props) {
   if (!field) {
     return (
-      <aside aria-labelledby="inspector-title" className="flex flex-col gap-2 rounded-lg bg-surface p-4 lg:w-80">
-        <h2 id="inspector-title" className="text-base font-semibold text-text-primary">
-          {sq.admin.form.inspectorTitle}
-        </h2>
-        <p className="text-sm text-text-secondary">{sq.admin.form.inspectorEmpty}</p>
+      <aside aria-labelledby="inspector-title" className="lg:w-80">
+        <Card padding={5}>
+          <h2 id="inspector-title" className="text-base font-semibold text-text-primary">
+            {sq.admin.form.inspectorTitle}
+          </h2>
+          <p className="text-sm text-text-secondary">{sq.admin.form.inspectorEmpty}</p>
+        </Card>
       </aside>
     );
   }
@@ -51,7 +54,8 @@ export function FieldInspector({
   const hasFieldPrice = FIELD_PRICE_TYPES.includes(field.field_type);
 
   return (
-    <aside aria-labelledby="inspector-title" className="flex min-w-0 flex-col gap-6 rounded-lg bg-surface p-4 lg:w-80">
+    <aside aria-labelledby="inspector-title" className="min-w-0 lg:w-80">
+      <Card padding={5} className="gap-6">
       <h2 id="inspector-title" className="font-display text-xl font-semibold text-text-primary break-words">
         {field.label.trim() === "" ? sq.admin.form.label : field.label}
       </h2>
@@ -147,6 +151,7 @@ export function FieldInspector({
           </Button>
         </section>
       ) : null}
+      </Card>
     </aside>
   );
 }

@@ -1,5 +1,6 @@
 import { CalendarDays, CircleDot, Hash, List, Square, Tag, ToggleLeft, Type } from "lucide-react";
 import type { ComponentType } from "react";
+import { Button } from "../../../components/ui/Button";
 import { sq } from "../../../lib/messages";
 import { FIELD_TYPES, type FieldType } from "./draft";
 
@@ -39,19 +40,23 @@ export function FieldPalette({ onAdd }: Props) {
                 const Icon = icons[type];
                 return (
                   <li key={type}>
-                    <button
-                      type="button"
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      align="start"
                       onClick={() => onAdd(type)}
-                      className="flex min-h-11 w-full items-start gap-3 rounded-md px-2 py-2 text-start hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                      className="h-auto! w-full items-start px-2 py-2"
                     >
                       <Icon aria-hidden={true} className="mt-0.5 size-4 shrink-0 text-text-secondary" />
-                      <span className="flex min-w-0 flex-col">
+                      <span className="flex min-w-0 flex-col text-start">
                         <span className="text-sm font-medium text-text-primary">
                           {sq.admin.form.typeNames[type]}
                         </span>
-                        <span className="text-sm text-text-secondary">{sq.admin.form.typeHints[type]}</span>
+                        <span className="text-xs font-normal text-text-secondary">
+                          {sq.admin.form.typeHints[type]}
+                        </span>
                       </span>
-                    </button>
+                    </Button>
                   </li>
                 );
               })}

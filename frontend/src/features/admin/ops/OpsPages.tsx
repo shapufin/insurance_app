@@ -1,6 +1,6 @@
 import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { CircleAlert, CircleCheck, CircleSlash, Info, ScrollText, TriangleAlert, Users } from "lucide-react";
+import { CircleAlert, CircleCheck, CircleSlash, Info, ScrollText, ShieldCheck, TriangleAlert, Users } from "lucide-react";
 import type { components } from "../../../types/api";
 import { api, ApiError } from "../../../lib/api";
 import { formatDateTime } from "../../../lib/format";
@@ -268,50 +268,97 @@ export function SettingsPage() {
     save.mutate(draft);
   };
   const field = (key: keyof SiteSettings) => ({
-    label: st.fields[key],
     value: draft[key],
     onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
       setDraft({ ...draft, [key]: event.target.value }),
   });
+  const isDirty = query.data !== undefined && JSON.stringify(draft) !== JSON.stringify(query.data);
 
   return (
-    <section aria-labelledby="settings-title" className="flex flex-col gap-8">
-      <PageHeader id="settings-title" title={st.title} description={st.subtitle} />
-      <form onSubmit={onSubmit} className="flex max-w-4xl flex-col gap-6">
-        <Card>
-          <h2 className="text-lg font-semibold text-text-primary">{st.groups.identity}</h2>
-          <div className="grid gap-5 sm:grid-cols-2">
-            <TextField {...field("site_name")} required />
-            <TextareaField {...field("site_tagline")} />
-          </div>
-        </Card>
-        <Card>
-          <h2 className="text-lg font-semibold text-text-primary">{st.groups.copy}</h2>
-          <div className="grid gap-5 sm:grid-cols-2">
-            <TextField {...field("portal_headline")} />
-            <TextareaField {...field("portal_description")} />
-            <div className="sm:col-span-2">
-              <TextareaField {...field("footer_note")} />
+    <section aria-labelledby="settings-title" className="flex flex-col gap-6">
+      <PageHeader
+        id="settings-title"
+        title={sq.site.title}
+        description={sq.site.subtitle}
+        actions={
+          <>
+            <Button type="submit" form="site-settings-form" loading={save.isPending}>
+              {save.isPending ? st.saving : sq.site.save_btn}
+            </Button>
+            {message ? (
+              <p role={save.isError ? "alert" : "status"} className="text-sm text-text-primary">
+                {message}
+              </p>
+            ) : null}
+          </>
+        }
+      />
+      <form id="site-settings-form" onSubmit={onSubmit} className="grid gap-6 lg:grid-cols-12">
+        <div className="flex flex-col gap-6 lg:col-span-7">
+          <Card header={{ title: sq.site.identity_title, description: sq.site.identity_sub }}>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <TextField {...field("site_name")} label={sq.site.site_name} required />
+              <TextareaField {...field("site_tagline")} label={sq.site.tagline} />
+              <TextField {...field("support_email")} label={sq.site.support_email} type="email" />
+              <TextareaField {...field("footer_note")} label={sq.site.pdf_footer} />
             </div>
-          </div>
-        </Card>
-        <Card>
-          <h2 className="text-lg font-semibold text-text-primary">{st.groups.contact}</h2>
-          <div className="grid gap-5 sm:grid-cols-3">
-            <TextField {...field("support_email")} type="email" />
-            <TextField {...field("currency_code")} maxLength={3} />
-            <TextField {...field("reference_prefix")} maxLength={8} />
-          </div>
-        </Card>
-        <div className="flex flex-wrap items-center gap-4">
-          <Button type="submit" loading={save.isPending}>
-            {save.isPending ? st.saving : st.save}
-          </Button>
-          {message ? (
-            <p role={save.isError ? "alert" : "status"} className="text-sm text-text-primary">
-              {message}
-            </p>
-          ) : null}
+          </Card>
+          <Card header={{ title: sq.site.welcome_title, description: sq.site.welcome_sub }}>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <TextField {...field("portal_headline")} label={sq.site.headline} />
+              <TextareaField {...field("portal_description")} label={sq.site.description} />
+            </div>
+          </Card>
+          <Card header={{ title: sq.site.currency_title, description: sq.site.currency_sub }}>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <TextField {...field("currency_code")} label={sq.site.display_currency} maxLength={3} />
+              <TextField {...field("reference_prefix")} label={sq.site.ref_prefix} maxLength={8} />
+            </div>
+          </Card>
+        </div>
+        <div className="lg:col-span-5">
+          <Card
+            className="lg:sticky lg:top-20 lg:h-auto"
+            header={{
+              title: sq.site.preview_title,
+              description: (
+                <span className="inline-flex items-center rounded-sm border border-border-strong px-2 py-0.5 text-xs font-medium text-text-secondary">
+                  {isDirty ? sq.site.preview_unsaved : sq.site.preview_published}
+                </span>
+              ),
+            }}
+          >
+            <div className="flex flex-col gap-4">
+              <div className="flex items-center gap-2.5 border-b border-border pb-4">
+                <span className="flex size-6 shrink-0 items-center justify-center rounded-sm bg-action-primary text-action-primary-text">
+                  <ShieldCheck aria-hidden="true" className="size-3.5" />
+                </span>
+                <span className="flex min-w-0 flex-col">
+                  <span className="truncate text-sm font-semibold text-text-primary">
+                    {draft.site_name.trim() === "" ? sq.appName : draft.site_name}
+                  </span>
+                  {draft.site_tagline.trim() === "" ? null : (
+                    <span className="truncate text-xs text-text-muted">{draft.site_tagline}</span>
+                  )}
+                </span>
+              </div>
+              <div className="flex flex-col gap-1">
+                {draft.portal_headline.trim() === "" ? null : (
+                  <h3 className="font-display text-lg font-semibold text-text-primary">
+                    {draft.portal_headline}
+                  </h3>
+                )}
+                <p className="text-sm text-text-secondary">{draft.portal_description}</p>
+              </div>
+              <p className="text-sm text-text-secondary">
+                <span className="font-medium text-text-primary">{sq.site.support_contact}:</span>{" "}
+                {draft.support_email}
+              </p>
+              {draft.footer_note.trim() === "" ? null : (
+                <p className="border-t border-border pt-3 text-xs text-text-muted">{draft.footer_note}</p>
+              )}
+            </div>
+          </Card>
         </div>
       </form>
     </section>

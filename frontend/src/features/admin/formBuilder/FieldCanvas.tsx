@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowUp, ChevronDown, Trash2 } from "lucide-react";
 import { Button } from "../../../components/ui/Button";
 import { IconButton } from "../../../components/ui/IconButton";
+import { cn } from "../../../lib/cn";
 import { sq } from "../../../lib/messages";
 import { OPTION_TYPES, type DraftField } from "./draft";
 
@@ -47,9 +48,13 @@ export function FieldCanvas({ fields, selectedUid, errors, onSelect, onMove, onR
           return (
             <li
               key={field.uid}
-              className={`flex flex-col gap-2 rounded-md border p-3 sm:flex-row sm:items-start sm:gap-3 ${
-                selected ? "border-border-strong bg-surface-subtle" : "border-border bg-surface"
-              } ${field.is_active ? "" : "opacity-60"}`}
+              className={cn(
+                "rounded-lg border bg-surface p-5 transition-colors duration-fast ease-standard motion-reduce:transition-none",
+                selected
+                  ? "border-action-primary bg-action-primary-tint"
+                  : "border-border hover:border-action-primary",
+                field.is_active ? "" : "opacity-60",
+              )}
             >
               <button
                 type="button"
@@ -57,12 +62,20 @@ export function FieldCanvas({ fields, selectedUid, errors, onSelect, onMove, onR
                 onClick={() => onSelect(field.uid)}
                 className="flex min-w-0 flex-1 flex-col gap-2 rounded-sm text-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
               >
+                <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <span className="font-mono text-xs tabular-nums text-text-muted">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="text-xs font-medium text-text-secondary">
+                    {sq.admin.form.typeNames[field.field_type]}
+                  </span>
+                </span>
                 <span className="flex flex-wrap items-center gap-2">
                   <span className="text-base font-medium text-text-primary break-words">
                     {field.label.trim() === "" ? sq.admin.form.label : field.label}
                   </span>
                   {field.required ? (
-                    <span className="text-sm text-text-secondary">{sq.admin.form.required}</span>
+                    <span className="text-sm text-text-secondary">{sq.common.required}</span>
                   ) : null}
                   {field.is_active ? null : (
                     <span className="text-sm text-text-secondary">{sq.admin.form.inactive}</span>
@@ -71,7 +84,7 @@ export function FieldCanvas({ fields, selectedUid, errors, onSelect, onMove, onR
                 </span>
                 <Preview field={field} />
               </button>
-              <div className="flex items-center gap-1 self-end sm:self-start">
+              <div className="flex items-center gap-1 self-end">
                 <IconButton
                   label={sq.admin.form.moveUp}
                   disabled={index === 0}

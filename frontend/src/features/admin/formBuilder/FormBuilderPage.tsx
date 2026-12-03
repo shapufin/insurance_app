@@ -4,6 +4,7 @@ import { api, ApiError } from "../../../lib/api";
 import { queryKeys } from "../../../lib/queryKeys";
 import { sq } from "../../../lib/messages";
 import { Alert } from "../../../components/ui/Alert";
+import { PageHeader } from "../../../components/ui/PageHeader";
 import { FieldCanvas } from "./FieldCanvas";
 import { FieldInspector } from "./FieldInspector";
 import { FieldPalette } from "./FieldPalette";
@@ -195,10 +196,7 @@ export function FormBuilderPage() {
 
   return (
     <div className="flex flex-col gap-6 pb-32">
-      <header className="flex flex-col gap-2">
-        <h1 className="font-display text-5xl font-semibold leading-tight text-text-primary">{sq.admin.form.title}</h1>
-        <p className="text-sm text-text-secondary">{sq.admin.form.subtitle}</p>
-      </header>
+      <PageHeader title={sq.admin.form.title} description={sq.admin.form.subtitle} />
 
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start">
         <div className="lg:w-64 lg:shrink-0">

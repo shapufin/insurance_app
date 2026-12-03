@@ -33,18 +33,18 @@ export function PublishBar({ version, changes, unsaved, blocked, empty, busy, me
     blocked || empty || busy !== "idle" || (count === 0 && !unsaved && version !== null);
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface-subtle">
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface shadow-(--elev-pop)">
       <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
         <div className="flex min-w-0 flex-col gap-0.5">
           <p className="flex flex-wrap items-center gap-2 text-sm font-medium text-text-primary">
             <span className="rounded-sm border border-border-strong px-2 py-0.5">
               {isDraft ? sq.admin.form.state.draft : sq.admin.form.state.published}
             </span>
-            <span className="text-text-secondary">
+            <span className="font-mono text-sm tabular-nums text-text-secondary">
               {version === null ? sq.admin.form.noVersion : sq.admin.form.version(version)}
             </span>
           </p>
-          <p className="text-sm text-text-secondary" aria-live="polite">
+          <p className="font-mono text-sm tabular-nums text-text-secondary" aria-live="polite">
             {count > 0 ? sq.admin.form.unpublished(count) : sq.admin.form.noChanges}
             {unsaved ? ` · ${sq.admin.form.unsaved}` : ""}
           </p>
