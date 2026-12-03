@@ -63,6 +63,8 @@
   --chart-pending: var(--feedback-warning);
   --chart-approved: var(--feedback-success);
   --chart-rejected: var(--feedback-error);
+  --chart-height: 15rem;
+  --chart-fill-opacity: 0.15;
   --shell-sidebar-width: 15.5rem;
   --shell-content-max: 75rem;
   --shell-drawer-width: 16.5rem;
