@@ -56,26 +56,36 @@ export function AdminSubmissionsPage() {
       {query.isPending ? (
         <div className="flex flex-col gap-3">
           <p className="text-sm text-text-secondary">{sq.admin.submissions.loading}</p>
-          <div className="flex flex-col gap-2">
-            <Skeleton className="h-11" />
-            <Skeleton className="h-11" />
-            <Skeleton className="h-11" />
-          </div>
+          <Table className="min-w-88">
+            <TBody>
+              {[0, 1, 2].map((row) => (
+                <Tr key={row}>
+                  <Td><Skeleton className="h-4 w-24" /></Td>
+                  <Td><Skeleton className="h-4 w-20" /></Td>
+                  <Td numeric><Skeleton className="h-4 w-16" /></Td>
+                  <Td numeric className="hidden md:table-cell"><Skeleton className="h-4 w-28" /></Td>
+                </Tr>
+              ))}
+            </TBody>
+          </Table>
         </div>
       ) : null}
       {query.isError ? <Alert>{sq.admin.submissions.error}</Alert> : null}
 
       {query.isSuccess && query.data.length === 0 ? (
-        <EmptyState
-          icon={Inbox}
-          title={sq.admin.submissions.empty}
-          body={sq.admin.submissions.emptyHint}
-          action={
-            <Button asChild>
-              <Link to="/admin/form">{sq.admin.submissions.emptyAction}</Link>
-            </Button>
-          }
-        />
+        <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+          <EmptyState
+            bare
+            icon={Inbox}
+            title={sq.admin.submissions.empty}
+            body={sq.admin.submissions.emptyHint}
+            action={
+              <Button asChild>
+                <Link to="/admin/form">{sq.admin.submissions.emptyAction}</Link>
+              </Button>
+            }
+          />
+        </div>
       ) : null}
 
       {query.isSuccess && query.data.length > 0 ? (
@@ -115,12 +125,13 @@ export function AdminSubmissionsPage() {
             </TBody>
           </Table>
           <nav aria-label={sq.admin.submissions.page(page)} className="flex items-center justify-between gap-3">
-            <Button variant="secondary" disabled={page <= 1} onClick={() => goTo(page - 1)}>
+            <Button variant="secondary" size="sm" disabled={page <= 1} onClick={() => goTo(page - 1)}>
               {sq.admin.submissions.newer}
             </Button>
             <p className="text-sm text-text-secondary">{sq.admin.submissions.page(page)}</p>
             <Button
               variant="secondary"
+              size="sm"
               disabled={query.data.length <= PAGE_SIZE}
               onClick={() => goTo(page + 1)}
             >
@@ -162,49 +173,43 @@ export function AdminSubmissionDetailPage() {
         <ArrowLeft aria-hidden={true} className="size-4 shrink-0" />
         {d.back}
       </Link>
-      <PageHeader
-        title={row.reference_code}
-        description={formatDateTime(row.created_at)}
-      />
+      <header className="flex flex-col gap-4 border-b border-border pb-5">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <h1 className="font-mono text-2xl font-semibold tracking-tight text-text-primary">
+            {row.reference_code}
+          </h1>
+          <SubmissionStatus status={row.status} />
+        </div>
+        <p className="text-sm text-text-secondary">{formatDateTime(row.created_at)}</p>
+      </header>
 
-      <dl className="grid gap-6 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
-          <dt className="text-sm text-text-secondary">{d.price}</dt>
-          <dd className="font-display text-6xl font-semibold tabular-nums leading-none text-text-primary">
-            {formatMoney(row.calculated_price)}
-          </dd>
-        </Card>
-        <Card>
-          <dt className="text-sm text-text-secondary">{d.status}</dt>
-          <dd className="text-3xl">
-            <SubmissionStatus status={row.status} />
-          </dd>
-        </Card>
-      </dl>
+      <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span className="text-sm text-text-secondary">{d.annualPremium}</span>
+        <span className="font-mono text-2xl font-semibold text-action-primary">
+          {formatMoney(row.calculated_price)}
+        </span>
+      </p>
 
-      <section aria-labelledby="values-title" className="flex flex-col gap-3">
-        <h2 id="values-title" className="text-base font-semibold text-text-primary">
-          {d.values}
-        </h2>
-        <Card>
-          <dl className="grid gap-3">
-            {Object.entries(row.values).map(([key, value]) => (
-              <div key={key} className="grid gap-1 sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)] sm:gap-4">
-                <dt className="break-all text-sm text-text-secondary">{key}</dt>
-                <dd className="break-words text-sm text-text-primary">{String(value)}</dd>
-              </div>
-            ))}
-          </dl>
-        </Card>
-      </section>
+      <Card header={{ title: d.values }}>
+        <dl className="flex flex-col gap-3">
+          {Object.entries(row.values).map(([key, value]) => (
+            <div key={key} className="grid grid-cols-12 gap-x-4">
+              <dt className="col-span-12 text-sm text-text-secondary sm:col-span-5">{key}</dt>
+              <dd className="col-span-12 break-words text-sm text-text-primary sm:col-span-7">
+                {String(value)}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Card>
 
-      <section aria-labelledby="breakdown-title" className="flex flex-col gap-3">
-        <h2 id="breakdown-title" className="text-base font-semibold text-text-primary">
-          {d.breakdown}
-        </h2>
-        <ul className="flex flex-col divide-y divide-border rounded-lg border border-border bg-surface shadow-card">
+      <Card header={{ title: d.breakdown }}>
+        <ul className="flex flex-col divide-y divide-border">
           {row.price_breakdown.map((line, index) => (
-            <li key={index} className="flex flex-wrap items-center justify-between gap-2 px-5 py-3 text-sm">
+            <li
+              key={index}
+              className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm first:pt-0 last:pb-0"
+            >
               <span className="text-text-primary">
                 {d.kinds[line.kind as keyof typeof d.kinds] ?? line.kind}
                 {" · "}
@@ -214,16 +219,11 @@ export function AdminSubmissionDetailPage() {
             </li>
           ))}
         </ul>
-      </section>
+      </Card>
 
-      <section aria-labelledby="notes-title" className="flex flex-col gap-3">
-        <h2 id="notes-title" className="text-base font-semibold text-text-primary">
-          {d.notes}
-        </h2>
-        <Card>
-          <p className="text-sm text-text-secondary">{row.admin_notes ? row.admin_notes : d.noNotes}</p>
-        </Card>
-      </section>
+      <Card header={{ title: d.notes }}>
+        <p className="text-sm text-text-secondary">{row.admin_notes ? row.admin_notes : d.noNotes}</p>
+      </Card>
     </article>
   );
 }

@@ -121,7 +121,7 @@ export const sq = {
       users: {
         title: "Lista e përdoruesve",
         subtitle: "Regjistroni të siguruar ose administratorë të rinj, përditësoni profilet e kontaktit ose fshini llogari.",
-        columns: { name: "Llogaria", email: "Email", role: "Roli", status: "Statusi", action: "Veprimet" },
+        columns: { name: "Llogaria", role: "Roli", status: "Statusi", action: "Veprimet" },
         roles: { user: "I siguruar", admin: "Administrator" },
         active: "Aktiv",
         inactive: "Joaktiv",
@@ -159,7 +159,6 @@ export const sq = {
         loading: "Duke ngarkuar logjet...",
         error: "Logjet nuk u ngarkuan. Provo përsëri.",
         empty: "Asnjë hyrje regjistri nuk përputhet me filtrin aktual.",
-        totalLabel: "Regjistrime gjithsej",
       },
       settings: {
         title: "Faqja dhe identiteti",
@@ -287,8 +286,7 @@ export const sq = {
         loading: "Duke ngarkuar kërkesën...",
         notFound: "Kjo kërkesë nuk u gjet.",
         error: "Kërkesa nuk u ngarkua. Provo përsëri.",
-        status: "Statusi",
-        price: "Primi",
+        annualPremium: "Primi vjetor i llogaritur",
         values: "Të dhënat e dorëzuara",
         breakdown: "Ndarja e llogaritjes së primit",
         notes: "Shënimet e vlerësimit",

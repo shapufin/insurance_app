@@ -57,31 +57,38 @@ export function EmailsPage() {
           {logs.isPending ? (
             <div className="flex flex-col gap-3">
               <p className="text-sm text-text-secondary">{e.loading}</p>
-              <div className="flex flex-col gap-2">
-                <Skeleton className="h-11" />
-                <Skeleton className="h-11" />
-                <Skeleton className="h-11" />
-              </div>
+              <Table className="min-w-2xl">
+                <TBody>
+                  {[0, 1, 2].map((row) => (
+                    <Tr key={row}>
+                      <Td><Skeleton className="h-4 w-44" /></Td>
+                      <Td><Skeleton className="h-4 w-56" /></Td>
+                      <Td><Skeleton className="h-4 w-24" /></Td>
+                      <Td numeric><Skeleton className="h-4 w-28" /></Td>
+                    </Tr>
+                  ))}
+                </TBody>
+              </Table>
             </div>
           ) : null}
           {logs.isError ? <Alert>{e.error}</Alert> : null}
           {logs.isSuccess && logs.data.length === 0 ? (
-            <EmptyState icon={Mail} title={e.emptyLogs} body={e.subtitle} />
+            <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+              <EmptyState bare icon={Mail} title={e.emptyLogs} body={e.subtitle} />
+            </div>
           ) : null}
           {logs.isSuccess && logs.data.length > 0 ? (
             <Table className="min-w-2xl">
               <THead>
                 <Th>{e.columns.to}</Th>
-                <Th>{e.columns.template}</Th>
                 <Th>{e.columns.subject}</Th>
-                <Th>{e.columns.status}</Th>
+                <Th>{sq.table.delivery_status}</Th>
                 <Th numeric>{e.columns.sent}</Th>
               </THead>
               <TBody>
                 {logs.data.map((row) => (
                   <Tr key={row.id}>
                     <Td className="font-mono tabular-nums break-all">{row.recipient_email}</Td>
-                    <Td className="font-mono tabular-nums">{row.template_key}</Td>
                     <Td>{row.subject}</Td>
                     <Td>
                       <StatusChip tone={row.status === "sent" ? "success" : row.status === "captured" ? "neutral" : "error"} icon={row.status === "sent" ? CircleCheck : row.status === "captured" ? Inbox : CircleX}>
@@ -100,16 +107,24 @@ export function EmailsPage() {
           {templates.isPending ? (
             <div className="flex flex-col gap-3">
               <p className="text-sm text-text-secondary">{e.loading}</p>
-              <div className="flex flex-col gap-2">
-                <Skeleton className="h-11" />
-                <Skeleton className="h-11" />
-                <Skeleton className="h-11" />
-              </div>
+              <Table className="min-w-md">
+                <TBody>
+                  {[0, 1, 2].map((row) => (
+                    <Tr key={row}>
+                      <Td><Skeleton className="h-4 w-32" /></Td>
+                      <Td><Skeleton className="h-4 w-48" /></Td>
+                      <Td><Skeleton className="h-4 w-16" /></Td>
+                    </Tr>
+                  ))}
+                </TBody>
+              </Table>
             </div>
           ) : null}
           {templates.isError ? <Alert>{e.error}</Alert> : null}
           {templates.isSuccess && templates.data.length === 0 ? (
-            <EmptyState icon={FileText} title={e.emptyTemplates} body={e.subtitle} />
+            <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+              <EmptyState bare icon={FileText} title={e.emptyTemplates} body={e.subtitle} />
+            </div>
           ) : null}
           {templates.isSuccess && templates.data.length > 0 ? (
             <Table className="min-w-md">

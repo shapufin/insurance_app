@@ -1,11 +1,12 @@
 import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { CircleCheck, CircleSlash, ScrollText, Users } from "lucide-react";
+import { CircleAlert, CircleCheck, CircleSlash, Info, ScrollText, TriangleAlert, Users } from "lucide-react";
 import type { components } from "../../../types/api";
 import { api, ApiError } from "../../../lib/api";
 import { formatDateTime } from "../../../lib/format";
 import { queryKeys } from "../../../lib/queryKeys";
 import { sq } from "../../../lib/messages";
+import { useAuth } from "../../auth/AuthProvider";
 import { Alert } from "../../../components/ui/Alert";
 import { Button } from "../../../components/ui/Button";
 import { Card } from "../../../components/ui/Card";
@@ -44,9 +45,17 @@ function ActiveChip({ active, activeText, inactiveText }: { active: boolean; act
   );
 }
 
+// Backend level strings stay raw (Stage B maps them); the chip tone follows the level.
+function LevelChip({ level }: { level: string }) {
+  const tone = level === "error" ? "error" : level === "warn" || level === "warning" ? "warning" : "neutral";
+  const Icon = level === "error" ? CircleAlert : level === "warn" || level === "warning" ? TriangleAlert : Info;
+  return <StatusChip tone={tone} icon={Icon}>{level}</StatusChip>;
+}
+
 
 export function UsersPage() {
   const queryClient = useQueryClient();
+  const { user: currentUser } = useAuth();
   const query = useQuery({ queryKey: queryKeys.adminUsers, queryFn: () => api<UserOut[]>("/api/admin/users") });
   const [error, setError] = useState<string | null>(null);
 
@@ -64,22 +73,31 @@ export function UsersPage() {
   const admins = rows.filter((user) => user.role === "admin").length;
 
   return (
-    <section aria-labelledby="users-title" className="flex flex-col gap-8">
+    <section aria-labelledby="users-title" className="flex flex-col gap-6">
       <PageHeader id="users-title" title={u.title} description={u.subtitle} />
       {query.isPending ? (
         <div className="flex flex-col gap-3">
           <p className="text-sm text-text-secondary">{u.loading}</p>
-          <div className="flex flex-col gap-2">
-            <Skeleton className="h-11" />
-            <Skeleton className="h-11" />
-            <Skeleton className="h-11" />
-          </div>
+          <Table className="min-w-128">
+            <TBody>
+              {[0, 1, 2].map((row) => (
+                <Tr key={row}>
+                  <Td><Skeleton className="h-4 w-40" /></Td>
+                  <Td><Skeleton className="h-4 w-24" /></Td>
+                  <Td><Skeleton className="h-4 w-20" /></Td>
+                  <Td><Skeleton className="h-4 w-28" /></Td>
+                </Tr>
+              ))}
+            </TBody>
+          </Table>
         </div>
       ) : null}
       {query.isError ? <Alert>{u.error}</Alert> : null}
       {error ? <Alert>{error}</Alert> : null}
       {query.isSuccess && rows.length === 0 ? (
-        <EmptyState icon={Users} title={u.empty} body={u.subtitle} />
+        <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+          <EmptyState bare icon={Users} title={u.empty} body={u.subtitle} />
+        </div>
       ) : null}
       {query.isSuccess && rows.length > 0 ? (
         <>
@@ -92,7 +110,6 @@ export function UsersPage() {
           <Table className="min-w-128">
             <THead>
               <Th>{u.columns.name}</Th>
-              <Th>{u.columns.email}</Th>
               <Th>{u.columns.role}</Th>
               <Th>{u.columns.status}</Th>
               <Th>{u.columns.action}</Th>
@@ -100,9 +117,20 @@ export function UsersPage() {
             <TBody>
               {rows.map((user) => (
                 <Tr key={user.id}>
-                  <Td>{user.full_name || "-"}</Td>
-                  <Td className="font-mono tabular-nums break-all">
-                    {user.email}
+                  <Td>
+                    <div className="flex flex-col gap-0.5">
+                      <span className="flex items-center gap-2 text-sm font-medium text-text-primary">
+                        {user.full_name || user.email}
+                        {currentUser?.id === user.id ? (
+                          <span className="rounded border border-border px-1.5 py-0.5 text-xs font-medium text-text-secondary">
+                            {sq.common.you}
+                          </span>
+                        ) : null}
+                      </span>
+                      {user.full_name ? (
+                        <span className="font-mono text-xs tabular-nums text-text-secondary">{user.email}</span>
+                      ) : null}
+                    </div>
                   </Td>
                   <Td>{u.roles[user.role as "user" | "admin"] ?? user.role}</Td>
                   <Td>
@@ -110,24 +138,26 @@ export function UsersPage() {
                   </Td>
                   <Td>
                     <div className="flex flex-wrap gap-2">
-                        <Button
-                          variant="secondary"
-                          loading={patch.isPending && patch.variables?.id === user.id}
-                          disabled={patch.isPending && patch.variables?.id === user.id}
-                          onClick={() => patch.mutate({ id: user.id, body: { is_active: !user.is_active } })}
-                        >
-                          {user.is_active ? u.deactivate : u.activate}
-                        </Button>
-                        <Button
-                          variant="secondary"
-                          disabled={patch.isPending && patch.variables?.id === user.id}
-                          onClick={() =>
-                            patch.mutate({ id: user.id, body: { role: user.role === "admin" ? "user" : "admin" } })
-                          }
-                        >
-                          {user.role === "admin" ? u.makeUser : u.makeAdmin}
-                        </Button>
-                      </div>
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        loading={patch.isPending && patch.variables?.id === user.id}
+                        disabled={patch.isPending && patch.variables?.id === user.id}
+                        onClick={() => patch.mutate({ id: user.id, body: { is_active: !user.is_active } })}
+                      >
+                        {user.is_active ? u.deactivate : u.activate}
+                      </Button>
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        disabled={patch.isPending && patch.variables?.id === user.id}
+                        onClick={() =>
+                          patch.mutate({ id: user.id, body: { role: user.role === "admin" ? "user" : "admin" } })
+                        }
+                      >
+                        {user.role === "admin" ? u.makeUser : u.makeAdmin}
+                      </Button>
+                    </div>
                   </Td>
                 </Tr>
               ))}
@@ -144,48 +174,63 @@ export function LogsPage() {
   const rows = query.data ?? [];
 
   return (
-    <section aria-labelledby="logs-title" className="flex flex-col gap-8">
-      <PageHeader id="logs-title" title={l.title} description={l.subtitle} />
+    <section aria-labelledby="logs-title" className="flex flex-col gap-6">
+      <PageHeader id="logs-title" title={sq.smtp.title} description={sq.smtp.subtitle} />
       {query.isPending ? (
         <div className="flex flex-col gap-3">
           <p className="text-sm text-text-secondary">{l.loading}</p>
-          <div className="flex flex-col gap-2">
-            <Skeleton className="h-11" />
-            <Skeleton className="h-11" />
-            <Skeleton className="h-11" />
-          </div>
-        </div>
-      ) : null}
-      {query.isError ? <Alert>{l.error}</Alert> : null}
-      {query.isSuccess && rows.length === 0 ? <EmptyState icon={ScrollText} title={l.empty} body={l.subtitle} /> : null}
-      {query.isSuccess && rows.length > 0 ? (
-        <>
-          <KpiStrip items={[{ label: l.totalLabel, value: rows.length }]} />
           <Table className="min-w-160">
-            <THead>
-              <Th numeric>{l.columns.when}</Th>
-              <Th>{l.columns.actor}</Th>
-              <Th>{l.columns.category}</Th>
-              <Th>{l.columns.action}</Th>
-              <Th>{l.columns.level}</Th>
-            </THead>
             <TBody>
-              {rows.map((row) => (
-                <Tr key={row.id}>
-                  <Td numeric className="whitespace-nowrap text-text-secondary">
-                    {formatDateTime(row.created_at)}
-                  </Td>
-                  <Td className="font-mono tabular-nums break-all">
-                    {row.actor_email || "-"}
-                  </Td>
-                  <Td>{row.category}</Td>
-                  <Td className="font-mono tabular-nums">{row.action}</Td>
-                  <Td>{row.level}</Td>
+              {[0, 1, 2].map((row) => (
+                <Tr key={row}>
+                  <Td numeric><Skeleton className="h-4 w-32" /></Td>
+                  <Td><Skeleton className="h-4 w-16" /></Td>
+                  <Td><Skeleton className="h-4 w-24" /></Td>
+                  <Td><Skeleton className="h-4 w-36" /></Td>
+                  <Td><Skeleton className="h-4 w-20" /></Td>
                 </Tr>
               ))}
             </TBody>
           </Table>
-        </>
+        </div>
+      ) : null}
+      {query.isError ? <Alert>{l.error}</Alert> : null}
+      {query.isSuccess ? (
+        <section aria-labelledby="logs-table-title" className="flex flex-col gap-3">
+          <h2 id="logs-table-title" className="text-base font-semibold text-text-primary">
+            {sq.smtp.tab_logs}
+          </h2>
+          {rows.length === 0 ? (
+            <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+              <EmptyState bare icon={ScrollText} title={l.empty} body={l.subtitle} />
+            </div>
+          ) : (
+            <Table className="min-w-160">
+              <THead>
+                <Th numeric>{l.columns.when}</Th>
+                <Th>{l.columns.level}</Th>
+                <Th>{l.columns.category}</Th>
+                <Th>{l.columns.actor}</Th>
+                <Th>{l.columns.action}</Th>
+              </THead>
+              <TBody>
+                {rows.map((row) => (
+                  <Tr key={row.id}>
+                    <Td numeric className="whitespace-nowrap text-text-secondary">
+                      {formatDateTime(row.created_at)}
+                    </Td>
+                    <Td>
+                      <LevelChip level={row.level} />
+                    </Td>
+                    <Td>{row.category}</Td>
+                    <Td>{row.actor_email}</Td>
+                    <Td className="font-mono tabular-nums">{row.action}</Td>
+                  </Tr>
+                ))}
+              </TBody>
+            </Table>
+          )}
+        </section>
       ) : null}
     </section>
   );
