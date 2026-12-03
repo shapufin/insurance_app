@@ -9,6 +9,7 @@ export const sq = {
     newSubmission: "Aplikim i ri",
     logout: "Dilni",
     main: "Hapësira e punës",
+    sidebar_label: "Navigimi kryesor",
     section_admin: "Administrimi",
     section_policyholder: "Portali i të siguruarit",
     section_workspace: "Hapësira e punës",
@@ -28,6 +29,18 @@ export const sq = {
     emailInvalid: "Shkruani një adresë të vlefshme email-i.",
     passwordHint: "Të paktën 8 karaktere",
     submitting: "Duke përpunuar...",
+    panelTagline: "Vlerësimi i Rrezikut dhe Operacionet e Policave",
+    panelDescription:
+      "Dorëzoni aplikime sigurimi me të dhëna të paraplotësuara nga profili dhe llogaritje të menjëhershme të çmimit, ose menaxhoni formularët, dërgimin SMTP dhe raportet e portofolit nga paneli i administratorit.",
+    feature1Title: "Sinkronizim dinamik i skemës",
+    feature1Desc:
+      "Ndryshimet në formular përditësojnë drejtpërdrejt ndërfaqen, bazën e të dhënave dhe shabllonet e email-it.",
+    feature2Title: "SMTP dhe raporte PDF",
+    feature2Desc:
+      "Verifikoni dërgimin e email-eve për klientët e administratorët dhe gjeneroni raporte PDF ose CSV.",
+    standardNote: "Hyni me një llogari ekzistuese ose regjistrohuni si i siguruar i ri.",
+    descLogin: "Shkruani adresën tuaj të email-it dhe fjalëkalimin për të hyrë në panel.",
+    descRegister: "Të dhënat e profilit tuaj plotësohen automatikisht në çdo aplikim sigurimi.",
   },
   list: {
     title: "Aplikimet e mia",
@@ -290,6 +303,10 @@ export const sq = {
     dark_mode: "Kalo në pamjen e errët",
     sign_out: "Dilni",
     you: "(Ju)",
+    close: "Mbyll",
+    menu: "Hap menynë",
+    role_admin: "Administrator",
+    role_user: "I siguruar",
   },
   crumb: {
     admin_overview: "Administrimi / Analitika",

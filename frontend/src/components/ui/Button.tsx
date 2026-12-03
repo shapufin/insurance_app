@@ -10,6 +10,7 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
   loading?: boolean;
   variant?: Variant;
   size?: Size;
+  align?: "center" | "start";
   asChild?: boolean;
 };
 
@@ -34,12 +35,13 @@ const sizes: Record<Size, string> = {
 // Eight states: default, hover, focus-visible, active, disabled, loading (aria-busy, spinner, full strength),
 // error and selected do not apply to buttons. Colour and size come from tokens only.
 export const Button = forwardRef<HTMLButtonElement, Props>(function Button(
-  { loading = false, variant = "primary", size = "md", asChild = false, className, children, disabled, type, ...rest },
+  { loading = false, variant = "primary", size = "md", align = "center", asChild = false, className, children, disabled, type, ...rest },
   ref,
 ) {
   const Comp: ElementType = asChild ? Slot.Root : "button";
   const classNames = cn(
-    "inline-flex items-center justify-center rounded-md font-medium",
+    "inline-flex items-center rounded-md font-medium",
+    align === "start" ? "justify-start" : "justify-center",
     "transition-colors duration-fast ease-standard motion-reduce:transition-none",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface-page",
     "disabled:cursor-not-allowed disabled:opacity-50",

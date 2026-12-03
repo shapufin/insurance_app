@@ -63,6 +63,13 @@
   --chart-pending: var(--feedback-warning);
   --chart-approved: var(--feedback-success);
   --chart-rejected: var(--feedback-error);
+  --shell-sidebar-width: 15.5rem;
+  --shell-content-max: 75rem;
+  --shell-drawer-width: 16.5rem;
+  --shell-drawer-max-w: 82vw;
+  --auth-max: 60rem;
+  --type-display: 2.5rem;
+  --type-display-leading: 1.15;
 }
 
 [data-theme="dark"] {
@@ -157,6 +164,8 @@
   --duration-micro: var(--motion-micro);
   --duration-page: var(--motion-page);
   --ease-out: var(--motion-ease-out);
+  --text-display: var(--type-display);
+  --text-display--line-height: var(--type-display-leading);
 }
 
 @layer base {
