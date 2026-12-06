@@ -28,17 +28,8 @@ const barColors: Record<BarTone, string> = {
   series: "var(--chart-series)",
 };
 
-const textColors: Record<BarTone, string> = {
-  pending: "var(--chart-pending)",
-  approved: "var(--chart-approved)",
-  rejected: "var(--chart-rejected)",
-  series: "var(--chart-series)",
-};
-
-// Hand-built horizontal bar list on tokens (D3). Same accessibility contract as
-// AreaChart: a role="img" summary wraps ONLY the visible bars (everything inside
-// role="img" is presentational, so the data table must live outside it), plus a
-// visually hidden table of the points for screen readers and tests.
+// Hand-built horizontal SVG bars on tokens (D3). The visual is a single image
+// summary and the sibling table carries the equivalent data for assistive tech.
 export function BarChart({ items, ariaLabel, emptyText, className }: Props) {
   const max = Math.max(0, ...items.map((item) => item.value));
   const hasData = items.length > 0 && max > 0;
@@ -47,21 +38,17 @@ export function BarChart({ items, ariaLabel, emptyText, className }: Props) {
     <div className={cn("flex flex-col gap-4", className)}>
       <div role="img" aria-label={ariaLabel}>
         {hasData ? (
-          <ul className="flex flex-col gap-3">
+          <ul className="flex flex-col gap-3.5">
             {items.map((item) => {
               const pct = max === 0 ? 0 : Math.round((item.value / max) * 100);
               return (
-                <li key={item.key} className="grid grid-cols-[minmax(0,9rem)_1fr_auto] items-center gap-3">
-                  <span className="min-w-0 truncate text-sm text-text-secondary">{item.label}</span>
-                  <span className="block h-2 overflow-hidden rounded-full bg-surface-inset">
-                    <span
-                      className="block h-2 rounded-full"
-                      style={{ width: `${pct}%`, backgroundColor: barColors[item.tone] }}
-                    />
-                  </span>
-                  <span className="font-mono text-sm tabular-nums" style={{ color: textColors[item.tone] }}>
-                    {item.display}
-                  </span>
+                <li key={item.key} className="grid grid-cols-[minmax(0,var(--chart-label-max-width))_minmax(0,1fr)_auto] items-center gap-3">
+                  <span className="min-w-0 truncate">{item.label}</span>
+                  <svg aria-hidden="true" viewBox="0 0 100 10" preserveAspectRatio="none" className="block h-2.5 w-full overflow-hidden rounded-full">
+                    <rect width="100" height="10" className="fill-surface-inset" />
+                    <rect width={pct} height="10" fill={barColors[item.tone]} />
+                  </svg>
+                  <span className="min-w-12 text-end font-mono text-sm tabular-nums text-text-primary">{item.display}</span>
                 </li>
               );
             })}

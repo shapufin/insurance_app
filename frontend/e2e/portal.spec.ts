@@ -1,12 +1,14 @@
 import { execSync } from "node:child_process";
 import { expect, test, type APIRequestContext } from "@playwright/test";
 
-const API = "http://127.0.0.1:8100";
+const API = process.env.E2E_API ?? "http://127.0.0.1:8100";
+const DEV_DB = process.env.APP_DEV_DB ?? "e2e.sqlite3";
 const PASSWORD = "Vertet-Portal-E2E-2026";
 // Shared with worker processes through the environment, so a restarted worker reuses the same admin.
 process.env.E2E_RUN_ID ??= `${Date.now()}`;
 const run = process.env.E2E_RUN_ID;
 const applicantEmail = `ana.${run}@example.test`;
+const boraEmail = `bora.${run}@example.test`;
 const adminEmail = `admin.${run}@example.test`;
 
 async function csrfHeaders(request: APIRequestContext): Promise<Record<string, string>> {
@@ -16,13 +18,26 @@ async function csrfHeaders(request: APIRequestContext): Promise<Record<string, s
   return { "X-CSRFToken": token, "Content-Type": "application/json" };
 }
 
+async function provisionUser(
+  request: APIRequestContext,
+  headers: Record<string, string>,
+  email: string,
+  fullName: string,
+): Promise<void> {
+  const created = await request.post("/api/admin/users", {
+    headers,
+    data: { email, password: PASSWORD, full_name: fullName, role: "user" },
+  });
+  expect(created.status()).toBe(200);
+}
+
 test.beforeAll(async ({ playwright }) => {
   // Admin is created through the real management command, reading the password from the environment.
   execSync("uv run python manage.py create_admin", {
     cwd: "../backend",
     env: {
       ...process.env,
-      VERIDIAN_DEV_DB: "e2e.sqlite3",
+      APP_DEV_DB: DEV_DB,
       ADMIN_EMAIL: adminEmail,
       ADMIN_PASSWORD: PASSWORD,
     },
@@ -59,23 +74,37 @@ test.beforeAll(async ({ playwright }) => {
   expect(draft.status()).toBe(200);
   const published = await request.post("/api/schema/manage/publish", { headers: authed, data: {} });
   expect(published.status()).toBe(200);
+  await provisionUser(request, authed, applicantEmail, "Ana Test");
+  await provisionUser(request, authed, boraEmail, "Bora Test");
   await request.dispose();
 });
 
-test("register, see a live price, submit, and view own submission", async ({ page }) => {
+test("admin-provisioned user logs in, sees a live price, submits, and views own submission", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveURL(/\/login\?next=%2F/);
 
   await page.goto("/register");
-  await page.getByLabel("Emri i plotë").fill("Ana Test");
+  await expect(page).toHaveURL(/\/login$/);
+  await expect(page.getByRole("link", { name: "Regjistrim klienti" })).toHaveCount(0);
+
+  const regAttempt = await page.request.post("/api/auth/register", {
+    headers: await csrfHeaders(page.request),
+    data: { email: `unauth.${run}@example.test`, password: PASSWORD, full_name: "Unauth" },
+  });
+  expect(regAttempt.status()).toBe(404);
+
   await page.getByLabel("Adresa e email-it").fill(applicantEmail);
   await page.getByLabel("Fjalëkalimi").fill(PASSWORD);
-  await page.getByRole("button", { name: "Krijo llogarinë e të siguruarit" }).click();
+  await page.getByRole("button", { name: "Hyr në llogari" }).click();
+  await expect(page.getByRole("heading", { name: /Mirë se u kthyet/ })).toBeVisible();
+  await page.getByRole("link", { name: "Aplikimet e mia" }).click();
   await expect(page.getByRole("heading", { name: "Aplikimet e mia" })).toBeVisible();
   await expect(page.getByText("Nuk u gjet asnjë aplikim")).toBeVisible();
 
   await page.getByRole("link", { name: "Fillo aplikimin e parë" }).click();
-  await expect(page).toHaveURL(/\/submissions\/new$/);
+  await expect(page).toHaveURL(/\/forms$/);
+  await page.getByRole("link", { name: /Fillo aplikimin/ }).first().click();
+  await expect(page).toHaveURL(/\/forms\/default$/);
   await page.getByLabel("Emri").fill("Ana Test");
   await page.getByRole("combobox", { name: "Mbulesa" }).click();
   await page.getByRole("option", { name: "Plus" }).click();
@@ -86,7 +115,7 @@ test("register, see a live price, submit, and view own submission", async ({ pag
   await page.getByRole("button", { name: "Dorëzo aplikimin e sigurimit" }).click();
 
   await expect(page).toHaveURL(/\/submissions\/\d+$/);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("VC");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("APP");
   await expect(page.getByText("Në shqyrtim")).toBeVisible();
 });
 
@@ -104,18 +133,19 @@ async function overflowPx(page: import("@playwright/test").Page): Promise<number
 }
 
 test("every portal screen fits 360px and renders in light and dark", async ({ page }, testInfo) => {
-  const email = `bora.${run}@example.test`;
   await page.setViewportSize({ width: 360, height: 800 });
-  await page.goto("/register");
-  await page.getByLabel("Emri i plotë").fill("Bora Test");
-  await page.getByLabel("Adresa e email-it").fill(email);
+  await page.goto("/login");
+  await page.getByLabel("Adresa e email-it").fill(boraEmail);
   await page.getByLabel("Fjalëkalimi").fill(PASSWORD);
-  await page.getByRole("button", { name: "Krijo llogarinë e të siguruarit" }).click();
+  await page.getByRole("button", { name: "Hyr në llogari" }).click();
+  await expect(page.getByRole("heading", { name: /Mirë se u kthyet/ })).toBeVisible();
+  await page.goto("/submissions");
   await expect(page.getByRole("heading", { name: "Aplikimet e mia" })).toBeVisible();
   const listOverflow = await overflowPx(page);
 
   await page.goto("/submissions/new");
-  await expect(page.getByRole("heading", { name: "Aplikim i ri për policë sigurimi" })).toBeVisible();
+  await expect(page).toHaveURL(/\/forms$/);
+  await expect(page.getByRole("heading", { name: "Formularët e disponueshëm" })).toBeVisible();
   const newOverflow = await overflowPx(page);
   await page.screenshot({ path: testInfo.outputPath("new-360-light.png"), fullPage: true });
   await page.evaluate(() => (document.documentElement.dataset.theme = "dark"));

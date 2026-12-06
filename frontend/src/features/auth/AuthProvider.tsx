@@ -4,13 +4,11 @@ import { api, ApiError, type UserOut } from "../../lib/api";
 import { queryKeys } from "../../lib/queryKeys";
 
 type Credentials = { email: string; password: string };
-type Registration = Credentials & { fullName: string };
 
 type AuthState = {
   user: UserOut | null;
   loading: boolean;
   login: (input: Credentials) => Promise<UserOut>;
-  register: (input: Registration) => Promise<UserOut>;
   logout: () => Promise<void>;
 };
 
@@ -40,19 +38,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     onSuccess: (user) => queryClient.setQueryData(queryKeys.me, user),
   });
 
-  const registerMutation = useMutation({
-    mutationFn: (input: Registration) =>
-      api<UserOut>("/api/auth/register", {
-        method: "POST",
-        body: JSON.stringify({
-          email: input.email,
-          password: input.password,
-          full_name: input.fullName,
-        }),
-      }),
-    onSuccess: (user) => queryClient.setQueryData(queryKeys.me, user),
-  });
-
   const logoutMutation = useMutation({
     mutationFn: () => api<{ ok: boolean }>("/api/auth/logout", { method: "POST" }),
     onSettled: () => {
@@ -65,10 +50,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   });
 
   const login = useCallback((input: Credentials) => loginMutation.mutateAsync(input), [loginMutation]);
-  const register = useCallback(
-    (input: Registration) => registerMutation.mutateAsync(input),
-    [registerMutation],
-  );
   const logout = useCallback(async () => {
     await logoutMutation.mutateAsync();
   }, [logoutMutation]);
@@ -77,7 +58,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     user: me.data ?? null,
     loading: me.isPending,
     login,
-    register,
     logout,
   };
 

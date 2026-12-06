@@ -14,7 +14,20 @@ type Props = {
   className?: string;
 };
 
-const PAD = { top: 8, right: 12, bottom: 24, left: 52 } as const;
+const CHART_SPACING = {
+  top: "--chart-pad-top",
+  right: "--chart-pad-right",
+  bottom: "--chart-pad-bottom",
+  axisGap: "--chart-axis-gap",
+  minXLabelGap: "--chart-min-x-label-gap",
+} as const;
+
+function spacingInPixels(element: HTMLElement | null, token: string): number {
+  if (!element) return 0;
+  const rems = Number.parseFloat(getComputedStyle(element).getPropertyValue(token));
+  const rootSize = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
+  return Number.isFinite(rems) && Number.isFinite(rootSize) ? rems * rootSize : 0;
+}
 
 function useMeasure<T extends HTMLElement>() {
   const ref = useRef<T | null>(null);
@@ -38,20 +51,27 @@ function useMeasure<T extends HTMLElement>() {
 // needs no special path. role="img" plus a visually hidden table carry the data.
 export function AreaChart({ points, formatY, formatX, ariaLabel, emptyText, className }: Props) {
   const { ref, size } = useMeasure<HTMLDivElement>();
+  const [leftGutter, setLeftGutter] = useState(0);
+  const [xLabelWidth, setXLabelWidth] = useState(0);
   const values = points.map((p) => p.value);
   const domain = yDomain(values);
 
-  const plotW = Math.max(0, size.width - PAD.left - PAD.right);
-  const plotH = Math.max(0, size.height - PAD.top - PAD.bottom);
+  const padTop = spacingInPixels(ref.current, CHART_SPACING.top);
+  const padRight = spacingInPixels(ref.current, CHART_SPACING.right);
+  const padBottom = spacingInPixels(ref.current, CHART_SPACING.bottom);
+  const axisGap = spacingInPixels(ref.current, CHART_SPACING.axisGap);
+  const minXLabelGap = spacingInPixels(ref.current, CHART_SPACING.minXLabelGap);
+  const plotW = Math.max(0, size.width - leftGutter - padRight);
+  const plotH = Math.max(0, size.height - padTop - padBottom);
   const ticks = domain ? niceTicks(domain, 4) : [];
-  const y = domain ? scaleLinear(domain, [PAD.top + plotH, PAD.top]) : null;
+  const y = domain ? scaleLinear(domain, [padTop + plotH, padTop]) : null;
   const x =
     points.length <= 1
-      ? () => PAD.left + plotW / 2
-      : scaleLinear({ min: 0, max: points.length - 1 }, [PAD.left, PAD.left + plotW]);
+      ? () => leftGutter + plotW / 2
+      : scaleLinear({ min: 0, max: points.length - 1 }, [leftGutter, leftGutter + plotW]);
 
   const coords = points.map((p, i) => ({ px: x(i), py: y ? y(p.value) : 0 }));
-  const baselineY = y ? y(Math.min(0, domain?.min ?? 0)) : PAD.top + plotH;
+  const baselineY = y ? y(Math.min(0, domain?.min ?? 0)) : padTop + plotH;
   const linePath =
     coords.length > 0
       ? coords.map((c, i) => `${i === 0 ? "M" : "L"}${c.px.toFixed(2)},${c.py.toFixed(2)}`).join(" ")
@@ -61,11 +81,74 @@ export function AreaChart({ points, formatY, formatX, ariaLabel, emptyText, clas
       ? `${linePath} L${coords[coords.length - 1].px.toFixed(2)},${baselineY.toFixed(2)} L${coords[0].px.toFixed(2)},${baselineY.toFixed(2)} Z`
       : "";
 
-  // Sparse X labels: about five across the plot, never the first and last crowding the edges.
-  const labelEvery = Math.max(1, Math.ceil(points.length / 5));
-  const xLabels = points
-    .map((p, i) => ({ p, i }))
-    .filter(({ i }) => i % labelEvery === 0 || i === points.length - 1);
+  const formattedXLabels = points.map((point) => (formatX ? formatX(point.label) : point.label));
+  const formattedYLabels = ticks.map((tick) => formatY(tick));
+  const xMeasureKey = formattedXLabels.join("\u0000");
+  const yMeasureKey = formattedYLabels.join("\u0000");
+  const minimumXGap = Math.max(minXLabelGap, xLabelWidth + axisGap);
+  const endpointXGap = xLabelWidth * 1.5 + axisGap;
+  const labelCount = points.length === 0
+    ? 0
+    : points.length === 1
+      ? 1
+      : plotW < xLabelWidth * 2 + axisGap
+        ? 1
+        : Math.min(points.length, Math.max(2, Math.floor(plotW / minimumXGap)));
+  const stride = labelCount > 1 ? Math.ceil((points.length - 1) / (labelCount - 1)) : 0;
+  const labelIndices: number[] = [];
+  if (labelCount === 1) {
+    labelIndices.push(points.length === 1 ? 0 : Math.floor((points.length - 1) / 2));
+  } else if (labelCount > 1) {
+    labelIndices.push(0);
+    for (let index = stride; index < points.length - 1; index += stride) {
+      labelIndices.push(index);
+    }
+    labelIndices.push(points.length - 1);
+  }
+  while (
+    labelIndices.length > 2 &&
+    x(labelIndices[1]) - x(labelIndices[0]) < endpointXGap
+  ) {
+    labelIndices.splice(1, 1);
+  }
+  while (
+    labelIndices.length > 2 &&
+    x(labelIndices[labelIndices.length - 1]) - x(labelIndices[labelIndices.length - 2]) < endpointXGap
+  ) {
+    labelIndices.splice(-2, 1);
+  }
+  const xLabels = labelIndices.map((index) => ({ p: points[index], i: index, text: formattedXLabels[index] }));
+
+  useLayoutEffect(() => {
+    const container = ref.current;
+    const svg = container?.querySelector("svg");
+    if (!container || !svg) return;
+    const measure = () => {
+      const yLabels = Array.from(svg.querySelectorAll<SVGTextElement>(".chart-y-label"));
+      if (yLabels.length > 0) {
+        const measured = Math.ceil(
+          Math.max(...yLabels.map((node) => node.getBBox().width)) + axisGap,
+        );
+        setLeftGutter((current) => (Math.abs(current - measured) > 1 ? measured : current));
+      }
+      const xLabels = Array.from(svg.querySelectorAll<SVGTextElement>(".chart-x-measure"));
+      if (xLabels.length > 0) {
+        const measured = Math.max(...xLabels.map((node) => node.getBBox().width));
+        setXLabelWidth((current) => (Math.abs(current - measured) > 1 ? measured : current));
+      }
+    };
+    let active = true;
+    measure();
+    const fonts = document.fonts;
+    fonts.addEventListener("loadingdone", measure);
+    void fonts.ready.then(() => {
+      if (active) measure();
+    });
+    return () => {
+      active = false;
+      fonts.removeEventListener("loadingdone", measure);
+    };
+  }, [axisGap, size.width, size.height, xMeasureKey, yMeasureKey]);
 
   return (
     <figure className={cn("flex h-full min-h-0 flex-col", className)}>
@@ -78,25 +161,25 @@ export function AreaChart({ points, formatY, formatX, ariaLabel, emptyText, clas
             className="block h-full w-full overflow-visible"
             preserveAspectRatio="none"
           >
-            {ticks.map((tick) => {
+            {ticks.map((tick, index) => {
               const ty = y(tick);
               return (
                 <g key={tick}>
                   <line
-                    x1={PAD.left}
-                    x2={PAD.left + plotW}
+                    x1={leftGutter}
+                    x2={leftGutter + plotW}
                     y1={ty}
                     y2={ty}
                     className="stroke-chart-grid"
                     strokeWidth={1}
                   />
                   <text
-                    x={PAD.left - 8}
+                    x={leftGutter - axisGap}
                     y={ty + 4}
                     textAnchor="end"
-                    className="fill-chart-axis text-xs"
+                    className="fill-chart-axis text-xs chart-y-label"
                   >
-                    {formatY(tick)}
+                    {formattedYLabels[index]}
                   </text>
                 </g>
               );
@@ -111,20 +194,39 @@ export function AreaChart({ points, formatY, formatX, ariaLabel, emptyText, clas
                 strokeLinecap="round"
               />
             ) : null}
-            {coords.map((c, i) => (
-              <circle key={i} cx={c.px} cy={c.py} r={2.5} className="fill-chart-series" />
-            ))}
-            {xLabels.map(({ p, i }) => (
+            {coords.map((c, i) => {
+              const isLast = i === coords.length - 1;
+              // Sparse series keep every dot; dense series show only the latest point.
+              if (!(points.length <= 10 || isLast)) return null;
+              return (
+                <circle
+                  key={i}
+                  cx={c.px}
+                  cy={c.py}
+                  r={isLast ? 3.5 : 2.5}
+                  className="fill-chart-series stroke-surface"
+                  strokeWidth={isLast ? 1.5 : 0}
+                />
+              );
+            })}
+            {xLabels.map(({ i, text }, index) => (
               <text
                 key={i}
                 x={x(i)}
-                y={size.height - 6}
-                textAnchor="middle"
-                className="fill-chart-axis text-xs"
+                y={size.height - padBottom / 2}
+                textAnchor={xLabels.length === 1 ? "middle" : index === 0 ? "start" : index === xLabels.length - 1 ? "end" : "middle"}
+                className="fill-chart-axis text-xs chart-x-label"
               >
-                {formatX ? formatX(p.label) : p.label}
+                {text}
               </text>
             ))}
+            <g aria-hidden="true" className="pointer-events-none" style={{ visibility: "hidden" }}>
+              {formattedXLabels.map((label, index) => (
+                <text key={index} x={0} y={0} className="fill-chart-axis text-xs chart-x-measure">
+                  {label}
+                </text>
+              ))}
+            </g>
           </svg>
         ) : (
           <p className="flex h-full items-center justify-center text-sm text-text-secondary">{emptyText}</p>

@@ -1,4 +1,4 @@
-import { forwardRef, type ButtonHTMLAttributes, type ElementType } from "react";
+import { forwardRef, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ElementType, type Ref } from "react";
 import { Slot } from "radix-ui";
 import { LoaderCircle } from "lucide-react";
 import { cn } from "../../lib/cn";
@@ -7,6 +7,7 @@ type Variant = "primary" | "secondary" | "ghost" | "destructive";
 type Size = "sm" | "md" | "lg" | "icon";
 
 type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
+  href?: string;
   loading?: boolean;
   variant?: Variant;
   size?: Size;
@@ -35,7 +36,7 @@ const sizes: Record<Size, string> = {
 // Eight states: default, hover, focus-visible, active, disabled, loading (aria-busy, spinner, full strength),
 // error and selected do not apply to buttons. Colour and size come from tokens only.
 export const Button = forwardRef<HTMLButtonElement, Props>(function Button(
-  { loading = false, variant = "primary", size = "md", align = "center", asChild = false, className, children, disabled, type, ...rest },
+  { loading = false, variant = "primary", size = "md", align = "center", asChild = false, className, children, disabled, type, href, ...rest },
   ref,
 ) {
   const Comp: ElementType = asChild ? Slot.Root : "button";
@@ -55,6 +56,21 @@ export const Button = forwardRef<HTMLButtonElement, Props>(function Button(
       <Comp ref={ref} className={classNames} {...rest}>
         {children}
       </Comp>
+    );
+  }
+  if (href) {
+    return (
+      <a
+        ref={ref as unknown as Ref<HTMLAnchorElement>}
+        href={disabled || loading ? undefined : href}
+        aria-disabled={disabled || loading || undefined}
+        aria-busy={loading || undefined}
+        className={classNames}
+        {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}
+      >
+        {loading ? <LoaderCircle aria-hidden="true" className="size-4 animate-spin motion-reduce:animate-none" /> : null}
+        {children}
+      </a>
     );
   }
   return (

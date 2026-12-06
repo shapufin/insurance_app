@@ -6,7 +6,7 @@
 //
 // Usage (from insurance/frontend):
 //   node scripts/verify-shell-p3.mjs
-// Env: VERIDIAN_BASE (default http://127.0.0.1:5173), E2E_EMAIL, E2E_PASS,
+// Env: APP_BASE (default http://127.0.0.1:5173), E2E_EMAIL, E2E_PASS,
 //      P3_SHOTS (default ../../../SETUP/ui-refactor/screenshots relative to repo).
 
 import { chromium } from "playwright";
@@ -14,7 +14,7 @@ import { mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
-const BASE = process.env.VERIDIAN_BASE ?? "http://127.0.0.1:5173";
+const BASE = process.env.APP_BASE ?? "http://127.0.0.1:5173";
 const EMAIL = process.env.E2E_EMAIL;
 const PASS = process.env.E2E_PASS;
 if (!EMAIL || !PASS) {
@@ -69,7 +69,7 @@ async function login(page) {
   check("sidebar width is 248px token", box ? Math.abs(box.width - 248) < 1 : false, box ? `${box.width}` : "");
 
   const crumb = await page.locator("header").first().innerText();
-  check("breadcrumb has site and crumb", crumb.includes("Veridian Cover") && crumb.includes("Analitika"), crumb.replace(/\n/g, " / "));
+  check("breadcrumb has site and crumb", crumb.includes("App") && crumb.includes("Analitika"), crumb.replace(/\n/g, " / "));
 
   const navText = await page.locator("nav").first().innerText();
   check("admin nav group label", navText.includes("Administrimi"));

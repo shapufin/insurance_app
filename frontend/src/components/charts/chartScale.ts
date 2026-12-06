@@ -8,7 +8,7 @@ const NICE_STEPS = [1, 2, 2.5, 5, 10] as const;
 
 // Smallest "nice" number (1/2/2.5/5 x 10^n) that is >= value. Falls back to 1
 // for non-positive input so a zero-height domain never reaches the scale.
-export function niceCeil(value: number): number {
+function niceCeil(value: number): number {
   if (!Number.isFinite(value) || value <= 0) return 1;
   const exponent = Math.floor(Math.log10(value));
   const magnitude = 10 ** exponent;

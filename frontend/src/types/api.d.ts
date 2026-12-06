@@ -21,6 +21,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/ready": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Readiness check */
+        get: operations["apps_core_api_ready"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/site-settings": {
         parameters: {
             query?: never;
@@ -33,6 +50,57 @@ export interface paths {
         /** Put Site Settings */
         put: operations["apps_core_api_put_site_settings"];
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/site-config": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Public Site Config */
+        get: operations["apps_core_api_get_public_site_config"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/backup/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Admin Export Backup */
+        get: operations["apps_core_api_admin_export_backup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/backup/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Admin Restore Backup */
+        post: operations["apps_core_api_admin_restore_backup"];
         delete?: never;
         options?: never;
         head?: never;
@@ -67,23 +135,6 @@ export interface paths {
         put?: never;
         /** Logout View */
         post: operations["apps_accounts_api_logout_view"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/auth/register": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Register View */
-        post: operations["apps_accounts_api_register_view"];
         delete?: never;
         options?: never;
         head?: never;
@@ -175,6 +226,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/auth/password-reset/request": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Password Reset Request View */
+        post: operations["apps_accounts_api_password_reset_request_view"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/password-reset/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Password Reset Confirm View */
+        post: operations["apps_accounts_api_password_reset_confirm_view"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/profile": {
         parameters: {
             query?: never;
@@ -226,6 +311,23 @@ export interface paths {
         head?: never;
         /** Admin Patch User */
         patch: operations["apps_accounts_api_admin_patch_user"];
+        trace?: never;
+    };
+    "/api/admin/users/{user_id}/reset-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Admin Reset User Password */
+        post: operations["apps_accounts_api_admin_reset_user_password"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/schema": {
@@ -280,6 +382,180 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/form-designs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Admin List Form Designs */
+        get: operations["apps_forms_api_admin_list_form_designs"];
+        put?: never;
+        /** Admin Create Form Design */
+        post: operations["apps_forms_api_admin_create_form_design"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/form-designs/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Admin Update Form Design */
+        put: operations["apps_forms_api_admin_update_form_design"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/forms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Admin List Forms */
+        get: operations["apps_forms_api_admin_list_forms"];
+        put?: never;
+        /** Admin Create Form */
+        post: operations["apps_forms_api_admin_create_form"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/forms/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Admin Get Form */
+        get: operations["apps_forms_api_admin_get_form"];
+        put?: never;
+        post?: never;
+        /** Admin Delete Draft Form */
+        delete: operations["apps_forms_api_admin_delete_draft_form"];
+        options?: never;
+        head?: never;
+        /** Admin Patch Form */
+        patch: operations["apps_forms_api_admin_patch_form"];
+        trace?: never;
+    };
+    "/api/admin/forms/{key}/draft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Admin Put Form Draft */
+        put: operations["apps_forms_api_admin_put_form_draft"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/forms/{key}/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Admin Publish Form */
+        post: operations["apps_forms_api_admin_publish_form"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/forms/{key}/retire": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Admin Retire Form */
+        post: operations["apps_forms_api_admin_retire_form"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/forms/{key}/clone": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Admin Clone Form */
+        post: operations["apps_forms_api_admin_clone_form"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/forms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Portal List Forms */
+        get: operations["apps_forms_api_portal_list_forms"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/forms/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Portal Get Form */
+        get: operations["apps_forms_api_portal_get_form"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/quote": {
         parameters: {
             query?: never;
@@ -304,7 +580,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Submissions */
+        /**
+         * List Submissions
+         * @description Without limit the list is whole (the portal). With limit the page is newest first (the admin table).
+         */
         get: operations["apps_submissions_api_list_submissions"];
         put?: never;
         /** Post Submission */
@@ -349,6 +628,23 @@ export interface paths {
         head?: never;
         /** Admin Review Submission */
         patch: operations["apps_submissions_api_admin_review_submission"];
+        trace?: never;
+    };
+    "/api/admin/submissions/{submission_id}/approval-email/resend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Resend Approval Email */
+        post: operations["apps_submissions_api_resend_approval_email"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/admin/logs": {
@@ -491,8 +787,18 @@ export interface components {
             currency_code: string;
             /** Reference Prefix */
             reference_prefix: string;
+            /** Reference Separator */
+            reference_separator: string;
+            /** Reference Width */
+            reference_width: number;
+            /** Reference Next */
+            reference_next: number;
             /** Footer Note */
             footer_note: string;
+            /** Submissions Enabled */
+            submissions_enabled: boolean;
+            /** Maintenance Banner */
+            maintenance_banner: string;
         };
         /** SiteSettingsIn */
         SiteSettingsIn: {
@@ -525,14 +831,87 @@ export interface components {
             currency_code: string;
             /**
              * Reference Prefix
-             * @default VC
+             * @default APP
              */
             reference_prefix: string;
+            /**
+             * Reference Separator
+             * @default -
+             */
+            reference_separator: string;
+            /**
+             * Reference Width
+             * @default 7
+             */
+            reference_width: number;
+            /**
+             * Reference Next
+             * @default 0
+             */
+            reference_next: number;
             /**
              * Footer Note
              * @default
              */
             footer_note: string;
+            /**
+             * Submissions Enabled
+             * @default true
+             */
+            submissions_enabled: boolean;
+            /**
+             * Maintenance Banner
+             * @default
+             */
+            maintenance_banner: string;
+        };
+        /** SiteConfigOut */
+        SiteConfigOut: {
+            /** Site Name */
+            site_name: string;
+            /** Site Tagline */
+            site_tagline: string;
+            /** Portal Headline */
+            portal_headline: string;
+            /** Portal Description */
+            portal_description: string;
+            /** Support Email */
+            support_email: string;
+            /** Currency Code */
+            currency_code: string;
+            /** Submissions Enabled */
+            submissions_enabled: boolean;
+            /** Maintenance Banner */
+            maintenance_banner: string;
+        };
+        /** BackupRestoreOut */
+        BackupRestoreOut: {
+            /** Dry Run */
+            dry_run: boolean;
+            /** Forms Created */
+            forms_created: number;
+            /** Forms Updated */
+            forms_updated: number;
+            /** Versions Added */
+            versions_added: number;
+            /** Templates Updated */
+            templates_updated: number;
+            /** Settings Updated */
+            settings_updated: boolean;
+            /** Warnings */
+            warnings: string[];
+        };
+        /** BackupRestoreIn */
+        BackupRestoreIn: {
+            /** Bundle */
+            bundle: {
+                [key: string]: unknown;
+            };
+            /**
+             * Dry Run
+             * @default false
+             */
+            dry_run: boolean;
         };
         /** UserOut */
         UserOut: {
@@ -542,6 +921,14 @@ export interface components {
             email: string;
             /** Full Name */
             full_name: string;
+            /** First Name */
+            first_name: string;
+            /** Last Name */
+            last_name: string;
+            /** Phone */
+            phone: string;
+            /** Country */
+            country: string;
             /** Role */
             role: string;
             /** Is Active */
@@ -553,18 +940,6 @@ export interface components {
             email: string;
             /** Password */
             password: string;
-        };
-        /** RegisterIn */
-        RegisterIn: {
-            /** Email */
-            email: string;
-            /** Password */
-            password: string;
-            /**
-             * Full Name
-             * @default
-             */
-            full_name: string;
         };
         /** ClaimAdminIn */
         ClaimAdminIn: {
@@ -585,10 +960,43 @@ export interface components {
             /** New Password */
             new_password: string;
         };
+        /** PasswordResetRequestIn */
+        PasswordResetRequestIn: {
+            /** Email */
+            email: string;
+        };
+        /** PasswordResetConfirmIn */
+        PasswordResetConfirmIn: {
+            /** Token */
+            token: string;
+            /** New Password */
+            new_password: string;
+        };
         /** ProfileIn */
         ProfileIn: {
             /** Full Name */
-            full_name: string;
+            full_name?: string | null;
+            /** First Name */
+            first_name?: string | null;
+            /** Last Name */
+            last_name?: string | null;
+            /** Phone */
+            phone?: string | null;
+            /** Country */
+            country?: string | null;
+        };
+        /** AdminUserPageOut */
+        AdminUserPageOut: {
+            /** Items */
+            items: components["schemas"]["UserOut"][];
+            /** Total Count */
+            total_count: number;
+            /** Admin Count */
+            admin_count: number;
+            /** Active Admin Count */
+            active_admin_count: number;
+            /** Has More */
+            has_more: boolean;
         };
         /** AdminUserCreateIn */
         AdminUserCreateIn: {
@@ -602,6 +1010,16 @@ export interface components {
              */
             full_name: string;
             /**
+             * First Name
+             * @default
+             */
+            first_name: string;
+            /**
+             * Last Name
+             * @default
+             */
+            last_name: string;
+            /**
              * Role
              * @default user
              * @enum {string}
@@ -612,10 +1030,19 @@ export interface components {
         AdminUserPatchIn: {
             /** Full Name */
             full_name?: string | null;
+            /** First Name */
+            first_name?: string | null;
+            /** Last Name */
+            last_name?: string | null;
             /** Role */
             role?: ("user" | "admin") | null;
             /** Is Active */
             is_active?: boolean | null;
+        };
+        /** AdminUserResetPasswordIn */
+        AdminUserResetPasswordIn: {
+            /** New Password */
+            new_password: string;
         };
         /** FieldOut */
         FieldOut: {
@@ -629,6 +1056,16 @@ export interface components {
             required: boolean;
             /** Position */
             position: number;
+            /**
+             * Row Key
+             * @default
+             */
+            row_key: string;
+            /**
+             * Col Span
+             * @default 12
+             */
+            col_span: number;
             /** Price Delta */
             price_delta?: string | null;
             /** Options */
@@ -647,8 +1084,23 @@ export interface components {
         };
         /** PublishedOut */
         PublishedOut: {
+            /** Form Key */
+            form_key: string;
+            /** Title */
+            title: string;
+            /** Description */
+            description: string;
             /** Version */
             version: number;
+            /**
+             * Design
+             * @default classic
+             */
+            design: string;
+            /** Design Tokens */
+            design_tokens?: {
+                [key: string]: string;
+            };
             /** Schema Version Id */
             schema_version_id: number;
             /** Fields */
@@ -670,6 +1122,16 @@ export interface components {
             position: number;
             /** Is Active */
             is_active: boolean;
+            /**
+             * Row Key
+             * @default
+             */
+            row_key: string;
+            /**
+             * Col Span
+             * @default 12
+             */
+            col_span: number;
             /** Price Delta */
             price_delta?: string | null;
             /** Options */
@@ -677,6 +1139,25 @@ export interface components {
         };
         /** DraftOut */
         DraftOut: {
+            /** Key */
+            key: string;
+            /** Title */
+            title: string;
+            /** Description */
+            description: string;
+            /**
+             * Design
+             * @default classic
+             */
+            design: string;
+            /** Design Tokens */
+            design_tokens?: {
+                [key: string]: string;
+            };
+            /** Is Retired */
+            is_retired: boolean;
+            /** Draft Revision */
+            draft_revision: number;
             /** Latest Version */
             latest_version: number | null;
             /** Fields */
@@ -686,13 +1167,15 @@ export interface components {
         DraftFieldIn: {
             /** Id */
             id?: number | null;
+            /** Field Key */
+            field_key?: string | null;
             /** Label */
             label: string;
             /**
              * Field Type
              * @enum {string}
              */
-            field_type: "text" | "number" | "date" | "boolean" | "select" | "radio" | "checkbox" | "price_tier";
+            field_type: "text" | "email" | "phone" | "country" | "number" | "date" | "boolean" | "select" | "radio" | "checkbox" | "price_tier";
             /**
              * Required
              * @default false
@@ -703,6 +1186,16 @@ export interface components {
              * @default true
              */
             is_active: boolean;
+            /**
+             * Row Key
+             * @default
+             */
+            row_key: string;
+            /**
+             * Col Span
+             * @default 12
+             */
+            col_span: number;
             /** Price Delta */
             price_delta?: string | null;
             /** Options */
@@ -712,14 +1205,316 @@ export interface components {
         DraftIn: {
             /** Fields */
             fields: components["schemas"]["DraftFieldIn"][];
+            /** Draft Revision */
+            draft_revision?: number | null;
         };
         /** PublishOut */
         PublishOut: {
             /** Version */
             version: number;
         };
+        /** FormDesignOut */
+        FormDesignOut: {
+            /** Key */
+            key: string;
+            /** Name */
+            name: string;
+            /** Tokens */
+            tokens: {
+                [key: string]: string;
+            };
+            /** Is Builtin */
+            is_builtin: boolean;
+        };
+        /** DesignTokensIn */
+        DesignTokensIn: {
+            /**
+             * Surface
+             * @enum {string}
+             */
+            surface: "paper" | "mist" | "night";
+            /**
+             * Accent
+             * @enum {string}
+             */
+            accent: "blue" | "teal" | "amber" | "violet";
+            /**
+             * Density
+             * @enum {string}
+             */
+            density: "comfortable" | "compact";
+            /**
+             * Corners
+             * @enum {string}
+             */
+            corners: "soft" | "square";
+        };
+        /** FormDesignCreateIn */
+        FormDesignCreateIn: {
+            /** Key */
+            key: string;
+            /** Name */
+            name: string;
+            tokens: components["schemas"]["DesignTokensIn"];
+        };
+        /** FormDesignUpdateIn */
+        FormDesignUpdateIn: {
+            /** Name */
+            name: string;
+            tokens: components["schemas"]["DesignTokensIn"];
+        };
+        /** AdminFormPageOut */
+        AdminFormPageOut: {
+            /** Items */
+            items: components["schemas"]["AdminFormSummaryOut"][];
+            /** Total Count */
+            total_count: number;
+            /** Has More */
+            has_more: boolean;
+        };
+        /** AdminFormSummaryOut */
+        AdminFormSummaryOut: {
+            /** Key */
+            key: string;
+            /** Title */
+            title: string;
+            /** Description */
+            description: string;
+            /**
+             * Design
+             * @default classic
+             */
+            design: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "draft" | "published" | "retired";
+            /** Is Retired */
+            is_retired: boolean;
+            /** Draft Revision */
+            draft_revision: number;
+            /** Latest Version */
+            latest_version: number | null;
+            /** Latest Version Id */
+            latest_version_id: number | null;
+            /** Field Count */
+            field_count: number;
+            /** Version Count */
+            version_count: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Retired At */
+            retired_at: string | null;
+        };
+        /** AdminFormDetailOut */
+        AdminFormDetailOut: {
+            /** Key */
+            key: string;
+            /** Title */
+            title: string;
+            /** Description */
+            description: string;
+            /**
+             * Design
+             * @default classic
+             */
+            design: string;
+            /** Design Tokens */
+            design_tokens?: {
+                [key: string]: string;
+            };
+            /** Published Design Tokens */
+            published_design_tokens?: {
+                [key: string]: string;
+            };
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "draft" | "published" | "retired";
+            /** Is Retired */
+            is_retired: boolean;
+            /** Retired At */
+            retired_at: string | null;
+            /** Draft Revision */
+            draft_revision: number;
+            /** Latest Version */
+            latest_version: number | null;
+            /** Latest Version Id */
+            latest_version_id: number | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Fields */
+            fields: components["schemas"]["DraftFieldOut"][];
+            /** Published Fields */
+            published_fields: components["schemas"]["FieldOut"][];
+        };
+        /** FormCreateIn */
+        FormCreateIn: {
+            /** Title */
+            title: string;
+            /** Key */
+            key?: string | null;
+            /**
+             * Description
+             * @default
+             */
+            description: string;
+            /**
+             * Design
+             * @default classic
+             */
+            design: string;
+            design_tokens?: components["schemas"]["DesignTokensIn"] | null;
+            /** Fields */
+            fields?: components["schemas"]["FormDraftFieldIn"][];
+        };
+        /** FormDraftFieldIn */
+        FormDraftFieldIn: {
+            /** Id */
+            id?: number | null;
+            /** Field Key */
+            field_key?: string | null;
+            /** Label */
+            label: string;
+            /**
+             * Field Type
+             * @enum {string}
+             */
+            field_type: "text" | "email" | "phone" | "country" | "number" | "date" | "boolean" | "select" | "radio" | "checkbox" | "price_tier";
+            /**
+             * Required
+             * @default false
+             */
+            required: boolean;
+            /**
+             * Is Active
+             * @default true
+             */
+            is_active: boolean;
+            /**
+             * Row Key
+             * @default
+             */
+            row_key: string;
+            /**
+             * Col Span
+             * @default 12
+             */
+            col_span: number;
+            /** Price Delta */
+            price_delta?: string | null;
+            /** Options */
+            options?: components["schemas"]["StrictOptionIn"][];
+        };
+        /** StrictOptionIn */
+        StrictOptionIn: {
+            /** Value */
+            value: string;
+            /** Label */
+            label: string;
+            /** Price Delta */
+            price_delta?: string | null;
+            /** Price Multiplier */
+            price_multiplier?: string | null;
+        };
+        /** FormMetaPatchIn */
+        FormMetaPatchIn: {
+            /** Draft Revision */
+            draft_revision: number;
+            /** Title */
+            title?: string | null;
+            /** Description */
+            description?: string | null;
+            /** Design */
+            design?: string | null;
+            design_tokens?: components["schemas"]["DesignTokensIn"] | null;
+        };
+        /** FormDraftSaveIn */
+        FormDraftSaveIn: {
+            /** Draft Revision */
+            draft_revision: number;
+            /** Title */
+            title?: string | null;
+            /** Description */
+            description?: string | null;
+            /** Design */
+            design?: string | null;
+            design_tokens?: components["schemas"]["DesignTokensIn"] | null;
+            /** Fields */
+            fields: components["schemas"]["FormDraftFieldIn"][];
+        };
+        /** FormPublishOut */
+        FormPublishOut: {
+            /** Key */
+            key: string;
+            /** Version */
+            version: number;
+            /** Schema Version Id */
+            schema_version_id: number;
+            /** Draft Revision */
+            draft_revision: number;
+        };
+        /** FormPublishIn */
+        FormPublishIn: {
+            /** Draft Revision */
+            draft_revision: number;
+            /** Expected Latest Version */
+            expected_latest_version: number | null;
+        };
+        /** FormRetireIn */
+        FormRetireIn: {
+            /** Draft Revision */
+            draft_revision?: number | null;
+        };
+        /** PublishedFormPageOut */
+        PublishedFormPageOut: {
+            /** Items */
+            items: components["schemas"]["PublishedFormSummaryOut"][];
+            /** Total Count */
+            total_count: number;
+            /** Has More */
+            has_more: boolean;
+        };
+        /** PublishedFormSummaryOut */
+        PublishedFormSummaryOut: {
+            /** Key */
+            key: string;
+            /** Title */
+            title: string;
+            /** Description */
+            description: string;
+            /** Latest Version */
+            latest_version: number;
+            /** Schema Version Id */
+            schema_version_id: number;
+            /**
+             * Published At
+             * Format: date-time
+             */
+            published_at: string;
+        };
         /** QuoteOut */
         QuoteOut: {
+            /** Form Key */
+            form_key: string;
             /** Schema Version Id */
             schema_version_id: number;
             /** Total */
@@ -740,6 +1535,24 @@ export interface components {
             values?: {
                 [key: string]: unknown;
             };
+            /** Form Key */
+            form_key?: string | null;
+        };
+        /** FieldValueOut */
+        FieldValueOut: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Field Type */
+            field_type: string;
+            /** Value */
+            value?: unknown;
+            /**
+             * Display Value
+             * @default
+             */
+            display_value: string;
         };
         /** SubmissionOut */
         SubmissionOut: {
@@ -751,6 +1564,16 @@ export interface components {
             status: string;
             /** Owner Id */
             owner_id: number;
+            /** Owner Email */
+            owner_email: string;
+            /** Owner Name */
+            owner_name: string;
+            /** Form Key */
+            form_key: string;
+            /** Form Title */
+            form_title: string;
+            /** Schema Version Id */
+            schema_version_id: number;
             /** Schema Version */
             schema_version: number;
             /** Calculated Price */
@@ -763,6 +1586,8 @@ export interface components {
             values: {
                 [key: string]: unknown;
             };
+            /** Field Values */
+            field_values?: components["schemas"]["FieldValueOut"][];
             /** Admin Notes */
             admin_notes?: string | null;
             /**
@@ -784,6 +1609,18 @@ export interface components {
             status?: ("approved" | "rejected") | null;
             /** Admin Notes */
             admin_notes?: string | null;
+        };
+        /** ApprovalEmailDeliveryOut */
+        ApprovalEmailDeliveryOut: {
+            /** Id */
+            id: number;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "sent" | "captured" | "failed";
+            /** Error Message */
+            error_message: string;
         };
         /** LogOut */
         LogOut: {
@@ -922,6 +1759,39 @@ export interface operations {
             };
         };
     };
+    apps_core_api_ready: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
     apps_core_api_get_site_settings: {
         parameters: {
             query?: never;
@@ -1021,6 +1891,138 @@ export interface operations {
             };
         };
     };
+    apps_core_api_get_public_site_config: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SiteConfigOut"];
+                };
+            };
+        };
+    };
+    apps_core_api_admin_export_backup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    apps_core_api_admin_restore_backup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BackupRestoreIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackupRestoreOut"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Content Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
     apps_accounts_api_login_view: {
         parameters: {
             query?: never;
@@ -1082,30 +2084,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
-            };
-        };
-    };
-    apps_accounts_api_register_view: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RegisterIn"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UserOut"];
-                };
             };
         };
     };
@@ -1211,6 +2189,124 @@ export interface operations {
             };
         };
     };
+    apps_accounts_api_password_reset_request_view: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PasswordResetRequestIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    apps_accounts_api_password_reset_confirm_view: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PasswordResetConfirmIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
     apps_accounts_api_profile_view: {
         parameters: {
             query?: never;
@@ -1237,7 +2333,10 @@ export interface operations {
     };
     apps_accounts_api_admin_list_users: {
         parameters: {
-            query?: never;
+            query?: {
+                limit?: number;
+                offset?: number;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -1250,7 +2349,18 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["UserOut"][];
+                    "application/json": components["schemas"]["AdminUserPageOut"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
                 };
             };
         };
@@ -1321,6 +2431,96 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["UserOut"];
+                };
+            };
+        };
+    };
+    apps_accounts_api_admin_reset_user_password: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminUserResetPasswordIn"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
                 };
             };
         };
@@ -1442,6 +2642,472 @@ export interface operations {
             };
         };
     };
+    apps_forms_api_admin_list_form_designs: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormDesignOut"][];
+                };
+            };
+        };
+    };
+    apps_forms_api_admin_create_form_design: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FormDesignCreateIn"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormDesignOut"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    apps_forms_api_admin_update_form_design: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FormDesignUpdateIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormDesignOut"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    apps_forms_api_admin_list_forms: {
+        parameters: {
+            query?: {
+                search?: string;
+                status?: "all" | "draft" | "published" | "retired";
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminFormPageOut"];
+                };
+            };
+        };
+    };
+    apps_forms_api_admin_create_form: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FormCreateIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminFormDetailOut"];
+                };
+            };
+        };
+    };
+    apps_forms_api_admin_get_form: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminFormDetailOut"];
+                };
+            };
+        };
+    };
+    apps_forms_api_admin_delete_draft_form: {
+        parameters: {
+            query: {
+                draft_revision: number;
+            };
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    apps_forms_api_admin_patch_form: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FormMetaPatchIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminFormDetailOut"];
+                };
+            };
+        };
+    };
+    apps_forms_api_admin_put_form_draft: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FormDraftSaveIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminFormDetailOut"];
+                };
+            };
+        };
+    };
+    apps_forms_api_admin_publish_form: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FormPublishIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormPublishOut"];
+                };
+            };
+        };
+    };
+    apps_forms_api_admin_retire_form: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FormRetireIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminFormDetailOut"];
+                };
+            };
+        };
+    };
+    apps_forms_api_admin_clone_form: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminFormDetailOut"];
+                };
+            };
+        };
+    };
+    apps_forms_api_portal_list_forms: {
+        parameters: {
+            query?: {
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublishedFormPageOut"];
+                };
+            };
+        };
+    };
+    apps_forms_api_portal_get_form: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublishedOut"];
+                };
+            };
+        };
+    };
     apps_submissions_api_post_quote: {
         parameters: {
             query?: never;
@@ -1475,8 +3141,30 @@ export interface operations {
                     };
                 };
             };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
             /** @description Conflict */
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -1492,6 +3180,8 @@ export interface operations {
         parameters: {
             query?: {
                 scope?: string;
+                limit?: number | null;
+                offset?: number;
             };
             header?: never;
             path?: never;
@@ -1567,6 +3257,17 @@ export interface operations {
             };
             /** @description Unauthorized */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Not Found */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -1793,6 +3494,72 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SubmissionOut"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    apps_submissions_api_resend_approval_email: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                submission_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApprovalEmailDeliveryOut"];
                 };
             };
             /** @description Unauthorized */

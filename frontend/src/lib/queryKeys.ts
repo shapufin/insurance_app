@@ -1,18 +1,29 @@
 export const queryKeys = {
   me: ["me"] as const,
+  siteConfig: ["site-config"] as const,
   schema: ["schema"] as const,
-  quote: (versionId: number, values: Record<string, unknown>) =>
-    ["quote", versionId, values] as const,
+  quote: (formKey: string, versionId: number, values: Record<string, unknown>) =>
+    ["quote", formKey, versionId, values] as const,
   submissions: (scope: "own" | "all") => ["submissions", scope] as const,
+  submissionsPage: (scope: "own" | "all", page: number) => ["submissions", scope, page] as const,
   submission: (id: number) => ["submission", id] as const,
+  adminFormsRoot: ["admin", "forms"] as const,
+  adminForms: (params: { search: string; status: string; page: number }) =>
+    ["admin", "forms", params.search, params.status, params.page] as const,
+  adminForm: (key: string) => ["admin", "form", key] as const,
+  portalFormsRoot: ["portal", "forms"] as const,
+  portalForms: (page: number) => ["portal", "forms", page] as const,
+  publishedForm: (key: string) => ["forms", "published", key] as const,
   adminDraft: ["admin", "draft"] as const,
   adminPublished: ["admin", "published"] as const,
   adminSubmissions: (page: number) => ["admin", "submissions", page] as const,
   adminSubmission: (id: number) => ["admin", "submission", id] as const,
   adminRecent: ["admin", "recent"] as const,
   adminUsers: ["admin", "users"] as const,
+  adminUsersPage: (page: number) => ["admin", "users", page] as const,
   adminEmailTemplates: ["admin", "email-templates"] as const,
   adminEmailLogs: ["admin", "email-logs"] as const,
+  adminSmtp: ["admin", "smtp"] as const,
   adminLogs: ["admin", "logs"] as const,
   adminSettings: ["admin", "settings"] as const,
 };

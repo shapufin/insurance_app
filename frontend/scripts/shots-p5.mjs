@@ -5,7 +5,7 @@
 //
 // Usage (from insurance/frontend):
 //   node scripts/shots-p5.mjs
-// Env: VERIDIAN_BASE (default http://127.0.0.1:5173), E2E_EMAIL, E2E_PASS,
+// Env: APP_BASE (default http://127.0.0.1:5173), E2E_EMAIL, E2E_PASS,
 //      P5_SHOTS (default ../../../SETUP/ui-refactor/screenshots).
 
 import { chromium } from "playwright";
@@ -13,7 +13,7 @@ import { mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
-const BASE = process.env.VERIDIAN_BASE ?? "http://127.0.0.1:5173";
+const BASE = process.env.APP_BASE ?? "http://127.0.0.1:5173";
 const EMAIL = process.env.E2E_EMAIL;
 const PASS = process.env.E2E_PASS;
 if (!EMAIL || !PASS) {

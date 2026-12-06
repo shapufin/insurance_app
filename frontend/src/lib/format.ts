@@ -10,8 +10,13 @@ export function formatMoney(amount: string): string {
   return money.format(Number(amount));
 }
 
-const dateTime = new Intl.DateTimeFormat("sq-AL", { dateStyle: "medium", timeStyle: "short" });
+// Albanian abbreviated months, pinned so no ICU/locale fallback can render English.
+const SQ_MONTHS = ["jan", "shk", "mar", "pri", "maj", "qer", "kor", "gush", "sht", "tet", "nën", "dhj"];
+
+const time = new Intl.DateTimeFormat("sq-AL", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 
 export function formatDateTime(iso: string): string {
-  return dateTime.format(new Date(iso));
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return `${d.getDate()} ${SQ_MONTHS[d.getMonth()]} ${d.getFullYear()}, ${time.format(d)}`;
 }

@@ -1,28 +1,33 @@
 import { useQuery } from "@tanstack/react-query";
-import { Link, useParams } from "react-router";
+import { Link, useParams, useSearchParams } from "react-router";
 import type { components } from "../../types/api";
 import { api, ApiError } from "../../lib/api";
 import { formatDateTime, formatMoney } from "../../lib/format";
 import { queryKeys } from "../../lib/queryKeys";
 import { sq } from "../../lib/messages";
-import { FileText } from "lucide-react";
+import { ArrowLeft, FileText } from "lucide-react";
 import { Alert } from "../../components/ui/Alert";
 import { Button } from "../../components/ui/Button";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { PageHeader } from "../../components/ui/PageHeader";
+import { Card } from "../../components/ui/Card";
+import { Table, TBody, Td, THead, Th, Tr } from "../../components/ui/Table";
+import { SubmissionStatus } from "./SubmissionStatus";
 
 type SubmissionOut = components["schemas"]["SubmissionOut"];
 
-const statusLabel: Record<string, string> = {
-  pending: sq.status.pending,
-  approved: sq.status.approved,
-  rejected: sq.status.rejected,
-};
+const PAGE_SIZE = 50;
 
 export function SubmissionsListPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const page = Math.max(1, Number(searchParams.get("page") ?? "1") || 1);
   const query = useQuery({
-    queryKey: queryKeys.submissions("own"),
-    queryFn: () => api<SubmissionOut[]>("/api/submissions?scope=own"),
+    queryKey: queryKeys.submissionsPage("own", page),
+    queryFn: () =>
+      api<SubmissionOut[]>(
+        `/api/submissions?scope=own&limit=${PAGE_SIZE + 1}&offset=${(page - 1) * PAGE_SIZE}`,
+      ),
+    placeholderData: (previous) => previous,
   });
 
   if (query.isPending) {
@@ -33,45 +38,74 @@ export function SubmissionsListPage() {
   }
 
   const rows = query.data;
-  return (
-    <section aria-labelledby="list-title" className="flex flex-col gap-8">
-      <PageHeader
-        title={sq.list.title}
-        actions={
-          <Button asChild>
-            <Link to="/submissions/new">{sq.nav.newSubmission}</Link>
-          </Button>
-        }
-      />
+  const visible = rows.slice(0, PAGE_SIZE);
+  const showPagination = page > 1 || rows.length > PAGE_SIZE;
+  const goTo = (next: number) => {
+    setSearchParams(next <= 1 ? {} : { page: String(next) });
+  };
 
-      {rows.length === 0 ? (
+  return (
+    <section className="flex flex-col gap-8">
+      <PageHeader title={sq.list.title} actions={<Button asChild><Link to="/forms">{sq.nav.newSubmission}</Link></Button>} />
+
+      {visible.length === 0 ? (
         <EmptyState
           icon={FileText}
           title={sq.list.empty}
-          body={sq.list.emptyHint}
+          body={sq.user_overview.subtitle}
           action={
             <Button asChild>
-              <Link to="/submissions/new">{sq.list.emptyAction}</Link>
+              <Link to="/forms">{sq.list.emptyAction}</Link>
             </Button>
           }
         />
       ) : (
-        <ul className="flex flex-col divide-y divide-border overflow-hidden rounded-lg border border-border bg-surface shadow-card">
-          {rows.map((row) => (
-            <li key={row.id}>
-              <Link
-                to={`/submissions/${row.id}`}
-                className="grid gap-2 p-4 hover:bg-surface-subtle focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring sm:grid-cols-[minmax(0,1fr)_auto_auto_auto] sm:items-center sm:gap-6"
-              >
-                <span className="min-w-0 break-all font-medium text-text-primary">{row.reference_code}</span>
-                <span className="text-sm text-text-secondary">{statusLabel[row.status] ?? row.status}</span>
-                <span className="text-sm tabular-nums text-text-primary">{formatMoney(row.calculated_price)}</span>
-                <span className="text-sm text-text-secondary">{formatDateTime(row.created_at)}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <Table className="min-w-0 sm:min-w-xl">
+          <THead className="hidden sm:table-row"><Th>{sq.table.reference}</Th><Th>{sq.table.status}</Th><Th numeric>{sq.table.premium}</Th><Th>{sq.table.submitted}</Th></THead>
+          <TBody>
+            {visible.map((row) => (
+              <Tr key={`${row.id}-mobile`} className="sm:hidden">
+                <Td colSpan={4}>
+                  <div className="flex flex-col gap-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <Link to={`/submissions/${row.id}`} className="font-mono font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-focus-ring">{row.reference_code}</Link>
+                      <SubmissionStatus status={row.status} />
+                    </div>
+                    <dl className="grid grid-cols-2 gap-3 text-sm">
+                      <div><dt className="text-xs text-text-secondary">{sq.table.premium}</dt><dd className="font-mono tabular-nums">{formatMoney(row.calculated_price)}</dd></div>
+                      <div><dt className="text-xs text-text-secondary">{sq.table.submitted}</dt><dd className="font-mono tabular-nums">{formatDateTime(row.created_at)}</dd></div>
+                    </dl>
+                  </div>
+                </Td>
+              </Tr>
+            ))}
+            {visible.map((row) => (
+              <Tr key={row.id} className="hidden sm:table-row">
+                <Td><Link to={`/submissions/${row.id}`} className="font-mono font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-focus-ring">{row.reference_code}</Link></Td>
+                <Td><SubmissionStatus status={row.status} /></Td>
+                <Td numeric>{formatMoney(row.calculated_price)}</Td>
+                <Td className="font-mono tabular-nums">{formatDateTime(row.created_at)}</Td>
+              </Tr>
+            ))}
+          </TBody>
+        </Table>
       )}
+      {showPagination ? (
+        <nav aria-label={sq.admin.submissions.page(page)} className="flex items-center justify-between gap-3">
+          <Button variant="secondary" size="sm" disabled={page <= 1} onClick={() => goTo(page - 1)}>
+            {sq.admin.submissions.newer}
+          </Button>
+          <p className="text-sm text-text-secondary">{sq.admin.submissions.page(page)}</p>
+          <Button
+            variant="secondary"
+            size="sm"
+            disabled={rows.length <= PAGE_SIZE}
+            onClick={() => goTo(page + 1)}
+          >
+            {sq.admin.submissions.older}
+          </Button>
+        </nav>
+      ) : null}
     </section>
   );
 }
@@ -95,44 +129,65 @@ export function SubmissionDetailPage() {
   }
 
   const submission = query.data;
+  const { annualPremium, breakdown, included, kinds } = sq.admin.submissions.detail;
   return (
     <article className="flex flex-col gap-6">
-      <Link to="/" className="text-sm font-medium text-text-secondary underline">
+      <Link
+        to="/submissions"
+        className="inline-flex w-fit items-center gap-2 rounded-md text-sm font-medium text-text-secondary underline underline-offset-2 hover:text-text-primary focus-visible:outline-(length:--width-focus-ring) focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+      >
+        <ArrowLeft aria-hidden="true" className="size-4 shrink-0" />
         {sq.detail.back}
       </Link>
-      <header className="flex flex-col gap-2">
-        <h1 className="font-display text-2xl font-semibold text-text-primary break-all">
-          {submission.reference_code}
-        </h1>
-        <p className="text-sm text-text-secondary">{formatDateTime(submission.created_at)}</p>
+      <header className="flex flex-col gap-4 border-b border-border pb-5">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <h1 className="min-w-0 break-words font-mono text-2xl font-semibold tracking-tight tabular-nums text-text-primary">
+            {submission.reference_code}
+          </h1>
+          <SubmissionStatus status={submission.status} />
+        </div>
+        <p className="text-sm text-text-secondary">
+          {submission.form_title} · {sq.admin.form.version(submission.schema_version)} · {formatDateTime(submission.created_at)}
+        </p>
       </header>
-      <dl className="grid gap-4 rounded-lg border border-border bg-surface p-5 sm:grid-cols-2">
-        <div>
-          <dt className="text-sm text-text-secondary">{sq.detail.status}</dt>
-          <dd className="text-base font-medium text-text-primary">
-            {statusLabel[submission.status] ?? submission.status}
-          </dd>
-        </div>
-        <div>
-          <dt className="text-sm text-text-secondary">{sq.detail.price}</dt>
-          <dd className="text-base font-medium tabular-nums text-text-primary">
-            {formatMoney(submission.calculated_price)}
-          </dd>
-        </div>
-      </dl>
-      <section aria-labelledby="values-title" className="flex flex-col gap-3">
-        <h2 id="values-title" className="text-base font-semibold text-text-primary">
-          {sq.detail.values}
-        </h2>
-        <dl className="grid gap-3 rounded-lg border border-border bg-surface p-5">
+
+      <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span className="text-sm text-text-secondary">{annualPremium}</span>
+        <span className="font-mono text-2xl font-semibold tabular-nums text-action-primary">
+          {formatMoney(submission.calculated_price)}
+        </span>
+      </p>
+
+      <Card header={{ title: sq.detail.values }}>
+        <dl className="flex flex-col gap-3">
           {Object.entries(submission.values).map(([key, value]) => (
-            <div key={key} className="grid gap-1 sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)] sm:gap-4">
-              <dt className="break-all text-sm text-text-secondary">{key}</dt>
-              <dd className="break-words text-sm text-text-primary">{String(value)}</dd>
+            <div key={key} className="grid grid-cols-12 gap-x-4 gap-y-1">
+              <dt className="col-span-12 min-w-0 break-words text-sm text-text-secondary sm:col-span-5">{key}</dt>
+              <dd className="col-span-12 min-w-0 break-words text-sm text-text-primary sm:col-span-7">{String(value)}</dd>
             </div>
           ))}
         </dl>
-      </section>
+      </Card>
+
+      {submission.price_breakdown.length > 0 ? (
+        <Card header={{ title: breakdown }}>
+          <ul className="flex flex-col divide-y divide-border">
+            {submission.price_breakdown.map((line, index) => (
+              <li
+                key={index}
+                className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm first:pt-0 last:pb-0"
+              >
+                <span className="min-w-0 break-words text-text-primary">
+                  {line.kind === "base" ? kinds.option : kinds[line.kind as keyof typeof kinds] ?? line.kind}
+                  {" · "}
+                  {line.selection === "Included" ? included : line.selection}
+                </span>
+                <span className="font-mono tabular-nums text-text-primary">{formatMoney(line.amount)}</span>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      ) : null}
     </article>
   );
 }

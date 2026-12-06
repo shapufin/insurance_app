@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router";
-import { ChartColumn, CircleCheck, CircleX, Clock, Inbox } from "lucide-react";
+import { ChartColumn, CircleCheck, CircleX, Inbox } from "lucide-react";
 import type { components } from "../../../types/api";
 import { api } from "../../../lib/api";
 import { formatDateTime, formatMoney } from "../../../lib/format";
@@ -18,9 +18,10 @@ import { PageHeader } from "../../../components/ui/PageHeader";
 import { Skeleton } from "../../../components/ui/Skeleton";
 import { StatusChip } from "../../../components/ui/StatusChip";
 import { Table, TBody, Td, THead, Th, Tr } from "../../../components/ui/Table";
+import { SubmissionStatus } from "../../submissions/SubmissionStatus";
 
 type SubmissionOut = components["schemas"]["SubmissionOut"];
-type UserOut = components["schemas"]["UserOut"];
+type UserPageOut = components["schemas"]["AdminUserPageOut"];
 type EmailLogOut = {
   id: number;
   submission_id: number | null;
@@ -47,22 +48,13 @@ const d = sq.admin.screens.dashboard;
 const s = sq.admin.screens.analytics;
 const em = sq.admin.screens.emails;
 
-const statusLabel = (status: string): string =>
-  ({ pending: sq.status.pending, approved: sq.status.approved, rejected: sq.status.rejected })[status] ?? status;
-
 const statusOrder = ["pending", "approved", "rejected"] as const;
-
-function SubmissionStatus({ status }: { status: string }) {
-  const tone = status === "approved" ? "success" : status === "rejected" ? "error" : "warning";
-  const Icon = status === "approved" ? CircleCheck : status === "rejected" ? CircleX : Clock;
-  return <StatusChip tone={tone} icon={Icon}>{statusLabel(status)}</StatusChip>;
-}
 
 function statusBarItems(counts: Record<string, number>): BarItem[] {
   return statusOrder.map((status) => ({
     key: status,
     label: <SubmissionStatus status={status} />,
-    srLabel: statusLabel(status),
+    srLabel: sq.status[status],
     value: counts[status] ?? 0,
     display: counts[status] ?? 0,
     tone: status,
@@ -70,7 +62,7 @@ function statusBarItems(counts: Record<string, number>): BarItem[] {
 }
 
 function statusBarAriaLabel(counts: Record<string, number>): string {
-  return `${sq.table.status}: ${statusOrder.map((st) => `${statusLabel(st)} ${counts[st] ?? 0}`).join(", ")}`;
+  return `${sq.table.status}: ${statusOrder.map((status) => `${sq.status[status]} ${counts[status] ?? 0}`).join(", ")}`;
 }
 
 function emailStatusChip(status: string) {
@@ -91,7 +83,7 @@ export function DashboardPage() {
   const subs = useRecent();
   const users = useQuery({
     queryKey: queryKeys.adminUsers,
-    queryFn: () => api<UserOut[]>("/api/admin/users"),
+    queryFn: () => api<UserPageOut>("/api/admin/users?limit=1&offset=0"),
   });
   const logs = useQuery({
     queryKey: queryKeys.adminEmailLogs,
@@ -140,7 +132,7 @@ export function DashboardPage() {
   // no delivery-rate cell is shown; the portfolio total is omitted as partial.
   const kpis: KpiItem[] = [];
   if (users.isSuccess) {
-    kpis.push({ label: ao.kpi_users, value: users.data.length, sub: ao.kpi_users_sub });
+    kpis.push({ label: ao.kpi_users, value: users.data.total_count });
   }
   kpis.push({ label: sq.status.pending, value: pending });
   if (approvalRate !== null) {
@@ -159,9 +151,10 @@ export function DashboardPage() {
         title={ao.title}
         description={ao.subtitle}
         actions={
-          <Button asChild>
-            <Link to="/admin/form">{ao.edit_form}</Link>
-          </Button>
+          <>
+            <Button asChild variant="secondary"><Link to="/admin/analytics">{ao.analytics_link}</Link></Button>
+            <Button asChild><Link to="/admin/forms">{ao.edit_form}</Link></Button>
+          </>
         }
       />
 
@@ -172,7 +165,7 @@ export function DashboardPage() {
 
       <div className="grid gap-6 lg:grid-cols-12">
         <Card
-          className="lg:col-span-7"
+          className="min-w-0 lg:col-span-7"
           header={{
             title: `${sq.charts.portfolio_prefix} ${sq.charts.quote_value_30d}`,
             description: sq.charts.quote_value_sub,
@@ -186,7 +179,7 @@ export function DashboardPage() {
             emptyText={sq.charts.no_activity}
           />
         </Card>
-        <Card className="lg:col-span-5" header={{ title: sq.table.status }}>
+        <Card className="min-w-0 lg:col-span-5" header={{ title: sq.table.status }}>
           <BarChart
             items={statusBarItems(counts)}
             ariaLabel={statusBarAriaLabel(counts)}
@@ -197,7 +190,7 @@ export function DashboardPage() {
 
       <div className="grid gap-6 lg:grid-cols-12">
         <Card
-          className="lg:col-span-7"
+          className="min-w-0 lg:col-span-7"
           header={{ title: ao.queue_title, description: ao.queue_sub }}
           footer={<Link to="/admin/submissions" className={linkClass}>{ao.all_subs}</Link>}
         >
@@ -222,7 +215,7 @@ export function DashboardPage() {
         </Card>
 
         <Card
-          className="lg:col-span-5"
+          className="min-w-0 lg:col-span-5"
           header={{ title: ao.emails_title, description: ao.emails_sub }}
           footer={<Link to="/admin/emails" className={linkClass}>{ao.verify_log}</Link>}
         >
@@ -237,8 +230,8 @@ export function DashboardPage() {
               {emailRows.map((row) => (
                 <li key={row.id} className="flex flex-col gap-1 py-3 first:pt-0 last:pb-0">
                   <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                    <span className="font-mono text-xs tabular-nums text-text-primary [overflow-wrap:anywhere]">
-                      {row.recipient_email}
+                    <span className="font-mono text-xs tabular-nums text-text-primary break-words">
+                      {row.recipient_email || ao.unknown_recipient}
                     </span>
                     {emailStatusChip(row.status)}
                   </span>

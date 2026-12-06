@@ -1,17 +1,19 @@
 import { useEffect, useState } from "react";
 import { Dialog as DialogPrimitive } from "radix-ui";
-import { NavLink, useNavigate } from "react-router";
+import { NavLink, useMatch, useNavigate } from "react-router";
 import {
+  FileText,
   Files,
   Globe,
+  House,
   LayoutDashboard,
   List,
   LogOut,
   Mail,
   Palette,
-  PlusCircle,
   ScrollText,
   Users,
+  UserRoundCog,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -30,18 +32,19 @@ type NavGroup = { label: string; items: NavItem[] };
 const ADMIN_ITEMS: NavItem[] = [
   { to: "/admin", label: sq.admin.nav.dashboard, icon: LayoutDashboard, end: true },
   { to: "/admin/submissions", label: sq.admin.nav.submissions, icon: Files },
-  { to: "/admin/form", label: sq.admin.nav.form, icon: Palette },
+  { to: "/admin/forms", label: sq.admin.nav.form, icon: Palette },
   { to: "/admin/settings", label: sq.admin.nav.settings, icon: Globe },
   { to: "/admin/users", label: sq.admin.nav.users, icon: Users },
   { to: "/admin/emails", label: sq.admin.nav.emails, icon: Mail },
   { to: "/admin/logs", label: sq.admin.nav.logs, icon: ScrollText },
 ];
 
-// Portal group: only routes that exist in Stage A. P7 adds /profile and the submissions list
-// route and extends this list (mockup USER_NAV: Përmbledhje, Aplikim i ri, Aplikimet e mia, Profili).
+// Portal group: overview, published forms catalogue, own submissions, profile.
 const PORTAL_ITEMS: NavItem[] = [
-  { to: "/", label: sq.nav.submissions, icon: List, end: true },
-  { to: "/submissions/new", label: sq.nav.newSubmission, icon: PlusCircle },
+  { to: "/", label: sq.nav.overview, icon: House, end: true },
+  { to: "/forms", label: sq.nav.forms, icon: FileText },
+  { to: "/submissions", label: sq.nav.submissions, icon: List },
+  { to: "/profile", label: sq.nav.profile, icon: UserRoundCog },
 ];
 
 function groupsFor(role: string | undefined): NavGroup[] {
@@ -62,20 +65,22 @@ function initials(fullName: string, email: string): string {
 
 function NavEntry({ item, onNavigate }: { item: NavItem; onNavigate?: () => void }) {
   const Icon = item.icon;
+  const onLegacyForm = useMatch("/admin/form") !== null;
   return (
     <NavLink
       to={item.to}
       end={item.end}
       onClick={onNavigate}
-      className={({ isActive }) =>
-        cn(
+      className={({ isActive }) => {
+        const active = isActive || (item.to === "/admin/forms" && onLegacyForm);
+        return cn(
           "flex h-control items-center gap-2.5 whitespace-nowrap rounded-md px-2.5 text-xs font-medium transition-colors duration-fast ease-standard motion-reduce:transition-none sm:h-control-sm",
           "focus-visible:outline-(length:--width-focus-ring) focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
-          isActive
+          active
             ? "bg-action-primary-tint text-action-primary"
             : "text-text-secondary hover:bg-surface-subtle hover:text-text-primary",
-        )
-      }
+        );
+      }}
     >
       <Icon aria-hidden="true" className="size-4 shrink-0" />
       {item.label}

@@ -6,11 +6,11 @@ import { Button } from "../ui/Button";
 import { IconButton } from "../ui/IconButton";
 
 // Sticky h-14 bar: drawer trigger below lg, breadcrumb "{site_name} / {crumb}", theme toggle,
-// and the "Aplikim i ri" CTA (hidden on /submissions/new per mockup App.tsx:725-752).
+// and the "Aplikim i ri" CTA (hidden while browsing or filling a published form).
 export function TopBar({ onMenu, crumb }: { onMenu: () => void; crumb: string | null }) {
   const location = useLocation();
   const [theme, toggleTheme] = useTheme();
-  const showCta = location.pathname !== "/submissions/new";
+  const showCta = location.pathname !== "/forms" && !location.pathname.startsWith("/forms/");
 
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-4 border-b border-border bg-surface/95 px-4 backdrop-blur-xs sm:px-6">
@@ -48,7 +48,7 @@ export function TopBar({ onMenu, crumb }: { onMenu: () => void; crumb: string | 
         />
         {showCta ? (
           <Button asChild size="sm" variant="secondary">
-            <Link to="/submissions/new">{sq.nav.newSubmission}</Link>
+            <Link to="/forms">{sq.nav.newSubmission}</Link>
           </Button>
         ) : null}
       </div>

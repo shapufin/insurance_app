@@ -8,20 +8,28 @@ import { TopBar } from "./TopBar";
 // overview crumb because the mockup has no separate analytics crumb (Q4).
 const CRUMB_ROUTES: Array<[string, keyof typeof sq.crumb]> = [
   ["/admin/submissions", "admin_submissions"],
+  ["/admin/forms/", "admin_form_builder"],
+  ["/admin/forms", "admin_forms"],
   ["/admin/form", "admin_form_builder"],
   ["/admin/settings", "admin_site_settings"],
   ["/admin/users", "admin_users"],
   ["/admin/emails", "admin_emails"],
   ["/admin/logs", "admin_smtp_logs"],
   ["/admin", "admin_overview"],
+  ["/forms/", "new_application"],
+  ["/forms", "portal_forms"],
   ["/submissions/new", "new_application"],
   ["/submissions", "my_submissions"],
   ["/profile", "profile"],
   ["/", "user_overview"],
 ];
 
-export function crumbForPath(pathname: string): string | null {
-  const hit = CRUMB_ROUTES.find(([prefix]) => pathname === prefix || pathname.startsWith(`${prefix}/`));
+function crumbForPath(pathname: string): string | null {
+  const hit = CRUMB_ROUTES.find(([prefix]) =>
+    prefix.endsWith("/")
+      ? pathname.startsWith(prefix)
+      : pathname === prefix || pathname.startsWith(`${prefix}/`),
+  );
   return hit ? sq.crumb[hit[1]] : null;
 }
 
