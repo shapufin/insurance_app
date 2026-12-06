@@ -187,6 +187,49 @@ def test_clone_form_copies_fields_and_generates_unique_keys(admin: Client) -> No
 
 
 @pytest.mark.django_db
+def test_clone_retries_when_generated_key_collides(admin: Client, monkeypatch) -> None:
+    """A concurrent clone can claim the same -kopje key first; the loser retries."""
+    from apps.forms import services
+
+    created = call(
+        admin,
+        "post",
+        "/api/admin/forms",
+        {"title": "Race Form", "key": "race", "fields": [{"label": "Fusha", "field_type": "text"}]},
+    )
+    assert created.status_code == 200
+    real_next = services._next_clone_key
+    candidates = iter(["race-kopje", "race-kopje"])
+    monkeypatch.setattr(
+        services,
+        "_next_clone_key",
+        lambda source_key: next(candidates, real_next(source_key)),
+    )
+    # First clone takes race-kopje; the second attempt's first candidate collides and retries.
+    first = call(admin, "post", "/api/admin/forms/race/clone", {})
+    assert first.status_code == 200
+    assert first.json()["key"] == "race-kopje"
+    second = call(admin, "post", "/api/admin/forms/race/clone", {})
+    assert second.status_code == 200
+    assert second.json()["key"] == "race-kopje-2"
+
+
+@pytest.mark.django_db
+def test_site_settings_rejects_invalid_currency_and_normalizes_case(admin: Client) -> None:
+    current = call(admin, "get", "/api/admin/site-settings").json()
+
+    bad = {**current, "currency_code": "EURO"}
+    assert call(admin, "put", "/api/admin/site-settings", bad).status_code == 422
+    empty = {**current, "currency_code": ""}
+    assert call(admin, "put", "/api/admin/site-settings", empty).status_code == 422
+
+    lower = {**current, "currency_code": "usd"}
+    put = call(admin, "put", "/api/admin/site-settings", lower)
+    assert put.status_code == 200
+    assert put.json()["currency_code"] == "USD"
+
+
+@pytest.mark.django_db
 def test_submissions_paused_blocks_new_submission_and_public_config(
     admin: Client, ana: Client
 ) -> None:

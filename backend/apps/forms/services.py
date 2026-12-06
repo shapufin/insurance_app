@@ -410,14 +410,34 @@ def clone_form(
         if new_title is not None and new_title.strip() != ""
         else f"Kopje e {source.title}"[:MAX_TITLE_LENGTH]
     )
-    target_key = (
-        normalize_form_key(new_key, target_title)
-        if new_key is not None and new_key.strip() != ""
-        else _next_clone_key(source.key)
-    )
     fields = [
         field_to_dict(f, idx) for idx, f in enumerate(source.fields.order_by("position", "id"))
     ]
+    if new_key is not None and new_key.strip() != "":
+        return _finish_clone(
+            actor, source, target_title, normalize_form_key(new_key, target_title), fields
+        )
+    # Auto-generated keys race on Postgres: two clones can pick the same -kopje-N
+    # before either commits. Retry with a fresh candidate on the key-conflict 409.
+    last_conflict: HttpError | None = None
+    for _ in range(5):
+        candidate = _next_clone_key(source.key)
+        try:
+            return _finish_clone(actor, source, target_title, candidate, fields)
+        except HttpError as exc:
+            if exc.status_code != 409:
+                raise
+            last_conflict = exc
+    raise last_conflict  # type: ignore[misc]
+
+
+def _finish_clone(
+    actor: User,
+    source: FormSchema,
+    target_title: str,
+    target_key: str,
+    fields: list[dict[str, Any]],
+) -> FormSchema:
     cloned = create_form(
         actor,
         target_title,

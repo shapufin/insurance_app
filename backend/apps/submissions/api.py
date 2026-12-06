@@ -1,7 +1,8 @@
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Any, Literal
 
 from django.http import HttpRequest
+from django.utils import timezone
 from ninja import Query, Router, Schema
 from ninja.errors import HttpError
 from pydantic import Field
@@ -23,6 +24,7 @@ from .services.submissions import (
 
 router = Router(tags=["submissions"])
 MAX_ANSWER_PAYLOAD_BYTES = 512 * 1024
+APPROVAL_EMAIL_RESEND_COOLDOWN = timedelta(minutes=5)
 
 
 def _check_answer_payload_size(request: HttpRequest) -> None:
@@ -266,6 +268,16 @@ def resend_approval_email(request: HttpRequest, submission_id: int):
         raise HttpError(404, "Aplikimi nuk u gjet.")
     if submission.status != Submission.Status.APPROVED:
         raise HttpError(409, "Emaili mund të ridërgohet vetëm për aplikime të miratuara.")
+    # Resend is a real email: cap manual resends so a stuck admin UI cannot spam
+    # the applicant. System-sent status emails (created_by NULL) do not count.
+    recent = EmailLog.objects.filter(
+        submission=submission,
+        template_key=EmailTemplate.Key.STATUS_UPDATE,
+        created_by__isnull=False,
+        created_at__gte=timezone.now() - APPROVAL_EMAIL_RESEND_COOLDOWN,
+    ).exists()
+    if recent:
+        raise HttpError(429, "Emaili u ridërgua së fundmi. Provo përsëri pas pak minutash.")
     log = send_submission_template(
         EmailTemplate.Key.STATUS_UPDATE,
         submission.user.email,

@@ -1,3 +1,4 @@
+import re
 from typing import Any
 
 from django.core.exceptions import ValidationError
@@ -85,6 +86,9 @@ def validate_site_settings_data(raw: Any) -> dict[str, Any]:
             validate_email(parsed.support_email)
         except ValidationError as exc:
             raise HttpError(422, "Email-i i mbështetjes nuk është i vlefshëm.") from exc
+    currency = parsed.currency_code.strip().upper()
+    if not re.fullmatch(r"[A-Z]{3}", currency):
+        raise HttpError(422, "Monedha e shfaqjes duhet të jetë kod ISO 4217 me 3 shkronja.")
     prefix = parsed.reference_prefix.strip()
     if not prefix:
         raise HttpError(422, "Prefiksi i kodit të referencës është i detyrueshëm.")
@@ -97,6 +101,7 @@ def validate_site_settings_data(raw: Any) -> dict[str, Any]:
         )
     data = parsed.model_dump()
     data["reference_prefix"] = prefix
+    data["currency_code"] = currency
     return data
 
 

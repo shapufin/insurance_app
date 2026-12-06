@@ -416,6 +416,24 @@ def test_approval_email_resend_reports_sent_delivery(
 
 
 @pytest.mark.django_db
+def test_approval_email_resend_is_rate_limited(admin_client: Client, applicant: User) -> None:
+    version = make_version(PACKAGE_SNAPSHOT)
+    submission = Submission.objects.create(
+        schema_version=version,
+        user=applicant,
+        reference_code="VC-RATELIMIT-RESEND",
+        status=Submission.Status.APPROVED,
+    )
+    path = f"/api/admin/submissions/{submission.pk}/approval-email/resend"
+
+    first = call(admin_client, "post", path, {})
+    assert first.status_code == 200
+    second = call(admin_client, "post", path, {})
+    assert second.status_code == 429
+    assert EmailLog.objects.filter(submission=submission).count() == 1
+
+
+@pytest.mark.django_db
 def test_admin_routes_return_403_for_applicants(ana: Client) -> None:
     version = make_version(PACKAGE_SNAPSHOT)
     created = call(
