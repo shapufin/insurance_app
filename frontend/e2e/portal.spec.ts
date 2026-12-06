@@ -28,7 +28,8 @@ async function provisionUser(
     headers,
     data: { email, password: PASSWORD, full_name: fullName, role: "user" },
   });
-  expect(created.status()).toBe(200);
+  // A restarted worker reuses the same run database, so an existing user is fine.
+  expect([200, 409]).toContain(created.status());
 }
 
 test.beforeAll(async ({ playwright }) => {
@@ -115,7 +116,13 @@ test("admin-provisioned user logs in, sees a live price, submits, and views own 
   await page.getByRole("button", { name: "Dorëzo aplikimin e sigurimit" }).click();
 
   await expect(page).toHaveURL(/\/submissions\/\d+$/);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("APP");
+  // The reference format comes from site settings, which other specs may have changed.
+  // Assert against the code the API actually issued, not a hardcoded prefix.
+  const submissionId = page.url().match(/\/submissions\/(\d+)/)?.[1];
+  const detail = await page.request.get(`/api/submissions/${submissionId}`);
+  expect(detail.status()).toBe(200);
+  const { reference_code: referenceCode } = await detail.json();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(referenceCode);
   await expect(page.getByText("Në shqyrtim")).toBeVisible();
 });
 

@@ -25,7 +25,8 @@ async function provisionUser(
     headers,
     data: { email, password: PASSWORD, full_name: fullName, role: "user" },
   });
-  expect(created.status()).toBe(200);
+  // A restarted worker reuses the same run database, so an existing user is fine.
+  expect([200, 409]).toContain(created.status());
 }
 
 async function signIn(page: Page, email: string): Promise<void> {
@@ -201,6 +202,9 @@ test("reference settings expose the complete format and save the live preview in
   await signIn(page, adminEmail);
   await page.goto("/admin/settings");
 
+  // Site settings are shared across specs in this run; restore them when the test ends.
+  const before = await (await page.request.get(`${API}/api/admin/site-settings`)).json();
+  try {
   await page.getByLabel("Prefiksi i kodit të referencës").fill("INS");
   await page.getByRole("combobox", { name: "Ndarësi i kodit të referencës" }).click();
   await page.getByRole("option", { name: "Pjerrake" }).click();
@@ -218,6 +222,16 @@ test("reference settings expose the complete format and save the live preview in
     reference_width: 5,
     reference_next: 42,
   });
+  } finally {
+    const headers = await csrfHeaders(page.request);
+    // reference_next can never decrease, so keep whichever counter is higher.
+    const current = await (await page.request.get(`${API}/api/admin/site-settings`)).json();
+    const restored = await page.request.put(`${API}/api/admin/site-settings`, {
+      headers,
+      data: { ...before, reference_next: Math.max(before.reference_next, current.reference_next) },
+    });
+    expect(restored.status()).toBe(200);
+  }
 });
 
 test("SMTP configuration is discoverable beside email templates", async ({ page }) => {
