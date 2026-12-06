@@ -1,4 +1,4 @@
-# Veridian Cover: Design System
+# App: Design System
 
 Source: the mockup's computed styles, extracted with ui-style-graph (light and dark runs, 2026-12-02). Values live in `frontend/src/styles/tokens.css`. This file explains them. Change values in tokens.css only.
 

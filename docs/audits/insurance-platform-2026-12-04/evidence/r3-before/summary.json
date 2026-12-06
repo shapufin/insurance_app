@@ -1,0 +1,142 @@
+[
+  {
+    "name": "dashboard",
+    "path": "/admin",
+    "width": 1440,
+    "h1": "Analitika e operacioneve",
+    "overflow": 0,
+    "file": "dashboard-1440.png"
+  },
+  {
+    "name": "dashboard",
+    "path": "/admin",
+    "width": 390,
+    "h1": "Analitika e operacioneve",
+    "overflow": 0,
+    "file": "dashboard-390.png"
+  },
+  {
+    "name": "users",
+    "path": "/admin/users",
+    "width": 1440,
+    "h1": "Lista e përdoruesve",
+    "overflow": 0,
+    "file": "users-1440.png"
+  },
+  {
+    "name": "users",
+    "path": "/admin/users",
+    "width": 390,
+    "h1": "Lista e përdoruesve",
+    "overflow": 0,
+    "file": "users-390.png"
+  },
+  {
+    "name": "logs",
+    "path": "/admin/logs",
+    "width": 1440,
+    "h1": "SMTP dhe regjistrat e sistemit",
+    "overflow": 0,
+    "file": "logs-1440.png"
+  },
+  {
+    "name": "logs",
+    "path": "/admin/logs",
+    "width": 390,
+    "h1": "SMTP dhe regjistrat e sistemit",
+    "overflow": 0,
+    "file": "logs-390.png"
+  },
+  {
+    "name": "emails",
+    "path": "/admin/emails",
+    "width": 1440,
+    "h1": "Verifikimi i email-eve dhe shabllonet",
+    "overflow": 0,
+    "file": "emails-1440.png"
+  },
+  {
+    "name": "emails",
+    "path": "/admin/emails",
+    "width": 390,
+    "h1": "Verifikimi i email-eve dhe shabllonet",
+    "overflow": 0,
+    "file": "emails-390.png"
+  },
+  {
+    "name": "submissions",
+    "path": "/admin/submissions",
+    "width": 1440,
+    "h1": "Aplikimet dhe raportet",
+    "overflow": 0,
+    "file": "submissions-1440.png"
+  },
+  {
+    "name": "submissions",
+    "path": "/admin/submissions",
+    "width": 390,
+    "h1": "Aplikimet dhe raportet",
+    "overflow": 0,
+    "file": "submissions-390.png"
+  },
+  {
+    "name": "analytics",
+    "path": "/admin/analytics",
+    "width": 1440,
+    "h1": "Analitika",
+    "overflow": 0,
+    "file": "analytics-1440.png"
+  },
+  {
+    "name": "analytics",
+    "path": "/admin/analytics",
+    "width": 390,
+    "h1": "Analitika",
+    "overflow": 0,
+    "file": "analytics-390.png"
+  },
+  {
+    "name": "forms",
+    "path": "/admin/forms",
+    "width": 1440,
+    "h1": "Formularët e sigurimit",
+    "overflow": 0,
+    "file": "forms-1440.png"
+  },
+  {
+    "name": "forms",
+    "path": "/admin/forms",
+    "width": 390,
+    "h1": "Formularët e sigurimit",
+    "overflow": 0,
+    "file": "forms-390.png"
+  },
+  {
+    "name": "settings",
+    "path": "/admin/settings",
+    "width": 1440,
+    "h1": "Faqja dhe identiteti",
+    "overflow": 0,
+    "file": "settings-1440.png"
+  },
+  {
+    "name": "settings",
+    "path": "/admin/settings",
+    "width": 390,
+    "h1": "Faqja dhe identiteti",
+    "overflow": 0,
+    "file": "settings-390.png"
+  },
+  {
+    "name": "builder",
+    "path": "/admin/forms/siguracion-bazik",
+    "width": 1440,
+    "file": "builder-1440.png"
+  },
+  {
+    "name": "submission-detail",
+    "path": "/admin/submissions/12",
+    "width": 1440,
+    "file": "submission-detail-1440.png"
+  }
+]

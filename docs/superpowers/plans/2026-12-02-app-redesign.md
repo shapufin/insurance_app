@@ -1,4 +1,4 @@
-# Veridian Cover Redesign Implementation Plan
+# App Redesign Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: superpowers:executing-plans. Steps use checkbox (`- [ ]`) syntax.
 

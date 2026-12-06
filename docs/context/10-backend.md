@@ -1,27 +1,29 @@
 # Backend
 
-last_verified: 2026-12-02
-verified_by: uv run pytest -> 133 passed; ruff check -> All checks passed!; mypy -> no issues in 61 files; check --deploy (prod dummy env) -> no issues
+last_verified: 2026-12-04
+verified_by: backend pytest -> 171 passed, 12 warnings (2026-12-05; isolated temporary SQLite with Windows WMI compatibility shim); Ruff -> All checks passed; mypy apps config -> no issues in 55 source files; migration drift -> none; frontend tsc -> exit 0; Playwright forms workspace -> 13 passed with clean exit; browser verification -> 76/76 checks passed (`SETUP/ui-refactor/review/forms-workspace/report.json`); independent multi-form review -> PASS. Docker/PostgreSQL/TLS runtime NOT RUN.
 
 - Location: `backend/`. Python version is pinned in `backend/.python-version`. Run with `uv run`, never the system Python.
 - Settings: `config/settings/{base,dev,prod}.py`. manage.py and pytest default to dev. asgi.py and wsgi.py default to prod.
-- prod reads its required variables through `_required()` in `prod.py`. Never add a fallback value (defect 14.3). A test proves prod refuses to load without them.
-- API: django-ninja at /api. Phase 0 has only the health route (apps/core).
+- prod reads its required variables through `_required()` in `prod.py` (supports `<NAME>_FILE` or env var). Never add a fallback value (defect 14.3). A test proves prod refuses to load without each required key.
+- API: django-ninja at /api. `apps/core/api.py` exposes `GET /api/health` (liveness) and `GET /api/ready` (`SELECT 1` DB readiness returning 200 or safe 503).
 - Time zone and USE_TZ are set in base.py. Do not change them without a DST test (D5).
 - Not yet created (Phase 7): reporting. audit, submissions (Phase 3) and comms (Phase 4) exist.
 - Invariants: money as strings; soft delete; SystemLog append-only; PROTECT on Submission.user (Phase 2).
 - Dev servers bind 127.0.0.1 only.
 
 ## Accounts (Phase 1, complete 2026-12-02)
-- Custom User (email login, role user|admin, deactivate not delete). Auth in apps/accounts/api.py; permission checks only in apps/accounts/access.py.
+- Custom User (email login, role user|admin, deactivate not delete). Public `/api/auth/register` is removed; accounts are created by admins via `POST /api/admin/users` (or bootstrap `manage.py create_admin`).
+- Auth in apps/accounts/api.py; permission checks only in apps/accounts/access.py; atomic last-active-admin and bootstrap guards in apps/accounts/services.py (`pg_advisory_xact_lock` on PostgreSQL, in-process `RLock` on SQLite, plus PK-ordered `select_for_update`).
+- `GET /api/admin/users` is always bounded to a page (`limit` defaults to 50, max 100) and returns `items`, global user/admin counts, and `has_more`; rows are ordered by `email, id`. Window counts keep the normal page path to one list query plus auth queries.
 - CSRF is enforced in code via enforce_csrf() on every mutating view (ninja views are csrf_exempt).
 - Lockout: django-axes, AXES_FAILURE_LIMIT=6 (measured), 429 on the sixth attempt, keyed by email + IP.
-- Prod boot refuses without SECRET_KEY, FIELD_ENCRYPTION_KEY, ALLOWED_HOSTS, CSRF_TRUSTED_ORIGINS, DATABASE_URL (tests/test_prod_settings.py).
+- Prod boot refuses without SECRET_KEY, FIELD_ENCRYPTION_KEY, ALLOWED_HOSTS, CSRF_TRUSTED_ORIGINS, DATABASE_URL (tests/test_prod_settings.py), enables `CONN_HEALTH_CHECKS=True`, and exempts `api/health` and `api/ready` from `SECURE_SSL_REDIRECT`.
 
 ## Forms and submissions (Phase 2, complete 2026-12-02)
-- apps/forms: FormSchema (one row, key "default"), FormField (draft, keys fixed on create), SchemaVersion (immutable: save, delete, queryset update and delete all raise SchemaVersionImmutable).
+- apps/forms: FormSchema (one row per form; the seeded form has key "default", more forms exist since the 2026-12-04 workspace), FormField (draft, keys fixed on create), SchemaVersion (immutable: save, delete, queryset update and delete all raise SchemaVersionImmutable).
 - Publish and draft save hold select_for_update; numbers are max+1 under the lock.
-- Endpoints: GET /api/schema (logged in, latest version), GET/PUT /api/schema/manage (admin), POST /api/schema/manage/publish (admin).
+- Endpoints: GET /api/schema (logged in, latest version), GET/PUT /api/schema/manage (admin), POST /api/schema/manage/publish (admin). These legacy routes stay bound to the "default" form for compatibility; the multi-form routes below supersede them for new work.
 - apps/submissions: Submission pinned to SchemaVersion (PROTECT), user (PROTECT), values JSONB, soft delete. No API yet.
 - Invariant: a user with submissions cannot be hard-deleted (ProtectedError).
 
@@ -53,7 +55,19 @@ verified_by: uv run pytest -> 133 passed; ruff check -> All checks passed!; mypy
 - `GET /api/auth/csrf` sets the CSRF cookie for the SPA (returns `{"ok": true}`).
 - `GET /api/schema` now includes `schema_version_id` (the id quote and submit require). `version` stays the display number.
 - `manage.py export_openapi [--out PATH]` writes the OpenAPI schema to `frontend/openapi.json` (no server needed; feeds `npm run gen:api`).
-- `VERIDIAN_DEV_DB` env overrides the dev SQLite file. Playwright uses `e2e.sqlite3`. Unset, it is `db.sqlite3`.
+- `APP_DEV_DB` env overrides the dev SQLite file. Playwright uses `e2e.sqlite3`. Unset, it is `db.sqlite3`.
 - Tests: `tests/test_phase5_contract.py` (4). Full suite: 137 passed.
 - Open: the breakdown `selection` text ("Included") is English (review O17). Submissions carry values keyed by field key, not labels.
+
+## Forms workspace (2026-12-04, under the D4 amendment in SETUP/ui-refactor/DECISIONS.md)
+
+- Model: `FormSchema` gained `description`, `draft_revision` (optimistic token), `retired_at` (terminal lifecycle flag), `updated_at` (indexed). Migration `forms/0004_formschema_workspace_fields.py` is strictly additive. Migration `0005_schema_version_display_metadata.py` adds published title/description to immutable version metadata and backfills existing versions; it preserves the default row/key, version ids and ordinals, snapshot JSON, and submission foreign keys.
+- Admin endpoints (all CSRF-checked on mutations, admin-only): `GET/POST /api/admin/forms` (search/status/limit/offset; summary rows only, no field payloads), `GET/PATCH /api/admin/forms/{key}`, `PUT /api/admin/forms/{key}/draft`, `POST /api/admin/forms/{key}/publish`, `POST /api/admin/forms/{key}/retire`.
+- Portal endpoints (signed-in): `GET /api/forms` lists non-retired forms that have a published version; `GET /api/forms/{key}` returns the current published snapshot, 404 when retired or unpublished. Drafts never leave the admin routes.
+- Lifecycle: `retired_at` is terminal in v1 (no un-retire). Retirement blocks draft save, metadata patch, publish, new quote and new submit (409), removes the form from the portal catalogue immediately, and keeps every submission, historical version and pending-edit behavior pinned to its `SchemaVersion`.
+- Concurrency: `services.lock_form_schema()` serializes draft save, metadata patch, publish, retire and submission create per form (`select_for_update`; an in-process `RLock` plus atomic on SQLite). Draft saves and publishes carry `draft_revision`; publish also carries `expected_latest_version`; a mismatch is 409 with the Albanian conflict copy. Quotes use a read-only availability/version check and do not queue behind draft writes; submission rechecks under the form lock.
+- Validation: one scoped transactional lookup owns field ownership, duplicate ids and duplicate field keys; bounds are 512 KB payload, 500 fields, 100 options, 150-char labels/titles, 500-char description, money `<= 99999999.99` at 2 dp, multiplier `(0, 1000]` up to 6 dp. Keys are normalized and immutable; duplicate display titles are allowed; duplicate keys return 409.
+- Quote/submit take `form_key` plus `schema_version_id`; an unknown key is 404, a retired or stale version is 409, and a version belonging to another form is 422. The version must belong to that key and be the latest for new submissions. Pricing stays server-side; audit `record()` calls and post-commit email scheduling are unchanged. Portal catalogue and historical submission labels use the published metadata pinned to the selected version.
+- Fresh checks (2026-12-04): full backend suite 171 passed, 12 warnings; `ruff check apps tests` clean; `mypy apps config` clean (55 source files); `makemigrations --check --dry-run` found no drift; frontend `tsc --noEmit --incremental false` exited 0; browser harness 76/76 checks passed; independent senior review PASS. Targeted browser artifacts are in `SETUP/ui-refactor/review/forms-workspace/`.
+- Playwright E2E: 13 passed with a clean exit after adding a guarded Windows global teardown for the suite's verified backend/Vite listeners (`frontend/e2e/forms-global-teardown.mjs`). The suite used an isolated temporary SQLite database. Docker, Compose runtime, live PostgreSQL multi-process locking/migrations, TLS proxy, and backup/restore remain NOT RUN on this host.
 

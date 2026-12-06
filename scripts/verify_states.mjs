@@ -42,6 +42,19 @@ if (dark) await page.evaluate(() => document.documentElement.setAttribute('data-
 
 const read = el => {
   const transparent = c => { const a = window.__dsRGBA(c); return !c || c === 'rgba(0, 0, 0, 0)' || (a && a[3] === 0); };
+  // WCAG contrast is measured against the composited colour: a translucent background
+  // (tinted active nav, badge fills) blends with the backdrop behind it, it does not
+  // replace it. eff() returns the first non-transparent ancestor colour; blend() then
+  // merges any alpha on top of it so rgb(16,185,129,0.14) over a dark surface is not
+  // misread as opaque emerald.
+  const blend = (top, under) => {
+    const t = window.__dsRGBA(top), u = window.__dsRGBA(under);
+    if (!t) return u;
+    if (!u || u[3] === 0) return t;
+    const a = t[3] + u[3] * (1 - t[3]);
+    if (a === 0) return t;
+    return [0, 1, 2].map(i => (t[i] * t[3] + u[i] * u[3] * (1 - t[3])) / a).concat(a);
+  };
   const eff = n => { while (n) { const c = getComputedStyle(n).backgroundColor; if (!transparent(c)) return c; n = n.parentElement; } return getComputedStyle(document.body).backgroundColor; };
   const cs = getComputedStyle(el);
   // skip non-text form controls (checkbox/radio/switch render natively via accent-color,
@@ -50,11 +63,14 @@ const read = el => {
   // WCAG 1.4.3 / 1.4.11 exempt disabled (inactive) controls from contrast.
   const isDisabled = el.disabled || el.getAttribute('aria-disabled') === 'true';
   const skip = isToggle || el.getAttribute('role') === 'switch' || +cs.opacity === 0 || isDisabled;
-  const own = transparent(cs.backgroundColor) ? eff(el.parentElement) : cs.backgroundColor;
+  const underCss = eff(el.parentElement);
+  const own = transparent(cs.backgroundColor)
+    ? window.__dsRGBA(underCss)
+    : blend(cs.backgroundColor, underCss);
   // graphical / icon-only control: no DIRECT text node (only an <svg> or nothing) →
   // WCAG 1.4.11 non-text contrast applies (3:1), not the 4.5 text rule.
   const graphical = ![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
-  return { skip, graphical, color: window.__dsRGBA(cs.color), bg: window.__dsRGBA(own), label: (el.textContent || el.value || el.getAttribute('aria-label') || '').trim().slice(0, 18), px: parseFloat(cs.fontSize), bold: (parseInt(cs.fontWeight, 10) || 400) >= 700 };
+  return { skip, graphical, color: window.__dsRGBA(cs.color), bg: own, label: (el.textContent || el.value || el.getAttribute('aria-label') || '').trim().slice(0, 18), px: parseFloat(cs.fontSize), bold: (parseInt(cs.fontWeight, 10) || 400) >= 700 };
 };
 
 const handles = await page.$$('button, a[href], input, select, textarea, [role="button"], [role="switch"]');

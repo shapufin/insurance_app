@@ -147,7 +147,7 @@ than reading: `python3 scripts/design_systems.py search <term>`, or the
 - [`air-new-zealand`](library/air-new-zealand/DESIGN.md) Air New Zealand
 - [`airbus`](library/airbus/DESIGN.md) Airbus
 - [`american-airlines`](library/american-airlines/DESIGN.md) American Airlines
-- [`ana`](library/ana/DESIGN.md) ANA (All Nippon Airways) — US English site
+- [`ana`](library/ana/DESIGN.md) ANA (All Nippon Airways) - US English site
 - [`boeing`](library/boeing/DESIGN.md) Boeing
 - [`cathay-pacific-g`](library/cathay-pacific-g/DESIGN.md) Cathay Pacific
 - [`delta`](library/delta/DESIGN.md) Delta Air Lines
@@ -512,7 +512,7 @@ than reading: `python3 scripts/design_systems.py search <term>`, or the
 - [`trevor-noah`](library/trevor-noah/DESIGN.md) Trevor Noah
 - [`unesco-stolen-objects-museum`](library/unesco-stolen-objects-museum/DESIGN.md) UNESCO Virtual Museum of Stolen Cultural Objects
 - [`utopia-tokyo`](library/utopia-tokyo/DESIGN.md) Utopia Tokyo
-- [`wild-week-athens`](library/wild-week-athens/DESIGN.md) Wild Week – Athens (2026)
+- [`wild-week-athens`](library/wild-week-athens/DESIGN.md) Wild Week - Athens (2026)
 - [`won-j-you-studios-2`](library/won-j-you-studios-2/DESIGN.md) Won J. You Studios
 - [`working-stiff-films`](library/working-stiff-films/DESIGN.md) Working Stiff Films
 - [`xox`](library/xox/DESIGN.md) XOX by makemepulse
@@ -860,7 +860,7 @@ than reading: `python3 scripts/design_systems.py search <term>`, or the
 ## Fashion & Apparel (42)
 
 - [`adcker`](library/adcker/DESIGN.md) Adcker
-- [`aim-ai-modernism-of-kharkiv`](library/aim-ai-modernism-of-kharkiv/DESIGN.md) AIM — AI Modernism of Kharkiv
+- [`aim-ai-modernism-of-kharkiv`](library/aim-ai-modernism-of-kharkiv/DESIGN.md) AIM - AI Modernism of Kharkiv
 - [`allbirds`](library/allbirds/DESIGN.md) Allbirds
 - [`arcteryx`](library/arcteryx/DESIGN.md) Arc'teryx
 - [`arket`](library/arket/DESIGN.md) ARKET
@@ -1334,7 +1334,7 @@ than reading: `python3 scripts/design_systems.py search <term>`, or the
 - [`corentin-bernadou-portfolio`](library/corentin-bernadou-portfolio/DESIGN.md) Corentin Bernadou Portfolio
 - [`cyphr`](library/cyphr/DESIGN.md) Cyphr
 - [`edoardo-lunardi`](library/edoardo-lunardi/DESIGN.md) Edoardo Lunardi
-- [`eduard-bodak-portfolio`](library/eduard-bodak-portfolio/DESIGN.md) Eduard Bodak — Portfolio
+- [`eduard-bodak-portfolio`](library/eduard-bodak-portfolio/DESIGN.md) Eduard Bodak - Portfolio
 - [`elliott-mangham`](library/elliott-mangham/DESIGN.md) Elliott Mangham
 - [`emele-collab`](library/emele-collab/DESIGN.md) Emele Collab
 - [`ethan-tom`](library/ethan-tom/DESIGN.md) Ethan & Tom
@@ -1343,7 +1343,7 @@ than reading: `python3 scripts/design_systems.py search <term>`, or the
 - [`flabbergast-agency`](library/flabbergast-agency/DESIGN.md) Flabbergast Agency
 - [`form-fun-studio`](library/form-fun-studio/DESIGN.md) Form&Fun Studio
 - [`fromanother-love`](library/fromanother-love/DESIGN.md) fromanother
-- [`gil-huybrecht`](library/gil-huybrecht/DESIGN.md) Gil Huybrecht — Freelance designer & art director
+- [`gil-huybrecht`](library/gil-huybrecht/DESIGN.md) Gil Huybrecht - Freelance designer & art director
 - [`glitch-grit`](library/glitch-grit/DESIGN.md) Glitch&Grit
 - [`griflan-2`](library/griflan-2/DESIGN.md) Griflan
 - [`haoqi-design`](library/haoqi-design/DESIGN.md) HAOQI.DESIGN
@@ -1375,7 +1375,7 @@ than reading: `python3 scripts/design_systems.py search <term>`, or the
 - [`podium`](library/podium/DESIGN.md) Podium
 - [`prototype-3`](library/prototype-3/DESIGN.md) Prototype (Prototype Studio)
 - [`px-push`](library/px-push/DESIGN.md) PX PUSH
-- [`ravi-klaassens`](library/ravi-klaassens/DESIGN.md) Ravi Klaassens (R—K Design & Code)
+- [`ravi-klaassens`](library/ravi-klaassens/DESIGN.md) Ravi Klaassens (R-K Design & Code)
 - [`ref-digital`](library/ref-digital/DESIGN.md) REF Digital
 - [`reform-collective-5`](library/reform-collective-5/DESIGN.md) Reform Collective
 - [`robot`](library/robot/DESIGN.md) Robot
