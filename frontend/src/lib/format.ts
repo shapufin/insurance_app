@@ -1,13 +1,38 @@
 // Display only. No price arithmetic here: totals arrive from /api/quote as strings (HANDOVER 22.1 row 4).
-const money = new Intl.NumberFormat("sq-AL", {
-  style: "currency",
-  currency: "EUR",
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
+// The display currency follows the site setting; useSiteConfig pushes it here on load.
+const formatters = new Map<string, Intl.NumberFormat>();
+let activeCurrency = "EUR";
 
-export function formatMoney(amount: string): string {
-  return money.format(Number(amount));
+export function setDisplayCurrency(code: string | undefined | null): void {
+  const next = (code ?? "").trim().toUpperCase();
+  activeCurrency = /^[A-Z]{3}$/.test(next) ? next : "EUR";
+}
+
+function formatterFor(currency: string): Intl.NumberFormat {
+  let fmt = formatters.get(currency);
+  if (!fmt) {
+    try {
+      fmt = new Intl.NumberFormat("sq-AL", {
+        style: "currency",
+        currency,
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      });
+    } catch {
+      fmt = new Intl.NumberFormat("sq-AL", {
+        style: "currency",
+        currency: "EUR",
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      });
+    }
+    formatters.set(currency, fmt);
+  }
+  return fmt;
+}
+
+export function formatMoney(amount: string, currency?: string): string {
+  return formatterFor(currency ?? activeCurrency).format(Number(amount));
 }
 
 // Albanian abbreviated months, pinned so no ICU/locale fallback can render English.

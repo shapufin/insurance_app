@@ -16,14 +16,16 @@ const inputBase =
   "disabled:cursor-not-allowed disabled:opacity-60";
 
 export const TextField = forwardRef<HTMLInputElement, Props>(function TextField(
-  { label, error, hint, className, id, ...rest },
+  { label, error, hint, className, id, "aria-describedby": ariaDescribedBy, ...rest },
   ref,
 ) {
   const generated = useId();
   const inputId = id ?? generated;
   const errorId = `${inputId}-error`;
   const hintId = `${inputId}-hint`;
-  const describedBy = [error ? errorId : null, hint ? hintId : null].filter(Boolean).join(" ");
+  const describedBy = [error ? errorId : null, hint ? hintId : null, ariaDescribedBy || null]
+    .filter(Boolean)
+    .join(" ");
   return (
     <div className="flex min-w-0 flex-col gap-2">
       <label htmlFor={inputId} className="text-sm font-medium text-text-primary">

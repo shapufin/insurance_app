@@ -115,6 +115,7 @@ type Props = {
   submitLabel: string;
   footer?: ReactNode;
   enablePrefill?: boolean;
+  onDirtyChange?: (dirty: boolean) => void;
 };
 
 export function DynamicFormGenerator({
@@ -125,6 +126,7 @@ export function DynamicFormGenerator({
   submitLabel,
   footer,
   enablePrefill = true,
+  onDirtyChange,
 }: Props) {
   const { user } = useAuth();
   const baseId = useId();
@@ -164,6 +166,10 @@ export function DynamicFormGenerator({
 
   const { errors, dirtyFields, isDirty } = form.formState;
   const lastQuotedSchemaRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    onDirtyChange?.(isDirty);
+  }, [isDirty, onDirtyChange]);
 
   useEffect(() => {
     const sig = `${schema.form_key}:${schema.schema_version_id}`;

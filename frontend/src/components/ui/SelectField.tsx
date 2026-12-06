@@ -2,6 +2,7 @@ import { Select as SelectPrimitive } from "radix-ui";
 import { useId, useMemo, useState } from "react";
 import { ChevronDown, Check, Search, X } from "lucide-react";
 import { cn } from "../../lib/cn";
+import { sq } from "../../lib/messages";
 
 export type SelectOption = { value: string; label: string };
 
@@ -33,9 +34,9 @@ export function SelectField({
   required,
   ariaDescribedBy,
   searchable = false,
-  searchPlaceholder = "Kërko...",
+  searchPlaceholder = sq.common.search_placeholder,
   clearable = false,
-  clearLabel = "Pastro zgjedhjen",
+  clearLabel = sq.common.clear_selection,
 }: Props) {
   const generated = useId();
   const triggerId = `${generated}-trigger`;

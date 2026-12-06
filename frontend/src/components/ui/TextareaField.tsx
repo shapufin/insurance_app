@@ -24,7 +24,7 @@ type Props = TextareaHTMLAttributes<HTMLTextAreaElement> & {
 // Same anatomy as TextField: label, control, hint, error with icon. The live region only
 // announces when the value crosses the warning threshold or reaches its character limit.
 export const TextareaField = forwardRef<HTMLTextAreaElement, Props>(function TextareaField(
-  { label, error, hint, className, id, showCount, autoGrow = false, compact = false, maxLength, value, defaultValue, onChange, ...rest },
+  { label, error, hint, className, id, "aria-describedby": ariaDescribedBy, showCount, autoGrow = false, compact = false, maxLength, value, defaultValue, onChange, ...rest },
   ref,
 ) {
   const generated = useId();
@@ -35,7 +35,7 @@ export const TextareaField = forwardRef<HTMLTextAreaElement, Props>(function Tex
   const countDescriptionId = `${inputId}-count-description`;
   const countAnnouncementId = `${inputId}-count-announcement`;
   const counterVisible = showCount ?? maxLength !== undefined;
-  const describedBy = [error ? errorId : null, hint ? hintId : null, counterVisible ? countDescriptionId : null]
+  const describedBy = [error ? errorId : null, hint ? hintId : null, counterVisible ? countDescriptionId : null, ariaDescribedBy || null]
     .filter(Boolean)
     .join(" ");
   const [length, setLength] = useState(() => String(value ?? defaultValue ?? "").length);

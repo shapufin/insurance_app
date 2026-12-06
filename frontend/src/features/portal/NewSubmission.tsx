@@ -43,11 +43,13 @@ export function NewSubmissionPage() {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const [values, setValues] = useState<FormValues>({});
+  const [touched, setTouched] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const debouncedValues = useDebounced(values, QUOTE_DEBOUNCE_MS);
 
   useEffect(() => {
     setValues({});
+    setTouched(false);
     setSubmitError(null);
   }, [formKey]);
 
@@ -64,7 +66,8 @@ export function NewSubmissionPage() {
   // Quote is always the server's answer for the selected form and pinned version.
   const quoteQuery = useQuery({
     queryKey: queryKeys.quote(formKey, schema?.schema_version_id ?? 0, debouncedValues),
-    enabled: schema !== null && Object.keys(debouncedValues).length > 0,
+    // Quote only after the user actually edits: mount-time prefill values are not a choice.
+    enabled: schema !== null && touched,
     queryFn: () =>
       api<QuoteOut>("/api/quote", {
         method: "POST",
@@ -125,7 +128,7 @@ export function NewSubmissionPage() {
     );
   }
 
-  const quote = quoteQuery.data;
+  const quote = touched ? quoteQuery.data : undefined;
   const quoteErrorText =
     quoteQuery.error instanceof ApiError && quoteQuery.error.status === 409
       ? quoteQuery.error.message
@@ -168,6 +171,7 @@ export function NewSubmissionPage() {
             key={schema.schema_version_id}
             schema={schema}
             onValuesChange={setValues}
+            onDirtyChange={setTouched}
             onSubmit={(formValues) => {
               if (submissionsPaused) {
                 setSubmitError(sq.site.submissions_paused_notice);

@@ -831,7 +831,7 @@ export function SettingsPage() {
           </Card>
           <Card header={{ title: sq.site.currency_title, description: sq.site.currency_sub }}>
             <div className="grid gap-5 sm:grid-cols-2">
-              <TextField {...field("currency_code")} label={sq.site.display_currency} maxLength={3} />
+              <TextField {...field("currency_code")} label={sq.site.display_currency} required minLength={3} maxLength={3} />
               <TextField {...field("reference_prefix")} label={sq.site.ref_prefix} maxLength={8} />
           <SelectField
             label={sq.site.ref_separator}
@@ -1007,9 +1007,11 @@ export function SettingsPage() {
                   ))}
                 </ul>
               ) : null}
+              <Alert>{sq.site.backup.restoreWarning}</Alert>
               <div className="flex flex-wrap gap-2">
                 <Button
                   type="button"
+                  variant="destructive"
                   loading={restoreMutation.isPending}
                   onClick={() => restoreMutation.mutate(restorePreview.bundle)}
                 >

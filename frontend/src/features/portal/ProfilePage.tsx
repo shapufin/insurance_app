@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useBlocker } from "react-router";
 import type { components } from "../../types/api";
 import { api, ApiError, type UserOut } from "../../lib/api";
 import { COUNTRIES } from "../../lib/countries";
@@ -10,6 +11,7 @@ import { useAuth } from "../auth/AuthProvider";
 import { Alert } from "../../components/ui/Alert";
 import { Button } from "../../components/ui/Button";
 import { Card } from "../../components/ui/Card";
+import { Dialog } from "../../components/ui/Dialog";
 import { PageHeader } from "../../components/ui/PageHeader";
 import { SelectField } from "../../components/ui/SelectField";
 import { Switch } from "../../components/ui/Switch";
@@ -79,6 +81,25 @@ export function ProfilePage() {
       setPasswordError(error instanceof ApiError ? error.message : sq.errors.generic);
     },
   });
+
+  const profileDirty =
+    fullName.trim() !== (user?.full_name ?? "") ||
+    firstName.trim() !== (user?.first_name ?? "") ||
+    lastName.trim() !== (user?.last_name ?? "") ||
+    phone.trim() !== (user?.phone ?? "") ||
+    country.trim() !== (user?.country ?? "");
+  const passwordDirty = currentPassword !== "" || newPassword !== "";
+  const unsaved = profileDirty || passwordDirty;
+  const blocker = useBlocker(unsaved);
+
+  useEffect(() => {
+    if (!unsaved) return;
+    const onBeforeUnload = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+    };
+    window.addEventListener("beforeunload", onBeforeUnload);
+    return () => window.removeEventListener("beforeunload", onBeforeUnload);
+  }, [unsaved]);
 
   const roleLabel = user?.role === "admin" ? sq.common.role_admin : sq.common.role_user;
 
@@ -223,6 +244,26 @@ export function ProfilePage() {
           <Switch aria-labelledby="profile-theme-label" checked={theme === "dark"} onCheckedChange={toggleTheme} />
         </div>
       </Card>
+
+      <Dialog.Root
+        open={blocker.state === "blocked"}
+        onOpenChange={(open) => {
+          if (!open && blocker.state === "blocked") blocker.reset();
+        }}
+      >
+        <Dialog.Content>
+          <Dialog.Title>{sq.profile.unsaved_leave_title}</Dialog.Title>
+          <Dialog.Description>{sq.profile.unsaved_leave_body}</Dialog.Description>
+          <div className="flex flex-wrap justify-end gap-3 pt-2">
+            <Button variant="secondary" onClick={() => blocker.reset?.()}>
+              {sq.profile.unsaved_leave_stay}
+            </Button>
+            <Button variant="destructive" onClick={() => blocker.proceed?.()}>
+              {sq.profile.unsaved_leave_confirm}
+            </Button>
+          </div>
+        </Dialog.Content>
+      </Dialog.Root>
     </section>
   );
 }

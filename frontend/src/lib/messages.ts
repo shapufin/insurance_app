@@ -637,6 +637,8 @@ export const sq = {
     characterCount: (count: number, max: number) => `${count} nga ${max} karaktere.`,
     limitApproaching: (count: number, max: number) => `Po i afroheni kufirit prej ${max} karakteresh (${count}/${max}).`,
     limitReached: (count: number, max: number) => `Keni arritur kufirin prej ${max} karakteresh (${count}/${max}).`,
+    search_placeholder: "Kërko...",
+    clear_selection: "Pastro zgjedhjen",
   },
   crumb: {
     admin_overview: "Administrimi / Analitika",
@@ -727,6 +729,10 @@ export const sq = {
     error: "Përditësimi i profilit dështoi.",
     dark_title: "Pamja e errët",
     dark_sub: "Kaloni ndërmjet pamjes së çelët dhe asaj të errët me kontrast të lartë.",
+    unsaved_leave_title: "Ke ndryshime të paruajtura",
+    unsaved_leave_body: "Ndryshimet e paruajtura në profil do të humbasin nëse largohesh tani.",
+    unsaved_leave_confirm: "Largohu pa ruajtur",
+    unsaved_leave_stay: "Qëndro këtu",
   },
   site: {
     title: "Faqja dhe identiteti",
@@ -781,6 +787,7 @@ export const sq = {
       previewTitle: "Parapamja e rikthimit",
       previewSummary: (created: number, updated: number, versions: number, templates: number) =>
         `Formularë të rinj: ${created} · Formularë të përditësuar: ${updated} · Versione të shtuara: ${versions} · Shabllone: ${templates}`,
+      restoreWarning: "Rikthimi mbishkruan cilësimet, formularët, versionet e publikuara dhe shabllonet në skedar. Bëje vetëm nëse je i sigurt.",
       confirmRestore: "Konfirmo rikthimin",
       restoring: "Duke rikthyer...",
       restoreSuccess: "Kopja rezervë u rikthye me sukses.",
