@@ -22,3 +22,10 @@ node_modules/
 # Uploaded media and local logs
 backend/media/
 *.log
+
+# Local agent/tool artifacts
+.claude/
+.ds-receipts/
+graphify-out/
+*.tsbuildinfo
+frontend/scripts/tmp-*.mjs
