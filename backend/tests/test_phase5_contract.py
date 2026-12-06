@@ -28,24 +28,47 @@ def test_csrf_endpoint_sets_cookie_for_spa() -> None:
 
 
 @pytest.mark.django_db
-def test_register_works_after_csrf_bootstrap() -> None:
+def test_login_and_admin_provision_work_after_csrf_bootstrap() -> None:
+    User.objects.create_admin("admin@example.com", PW, "Admin")
     client = Client(enforce_csrf_checks=True)
     client.get("/api/auth/csrf")
     token = client.cookies["csrftoken"].value
-    response = client.post(
+
+    # Public signup is removed even with valid CSRF token.
+    reg_resp = client.post(
         "/api/auth/register",
         data=json.dumps({"email": "portal@example.com", "password": PW, "full_name": "Test"}),
         content_type="application/json",
         HTTP_X_CSRFTOKEN=token,
     )
-    assert response.status_code == 200
-    assert response.json()["role"] == "user"
+    assert reg_resp.status_code == 404
+
+    login_resp = client.post(
+        "/api/auth/login",
+        data=json.dumps({"email": "admin@example.com", "password": PW}),
+        content_type="application/json",
+        HTTP_X_CSRFTOKEN=token,
+    )
+    assert login_resp.status_code == 200
+    assert login_resp.json()["role"] == "admin"
+
+    rotated_token = client.cookies["csrftoken"].value
+    created = client.post(
+        "/api/admin/users",
+        data=json.dumps({"email": "portal@example.com", "password": PW, "full_name": "Test"}),
+        content_type="application/json",
+        HTTP_X_CSRFTOKEN=rotated_token,
+    )
+    assert created.status_code == 200
+    assert created.json()["role"] == "user"
 
 
 def test_openapi_export_writes_schema(tmp_path) -> None:
     out = tmp_path / "openapi.json"
     call_command("export_openapi", out=str(out))
-    assert "/api/auth/csrf" in out.read_text(encoding="utf-8")
+    text = out.read_text(encoding="utf-8")
+    assert "/api/auth/csrf" in text
+    assert "/api/auth/register" not in text
 
 
 @pytest.mark.django_db

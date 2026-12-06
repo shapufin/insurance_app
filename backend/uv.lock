@@ -1102,7 +1102,7 @@ wheels = [
 ]
 
 [[package]]
-name = "veridian-backend"
+name = "insurance-app-backend"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

@@ -72,7 +72,10 @@ def test_submission_pinned_to_v1_resolves_v1_after_v2_and_rename(
     post(admin_client, "/api/schema/manage/publish")
     v1 = SchemaVersion.objects.get(number=1)
     submission = Submission.objects.create(
-        schema_version=v1, user=applicant, values={"emri": "Ana"}
+        schema_version=v1,
+        user=applicant,
+        reference_code="VC-SCHEMA-V1",
+        values={"emri": "Ana"},
     )
     draft = admin_client.get("/api/schema/manage").json()
     field = draft["fields"][0]
@@ -145,7 +148,12 @@ def test_user_with_submission_cannot_be_hard_deleted(applicant: User) -> None:
     version = SchemaVersion.objects.create(
         schema=FormSchema.objects.get(key="default"), number=1, snapshot=[]
     )
-    Submission.objects.create(schema_version=version, user=applicant, values={})
+    Submission.objects.create(
+        schema_version=version,
+        user=applicant,
+        reference_code="VC-SCHEMA-PROTECTED",
+        values={},
+    )
     with pytest.raises(ProtectedError):
         applicant.delete()
 

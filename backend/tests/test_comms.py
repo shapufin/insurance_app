@@ -82,7 +82,7 @@ def test_body_escapes_literal_text_and_values() -> None:
 
 
 def test_subject_cannot_inject_headers() -> None:
-    subject = render_subject("Aplikim {{ref}}", {"ref": "VC-1\r\nBcc: evil@example.com"})
+    subject = render_subject("Aplikim {{ref}}", {"ref": "APP-1\r\nBcc: evil@example.com"})
     assert "\n" not in subject and "\r" not in subject
 
 
@@ -96,6 +96,7 @@ def test_label_with_script_renders_escaped_in_stored_email(applicant: User) -> N
     submission = Submission.objects.create(
         schema_version=version,
         user=applicant,
+        reference_code="VC-COMMS-ESCAPE",
         values={"emri": "<script>alert(1)</script>"},
     )
     EmailTemplate.objects.filter(key="status_update").update(

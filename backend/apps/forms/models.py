@@ -21,12 +21,36 @@ class SchemaVersionQuerySet(models.QuerySet["SchemaVersion"]):
         raise SchemaVersionImmutable("Versionet e publikuara nuk fshihen.")
 
 
+class FormDesign(models.Model):
+    """Admin-managed, allowlisted visual tokens for form variants."""
+
+    key = models.SlugField(max_length=40, unique=True)
+    name = models.CharField(max_length=60)
+    tokens = models.JSONField(default=dict)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering: ClassVar[list[str]] = ["name", "key"]
+
+
 class FormSchema(models.Model):
-    """One row per form. Holds the editable draft fields only; never a version history of its own."""
+    """One row per form. Holds the editable draft fields and lifecycle metadata."""
+
+    class Design(models.TextChoices):
+        CLASSIC = "classic", "Klasik"
+        COMPACT = "compact", "Kompakt"
+        EDITORIAL = "editorial", "Editorial"
 
     key = models.SlugField(max_length=40, unique=True, default="default")
     title = models.CharField(max_length=150, default="Formulari i aplikimit")
+    description = models.TextField(blank=True, default="")
+    design = models.CharField(max_length=40, choices=Design.choices, default=Design.CLASSIC)
+    design_tokens = models.JSONField(default=dict)
+    draft_revision = models.PositiveIntegerField(default=1)
+    retired_at = models.DateTimeField(null=True, blank=True, db_index=True)
     created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True, db_index=True)
 
     def __str__(self) -> str:
         return self.title
@@ -37,6 +61,9 @@ class FormField(models.Model):
 
     class FieldType(models.TextChoices):
         TEXT = "text", "Tekst"
+        EMAIL = "email", "Email"
+        PHONE = "phone", "Telefon"
+        COUNTRY = "country", "Shtet"
         NUMBER = "number", "Numër"
         DATE = "date", "Datë"
         BOOLEAN = "boolean", "Po/Jo"
@@ -53,6 +80,9 @@ class FormField(models.Model):
     required = models.BooleanField(default=False)
     position = models.PositiveIntegerField(default=0)
     is_active = models.BooleanField(default=True)
+    # Layout: contiguous fields sharing a non-empty row_key render in one 12-column row.
+    row_key = models.CharField(max_length=20, blank=True, default="")
+    col_span = models.PositiveSmallIntegerField(default=12)
     # Money: Decimal in the database, strings in every snapshot and JSON response (O10).
     price_delta = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
     # [{value, label, price_delta, price_multiplier}] with money as strings. Only select, radio, price_tier use it.
@@ -68,10 +98,14 @@ class FormField(models.Model):
 
 
 class SchemaVersion(models.Model):
-    """An immutable published snapshot. Quote, render and export read from here only (O8)."""
+    """An immutable published snapshot and display metadata (quote/render/export read it only)."""
 
     schema = models.ForeignKey(FormSchema, on_delete=models.PROTECT, related_name="versions")
     number = models.PositiveIntegerField()
+    title = models.CharField(max_length=150, blank=True, default="")
+    description = models.TextField(blank=True, default="")
+    design = models.CharField(max_length=40, default="classic")
+    design_tokens = models.JSONField(default=dict)
     snapshot = models.JSONField()
     created_at = models.DateTimeField(auto_now_add=True)
 

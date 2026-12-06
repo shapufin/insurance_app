@@ -7,7 +7,7 @@ from apps.core.api import router as core_router
 from apps.forms.api import router as forms_router
 from apps.submissions.api import router as submissions_router
 
-api = NinjaAPI(title="Veridian Cover API", version="0.1.0")
+api = NinjaAPI(title="App API", version="0.1.0")
 api.add_router("", core_router)
 api.add_router("", accounts_router)
 api.add_router("", forms_router)

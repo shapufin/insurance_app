@@ -66,6 +66,7 @@ def send_logged(
     template_key: str,
     subject: str,
     body_html: str,
+    log_body_html: str | None = None,
     submission: Submission | None = None,
     created_by: User | None = None,
 ) -> EmailLog:
@@ -76,7 +77,7 @@ def send_logged(
         recipient_role=recipient_role,
         template_key=template_key,
         subject=subject,
-        rendered_body=body_html,
+        rendered_body=log_body_html if log_body_html is not None else body_html,
         status=status,
         error_message=error,
         created_by=created_by,
@@ -99,7 +100,12 @@ def submission_variables(submission: Submission) -> dict[str, str]:
 
 
 def send_submission_template(
-    template_key: str, recipient_email: str, recipient_role: str, submission: Submission
+    template_key: str,
+    recipient_email: str,
+    recipient_role: str,
+    submission: Submission,
+    *,
+    created_by: User | None = None,
 ) -> EmailLog:
     template = EmailTemplate.objects.filter(key=template_key).first()
     if template is None or not template.is_active:
@@ -112,6 +118,7 @@ def send_submission_template(
             rendered_body="",
             status=EmailLog.Status.FAILED,
             error_message="Shablloni nuk është aktiv.",
+            created_by=created_by,
         )
     variables = submission_variables(submission)
     return send_logged(
@@ -121,6 +128,7 @@ def send_submission_template(
         subject=render_subject(template.subject_template, variables),
         body_html=render_body_html(template.body_template, variables),
         submission=submission,
+        created_by=created_by,
     )
 
 
@@ -130,7 +138,7 @@ def send_test_email(admin: User) -> EmailLog:
         recipient_role=EmailLog.Role.ADMIN,
         template_key="smtp_test",
         subject="Provë e dërgimit të emailit",
-        body_html=render_body_html("Ky është një email provë nga Veridian Cover.", {}),
+        body_html=render_body_html("Ky është një email provë nga App.", {}),
         created_by=admin,
     )
 

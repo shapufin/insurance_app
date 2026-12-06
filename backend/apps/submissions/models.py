@@ -10,7 +10,7 @@ from apps.forms.models import SchemaVersion
 
 
 def default_reference_code() -> str:
-    return f"VC-{secrets.token_hex(4).upper()}"
+    return f"APP-{secrets.token_hex(4).upper()}"
 
 
 class Submission(models.Model):
@@ -31,7 +31,7 @@ class Submission(models.Model):
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="submissions"
     )
-    reference_code = models.CharField(max_length=20, unique=True, default=default_reference_code)
+    reference_code = models.CharField(max_length=20, unique=True)
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.PENDING)
     calculated_price = models.DecimalField(max_digits=10, decimal_places=2, default=Decimal("0.00"))
     price_breakdown = models.JSONField(default=list, encoder=DjangoJSONEncoder)
@@ -43,3 +43,21 @@ class Submission(models.Model):
 
     class Meta:
         ordering: ClassVar[list[str]] = ["-created_at", "-id"]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(
+                fields=["-created_at", "-id"],
+                condition=models.Q(deleted_at__isnull=True),
+                name="sub_live_created_id_idx",
+            ),
+            models.Index(
+                fields=["user", "-created_at", "-id"],
+                condition=models.Q(deleted_at__isnull=True),
+                name="sub_live_user_created_idx",
+            ),
+        ]
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=~models.Q(reference_code=""),
+                name="submission_reference_not_empty",
+            ),
+        ]

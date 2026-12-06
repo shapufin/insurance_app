@@ -2,7 +2,7 @@ import os
 
 from django.core.management.base import BaseCommand, CommandError
 
-from apps.accounts.models import User
+from apps.accounts.services import ensure_bootstrap_admin
 
 
 class Command(BaseCommand):
@@ -15,8 +15,7 @@ class Command(BaseCommand):
         password = os.environ.get("ADMIN_PASSWORD", "")
         if not email or not password:
             raise CommandError("ADMIN_EMAIL and ADMIN_PASSWORD must be set in the environment.")
-        if User.objects.filter(role="admin", is_active=True).exists():
+        if not ensure_bootstrap_admin(email, password):
             self.stdout.write("An active admin already exists. Nothing done.")
             return
-        User.objects.create_admin(email, password, full_name="Administrator")
         self.stdout.write("Admin created.")

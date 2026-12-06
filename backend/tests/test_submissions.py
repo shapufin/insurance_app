@@ -2,11 +2,14 @@ import json
 from typing import Any
 
 import pytest
+from django.db import connection
 from django.db.models import ProtectedError
 from django.test import Client
+from django.utils import timezone
 
 from apps.accounts.models import User
 from apps.audit.models import SystemLog, SystemLogImmutable
+from apps.comms.models import EmailLog
 from apps.core.models import SiteSettings
 from apps.forms.models import FormSchema, SchemaVersion
 from apps.submissions.models import Submission
@@ -89,9 +92,46 @@ def test_quote_and_submit_agree_on_twenty_cases(
     quote = call(ana, "post", "/api/quote", body)
     submit = call(ana, "post", "/api/submissions", body)
     assert quote.status_code == 200
-    assert submit.status_code == 200
     assert quote.json()["total"] == expected
-    assert submit.json()["calculated_price"] == quote.json()["total"]
+    if name == "unknown_option_value":
+        assert submit.status_code == 422
+    else:
+        assert submit.status_code == 200
+        assert submit.json()["calculated_price"] == quote.json()["total"]
+
+
+@pytest.mark.django_db
+def test_inactive_required_field_is_skipped_and_unknown_option_rejected(ana: Client) -> None:
+    version = make_version(
+        [
+            {
+                "field_key": "hidden_req",
+                "label": "Hidden",
+                "field_type": "text",
+                "required": True,
+                "position": 0,
+                "is_active": False,
+                "price_delta": None,
+                "options": [],
+            },
+            {
+                "field_key": "tier",
+                "label": "Tier",
+                "field_type": "price_tier",
+                "required": True,
+                "position": 1,
+                "is_active": True,
+                "price_delta": None,
+                "options": [{"value": "basic", "label": "Basic", "price_delta": "100.00"}],
+            },
+        ]
+    )
+    ok_res = call(ana, "post", "/api/submissions", {"schema_version_id": version.pk, "values": {"tier": "basic"}})
+    assert ok_res.status_code == 200
+    assert ok_res.json()["calculated_price"] == "100.00"
+
+    bad_res = call(ana, "post", "/api/submissions", {"schema_version_id": version.pk, "values": {"tier": "crafted"}})
+    assert bad_res.status_code == 422
 
 
 @pytest.mark.django_db
@@ -201,6 +241,28 @@ def test_admin_list_pages_newest_first_and_limit_bounds_the_request(
 
 
 @pytest.mark.django_db
+def test_owner_list_paginates_newest_first_and_preserves_unbounded_default(
+    ana: Client, bob: Client
+) -> None:
+    version = make_version(PACKAGE_SNAPSHOT)
+    for _ in range(5):
+        call(ana, "post", "/api/submissions", {"schema_version_id": version.pk, "values": {}})
+    for _ in range(2):
+        call(bob, "post", "/api/submissions", {"schema_version_id": version.pk, "values": {}})
+
+    page1 = call(ana, "get", "/api/submissions?scope=own&limit=2&offset=0").json()
+    page2 = call(ana, "get", "/api/submissions?scope=own&limit=2&offset=2").json()
+    page3 = call(ana, "get", "/api/submissions?scope=own&limit=2&offset=4").json()
+    assert len(page1) == 2 and len(page2) == 2 and len(page3) == 1
+    combined_ids = [row["id"] for row in [*page1, *page2, *page3]]
+    assert len(set(combined_ids)) == 5
+    assert combined_ids == sorted(combined_ids, reverse=True)
+
+    full = call(ana, "get", "/api/submissions?scope=own").json()
+    assert [row["id"] for row in full] == combined_ids
+
+
+@pytest.mark.django_db
 def test_admin_notes_are_hidden_from_the_owner(ana: Client, admin_client: Client) -> None:
     version = make_version(PACKAGE_SNAPSHOT)
     created = call(
@@ -236,6 +298,121 @@ def test_pending_to_approved_writes_audit_and_second_decision_is_409(
     assert "submission.reviewed" in actions
     review = SystemLog.objects.get(action="submission.reviewed")
     assert review.details["status"] == {"from": "pending", "to": "approved"}
+
+
+@pytest.mark.django_db
+def test_approval_email_resend_renders_current_template_without_original_log(
+    admin: User, applicant: User, admin_client: Client
+) -> None:
+    version = make_version(PACKAGE_SNAPSHOT)
+    submission = Submission.objects.create(
+        schema_version=version,
+        user=applicant,
+        reference_code="VC-RESEND-1",
+        status=Submission.Status.APPROVED,
+        calculated_price="125.00",
+        values={"paketa": "basic"},
+    )
+
+    response = call(
+        admin_client,
+        "post",
+        f"/api/admin/submissions/{submission.pk}/approval-email/resend",
+        {},
+    )
+
+    assert response.status_code == 200
+    delivery = response.json()
+    assert delivery["status"] == "captured"
+    assert delivery["id"]
+    assert delivery["error_message"] == ""
+    log = EmailLog.objects.get(pk=delivery["id"])
+    assert log.submission_id == submission.pk
+    assert log.recipient_email == applicant.email
+    assert log.template_key == "status_update"
+    assert log.created_by_id == admin.pk
+    assert "Miratuar" in log.rendered_body
+    assert not EmailLog.objects.exclude(pk=log.pk).exists()
+    submission.refresh_from_db()
+    assert submission.status == Submission.Status.APPROVED
+    assert str(submission.calculated_price) == "125.00"
+    assert submission.schema_version_id == version.pk
+
+
+@pytest.mark.django_db
+def test_approval_email_resend_rejects_nonapproved_deleted_and_nonadmin(
+    ana: Client, admin_client: Client, applicant: User
+) -> None:
+    version = make_version(PACKAGE_SNAPSHOT)
+    pending = Submission.objects.create(
+        schema_version=version,
+        user=applicant,
+        reference_code="VC-PENDING-RESEND",
+    )
+    path = f"/api/admin/submissions/{pending.pk}/approval-email/resend"
+    assert call(admin_client, "post", path, {}).status_code == 409
+    assert call(ana, "post", path, {}).status_code == 403
+    pending.status = Submission.Status.APPROVED
+    pending.deleted_at = timezone.now()
+    pending.save(update_fields=["status", "deleted_at"])
+    assert call(admin_client, "post", path, {}).status_code == 404
+    assert Client().post(path, data="{}", content_type="application/json").status_code == 401
+
+
+@pytest.mark.django_db
+def test_approval_email_resend_reports_delivery_failure(
+    admin_client: Client, applicant: User, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from apps.comms import sending
+
+    version = make_version(PACKAGE_SNAPSHOT)
+    submission = Submission.objects.create(
+        schema_version=version,
+        user=applicant,
+        reference_code="VC-FAILED-RESEND",
+        status=Submission.Status.APPROVED,
+    )
+    monkeypatch.setattr(sending, "_deliver", lambda *_args: (EmailLog.Status.FAILED, "smtp down"))
+
+    response = call(
+        admin_client,
+        "post",
+        f"/api/admin/submissions/{submission.pk}/approval-email/resend",
+        {},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["status"] == "failed"
+    assert response.json()["error_message"] == "smtp down"
+    assert EmailLog.objects.get().status == EmailLog.Status.FAILED
+
+
+@pytest.mark.django_db
+def test_approval_email_resend_reports_sent_delivery(
+    admin_client: Client, applicant: User, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from apps.comms import sending
+
+    version = make_version(PACKAGE_SNAPSHOT)
+    submission = Submission.objects.create(
+        schema_version=version,
+        user=applicant,
+        reference_code="VC-SENT-RESEND",
+        status=Submission.Status.APPROVED,
+    )
+    monkeypatch.setattr(sending, "_deliver", lambda *_args: (EmailLog.Status.SENT, ""))
+
+    response = call(
+        admin_client,
+        "post",
+        f"/api/admin/submissions/{submission.pk}/approval-email/resend",
+        {},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["status"] == "sent"
+    assert response.json()["error_message"] == ""
+    assert EmailLog.objects.get().status == EmailLog.Status.SENT
 
 
 @pytest.mark.django_db
@@ -281,6 +458,36 @@ def test_audit_log_is_admin_only_and_records_submission_created(
 
 
 @pytest.mark.django_db
+def test_system_log_has_index_for_latest_first_admin_page() -> None:
+    assert any(
+        index.fields == ["-created_at", "-id"]
+        for index in SystemLog._meta.indexes
+    )
+    if connection.vendor == "sqlite":
+        plan = SystemLog.objects.all()[:200].explain()
+        assert "audit_sys_created_id_idx" in plan
+
+
+@pytest.mark.django_db
+def test_active_submission_lists_have_ordering_indexes() -> None:
+    indexes = {index.name: index for index in Submission._meta.indexes}
+    assert indexes["sub_live_created_id_idx"].fields == ["-created_at", "-id"]
+    assert indexes["sub_live_user_created_idx"].fields == ["user", "-created_at", "-id"]
+    assert indexes["sub_live_created_id_idx"].condition is not None
+    assert indexes["sub_live_user_created_idx"].condition is not None
+
+    if connection.vendor == "sqlite":
+        admin_page = Submission.objects.filter(deleted_at__isnull=True).order_by(
+            "-created_at", "-id"
+        )[:101]
+        own_page = Submission.objects.filter(
+            deleted_at__isnull=True, user_id=1
+        ).order_by("-created_at", "-id")[:101]
+        assert "sub_live_created_id_idx" in admin_page.explain()
+        assert "sub_live_user_created_idx" in own_page.explain()
+
+
+@pytest.mark.django_db
 def test_audit_entries_cannot_be_changed_or_deleted(admin: User) -> None:
     entry = SystemLog.objects.create(actor=admin, actor_email=admin.email, category="x", action="y")
     entry.action = "changed"
@@ -309,10 +516,10 @@ def test_site_settings_are_admin_only_and_persist(admin_client: Client, ana: Cli
         admin_client,
         "put",
         "/api/admin/site-settings",
-        {"site_name": "Veridian Cover", "reference_prefix": "VC", "currency_code": "EUR"},
+        {"site_name": "App", "reference_prefix": "APP", "currency_code": "EUR"},
     )
     assert saved.status_code == 200
-    assert call(admin_client, "get", "/api/admin/site-settings").json()["reference_prefix"] == "VC"
+    assert call(admin_client, "get", "/api/admin/site-settings").json()["reference_prefix"] == "APP"
     assert SiteSettings.objects.count() == 1
 
 
@@ -426,6 +633,11 @@ def test_state_changing_routes_refuse_requests_without_csrf(
         == 403
     )
     assert strict_admin.delete(f"/api/admin/submissions/{sid}").status_code == 403
+    assert strict_admin.post(
+        f"/api/admin/submissions/{sid}/approval-email/resend",
+        data="{}",
+        content_type="application/json",
+    ).status_code == 403
     settings_body = json.dumps({"site_name": "X"})
     assert (
         strict_admin.put(
@@ -441,7 +653,7 @@ def test_site_settings_write_is_audited_and_validated(admin_client: Client) -> N
         admin_client,
         "put",
         "/api/admin/site-settings",
-        {"site_name": "Veridian", "support_email": "info@example.com"},
+        {"site_name": "App", "support_email": "info@example.com"},
     )
     assert ok.status_code == 200
     assert SystemLog.objects.filter(action="site_settings.updated").exists()
@@ -454,7 +666,7 @@ def test_site_settings_write_is_audited_and_validated(admin_client: Client) -> N
             admin_client,
             "put",
             "/api/admin/site-settings",
-            {"site_name": "Veridian", "support_email": "nope"},
+            {"site_name": "App", "support_email": "nope"},
         ).status_code
         == 422
     )
