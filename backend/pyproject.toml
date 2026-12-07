@@ -34,6 +34,7 @@ dev = [
 DJANGO_SETTINGS_MODULE = "config.settings.dev"
 python_files = ["test_*.py"]
 testpaths = ["tests"]
+addopts = "-p no:faker"
 
 [tool.ruff]
 line-length = 100
