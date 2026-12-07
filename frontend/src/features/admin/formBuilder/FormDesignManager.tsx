@@ -122,12 +122,13 @@ export function FormDesignManager({
         <div
           className="form-design-swatch flex min-h-20 items-center border p-5 text-sm font-medium"
           data-testid="form-design-preview"
-          data-surface={tokens.surface}
-          data-accent={tokens.accent}
-          data-density={tokens.density}
-          data-corners={tokens.corners}
+          data-form-surface={tokens.surface}
+          data-form-accent={tokens.accent}
+          data-form-density={tokens.density}
+          data-form-corners={tokens.corners}
         >
-          {t.preview}: {name.trim() || active?.name || selected}
+          <span className="form-design-swatch-accent" aria-hidden="true">Aa</span>
+          <span>{t.preview}: {name.trim() || active?.name || selected}</span>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <Button type="button" loading={save.isPending} disabled={disabled || !canSave || save.isPending} onClick={() => { setMessage(null); save.mutate(); }}>

@@ -381,11 +381,24 @@ test("form design and field rows can be configured and saved from the editor", a
   await page.getByRole("option", { name: "Qelibar" }).click();
   await page.getByRole("button", { name: "Ruaj variantin" }).click();
   await expect(page.getByText("Varianti u ruajt.", { exact: true })).toBeVisible();
-  await expect(page.getByTestId("form-design-preview")).toHaveAttribute("data-surface", "night");
+  const swatch = page.getByTestId("form-design-preview");
+  await expect(swatch).toHaveAttribute("data-form-surface", "night");
+  await expect(swatch).toHaveAttribute("data-form-accent", "amber");
+  // The swatch must actually paint the chosen tokens, not just carry attributes.
+  await expect
+    .poll(() => swatch.evaluate((el) => getComputedStyle(el).backgroundColor))
+    .toBe("rgb(23, 37, 42)");
+  await expect
+    .poll(() =>
+      swatch
+        .locator(".form-design-swatch-accent")
+        .evaluate((el) => getComputedStyle(el).backgroundColor),
+    )
+    .toBe("rgb(164, 91, 20)");
   await page.getByRole("button", { name: "Ruaj draftin" }).click();
   await expect(page.getByRole("status").last()).toHaveText("Drafti u ruajt.");
   await page.getByRole("tab", { name: "Parapamje" }).click();
-  await expect(page.locator('[data-form-surface="night"]')).toBeVisible();
+  await expect(page.locator('form[data-form-surface="night"]')).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath("custom-form-design-preview.png"), fullPage: true });
 
   const saved = await page.request.get(`/api/admin/forms/${formKey}`);
