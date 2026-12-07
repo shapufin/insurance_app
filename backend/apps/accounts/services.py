@@ -20,6 +20,11 @@ from .models import PasswordResetToken, User
 ADMIN_MUTATION_LOCK_KEY = 0x5643_4144_4D49_4E01
 _SQLITE_ADMIN_LOCK = threading.RLock()
 PASSWORD_RESET_TOKEN_TTL = timedelta(minutes=30)
+# A request is an outbound email: cap repeats per account so a stuck or hostile
+# caller cannot mail-bomb an address or churn SMTP. Failed sends skip the short
+# cooldown (the user must be able to retry) but still consume an hourly slot.
+PASSWORD_RESET_COOLDOWN = timedelta(minutes=1)
+PASSWORD_RESET_HOURLY_CAP = 5
 PASSWORD_RESET_UNAVAILABLE = "Rivendosja e fjalëkalimit nuk është e disponueshme sepse SMTP nuk është konfiguruar."
 PASSWORD_RESET_INVALID = "Lidhja e rivendosjes është e pavlefshme ose ka skaduar."
 PASSWORD_RESET_GENERIC = "Nëse llogaria ekziston dhe emaili dërgohet, do të merrni udhëzimet për rivendosjen e fjalëkalimit."
@@ -64,9 +69,23 @@ def request_password_reset(email: str, site_origin: str) -> None:
     if user is None:
         return
 
+    now = timezone.now()
+    recent = EmailLog.objects.filter(
+        recipient_email__iexact=user.email,
+        template_key="password_reset",
+        created_at__gte=now - timedelta(hours=1),
+    )
+    if recent.count() >= PASSWORD_RESET_HOURLY_CAP:
+        return
+    if (
+        recent.exclude(status=EmailLog.Status.FAILED)
+        .filter(created_at__gte=now - PASSWORD_RESET_COOLDOWN)
+        .exists()
+    ):
+        return
+
     raw_token = secrets.token_urlsafe(32)
     token_hash = hashlib.sha256(raw_token.encode("utf-8")).hexdigest()
-    now = timezone.now()
     with transaction.atomic():
         PasswordResetToken.objects.filter(user=user, used_at__isnull=True).update(used_at=now)
         PasswordResetToken.objects.create(

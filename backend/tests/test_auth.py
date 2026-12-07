@@ -863,3 +863,78 @@ def test_admin_user_page_meets_payload_and_query_budgets_at_1000_users(admin: Us
         f"PERF admin-users N=1001 payload={len(response.content)}B "
         f"queries={len(queries)} elapsed={elapsed_ms:.2f}ms"
     )
+
+@pytest.mark.django_db
+def test_password_reset_request_is_throttled_per_account(
+    user: User, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from apps.accounts.models import PasswordResetToken
+    from apps.comms import sending
+    from apps.comms.models import EmailLog, SmtpSettings
+
+    delivered_bodies: list[str] = []
+
+    def capture(smtp: object, recipient: str, subject: str, body: str) -> tuple[str, str]:
+        delivered_bodies.append(body)
+        return (EmailLog.Status.SENT, "")
+
+    monkeypatch.setattr(sending, "_deliver", capture)
+    SmtpSettings.objects.create(host="smtp.example.test", from_email="help@example.test")
+
+    first = post(Client(), "/api/auth/password-reset/request", {"email": user.email})
+    second = post(Client(), "/api/auth/password-reset/request", {"email": user.email})
+
+    assert first.status_code == second.status_code == 200
+    assert first.json() == second.json()
+    assert len(delivered_bodies) == 1
+    assert EmailLog.objects.filter(template_key="password_reset").count() == 1
+
+    # The throttled repeat must not invalidate the link from the first email.
+    raw_token = re.search(r"token=([A-Za-z0-9_-]+)", delivered_bodies[0])
+    assert raw_token is not None
+    confirm = post(
+        Client(),
+        "/api/auth/password-reset/confirm",
+        {"token": raw_token.group(1), "new_password": "Changed-Password-2026!"},
+    )
+    assert confirm.status_code == 200
+    assert PasswordResetToken.objects.filter(user=user).count() == 1
+
+
+@pytest.mark.django_db
+def test_password_reset_request_stops_at_hourly_cap(
+    user: User, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from datetime import timedelta
+
+    from django.utils import timezone
+
+    from apps.accounts.models import PasswordResetToken
+    from apps.comms import sending
+    from apps.comms.models import EmailLog, SmtpSettings
+
+    delivered_bodies: list[str] = []
+
+    def capture(smtp: object, recipient: str, subject: str, body: str) -> tuple[str, str]:
+        delivered_bodies.append(body)
+        return (EmailLog.Status.SENT, "")
+
+    monkeypatch.setattr(sending, "_deliver", capture)
+    SmtpSettings.objects.create(host="smtp.example.test", from_email="help@example.test")
+    for _ in range(5):
+        EmailLog.objects.create(
+            recipient_email=user.email,
+            recipient_role=EmailLog.Role.CLIENT,
+            template_key="password_reset",
+            subject="Rivendosni fjalekalimin",
+            rendered_body="<p>omitted</p>",
+            status=EmailLog.Status.SENT,
+        )
+    EmailLog.objects.update(created_at=timezone.now() - timedelta(minutes=5))
+
+    response = post(Client(), "/api/auth/password-reset/request", {"email": user.email})
+
+    assert response.status_code == 200
+    assert delivered_bodies == []
+    assert EmailLog.objects.filter(template_key="password_reset").count() == 5
+    assert PasswordResetToken.objects.count() == 0
