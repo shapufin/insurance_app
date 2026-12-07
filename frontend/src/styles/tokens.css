@@ -252,7 +252,32 @@
   --form-border: var(--border-strong);
 }
 
+/* The night skin is a scoped theme, not a colour patch. The shared controls read
+   --surface, --text-*, --border-*, --action-primary and --feedback-*; redefining
+   them here keeps inputs, labels, links, focus rings and error text readable
+   against the dark panel instead of leaving light-theme values underneath. */
 [data-form-surface="night"] {
+  color-scheme: dark;
+  --surface: #1f3036;
+  --surface-subtle: #27393f;
+  --surface-raised: #1f3036;
+  --text-primary: var(--form-text-night);
+  --text-secondary: var(--form-text-secondary-night);
+  --text-muted: #9aaeb2;
+  --border: var(--form-border-night);
+  --border-strong: #70868d;
+  --border-hover: #8ea3a8;
+  --action-primary: #99f6e4;
+  --action-primary-hover: #ccfbf1;
+  --action-primary-active: #5eead4;
+  --action-primary-text: #052e2b;
+  --focus-ring: #99f6e4;
+  --focus-ring-halo: #99f6e459;
+  --feedback-error: #fca5a5;
+  --feedback-destructive: #fca5a5;
+  --feedback-destructive-hover: #fecdca;
+  --feedback-destructive-active: #fee4e2;
+  --feedback-error-border: #fca5a5;
   --form-background: var(--form-surface-night);
   --form-foreground: var(--form-text-night);
   --form-border: var(--form-border-night);
@@ -264,14 +289,6 @@
 
 [data-form-corners="square"] {
   --form-radius: var(--size-radius-sm);
-}
-
-[data-form-surface="night"] .text-text-primary {
-  color: var(--form-text-night);
-}
-
-[data-form-surface="night"] .text-text-secondary {
-  color: var(--form-text-secondary-night);
 }
 
 [data-form-accent="blue"] {

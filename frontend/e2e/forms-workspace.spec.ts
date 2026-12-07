@@ -28,6 +28,30 @@ async function signIn(page: Page, email: string): Promise<void> {
   await expect(page.getByRole("heading", { name: /Mirë se u kthyet/ })).toBeVisible();
 }
 
+// Real rendered contrast for an element: walks up to the first opaque background.
+// Runs inside the page, so it must stay self-contained.
+function renderedContrast(el: Element): number {
+  const channels = (value: string) => (value.match(/[\d.]+/g) ?? []).map(Number);
+  const luminance = (rgb: number[]) => {
+    const [r, g, b] = rgb.map((channel) => {
+      const c = channel / 255;
+      return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const foreground = luminance(channels(getComputedStyle(el).color));
+  let node: Element | null = el;
+  while (node) {
+    const rgba = channels(getComputedStyle(node).backgroundColor);
+    if (rgba.length >= 3 && (rgba.length < 4 || rgba[3] > 0)) {
+      const background = luminance(rgba.slice(0, 3));
+      return (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05);
+    }
+    node = node.parentElement;
+  }
+  return 0;
+}
+
 test.beforeAll(async ({ playwright }) => {
   if (!DEV_DB) {
     throw new Error("APP_DEV_DB must be set by playwright.forms.config.ts");
@@ -422,6 +446,51 @@ test("form design and field rows can be configured and saved from the editor", a
     density: "comfortable",
     corners: "soft",
   });
+});
+
+test("night form surface keeps typed and error text readable", async ({ page }) => {
+  const formKey = `ws-night-${run}`;
+  await signIn(page, adminEmail);
+  const created = await page.request.post("/api/admin/forms", {
+    headers: await csrfHeaders(page.request),
+    data: { title: "Formulari i natës", key: formKey, description: "" },
+  });
+  expect(created.status()).toBe(200);
+
+  const detail = await (await page.request.get(`/api/admin/forms/${formKey}`)).json();
+  const saved = await page.request.put(`/api/admin/forms/${formKey}/draft`, {
+    headers: await csrfHeaders(page.request),
+    data: {
+      draft_revision: detail.draft_revision,
+      design_tokens: { surface: "night", accent: "amber", density: "comfortable", corners: "soft" },
+      fields: [{ label: "Emri", field_type: "text", required: true }],
+    },
+  });
+  expect(saved.status()).toBe(200);
+  const draft = await saved.json();
+  const published = await page.request.post(`/api/admin/forms/${formKey}/publish`, {
+    headers: await csrfHeaders(page.request),
+    data: { draft_revision: draft.draft_revision, expected_latest_version: null },
+  });
+  expect(published.status()).toBe(200);
+
+  await page.goto(`/forms/${formKey}`);
+  const form = page.locator('form[data-form-surface="night"]');
+  await expect(form).toBeVisible();
+
+  // An empty required submit renders the field error without leaving the page.
+  await form.getByRole("button", { name: /Dorëzo aplikimin/ }).click();
+  const error = form.getByText(/Emri.*fushë e detyrueshme/);
+  await expect(error).toBeVisible();
+  expect(await error.evaluate(renderedContrast)).toBeGreaterThanOrEqual(4.5);
+
+  const input = form.getByRole("textbox", { name: "Emri" });
+  await input.fill("Anëtar");
+  // The input must paint the dark surface, not white under night text.
+  await expect
+    .poll(() => input.evaluate((el) => getComputedStyle(el).backgroundColor))
+    .toBe("rgb(31, 48, 54)");
+  expect(await input.evaluate(renderedContrast)).toBeGreaterThanOrEqual(4.5);
 });
 
 test("portal shows only published forms, scopes quote/submit, and enforces immediate retirement", async ({
