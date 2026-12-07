@@ -1,12 +1,7 @@
 // Display only. No price arithmetic here: totals arrive from /api/quote as strings (HANDOVER 22.1 row 4).
-// The display currency follows the site setting; useSiteConfig pushes it here on load.
+// Components render money through useMoney(), which passes the site currency reactively;
+// formatMoney's fallback is EUR for any non-component caller.
 const formatters = new Map<string, Intl.NumberFormat>();
-let activeCurrency = "EUR";
-
-export function setDisplayCurrency(code: string | undefined | null): void {
-  const next = (code ?? "").trim().toUpperCase();
-  activeCurrency = /^[A-Z]{3}$/.test(next) ? next : "EUR";
-}
 
 function formatterFor(currency: string): Intl.NumberFormat {
   let fmt = formatters.get(currency);
@@ -32,7 +27,7 @@ function formatterFor(currency: string): Intl.NumberFormat {
 }
 
 export function formatMoney(amount: string, currency?: string): string {
-  return formatterFor(currency ?? activeCurrency).format(Number(amount));
+  return formatterFor(currency ?? "EUR").format(Number(amount));
 }
 
 // Albanian abbreviated months, pinned so no ICU/locale fallback can render English.

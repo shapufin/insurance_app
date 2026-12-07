@@ -5,7 +5,7 @@ import { Link, useNavigate, useParams } from "react-router";
 import type { components } from "../../types/api";
 import { api, ApiError } from "../../lib/api";
 import { QUOTE_DEBOUNCE_MS } from "../../lib/config";
-import { formatMoney } from "../../lib/format";
+import { useMoney } from "../../lib/useMoney";
 import { queryKeys } from "../../lib/queryKeys";
 import { sq } from "../../lib/messages";
 import { useSiteConfig } from "../../lib/useSiteConfig";
@@ -37,6 +37,7 @@ function useDebounced<T>(value: T, delayMs: number): T {
 }
 
 export function NewSubmissionPage() {
+  const money = useMoney();
   const { key } = useParams();
   const formKey = key ?? "default";
   const isScoped = Boolean(key);
@@ -191,13 +192,13 @@ export function NewSubmissionPage() {
               <p className="text-sm text-feedback-error">{quoteErrorText}</p>
             ) : quote ? (
               <>
-                <p className="font-mono text-2xl font-semibold tabular-nums text-text-primary">{formatMoney(quote.total)}</p>
+                <p className="font-mono text-2xl font-semibold tabular-nums text-text-primary">{money(quote.total)}</p>
                 <h2 className="text-sm font-medium text-text-primary">{sq.form.breakdown}</h2>
                 <ul className="flex flex-col gap-2 text-sm text-text-secondary">
                   {quote.breakdown.map((line, index) => (
                     <li key={index} className="flex justify-between gap-4">
                       <span className="min-w-0 break-words">{line.selection}</span>
-                      <span className="shrink-0 font-mono tabular-nums">{formatMoney(line.amount)}</span>
+                      <span className="shrink-0 font-mono tabular-nums">{money(line.amount)}</span>
                     </li>
                   ))}
                 </ul>

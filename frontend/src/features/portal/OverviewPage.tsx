@@ -4,7 +4,8 @@ import { FileText } from "lucide-react";
 import type { components } from "../../types/api";
 import { api } from "../../lib/api";
 import { countByStatus, dailySeries, rowsInWindow, sumPrices } from "../../lib/aggregate";
-import { formatDateTime, formatMoney } from "../../lib/format";
+import { formatDateTime } from "../../lib/format";
+import { useMoney } from "../../lib/useMoney";
 import { queryKeys } from "../../lib/queryKeys";
 import { sq } from "../../lib/messages";
 import { AreaChart } from "../../components/charts/AreaChart";
@@ -25,6 +26,7 @@ const statusOrder = ["pending", "approved", "rejected"] as const;
 
 export function OverviewPage() {
   const { user } = useAuth();
+  const money = useMoney();
   const query = useQuery({
     queryKey: queryKeys.submissions("own"),
     queryFn: () => api<SubmissionOut[]>("/api/submissions?scope=own"),
@@ -63,7 +65,7 @@ export function OverviewPage() {
   const chartEmptyText = windowRows.length > 0 && windowMinor === null ? sq.charts.unavailable : sq.charts.no_activity;
   const areaLabel = windowMinor === null
     ? `${sq.charts.my_prefix} ${sq.charts.quote_value_30d}`
-    : `${sq.charts.my_prefix} ${sq.charts.quote_value_30d}. ${sq.charts.total}: ${formatMoney((windowMinor / 100).toFixed(2))}`;
+    : `${sq.charts.my_prefix} ${sq.charts.quote_value_30d}. ${sq.charts.total}: ${money((windowMinor / 100).toFixed(2))}`;
   const barItems: BarItem[] = statusOrder.map((status) => ({
     key: status,
     label: <SubmissionStatus status={status} />,
@@ -74,7 +76,7 @@ export function OverviewPage() {
   }));
   const kpis: KpiItem[] = [
     { label: sq.user_overview.kpi_submissions, value: rows.length, sub: sq.user_overview.kpi_submissions_sub },
-    ...(totalMinor === null ? [] : [{ label: sq.user_overview.kpi_value, value: formatMoney((totalMinor / 100).toFixed(2)), sub: sq.user_overview.kpi_value_sub }]),
+    ...(totalMinor === null ? [] : [{ label: sq.user_overview.kpi_value, value: money((totalMinor / 100).toFixed(2)), sub: sq.user_overview.kpi_value_sub }]),
     { label: sq.user_overview.kpi_pending, value: counts.pending ?? 0, sub: sq.user_overview.kpi_pending_sub, tone: "warning" },
     { label: sq.user_overview.kpi_approved, value: approved, sub: approvalRate ? `${approvalRate} ${sq.user_overview.kpi_approved_sub}` : undefined, tone: "success" },
   ];
@@ -99,7 +101,7 @@ export function OverviewPage() {
 
       <div className="grid gap-6 lg:grid-cols-12">
         <Card className="lg:col-span-7" header={{ title: `${sq.charts.my_prefix} ${sq.charts.quote_value_30d}`, description: sq.charts.quote_value_sub }}>
-          <AreaChart points={points} formatY={(value) => formatMoney((value / 100).toFixed(2))} formatX={(label) => label.slice(5)} ariaLabel={areaLabel} emptyText={chartEmptyText} />
+          <AreaChart points={points} formatY={(value) => money((value / 100).toFixed(2))} formatX={(label) => label.slice(5)} ariaLabel={areaLabel} emptyText={chartEmptyText} />
         </Card>
         <Card className="lg:col-span-5" header={{ title: sq.common.status }}>
             <BarChart items={barItems} ariaLabel={`${sq.common.status}: ${barItems.map((item) => `${item.srLabel} ${item.value}`).join(", ")}`} emptyText={sq.charts.no_activity} />
@@ -126,7 +128,7 @@ export function OverviewPage() {
                           <SubmissionStatus status={row.status} />
                         </div>
                         <dl className="grid grid-cols-2 gap-3 text-sm">
-                          <div><dt className="text-xs text-text-secondary">{sq.table.premium}</dt><dd className="font-mono tabular-nums">{formatMoney(row.calculated_price)}</dd></div>
+                          <div><dt className="text-xs text-text-secondary">{sq.table.premium}</dt><dd className="font-mono tabular-nums">{money(row.calculated_price)}</dd></div>
                           <div><dt className="text-xs text-text-secondary">{sq.table.submitted}</dt><dd className="font-mono tabular-nums">{formatDateTime(row.created_at)}</dd></div>
                         </dl>
                       </div>
@@ -137,7 +139,7 @@ export function OverviewPage() {
                   <Tr key={row.id} className="hidden sm:table-row">
                     <Td><Link to={`/submissions/${row.id}`} className="font-mono font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-focus-ring">{row.reference_code}</Link></Td>
                     <Td><SubmissionStatus status={row.status} /></Td>
-                    <Td numeric>{formatMoney(row.calculated_price)}</Td>
+                    <Td numeric>{money(row.calculated_price)}</Td>
                     <Td className="font-mono tabular-nums">{formatDateTime(row.created_at)}</Td>
                   </Tr>
                 ))}

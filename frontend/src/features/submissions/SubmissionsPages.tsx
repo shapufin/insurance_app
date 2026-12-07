@@ -2,7 +2,8 @@ import { useQuery } from "@tanstack/react-query";
 import { Link, useParams, useSearchParams } from "react-router";
 import type { components } from "../../types/api";
 import { api, ApiError } from "../../lib/api";
-import { formatDateTime, formatMoney } from "../../lib/format";
+import { formatDateTime } from "../../lib/format";
+import { useMoney } from "../../lib/useMoney";
 import { queryKeys } from "../../lib/queryKeys";
 import { sq } from "../../lib/messages";
 import { ArrowLeft, FileText } from "lucide-react";
@@ -19,6 +20,7 @@ type SubmissionOut = components["schemas"]["SubmissionOut"];
 const PAGE_SIZE = 50;
 
 export function SubmissionsListPage() {
+  const money = useMoney();
   const [searchParams, setSearchParams] = useSearchParams();
   const page = Math.max(1, Number(searchParams.get("page") ?? "1") || 1);
   const query = useQuery({
@@ -72,7 +74,7 @@ export function SubmissionsListPage() {
                       <SubmissionStatus status={row.status} />
                     </div>
                     <dl className="grid grid-cols-2 gap-3 text-sm">
-                      <div><dt className="text-xs text-text-secondary">{sq.table.premium}</dt><dd className="font-mono tabular-nums">{formatMoney(row.calculated_price)}</dd></div>
+                      <div><dt className="text-xs text-text-secondary">{sq.table.premium}</dt><dd className="font-mono tabular-nums">{money(row.calculated_price)}</dd></div>
                       <div><dt className="text-xs text-text-secondary">{sq.table.submitted}</dt><dd className="font-mono tabular-nums">{formatDateTime(row.created_at)}</dd></div>
                     </dl>
                   </div>
@@ -83,7 +85,7 @@ export function SubmissionsListPage() {
               <Tr key={row.id} className="hidden sm:table-row">
                 <Td><Link to={`/submissions/${row.id}`} className="font-mono font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-focus-ring">{row.reference_code}</Link></Td>
                 <Td><SubmissionStatus status={row.status} /></Td>
-                <Td numeric>{formatMoney(row.calculated_price)}</Td>
+                <Td numeric>{money(row.calculated_price)}</Td>
                 <Td className="font-mono tabular-nums">{formatDateTime(row.created_at)}</Td>
               </Tr>
             ))}
@@ -111,6 +113,7 @@ export function SubmissionsListPage() {
 }
 
 export function SubmissionDetailPage() {
+  const money = useMoney();
   const params = useParams();
   const id = Number(params.id);
   const query = useQuery({
@@ -154,7 +157,7 @@ export function SubmissionDetailPage() {
       <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <span className="text-sm text-text-secondary">{annualPremium}</span>
         <span className="font-mono text-2xl font-semibold tabular-nums text-action-primary">
-          {formatMoney(submission.calculated_price)}
+          {money(submission.calculated_price)}
         </span>
       </p>
 
@@ -182,7 +185,7 @@ export function SubmissionDetailPage() {
                   {" · "}
                   {line.selection === "Included" ? included : line.selection}
                 </span>
-                <span className="font-mono tabular-nums text-text-primary">{formatMoney(line.amount)}</span>
+                <span className="font-mono tabular-nums text-text-primary">{money(line.amount)}</span>
               </li>
             ))}
           </ul>

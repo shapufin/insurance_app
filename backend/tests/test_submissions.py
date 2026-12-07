@@ -462,6 +462,33 @@ def test_approval_email_resend_failed_attempt_does_not_start_cooldown(
 
     third = call(admin_client, "post", path, {})
     assert third.status_code == 429
+    assert EmailLog.objects.filter(submission=submission).count() == 2
+
+
+@pytest.mark.django_db
+def test_approval_email_resend_total_attempts_are_capped(
+    admin_client: Client, applicant: User, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from apps.comms import sending
+
+    version = make_version(PACKAGE_SNAPSHOT)
+    submission = Submission.objects.create(
+        schema_version=version,
+        user=applicant,
+        reference_code="VC-RESEND-CAP",
+        status=Submission.Status.APPROVED,
+    )
+    path = f"/api/admin/submissions/{submission.pk}/approval-email/resend"
+    # FAILED rows skip the cooldown but still consume an attempt slot, so a
+    # stuck SMTP cannot churn EmailLog rows forever.
+    monkeypatch.setattr(sending, "_deliver", lambda *_args: (EmailLog.Status.FAILED, "smtp down"))
+
+    for _ in range(5):
+        response = call(admin_client, "post", path, {})
+        assert response.status_code == 200
+    capped = call(admin_client, "post", path, {})
+    assert capped.status_code == 409
+    assert EmailLog.objects.filter(submission=submission).count() == 5
 
 
 @pytest.mark.django_db

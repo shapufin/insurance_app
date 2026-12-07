@@ -3,7 +3,8 @@ import { Link } from "react-router";
 import { ChartColumn, CircleCheck, CircleX, Inbox } from "lucide-react";
 import type { components } from "../../../types/api";
 import { api } from "../../../lib/api";
-import { formatDateTime, formatMoney } from "../../../lib/format";
+import { formatDateTime } from "../../../lib/format";
+import { useMoney } from "../../../lib/useMoney";
 import { countByStatus, dailySeries, rowsInWindow, sumPrices } from "../../../lib/aggregate";
 import { queryKeys } from "../../../lib/queryKeys";
 import { sq } from "../../../lib/messages";
@@ -80,6 +81,7 @@ const linkClass =
   "w-fit text-sm font-medium text-text-primary underline underline-offset-4 focus-visible:outline-(length:--width-focus-ring) focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
 
 export function DashboardPage() {
+  const money = useMoney();
   const subs = useRecent();
   const users = useQuery({
     queryKey: queryKeys.adminUsers,
@@ -125,7 +127,7 @@ export function DashboardPage() {
   const areaAriaLabel =
     windowMinor === null
       ? `${sq.charts.portfolio_prefix} ${sq.charts.quote_value_30d}`
-      : `${sq.charts.portfolio_prefix} ${sq.charts.quote_value_30d}. ${sq.charts.total}: ${formatMoney((windowMinor / 100).toFixed(2))}`;
+      : `${sq.charts.portfolio_prefix} ${sq.charts.quote_value_30d}. ${sq.charts.total}: ${money((windowMinor / 100).toFixed(2))}`;
 
   // KPI cells render only where the data behind them is complete (D2): the users
   // list endpoint returns every account; the email-logs endpoint is capped, so
@@ -173,7 +175,7 @@ export function DashboardPage() {
         >
           <AreaChart
             points={chartPoints}
-            formatY={(v) => formatMoney((v / 100).toFixed(2))}
+            formatY={(v) => money((v / 100).toFixed(2))}
             formatX={(label) => label.slice(5)}
             ariaLabel={areaAriaLabel}
             emptyText={sq.charts.no_activity}
@@ -205,7 +207,7 @@ export function DashboardPage() {
                     className="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-3 transition-colors duration-fast ease-standard hover:bg-surface-subtle focus-visible:outline-(length:--width-focus-ring) focus-visible:-outline-offset-2 focus-visible:outline-focus-ring motion-reduce:transition-none"
                   >
                     <span className="font-mono text-sm tabular-nums text-text-primary">{row.reference_code}</span>
-                    <span className="font-mono text-sm tabular-nums text-text-primary">{formatMoney(row.calculated_price)}</span>
+                    <span className="font-mono text-sm tabular-nums text-text-primary">{money(row.calculated_price)}</span>
                     <span className="text-xs text-text-secondary">{formatDateTime(row.created_at)}</span>
                   </Link>
                 </li>
@@ -248,6 +250,7 @@ export function DashboardPage() {
 }
 
 export function AnalyticsPage() {
+  const money = useMoney();
   const query = useRecent();
   if (query.isPending) {
     return (
@@ -277,7 +280,7 @@ export function AnalyticsPage() {
         <>
           {totalMinor !== null ? (
             <p className="text-sm text-text-secondary">
-              {s.total}: <span className="font-mono tabular-nums text-text-primary">{formatMoney((totalMinor / 100).toFixed(2))}</span>
+              {s.total}: <span className="font-mono tabular-nums text-text-primary">{money((totalMinor / 100).toFixed(2))}</span>
             </p>
           ) : null}
 

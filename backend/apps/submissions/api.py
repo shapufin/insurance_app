@@ -25,6 +25,7 @@ from .services.submissions import (
 router = Router(tags=["submissions"])
 MAX_ANSWER_PAYLOAD_BYTES = 512 * 1024
 APPROVAL_EMAIL_RESEND_COOLDOWN = timedelta(minutes=5)
+APPROVAL_EMAIL_RESEND_MAX_ATTEMPTS = 5
 
 
 def _check_answer_payload_size(request: HttpRequest) -> None:
@@ -283,6 +284,15 @@ def resend_approval_email(request: HttpRequest, submission_id: int):
     )
     if recent:
         raise HttpError(429, "Emaili u ridërgua së fundmi. Provo përsëri pas pak minutash.")
+    # Failed sends skip the cooldown so the UI's retry works, but they still
+    # consume a slot: without a total cap a stuck SMTP could churn EmailLog rows.
+    attempts = EmailLog.objects.filter(
+        submission=submission,
+        template_key=EmailTemplate.Key.STATUS_UPDATE,
+        created_by__isnull=False,
+    ).count()
+    if attempts >= APPROVAL_EMAIL_RESEND_MAX_ATTEMPTS:
+        raise HttpError(409, "Kufiri i ridërgimeve manuale për këtë aplikim u arrit.")
     log = send_submission_template(
         EmailTemplate.Key.STATUS_UPDATE,
         submission.user.email,

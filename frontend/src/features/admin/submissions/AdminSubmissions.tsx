@@ -4,7 +4,8 @@ import { ArrowDown, ArrowLeft, Inbox, Trash2, X } from "lucide-react";
 import { Link, useParams, useSearchParams } from "react-router";
 import type { components } from "../../../types/api";
 import { api, ApiError } from "../../../lib/api";
-import { formatDateTime, formatMoney } from "../../../lib/format";
+import { formatDateTime } from "../../../lib/format";
+import { useMoney } from "../../../lib/useMoney";
 import { queryKeys } from "../../../lib/queryKeys";
 import { sq } from "../../../lib/messages";
 import { Alert } from "../../../components/ui/Alert";
@@ -36,6 +37,7 @@ function invalidateSubmission(
 
 // The admin table. Page size is 50. The server returns one extra row to learn whether a next page exists.
 export function AdminSubmissionsPage() {
+  const money = useMoney();
   const [searchParams, setSearchParams] = useSearchParams();
   const page = Math.max(1, Number(searchParams.get("page") ?? "1") || 1);
   const query = useQuery({
@@ -126,7 +128,7 @@ export function AdminSubmissionsPage() {
                   <Td>
                     <SubmissionStatus status={row.status} />
                   </Td>
-                  <Td numeric>{formatMoney(row.calculated_price)}</Td>
+                  <Td numeric>{money(row.calculated_price)}</Td>
                   <Td numeric className="hidden text-text-secondary md:table-cell">
                     {formatDateTime(row.created_at)}
                   </Td>
@@ -259,6 +261,7 @@ function SubmissionDetailPanel({
   onDeleted?: () => void;
   inDialog?: boolean;
 }) {
+  const money = useMoney();
   const queryClient = useQueryClient();
   const [notes, setNotes] = useState(row.admin_notes ?? "");
   const [message, setMessage] = useState<{ tone: "status" | "error"; text: string } | null>(null);
@@ -367,7 +370,7 @@ function SubmissionDetailPanel({
             <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <span className="text-sm text-text-secondary">{d.annualPremium}</span>
               <span className="font-mono text-2xl font-semibold text-action-primary">
-                {formatMoney(row.calculated_price)}
+                {money(row.calculated_price)}
               </span>
             </p>
             <section className="flex flex-col gap-3" aria-label={d.values}>
@@ -395,7 +398,7 @@ function SubmissionDetailPanel({
                       {" · "}
                       {line.selection === "Included" ? d.included : line.selection}
                     </span>
-                    <span className="font-mono tabular-nums text-text-primary">{formatMoney(line.amount)}</span>
+                    <span className="font-mono tabular-nums text-text-primary">{money(line.amount)}</span>
                   </li>
                 ))}
               </ul>

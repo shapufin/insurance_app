@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Info } from "lucide-react";
 import { Card } from "../../../components/ui/Card";
-import { formatMoney } from "../../../lib/format";
+import { useMoney } from "../../../lib/useMoney";
 import { sq } from "../../../lib/messages";
 import { DynamicFormGenerator } from "../../portal/DynamicFormGenerator";
 import { OPTION_TYPES, toPreviewSchema, type DraftField, type FormDesign } from "./draft";
@@ -18,6 +18,7 @@ type Props = {
 };
 
 export function FormPreviewPane({ formKey, title, description, version, fields, design, designTokens }: Props) {
+  const money = useMoney();
   const [submittedNotice, setSubmittedNotice] = useState<string | null>(null);
   const p = sq.admin.form.preview;
   const previewSchema = useMemo(
@@ -85,7 +86,7 @@ export function FormPreviewPane({ formKey, title, description, version, fields, 
                       <span className="font-medium text-text-primary">{field.label || sq.admin.form.label}</span>
                       {field.field_type === "checkbox" && field.price_delta ? (
                         <span className="font-mono text-xs tabular-nums text-text-secondary">
-                          {`+${formatMoney(field.price_delta)}`}
+                          {`+${money(field.price_delta)}`}
                         </span>
                       ) : (
                         <ul className="flex flex-col gap-0.5 text-xs text-text-secondary">
@@ -96,7 +97,7 @@ export function FormPreviewPane({ formKey, title, description, version, fields, 
                                 <span className="min-w-0 truncate">{opt.label || opt.value}</span>
                                 <span className="shrink-0 font-mono tabular-nums">
                                   {[
-                                    opt.price_delta ? formatMoney(opt.price_delta) : null,
+                                    opt.price_delta ? money(opt.price_delta) : null,
                                     opt.price_multiplier ? `${opt.price_multiplier}x` : null,
                                   ]
                                     .filter(Boolean)

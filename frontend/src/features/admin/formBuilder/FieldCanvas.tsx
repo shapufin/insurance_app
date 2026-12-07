@@ -41,7 +41,7 @@ import {
 import { Button } from "../../../components/ui/Button";
 import { IconButton } from "../../../components/ui/IconButton";
 import { cn } from "../../../lib/cn";
-import { formatMoney } from "../../../lib/format";
+import { useMoney } from "../../../lib/useMoney";
 import { sq } from "../../../lib/messages";
 import { FIELD_TYPES, OPTION_TYPES, type DraftField, type FieldErrorKind, type FieldType } from "./draft";
 
@@ -116,14 +116,14 @@ function groupRows(fields: DraftField[]): RowGroup[] {
   return groups;
 }
 
-function detailSummary(field: DraftField): string {
+function detailSummary(field: DraftField, money: (amount: string) => string): string {
   const parts: string[] = [sq.admin.form.typeNames[field.field_type]];
   if (OPTION_TYPES.includes(field.field_type)) {
     parts.push(sq.admin.form.optionsCount(field.options.length));
     const priced = field.options.filter((o) => o.price_delta || o.price_multiplier).length;
     if (priced > 0) parts.push(sq.admin.form.withPriceCount(priced));
   } else if (field.field_type === "checkbox" && field.price_delta) {
-    parts.push(`+${formatMoney(field.price_delta)}`);
+    parts.push(`+${money(field.price_delta)}`);
   }
   return parts.join(" · ");
 }
@@ -382,6 +382,7 @@ function SortableFieldRow({
   inRow?: boolean;
   spanClassName?: string;
 }) {
+  const money = useMoney();
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: field.uid,
     disabled: readOnly || total < 2,
@@ -456,7 +457,7 @@ function SortableFieldRow({
                 )}
               </span>
               <span className="truncate text-xs text-text-secondary">
-                {detailSummary(field)}
+                {detailSummary(field, money)}
               </span>
               {error ? (
                 <span className="text-xs font-medium text-feedback-error">{errorText(error)}</span>

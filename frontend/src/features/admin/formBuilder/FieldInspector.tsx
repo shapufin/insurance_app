@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, ChevronUp, Plus, Trash2 } from "lucide-react";
-import { formatMoney } from "../../../lib/format";
+import { useMoney } from "../../../lib/useMoney";
 import { sq } from "../../../lib/messages";
 import { Button } from "../../../components/ui/Button";
 import { Card } from "../../../components/ui/Card";
@@ -348,11 +348,12 @@ export function FieldInspector({
 
 // Shows a valid amount as money ("25,00 EUR" in the sq-AL format), or the plain reason it is not.
 function MoneyEffect({ raw }: { raw: string | null }) {
+  const money = useMoney();
   const normalized = normalizeMoney(raw);
   if (!isMoneyValid(raw)) return null;
   return (
     <p className="font-mono text-sm tabular-nums text-text-primary">
-      {normalized === null ? sq.admin.form.priceHint : formatMoney(normalized)}
+      {normalized === null ? sq.admin.form.priceHint : money(normalized)}
     </p>
   );
 }
