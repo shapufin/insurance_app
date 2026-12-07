@@ -89,6 +89,10 @@ Fix commit `4a73d3e`:
 
 Verification: pytest 217 passed (incl. new cap test), `tsc --noEmit` 0 errors, `vite build` clean. Live check with `/api/site-config` artificially delayed 2s on `/admin/submissions`: rows rendered `€…` at t=500ms and flipped to `US$…` at t=2250ms when the query resolved — the reactivity the `<Outlet />` memoization was blocking. Currency restored to EUR after.
 
+## Senior review round 3 (gemini-4-carbon)
+
+Verdict **APPROVE / SHIP**, zero blocking findings. One LOW nit fixed immediately: the resend endpoint evaluated the 5-minute cooldown before the permanent attempt cap, so an exhausted submission could return a misleading 429; the cap check now runs first and returns 409 right away. pytest 52/52 in `test_submissions.py` after the reorder.
+
 ## NOT RUN
 
 - PostgreSQL concurrency checks (clone-key race verified by code path + retry test on SQLite only).

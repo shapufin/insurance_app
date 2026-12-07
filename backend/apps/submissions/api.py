@@ -272,6 +272,17 @@ def resend_approval_email(request: HttpRequest, submission_id: int):
     # Resend is a real email: cap manual resends so a stuck admin UI cannot spam
     # the applicant. System-sent status emails (created_by NULL) do not count,
     # and neither do failed attempts: the UI invites a retry after a failure.
+    # Failed sends skip the cooldown so the UI's retry works, but they still
+    # consume a slot: without a total cap a stuck SMTP could churn EmailLog rows.
+    # The permanent cap is checked first so an exhausted submission gets 409,
+    # not a misleading 429 that suggests waiting will help.
+    attempts = EmailLog.objects.filter(
+        submission=submission,
+        template_key=EmailTemplate.Key.STATUS_UPDATE,
+        created_by__isnull=False,
+    ).count()
+    if attempts >= APPROVAL_EMAIL_RESEND_MAX_ATTEMPTS:
+        raise HttpError(409, "Kufiri i ridërgimeve manuale për këtë aplikim u arrit.")
     recent = (
         EmailLog.objects.filter(
             submission=submission,
@@ -284,15 +295,6 @@ def resend_approval_email(request: HttpRequest, submission_id: int):
     )
     if recent:
         raise HttpError(429, "Emaili u ridërgua së fundmi. Provo përsëri pas pak minutash.")
-    # Failed sends skip the cooldown so the UI's retry works, but they still
-    # consume a slot: without a total cap a stuck SMTP could churn EmailLog rows.
-    attempts = EmailLog.objects.filter(
-        submission=submission,
-        template_key=EmailTemplate.Key.STATUS_UPDATE,
-        created_by__isnull=False,
-    ).count()
-    if attempts >= APPROVAL_EMAIL_RESEND_MAX_ATTEMPTS:
-        raise HttpError(409, "Kufiri i ridërgimeve manuale për këtë aplikim u arrit.")
     log = send_submission_template(
         EmailTemplate.Key.STATUS_UPDATE,
         submission.user.email,
