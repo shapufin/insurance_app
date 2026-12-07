@@ -10,6 +10,7 @@ from ninja.errors import HttpError
 from pydantic import ConfigDict, Field
 
 from apps.accounts.access import enforce_csrf
+from apps.audit.services import record
 
 from .access import can_manage_schema, can_read_published
 from .models import FormDesign, FormField, FormSchema, SchemaVersion
@@ -457,7 +458,7 @@ def admin_list_form_designs(request: HttpRequest):
 @router.post("/admin/form-designs", response={201: FormDesignOut, 401: dict, 403: dict, 409: dict, 422: dict})
 def admin_create_form_design(request: HttpRequest, payload: FormDesignCreateIn):
     enforce_csrf(request)
-    can_manage_schema(request)
+    admin = can_manage_schema(request)
     key = payload.key.strip().lower()
     if key in BUILTIN_DESIGN_TOKENS:
         raise HttpError(422, "Ky çelës është i rezervuar për një dizajn të integruar.")
@@ -468,13 +469,14 @@ def admin_create_form_design(request: HttpRequest, payload: FormDesignCreateIn):
         design = FormDesign.objects.create(key=key, name=name, tokens=payload.tokens.model_dump())
     except IntegrityError as exc:
         raise HttpError(409, "Një variant dizajni me këtë çelës ekziston tashmë.") from exc
+    record(admin, "forms", "form_design.created", {"design_key": design.key})
     return Status(201, FormDesignOut(key=design.key, name=design.name, tokens=design.tokens, is_builtin=False))
 
 
 @router.put("/admin/form-designs/{key}", response={200: FormDesignOut, 401: dict, 403: dict, 404: dict, 422: dict})
 def admin_update_form_design(request: HttpRequest, key: str, payload: FormDesignUpdateIn):
     enforce_csrf(request)
-    can_manage_schema(request)
+    admin = can_manage_schema(request)
     design = FormDesign.objects.filter(key=key).first()
     if design is None:
         raise HttpError(404, "Dizajni nuk u gjet.")
@@ -484,6 +486,7 @@ def admin_update_form_design(request: HttpRequest, key: str, payload: FormDesign
     design.name = name
     design.tokens = payload.tokens.model_dump()
     design.save(update_fields=["name", "tokens", "updated_at"])
+    record(admin, "forms", "form_design.updated", {"design_key": design.key})
     return FormDesignOut(key=design.key, name=design.name, tokens=design.tokens, is_builtin=False)
 
 

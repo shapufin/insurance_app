@@ -1035,3 +1035,44 @@ def test_admin_form_design_duplicate_key_is_a_conflict(admin_client: Client) -> 
     assert first.status_code == 201
     assert second.status_code == 409
     assert "ekziston" in second.json()["detail"]
+
+@pytest.mark.django_db
+def test_admin_form_design_changes_are_audited(admin_client: Client) -> None:
+    created = call(
+        admin_client,
+        "post",
+        "/api/admin/form-designs",
+        {
+            "key": "audited",
+            "name": "I auditueshëm",
+            "tokens": {
+                "surface": "paper",
+                "accent": "blue",
+                "density": "comfortable",
+                "corners": "soft",
+            },
+        },
+    )
+    assert created.status_code == 201
+    updated = call(
+        admin_client,
+        "put",
+        "/api/admin/form-designs/audited",
+        {
+            "name": "I auditueshëm 2",
+            "tokens": {
+                "surface": "mist",
+                "accent": "violet",
+                "density": "compact",
+                "corners": "square",
+            },
+        },
+    )
+    assert updated.status_code == 200
+
+    entries = SystemLog.objects.filter(category="forms", action__startswith="form_design.")
+    assert sorted(entries.values_list("action", flat=True)) == [
+        "form_design.created",
+        "form_design.updated",
+    ]
+    assert entries.get(action="form_design.created").details["design_key"] == "audited"
