@@ -72,6 +72,23 @@ Review findings deferred to backlog (LOW): resend double-submit race (`select_fo
 
 Post-follow-up verification: pytest 216 passed, `tsc --noEmit` 0 errors.
 
+## Senior review round 2 (gemini-4-carbon)
+
+Verdict FIX. One HIGH plus three LOW:
+
+- **HIGH**: `adf2cbc`'s approach could not work. React Router's `<Outlet />` memoizes route elements (`useMemo` on the outlet), so `AdminShell` re-renders never propagate into page components; money stayed on whatever currency was active when page data loaded. Gemini reproduced it live (`120,00 €` persisting after USD resolved).
+- LOW: `frontend/openapi.json` and `src/types/api.d.ts` were stale after the 429 was added.
+- LOW: `FAILED` resends were uncapped, allowing SMTP churn and EmailLog spam.
+- LOW: the failed-attempt test lacked an `EmailLog` count assertion after the 429.
+
+Fix commit `4a73d3e`:
+
+- New `useMoney()` hook (`frontend/src/lib/useMoney.ts`) subscribes to `useSiteConfig` and returns a currency-bound formatter; every `formatMoney` call site (portal overview, new submission, submissions list/detail, admin dashboard, analytics, admin submissions list/detail, form-builder canvas/inspector/preview) now consumes it. The `setDisplayCurrency`/`activeCurrency` module global is removed; `formatMoney` falls back to EUR for non-component callers, and the now-redundant `useSiteConfig()` call in `AdminShell` is gone.
+- Manual approval-email resends are capped at 5 total attempts per submission (`APPROVAL_EMAIL_RESEND_MAX_ATTEMPTS`); `FAILED` rows skip the cooldown but consume a slot, returning 409 when exhausted.
+- `openapi.json` + `api.d.ts` regenerated; test asserts `EmailLog` count == 2 after 429 and a new test covers the attempt cap.
+
+Verification: pytest 217 passed (incl. new cap test), `tsc --noEmit` 0 errors, `vite build` clean. Live check with `/api/site-config` artificially delayed 2s on `/admin/submissions`: rows rendered `€…` at t=500ms and flipped to `US$…` at t=2250ms when the query resolved — the reactivity the `<Outlet />` memoization was blocking. Currency restored to EUR after.
+
 ## NOT RUN
 
 - PostgreSQL concurrency checks (clone-key race verified by code path + retry test on SQLite only).
