@@ -61,6 +61,17 @@ Disproved during verification: OverviewPage undefined-name crash (has `?? ""` fa
 - `FormPreviewPane` `form.reset` edge.
 - Email-logs resend endpoint limit (separate from approval-email resend, which is now limited).
 
+## Senior review follow-ups
+
+A delegated claude-opus-5-5 review of the fix commits reported no blockers and one HIGH: the currency fix only reached portal surfaces because `useSiteConfig` was never called under the admin shell, so `formatMoney` stayed EUR there and a saved currency change never propagated. Follow-up commits:
+
+- `adf2cbc` fix(frontend): AdminShell subscribes to `useSiteConfig`, covering every admin screen; verified live (`US$` prices in the form builder under a USD setting, EUR restored after).
+- `4ae5d18` fix(backend): resend cooldown now excludes `FAILED` EmailLog rows so the retry the UI invites is not blocked by a 429; 429 declared in the endpoint response map; regression test added.
+
+Review findings deferred to backlog (LOW): resend double-submit race (`select_for_update`), generic email-log resend endpoint limit, clone-test IntegrityError path, quote-gating touched/dirty edges, profile guard vs logout navigation, e2e finally-masking, env-var gate for the WMI patch.
+
+Post-follow-up verification: pytest 216 passed, `tsc --noEmit` 0 errors.
+
 ## NOT RUN
 
 - PostgreSQL concurrency checks (clone-key race verified by code path + retry test on SQLite only).
