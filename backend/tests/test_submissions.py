@@ -434,6 +434,37 @@ def test_approval_email_resend_is_rate_limited(admin_client: Client, applicant: 
 
 
 @pytest.mark.django_db
+def test_approval_email_resend_failed_attempt_does_not_start_cooldown(
+    admin_client: Client, applicant: User, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from apps.comms import sending
+
+    version = make_version(PACKAGE_SNAPSHOT)
+    submission = Submission.objects.create(
+        schema_version=version,
+        user=applicant,
+        reference_code="VC-FAILED-NO-COOLDOWN",
+        status=Submission.Status.APPROVED,
+    )
+    path = f"/api/admin/submissions/{submission.pk}/approval-email/resend"
+    monkeypatch.setattr(sending, "_deliver", lambda *_args: (EmailLog.Status.FAILED, "smtp down"))
+
+    first = call(admin_client, "post", path, {})
+    assert first.status_code == 200
+    assert first.json()["status"] == "failed"
+
+    # The admin UI invites a retry after a failure, so FAILED rows must not
+    # count toward the resend cooldown; the next successful send does.
+    monkeypatch.setattr(sending, "_deliver", lambda *_args: (EmailLog.Status.SENT, ""))
+    second = call(admin_client, "post", path, {})
+    assert second.status_code == 200
+    assert second.json()["status"] == "sent"
+
+    third = call(admin_client, "post", path, {})
+    assert third.status_code == 429
+
+
+@pytest.mark.django_db
 def test_admin_routes_return_403_for_applicants(ana: Client) -> None:
     version = make_version(PACKAGE_SNAPSHOT)
     created = call(

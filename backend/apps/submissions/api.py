@@ -254,7 +254,7 @@ def admin_review_submission(request: HttpRequest, submission_id: int, payload: A
 
 @router.post(
     "/admin/submissions/{submission_id}/approval-email/resend",
-    response={200: ApprovalEmailDeliveryOut, 401: dict, 403: dict, 404: dict, 409: dict},
+    response={200: ApprovalEmailDeliveryOut, 401: dict, 403: dict, 404: dict, 409: dict, 429: dict},
 )
 def resend_approval_email(request: HttpRequest, submission_id: int):
     enforce_csrf(request)
@@ -269,13 +269,18 @@ def resend_approval_email(request: HttpRequest, submission_id: int):
     if submission.status != Submission.Status.APPROVED:
         raise HttpError(409, "Emaili mund të ridërgohet vetëm për aplikime të miratuara.")
     # Resend is a real email: cap manual resends so a stuck admin UI cannot spam
-    # the applicant. System-sent status emails (created_by NULL) do not count.
-    recent = EmailLog.objects.filter(
-        submission=submission,
-        template_key=EmailTemplate.Key.STATUS_UPDATE,
-        created_by__isnull=False,
-        created_at__gte=timezone.now() - APPROVAL_EMAIL_RESEND_COOLDOWN,
-    ).exists()
+    # the applicant. System-sent status emails (created_by NULL) do not count,
+    # and neither do failed attempts: the UI invites a retry after a failure.
+    recent = (
+        EmailLog.objects.filter(
+            submission=submission,
+            template_key=EmailTemplate.Key.STATUS_UPDATE,
+            created_by__isnull=False,
+            created_at__gte=timezone.now() - APPROVAL_EMAIL_RESEND_COOLDOWN,
+        )
+        .exclude(status=EmailLog.Status.FAILED)
+        .exists()
+    )
     if recent:
         raise HttpError(429, "Emaili u ridërgua së fundmi. Provo përsëri pas pak minutash.")
     log = send_submission_template(
