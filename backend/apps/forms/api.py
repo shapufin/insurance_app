@@ -1,6 +1,7 @@
 from datetime import datetime
 from typing import Literal
 
+from django.db import IntegrityError
 from django.db.models import Count, DateTimeField, Exists, IntegerField, OuterRef, Q, Subquery
 from django.db.models.functions import Coalesce
 from django.http import HttpRequest
@@ -453,7 +454,7 @@ def admin_list_form_designs(request: HttpRequest):
     return [*builtins, *custom]
 
 
-@router.post("/admin/form-designs", response={201: FormDesignOut, 401: dict, 403: dict, 422: dict})
+@router.post("/admin/form-designs", response={201: FormDesignOut, 401: dict, 403: dict, 409: dict, 422: dict})
 def admin_create_form_design(request: HttpRequest, payload: FormDesignCreateIn):
     enforce_csrf(request)
     can_manage_schema(request)
@@ -463,7 +464,10 @@ def admin_create_form_design(request: HttpRequest, payload: FormDesignCreateIn):
     name = payload.name.strip()
     if not name:
         raise HttpError(422, "Emri i dizajnit është i detyrueshëm.")
-    design = FormDesign.objects.create(key=key, name=name, tokens=payload.tokens.model_dump())
+    try:
+        design = FormDesign.objects.create(key=key, name=name, tokens=payload.tokens.model_dump())
+    except IntegrityError as exc:
+        raise HttpError(409, "Një variant dizajni me këtë çelës ekziston tashmë.") from exc
     return Status(201, FormDesignOut(key=design.key, name=design.name, tokens=design.tokens, is_builtin=False))
 
 

@@ -1015,3 +1015,23 @@ def test_admin_form_design_tokens_are_pinned_to_published_version(
     assert changed.status_code == 200
     version.refresh_from_db()
     assert version.design_tokens["surface"] == "mist"
+
+
+@pytest.mark.django_db
+def test_admin_form_design_duplicate_key_is_a_conflict(admin_client: Client) -> None:
+    body = {
+        "key": "calm-dup",
+        "name": "Qetë",
+        "tokens": {
+            "surface": "mist",
+            "accent": "teal",
+            "density": "comfortable",
+            "corners": "soft",
+        },
+    }
+    first = call(admin_client, "post", "/api/admin/form-designs", body)
+    second = call(admin_client, "post", "/api/admin/form-designs", body)
+
+    assert first.status_code == 201
+    assert second.status_code == 409
+    assert "ekziston" in second.json()["detail"]
