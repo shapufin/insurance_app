@@ -27,9 +27,9 @@ def login(client: Client, email: str) -> None:
     call(client, "post", "/api/auth/login", {"email": email, "password": PW})
 
 
-def make_version(snapshot: list[dict[str, Any]], number: int = 1) -> SchemaVersion:
+def make_version(snapshot: list[dict[str, Any]], number: int = 1, base_fee: str = "0.00") -> SchemaVersion:
     return SchemaVersion.objects.create(
-        schema=FormSchema.objects.get(key="default"), number=number, snapshot=snapshot
+        schema=FormSchema.objects.get(key="default"), number=number, snapshot=snapshot, base_fee=base_fee
     )
 
 
@@ -91,13 +91,78 @@ def test_quote_and_submit_agree_on_twenty_cases(
     body = {"schema_version_id": version.pk, "values": values}
     quote = call(ana, "post", "/api/quote", body)
     submit = call(ana, "post", "/api/submissions", body)
-    assert quote.status_code == 200
-    assert quote.json()["total"] == expected
     if name == "unknown_option_value":
+        assert quote.status_code == 422
         assert submit.status_code == 422
     else:
+        assert quote.status_code == 200
+        assert quote.json()["total"] == expected
         assert submit.status_code == 200
         assert submit.json()["calculated_price"] == quote.json()["total"]
+
+
+@pytest.mark.django_db
+def test_versioned_base_fee_and_daily_rule_quote_matches_submission(ana: Client) -> None:
+    version = make_version(
+        [
+            {
+                "field_key": "travel_dates",
+                "label": "Travel dates",
+                "field_type": "date_range",
+                "required": True,
+                "position": 0,
+                "is_active": True,
+                "config": {"max_days": 14},
+                "pricing_rule": {"mode": "per_day_flat", "amount": "2.50"},
+            }
+        ],
+        base_fee="12.00",
+    )
+    body = {
+        "schema_version_id": version.pk,
+        "values": {"travel_dates": {"start": "2026-12-10", "end": "2026-12-11"}},
+    }
+    quote = call(ana, "post", "/api/quote", body)
+    submitted = call(ana, "post", "/api/submissions", body)
+    assert quote.status_code == submitted.status_code == 200
+    assert quote.json()["total"] == submitted.json()["calculated_price"] == "17.00"
+    assert [line["kind"] for line in quote.json()["breakdown"]] == ["base", "addon"]
+
+
+@pytest.mark.django_db
+def test_hidden_required_field_is_not_validated_or_stored(ana: Client) -> None:
+    version = make_version(
+        [
+            {
+                "field_key": "has_addon",
+                "label": "Add addon",
+                "field_type": "boolean",
+                "position": 0,
+                "is_active": True,
+            },
+            {
+                "field_key": "addon_details",
+                "label": "Addon details",
+                "field_type": "text",
+                "required": True,
+                "position": 1,
+                "is_active": True,
+                "visibility_rule": {
+                    "source_field_key": "has_addon",
+                    "operator": "equals",
+                    "value": "true",
+                },
+            },
+        ]
+    )
+    response = call(
+        ana,
+        "post",
+        "/api/submissions",
+        {"schema_version_id": version.pk, "values": {"has_addon": False, "addon_details": "ignored"}},
+    )
+    assert response.status_code == 200
+    assert "addon_details" not in response.json()["values"]
 
 
 @pytest.mark.django_db
@@ -651,6 +716,108 @@ def test_total_above_column_limit_is_422_for_quote_and_submit(ana: Client) -> No
 
 
 @pytest.mark.django_db
+def test_signature_answer_allows_long_payload_while_text_keeps_cap(ana: Client) -> None:
+    version = make_version([fld("nsh", "signature"), fld("shenime", "text")])
+    signature = "data:image/jpeg;base64," + "A" * 20000
+    ok = call(
+        ana,
+        "post",
+        "/api/submissions",
+        {"schema_version_id": version.pk, "values": {"nsh": signature, "shenime": "short"}},
+    )
+    assert ok.status_code == 200
+    stored = Submission.objects.get().values
+    assert stored["nsh"] == signature
+
+    long_text = call(
+        ana,
+        "post",
+        "/api/submissions",
+        {
+            "schema_version_id": version.pk,
+            "values": {"nsh": signature, "shenime": "x" * 6000},
+        },
+    )
+    assert long_text.status_code == 422
+
+    long_signature = call(
+        ana,
+        "post",
+        "/api/submissions",
+        {"schema_version_id": version.pk, "values": {"nsh": "x" * 60001}},
+    )
+    assert long_signature.status_code == 422
+
+
+@pytest.mark.django_db
+def test_signature_accepts_typed_name_and_rejects_other_payloads(ana: Client) -> None:
+    version = make_version([fld("nsh", "signature")])
+
+    def body(value: str) -> dict[str, Any]:
+        return {"schema_version_id": version.pk, "values": {"nsh": value}}
+
+    typed = call(ana, "post", "/api/submissions", body("Arbër H."))
+    assert typed.status_code == 200
+    assert Submission.objects.get().values["nsh"] == "Arbër H."
+
+    assert call(ana, "post", "/api/submissions", body("x" * 150)).status_code == 200
+    assert call(ana, "post", "/api/submissions", body("x" * 151)).status_code == 422
+
+    png = "data:image/png;base64," + "A" * 50000
+    assert call(ana, "post", "/api/submissions", body(png)).status_code == 200
+    oversized = "data:image/png;base64," + "A" * 60000
+    assert call(ana, "post", "/api/submissions", body(oversized)).status_code == 422
+
+    for bad in ("data:image/gif;base64,AAAA", "data:text/plain;base64,AAAA", "data:whatever"):
+        assert call(ana, "post", "/api/submissions", body(bad)).status_code == 422
+
+
+@pytest.mark.django_db
+def test_list_response_omits_signature_values_but_detail_keeps_them(ana: Client) -> None:
+    version = make_version([fld("nsh", "signature"), fld("emri", "text")])
+    signature = "data:image/png;base64," + "A" * 500
+    created = call(
+        ana,
+        "post",
+        "/api/submissions",
+        {"schema_version_id": version.pk, "values": {"nsh": signature, "emri": "Ana"}},
+    )
+    assert created.status_code == 200
+    submission_id = created.json()["id"]
+
+    listed = call(ana, "get", "/api/submissions").json()
+    assert len(listed) == 1
+    assert "data:image" not in json.dumps(listed)
+    assert "nsh" not in listed[0]["values"]
+    assert listed[0]["values"]["emri"] == "Ana"
+
+    detail = call(ana, "get", f"/api/submissions/{submission_id}").json()
+    assert detail["values"]["nsh"] == signature
+
+
+@pytest.mark.django_db
+def test_pending_edit_on_a_retired_form_is_refused_with_409(ana: Client) -> None:
+    version = make_version(PACKAGE_SNAPSHOT)
+    created = call(
+        ana,
+        "post",
+        "/api/submissions",
+        {"schema_version_id": version.pk, "values": {"paketa": "basic"}},
+    ).json()
+    schema = FormSchema.objects.get(key="default")
+    schema.retired_at = timezone.now()
+    schema.save(update_fields=["retired_at"])
+
+    patched = call(
+        ana, "patch", f"/api/submissions/{created['id']}", {"values": {"paketa": "plus"}}
+    )
+    assert patched.status_code == 409
+    stored = Submission.objects.get(pk=created["id"])
+    assert stored.values == {"paketa": "basic"}
+    assert str(stored.calculated_price) == "100.00"
+
+
+@pytest.mark.django_db
 def test_multiplier_is_stored_exactly_not_rounded_to_money(admin_client: Client) -> None:
     draft = {
         "fields": [
@@ -746,3 +913,43 @@ def test_site_settings_write_is_audited_and_validated(admin_client: Client) -> N
         ).status_code
         == 422
     )
+
+
+@pytest.mark.django_db
+def test_consent_evidence_records_accepted_copy_locale_version_and_time(ana: Client) -> None:
+    version = make_version(
+        [
+            {
+                "field_key": "declaration",
+                "label": "Policyholder declaration",
+                "field_type": "consent",
+                "required": True,
+                "position": 0,
+                "is_active": True,
+                "config": {"consent_text": "I accept the policy terms."},
+                "translations": {"en": {"consent_text": "I accept the policy terms in English."}},
+            }
+        ]
+    )
+    result = call(
+        ana,
+        "post",
+        "/api/submissions",
+        {"schema_version_id": version.pk, "locale": "en", "values": {"declaration": True}},
+    )
+    assert result.status_code == 200
+    detail = ana.get(f"/api/submissions/{result.json()['id']}")
+    assert detail.status_code == 200
+    evidence = detail.json()["consent_evidence"]
+    assert len(evidence) == 1
+    assert evidence[0]["accepted_text"] == "I accept the policy terms in English."
+    assert evidence[0]["locale"] == "en"
+    assert evidence[0]["schema_version_id"] == version.pk
+    assert evidence[0]["schema_version"] == version.number
+    assert evidence[0]["accepted_at"]
+
+    from tests.test_submission_pdf import pdf_text
+
+    rendered_text = pdf_text(ana, result.json()["id"])
+    assert "declaration" in rendered_text
+    assert "I accept the policy terms in English." in rendered_text

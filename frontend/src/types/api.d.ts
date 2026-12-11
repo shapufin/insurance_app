@@ -594,6 +594,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/uploads/stage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Post Stage Upload */
+        post: operations["apps_submissions_api_post_stage_upload"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/submissions/{submission_id}": {
         parameters: {
             query?: never;
@@ -610,6 +627,43 @@ export interface paths {
         head?: never;
         /** Patch Submission */
         patch: operations["apps_submissions_api_patch_submission"];
+        trace?: never;
+    };
+    "/api/submissions/{submission_id}/quote.pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Submission Quote Pdf
+         * @description Quote PDF for one readable submission. The total is the stored price, never a request value.
+         */
+        get: operations["apps_submissions_api_get_submission_quote_pdf"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/submissions/{submission_id}/attachments/{attachment_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Submission Attachment */
+        get: operations["apps_submissions_api_get_submission_attachment"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/admin/submissions/{submission_id}": {
@@ -767,6 +821,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/ai/submissions/{submission_id}/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Post Submission Summary */
+        post: operations["apps_ai_api_post_submission_summary"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -783,6 +854,10 @@ export interface components {
             portal_description: string;
             /** Support Email */
             support_email: string;
+            /** Brand Accent */
+            brand_accent: string;
+            /** Currency Symbol */
+            currency_symbol: string;
             /** Currency Code */
             currency_code: string;
             /** Reference Prefix */
@@ -824,6 +899,16 @@ export interface components {
              * @default
              */
             support_email: string;
+            /**
+             * Brand Accent
+             * @default #0F766E
+             */
+            brand_accent: string;
+            /**
+             * Currency Symbol
+             * @default €
+             */
+            currency_symbol: string;
             /**
              * Currency Code
              * @default EUR
@@ -877,12 +962,21 @@ export interface components {
             portal_description: string;
             /** Support Email */
             support_email: string;
+            /** Brand Accent */
+            brand_accent: string;
+            /** Currency Symbol */
+            currency_symbol: string;
             /** Currency Code */
             currency_code: string;
             /** Submissions Enabled */
             submissions_enabled: boolean;
             /** Maintenance Banner */
             maintenance_banner: string;
+            /**
+             * Private Uploads Enabled
+             * @default false
+             */
+            private_uploads_enabled: boolean;
         };
         /** BackupRestoreOut */
         BackupRestoreOut: {
@@ -933,6 +1027,8 @@ export interface components {
             role: string;
             /** Is Active */
             is_active: boolean;
+            /** Last Login */
+            last_login: string | null;
         };
         /** LoginIn */
         LoginIn: {
@@ -1070,6 +1166,22 @@ export interface components {
             price_delta?: string | null;
             /** Options */
             options?: components["schemas"]["OptionIn"][];
+            /** Config */
+            config?: {
+                [key: string]: unknown;
+            };
+            /** Translations */
+            translations?: {
+                [key: string]: unknown;
+            };
+            /** Visibility Rule */
+            visibility_rule?: {
+                [key: string]: unknown;
+            } | null;
+            /** Pricing Rule */
+            pricing_rule?: {
+                [key: string]: unknown;
+            } | null;
         };
         /** OptionIn */
         OptionIn: {
@@ -1081,6 +1193,8 @@ export interface components {
             price_delta?: string | null;
             /** Price Multiplier */
             price_multiplier?: string | null;
+            /** Rate Per Day */
+            rate_per_day?: string | null;
         };
         /** PublishedOut */
         PublishedOut: {
@@ -1101,6 +1215,20 @@ export interface components {
             design_tokens?: {
                 [key: string]: string;
             };
+            /** Translations */
+            translations?: {
+                [key: string]: unknown;
+            };
+            /**
+             * Base Fee
+             * @default 0.00
+             */
+            base_fee: string;
+            /**
+             * Pricing Version
+             * @default 1
+             */
+            pricing_version: number;
             /** Schema Version Id */
             schema_version_id: number;
             /** Fields */
@@ -1136,6 +1264,22 @@ export interface components {
             price_delta?: string | null;
             /** Options */
             options?: components["schemas"]["OptionIn"][];
+            /** Config */
+            config?: {
+                [key: string]: unknown;
+            };
+            /** Translations */
+            translations?: {
+                [key: string]: unknown;
+            };
+            /** Visibility Rule */
+            visibility_rule?: {
+                [key: string]: unknown;
+            } | null;
+            /** Pricing Rule */
+            pricing_rule?: {
+                [key: string]: unknown;
+            } | null;
         };
         /** DraftOut */
         DraftOut: {
@@ -1154,6 +1298,20 @@ export interface components {
             design_tokens?: {
                 [key: string]: string;
             };
+            /** Translations */
+            translations?: {
+                [key: string]: unknown;
+            };
+            /**
+             * Base Fee
+             * @default 0.00
+             */
+            base_fee: string;
+            /**
+             * Pricing Version
+             * @default 1
+             */
+            pricing_version: number;
             /** Is Retired */
             is_retired: boolean;
             /** Draft Revision */
@@ -1171,11 +1329,8 @@ export interface components {
             field_key?: string | null;
             /** Label */
             label: string;
-            /**
-             * Field Type
-             * @enum {string}
-             */
-            field_type: "text" | "email" | "phone" | "country" | "number" | "date" | "boolean" | "select" | "radio" | "checkbox" | "price_tier";
+            /** Field Type */
+            field_type: string;
             /**
              * Required
              * @default false
@@ -1332,6 +1487,20 @@ export interface components {
             design_tokens?: {
                 [key: string]: string;
             };
+            /** Translations */
+            translations?: {
+                [key: string]: unknown;
+            };
+            /**
+             * Base Fee
+             * @default 0.00
+             */
+            base_fee: string;
+            /**
+             * Pricing Version
+             * @default 1
+             */
+            pricing_version: number;
             /** Published Design Tokens */
             published_design_tokens?: {
                 [key: string]: string;
@@ -1385,6 +1554,20 @@ export interface components {
             design_tokens?: components["schemas"]["DesignTokensIn"] | null;
             /** Fields */
             fields?: components["schemas"]["FormDraftFieldIn"][];
+            /** Translations */
+            translations?: {
+                [key: string]: unknown;
+            };
+            /**
+             * Base Fee
+             * @default 0.00
+             */
+            base_fee: string;
+            /**
+             * Pricing Version
+             * @default 1
+             */
+            pricing_version: number;
         };
         /** FormDraftFieldIn */
         FormDraftFieldIn: {
@@ -1394,11 +1577,8 @@ export interface components {
             field_key?: string | null;
             /** Label */
             label: string;
-            /**
-             * Field Type
-             * @enum {string}
-             */
-            field_type: "text" | "email" | "phone" | "country" | "number" | "date" | "boolean" | "select" | "radio" | "checkbox" | "price_tier";
+            /** Field Type */
+            field_type: string;
             /**
              * Required
              * @default false
@@ -1423,6 +1603,22 @@ export interface components {
             price_delta?: string | null;
             /** Options */
             options?: components["schemas"]["StrictOptionIn"][];
+            /** Config */
+            config?: {
+                [key: string]: unknown;
+            };
+            /** Translations */
+            translations?: {
+                [key: string]: unknown;
+            };
+            /** Visibility Rule */
+            visibility_rule?: {
+                [key: string]: unknown;
+            } | null;
+            /** Pricing Rule */
+            pricing_rule?: {
+                [key: string]: unknown;
+            } | null;
         };
         /** StrictOptionIn */
         StrictOptionIn: {
@@ -1434,6 +1630,8 @@ export interface components {
             price_delta?: string | null;
             /** Price Multiplier */
             price_multiplier?: string | null;
+            /** Rate Per Day */
+            rate_per_day?: string | null;
         };
         /** FormMetaPatchIn */
         FormMetaPatchIn: {
@@ -1446,6 +1644,14 @@ export interface components {
             /** Design */
             design?: string | null;
             design_tokens?: components["schemas"]["DesignTokensIn"] | null;
+            /** Translations */
+            translations?: {
+                [key: string]: unknown;
+            } | null;
+            /** Base Fee */
+            base_fee?: string | null;
+            /** Pricing Version */
+            pricing_version?: number | null;
         };
         /** FormDraftSaveIn */
         FormDraftSaveIn: {
@@ -1460,6 +1666,14 @@ export interface components {
             design_tokens?: components["schemas"]["DesignTokensIn"] | null;
             /** Fields */
             fields: components["schemas"]["FormDraftFieldIn"][];
+            /** Translations */
+            translations?: {
+                [key: string]: unknown;
+            } | null;
+            /** Base Fee */
+            base_fee?: string | null;
+            /** Pricing Version */
+            pricing_version?: number | null;
         };
         /** FormPublishOut */
         FormPublishOut: {
@@ -1501,6 +1715,10 @@ export interface components {
             title: string;
             /** Description */
             description: string;
+            /** Translations */
+            translations?: {
+                [key: string]: unknown;
+            };
             /** Latest Version */
             latest_version: number;
             /** Schema Version Id */
@@ -1510,6 +1728,16 @@ export interface components {
              * Format: date-time
              */
             published_at: string;
+            /**
+             * Base Fee
+             * @default 0.00
+             */
+            base_fee: string;
+            /**
+             * Field Count
+             * @default 0
+             */
+            field_count: number;
         };
         /** QuoteOut */
         QuoteOut: {
@@ -1537,6 +1765,33 @@ export interface components {
             };
             /** Form Key */
             form_key?: string | null;
+            /**
+             * Locale
+             * @default sq
+             * @enum {string}
+             */
+            locale: "sq" | "en";
+        };
+        /** ConsentEvidenceOut */
+        ConsentEvidenceOut: {
+            /** Field Key */
+            field_key: string;
+            /** Accepted Text */
+            accepted_text: string;
+            /**
+             * Locale
+             * @enum {string}
+             */
+            locale: "sq" | "en";
+            /** Schema Version Id */
+            schema_version_id: number;
+            /** Schema Version */
+            schema_version: number;
+            /**
+             * Accepted At
+             * Format: date-time
+             */
+            accepted_at: string;
         };
         /** FieldValueOut */
         FieldValueOut: {
@@ -1553,6 +1808,36 @@ export interface components {
              * @default
              */
             display_value: string;
+            /** Config */
+            config?: {
+                [key: string]: unknown;
+            };
+            /** Translations */
+            translations?: {
+                [key: string]: unknown;
+            };
+            /** Options */
+            options?: {
+                [key: string]: unknown;
+            }[];
+        };
+        /** SubmissionAttachmentOut */
+        SubmissionAttachmentOut: {
+            /** Id */
+            id: number;
+            /** Field Key */
+            field_key: string;
+            /** Name */
+            name: string;
+            /** Size Bytes */
+            size_bytes: number;
+            /** Content Type */
+            content_type: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
         };
         /** SubmissionOut */
         SubmissionOut: {
@@ -1586,6 +1871,10 @@ export interface components {
             values: {
                 [key: string]: unknown;
             };
+            /** Consent Evidence */
+            consent_evidence?: components["schemas"]["ConsentEvidenceOut"][];
+            /** Attachments */
+            attachments?: components["schemas"]["SubmissionAttachmentOut"][];
             /** Field Values */
             field_values?: components["schemas"]["FieldValueOut"][];
             /** Admin Notes */
@@ -1602,6 +1891,12 @@ export interface components {
             values?: {
                 [key: string]: unknown;
             };
+            /**
+             * Locale
+             * @default sq
+             * @enum {string}
+             */
+            locale: "sq" | "en";
         };
         /** AdminReviewIn */
         AdminReviewIn: {
@@ -1731,6 +2026,13 @@ export interface components {
             admin_notify_email: string;
             /** Password */
             password?: string | null;
+        };
+        /** SummaryOut */
+        SummaryOut: {
+            /** Submission Id */
+            submission_id: number;
+            /** Summary */
+            summary: string;
         };
     };
     responses: never;
@@ -2706,6 +3008,17 @@ export interface operations {
                     };
                 };
             };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
             /** @description Unprocessable Content */
             422: {
                 headers: {
@@ -3301,6 +3614,72 @@ export interface operations {
             };
         };
     };
+    apps_submissions_api_post_stage_upload: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
     apps_submissions_api_get_submission: {
         parameters: {
             query?: never;
@@ -3404,6 +3783,79 @@ export interface operations {
             };
             /** @description Unprocessable Content */
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    apps_submissions_api_get_submission_quote_pdf: {
+        parameters: {
+            query?: {
+                inline?: boolean;
+            };
+            header?: never;
+            path: {
+                submission_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    apps_submissions_api_get_submission_attachment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                submission_id: number;
+                attachment_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Not Found */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -3978,6 +4430,72 @@ export interface operations {
             };
             /** @description Forbidden */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    apps_ai_api_post_submission_summary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                submission_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SummaryOut"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };

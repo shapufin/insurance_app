@@ -38,7 +38,23 @@ export function sumPrices(rows: { calculated_price?: string | null }[]): number 
   return total;
 }
 
-export type DailyPoint = { day: string; count: number; totalMinor: number };
+export function groupPrices<T extends { calculated_price?: string | null }>(
+  rows: T[],
+  keyOf: (row: T) => string,
+): Array<{ key: string; totalMinor: number; count: number }> {
+  const map = new Map<string, { key: string; totalMinor: number; count: number }>();
+  for (const row of rows) {
+    const key = keyOf(row);
+    const entry = map.get(key) ?? { key, totalMinor: 0, count: 0 };
+    entry.count += 1;
+    const minor = toMinor(row.calculated_price);
+    if (minor !== null) entry.totalMinor += minor;
+    map.set(key, entry);
+  }
+  return [...map.values()].sort((a, b) => b.totalMinor - a.totalMinor);
+}
+
+export type DailyPoint = { day: string; count: number; totalMinor: number; approvedMinor: number };
 
 function windowStart(days: number, now: Date): Date {
   const start = new Date(now);
@@ -74,9 +90,10 @@ function localDayKey(date: Date): string {
 }
 
 // One bucket per local calendar day, oldest first. `totalMinor` skips rows whose
-// price is missing or unparseable but still counts them in `count`.
+// price is missing or unparseable but still counts them in `count`; `approvedMinor`
+// sums only approved rows so the analytics chart can show bound premium.
 export function dailySeries(
-  rows: { created_at?: string; calculated_price?: string | null }[],
+  rows: { created_at?: string; calculated_price?: string | null; status?: string }[],
   days = 30,
   now = new Date(),
 ): DailyPoint[] {
@@ -87,7 +104,7 @@ export function dailySeries(
     const day = new Date(start);
     day.setDate(day.getDate() + i);
     const key = localDayKey(day);
-    buckets.set(key, { day: key, count: 0, totalMinor: 0 });
+    buckets.set(key, { day: key, count: 0, totalMinor: 0, approvedMinor: 0 });
   }
 
   for (const row of rows) {
@@ -98,7 +115,10 @@ export function dailySeries(
     if (!bucket) continue;
     bucket.count += 1;
     const minor = toMinor(row.calculated_price);
-    if (minor !== null) bucket.totalMinor += minor;
+    if (minor !== null) {
+      bucket.totalMinor += minor;
+      if (row.status === "approved") bucket.approvedMinor += minor;
+    }
   }
 
   return [...buckets.values()];

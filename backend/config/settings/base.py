@@ -1,5 +1,6 @@
 """Shared settings. Environment-specific values live in dev.py and prod.py."""
 
+import os
 from datetime import timedelta
 from pathlib import Path
 
@@ -18,6 +19,7 @@ INSTALLED_APPS = [
     "apps.audit",
     "apps.comms",
     "apps.core",
+    "apps.ai",
 ]
 
 MIDDLEWARE = [
@@ -69,6 +71,11 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 
 MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
+PRIVATE_UPLOAD_ROOT = os.environ.get("PRIVATE_UPLOAD_ROOT", "")
+CLAMD_HOST = os.environ.get("CLAMD_HOST", "")
+CLAMD_PORT = int(os.environ.get("CLAMD_PORT", "3310"))
+DATA_UPLOAD_MAX_MEMORY_SIZE = 6 * 1024 * 1024
+FILE_UPLOAD_MAX_MEMORY_SIZE = 1024 * 1024
 
 # Argon2 first (Phase 1 relies on it); PBKDF2 stays as a fallback for reading old hashes.
 PASSWORD_HASHERS = [
@@ -109,3 +116,10 @@ MAILERS = {
     "default": LOCMEM_MAILER,
     "captured": LOCMEM_MAILER,
 }  # "default" is required by Django (mail.W001)
+
+# ---- ai (Stage 1 Task 2) ----
+# The model key comes only from the server environment and is never exposed in a response.
+AI_MODEL_API_KEY = os.environ.get("AI_MODEL_API_KEY", "")
+AI_MODEL_BASE_URL = os.environ.get("AI_MODEL_BASE_URL", "https://api.openai.com/v1")
+AI_MODEL_NAME = os.environ.get("AI_MODEL_NAME", "gpt-4o-mini")
+AI_MODEL_TIMEOUT = 30

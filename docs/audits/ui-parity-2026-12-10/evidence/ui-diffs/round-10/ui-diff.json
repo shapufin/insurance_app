@@ -1,0 +1,209 @@
+{
+  "meta": {
+    "sourceUrl": "http://localhost:3000/?view=refactor-mockup-applications",
+    "targetUrl": "http://127.0.0.1:5203/submissions",
+    "generatedAt": "2026-12-10T16:25:08.520Z",
+    "weightFormula": "max(visible mockup area, visible app area) x min(differing props + 4 per missing state, 4); visible = non-zero box and opacity not 0"
+  },
+  "missingKeyframes": [
+    "swipe-out-left",
+    "swipe-out-right",
+    "swipe-out-up",
+    "swipe-out-down",
+    "sonner-fade-in",
+    "sonner-fade-out",
+    "sonner-spin"
+  ],
+  "missingInTarget": [
+    {
+      "id": "uig_ea0d4d8e",
+      "primitiveType": "button",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_00c413f2",
+      "primitiveType": "button",
+      "label": "Overview"
+    },
+    {
+      "id": "uig_2c7754b4",
+      "primitiveType": "button",
+      "label": "My applications"
+    },
+    {
+      "id": "uig_665281f1",
+      "primitiveType": "card_surface",
+      "label": "ED"
+    },
+    {
+      "id": "uig_7cf5c035",
+      "primitiveType": "disclosure",
+      "label": "Reset demo"
+    },
+    {
+      "id": "uig_5a6b8dca",
+      "primitiveType": "button",
+      "label": "SQ"
+    },
+    {
+      "id": "uig_8ddcedbb",
+      "primitiveType": "button",
+      "label": ""
+    },
+    {
+      "id": "uig_a9bffc33",
+      "primitiveType": "button",
+      "label": "New application"
+    },
+    {
+      "id": "uig_9fd6c57c",
+      "primitiveType": "button",
+      "label": "New application"
+    },
+    {
+      "id": "uig_87ba2ab8",
+      "primitiveType": "card_surface",
+      "label": "Reference Product Status Premium Submitted PDF VC-3A4ECEEE T"
+    },
+    {
+      "id": "uig_68760ac1",
+      "primitiveType": "table",
+      "label": "Reference Product Status Premium Submitted PDF VC-3A4ECEEE T"
+    },
+    {
+      "id": "uig_961b1e9b",
+      "primitiveType": "table_header",
+      "label": "Reference Product Status Premium Submitted PDF"
+    },
+    {
+      "id": "uig_97232e34",
+      "primitiveType": "table_header",
+      "label": "Reference"
+    },
+    {
+      "id": "uig_aceca600",
+      "primitiveType": "table_header",
+      "label": "Premium"
+    },
+    {
+      "id": "uig_ccad8543",
+      "primitiveType": "table_row",
+      "label": "VC-3A4ECEEE Travel & Medical Shield Under review €454.25 5 D"
+    },
+    {
+      "id": "uig_c6fb695d",
+      "primitiveType": "button",
+      "label": "Quote PDF"
+    }
+  ],
+  "extraInTarget": [
+    {
+      "id": "uig_8b064dbf",
+      "primitiveType": "link",
+      "label": "Veritas Cover"
+    },
+    {
+      "id": "uig_6f0be874",
+      "primitiveType": "link",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_bcf256fd",
+      "primitiveType": "link",
+      "label": "My applications"
+    },
+    {
+      "id": "uig_6d6ccdd9",
+      "primitiveType": "small_surface",
+      "label": "PA"
+    },
+    {
+      "id": "uig_bfdaf22b",
+      "primitiveType": "button",
+      "label": "Sign out"
+    },
+    {
+      "id": "uig_b1e0e6e7",
+      "primitiveType": "button",
+      "label": "SQ: Switch to Albanian"
+    },
+    {
+      "id": "uig_73228919",
+      "primitiveType": "button",
+      "label": "Switch to dark mode"
+    },
+    {
+      "id": "uig_0dfe319e",
+      "primitiveType": "link",
+      "label": "New application"
+    },
+    {
+      "id": "uig_df7fc1d0",
+      "primitiveType": "link",
+      "label": "New application"
+    },
+    {
+      "id": "uig_6123d174",
+      "primitiveType": "card_surface",
+      "label": "No applications found Your applications, decisions, and poli"
+    },
+    {
+      "id": "uig_3ae94012",
+      "primitiveType": "badge_pill",
+      "label": ""
+    },
+    {
+      "id": "uig_e8339c46",
+      "primitiveType": "heading",
+      "label": "No applications found"
+    }
+  ],
+  "top25Visible": [
+    "d1"
+  ],
+  "modernTouches": [],
+  "overlayPairs": 0,
+  "applyList": [],
+  "deltas": [
+    {
+      "primitiveType": "heading",
+      "matchType": "exact",
+      "overlay": false,
+      "impact": 0,
+      "area": 17760,
+      "propCount": 0,
+      "weightFactor": 0,
+      "weight": 0,
+      "mockupLabel": "My applications",
+      "mockupSource": "../Refactor insurance/src/views/ClientPortalViews.tsx:222",
+      "appLabel": "My applications",
+      "appSource": "frontend/src/components/ui/PageHeader.tsx:14",
+      "appUsedAt": "frontend/src/App.tsx:24",
+      "structuralDeltas": {
+        "styles": {},
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {},
+      "layout": {
+        "widthShare": {
+          "mockup": 50,
+          "app": 15,
+          "delta": -35
+        }
+      },
+      "stateComparison": "skipped-unprobed",
+      "appReactChain": [
+        "PageHeader",
+        "SubmissionsListPage",
+        "RouteId",
+        "IsDataRoute",
+        "Route",
+        "RenderedRoute"
+      ],
+      "id": "d1",
+      "rank": 1
+    }
+  ]
+}

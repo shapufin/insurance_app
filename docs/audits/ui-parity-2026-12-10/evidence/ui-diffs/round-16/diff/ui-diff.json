@@ -1,0 +1,494 @@
+{
+  "meta": {
+    "sourceUrl": "http://127.0.0.1:5203/?uig=admin_designer",
+    "targetUrl": "http://127.0.0.1:5200/admin/forms/default",
+    "generatedAt": "2026-12-10T18:33:18.178Z",
+    "weightFormula": "max(visible mockup area, visible app area) x min(differing props + 4 per missing state, 4); visible = non-zero box and opacity not 0"
+  },
+  "missingKeyframes": [
+    "swipe-out-left",
+    "swipe-out-right",
+    "swipe-out-up",
+    "swipe-out-down",
+    "sonner-fade-in",
+    "sonner-fade-out",
+    "sonner-spin"
+  ],
+  "missingInTarget": [
+    {
+      "id": "uig_ea0d4d8e",
+      "primitiveType": "button",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_ee096b82",
+      "primitiveType": "button",
+      "label": "Form designer"
+    },
+    {
+      "id": "uig_00c413f2",
+      "primitiveType": "button",
+      "label": "Overview"
+    },
+    {
+      "id": "uig_665281f1",
+      "primitiveType": "card_surface",
+      "label": "ED"
+    },
+    {
+      "id": "uig_7cf5c035",
+      "primitiveType": "disclosure",
+      "label": "Reset demo"
+    },
+    {
+      "id": "uig_5a6b8dca",
+      "primitiveType": "button",
+      "label": "SQ"
+    },
+    {
+      "id": "uig_8ddcedbb",
+      "primitiveType": "button",
+      "label": ""
+    },
+    {
+      "id": "uig_a9bffc33",
+      "primitiveType": "button",
+      "label": "New application"
+    },
+    {
+      "id": "uig_198e5735",
+      "primitiveType": "card_surface",
+      "label": "Travel & Medical Shield · v3 New form Visual Live preview Pa"
+    },
+    {
+      "id": "uig_6e3e16bf",
+      "primitiveType": "select_trigger",
+      "label": "Travel & Medical Shield · v3"
+    },
+    {
+      "id": "uig_89450510",
+      "primitiveType": "card_surface",
+      "label": "Field palette Click any block to append it to your 12-column"
+    },
+    {
+      "id": "uig_c411d23b",
+      "primitiveType": "heading",
+      "label": "Field palette"
+    },
+    {
+      "id": "uig_0831f4bf",
+      "primitiveType": "button",
+      "label": "Short text Single-line applicant text or plate number"
+    },
+    {
+      "id": "uig_0eae1462",
+      "primitiveType": "card_surface",
+      "label": ""
+    },
+    {
+      "id": "uig_a8e6dfb0",
+      "primitiveType": "card_surface",
+      "label": "Travel & Medical Shield 14 fields · Base fee €12.00 Form set"
+    },
+    {
+      "id": "uig_23af732a",
+      "primitiveType": "heading",
+      "label": "Travel & Medical Shield"
+    },
+    {
+      "id": "uig_f6c0aa29",
+      "primitiveType": "card_surface",
+      "label": "ROW 12/12 Split row 01 First name Short text · Required · Sy"
+    },
+    {
+      "id": "uig_0eab06b0",
+      "primitiveType": "button",
+      "label": "Split row"
+    },
+    {
+      "id": "uig_7ce7a3b8",
+      "primitiveType": "disclosure",
+      "label": ""
+    },
+    {
+      "id": "uig_9e864e98",
+      "primitiveType": "button",
+      "label": "01 First name Short text · Required · Synced: firstName"
+    },
+    {
+      "id": "uig_0663ac32",
+      "primitiveType": "card_surface",
+      "label": ""
+    },
+    {
+      "id": "uig_9201ca5c",
+      "primitiveType": "button",
+      "label": "05 Email address Email · Required · Synced: email"
+    },
+    {
+      "id": "uig_f9dd299c",
+      "primitiveType": "card_surface",
+      "label": "Form configuration Select any field on the canvas to inspect"
+    },
+    {
+      "id": "uig_c4e980af",
+      "primitiveType": "input",
+      "label": ""
+    },
+    {
+      "id": "uig_44e8eef5",
+      "primitiveType": "input",
+      "label": ""
+    },
+    {
+      "id": "uig_overlay_uig_6e3e16bf",
+      "primitiveType": "dropdown_menu",
+      "label": "Overlay for Travel & Medical Shield · v3"
+    }
+  ],
+  "extraInTarget": [
+    {
+      "id": "uig_b1e0e6e7",
+      "primitiveType": "button",
+      "label": "SQ: Switch to Albanian"
+    },
+    {
+      "id": "uig_73228919",
+      "primitiveType": "button",
+      "label": "Switch to dark mode"
+    },
+    {
+      "id": "uig_0dfe319e",
+      "primitiveType": "link",
+      "label": "New application"
+    },
+    {
+      "id": "uig_60a69321",
+      "primitiveType": "link",
+      "label": "Back to forms"
+    },
+    {
+      "id": "uig_36e12c50",
+      "primitiveType": "input",
+      "label": "Form title"
+    },
+    {
+      "id": "uig_b35a2029",
+      "primitiveType": "small_surface",
+      "label": "default"
+    },
+    {
+      "id": "uig_791efbba",
+      "primitiveType": "button",
+      "label": "Archive the form"
+    },
+    {
+      "id": "uig_4a7d942e",
+      "primitiveType": "heading",
+      "label": "Form designer"
+    },
+    {
+      "id": "uig_c7a8b7b4",
+      "primitiveType": "small_surface",
+      "label": "Designer view"
+    },
+    {
+      "id": "uig_e0ba2100",
+      "primitiveType": "tab",
+      "label": "Advanced"
+    },
+    {
+      "id": "uig_62e9cf57",
+      "primitiveType": "button",
+      "label": "Save draft"
+    },
+    {
+      "id": "uig_9fb2f9cc",
+      "primitiveType": "small_surface",
+      "label": "Draft"
+    },
+    {
+      "id": "uig_d02d1e80",
+      "primitiveType": "card_surface",
+      "label": "Add field"
+    },
+    {
+      "id": "uig_31243026",
+      "primitiveType": "heading",
+      "label": "Add field"
+    },
+    {
+      "id": "uig_9b42fbdc",
+      "primitiveType": "input",
+      "label": "Type a field name"
+    },
+    {
+      "id": "uig_b34db7c3",
+      "primitiveType": "heading",
+      "label": "STANDARD FIELDS"
+    },
+    {
+      "id": "uig_4b6b50d3",
+      "primitiveType": "button",
+      "label": "Add all five standard fields"
+    },
+    {
+      "id": "uig_79486932",
+      "primitiveType": "button",
+      "label": "First name Already in the form"
+    },
+    {
+      "id": "uig_6b9e2bd4",
+      "primitiveType": "card_surface",
+      "label": "Formulari i aplikimit"
+    },
+    {
+      "id": "uig_52a8121c",
+      "primitiveType": "heading",
+      "label": "Formulari i aplikimit"
+    },
+    {
+      "id": "uig_ecccfef5",
+      "primitiveType": "button",
+      "label": "Add field here"
+    },
+    {
+      "id": "uig_e3acc141",
+      "primitiveType": "card_surface",
+      "label": "01 Emri Short text Required"
+    },
+    {
+      "id": "uig_1b0b5655",
+      "primitiveType": "button",
+      "label": "Drag to reorder"
+    },
+    {
+      "id": "uig_26bf38bc",
+      "primitiveType": "button",
+      "label": "01 Emri Short text Required"
+    },
+    {
+      "id": "uig_8eccbe5a",
+      "primitiveType": "small_surface",
+      "label": "Required"
+    },
+    {
+      "id": "uig_2039c6b2",
+      "primitiveType": "select_trigger",
+      "label": "Field actions"
+    },
+    {
+      "id": "uig_0fec36a4",
+      "primitiveType": "card_surface",
+      "label": "Form configuration"
+    },
+    {
+      "id": "uig_6728680d",
+      "primitiveType": "input",
+      "label": ""
+    },
+    {
+      "id": "uig_817e2fbf",
+      "primitiveType": "input",
+      "label": ""
+    },
+    {
+      "id": "uig_overlay_uig_2039c6b2",
+      "primitiveType": "dropdown_menu",
+      "label": "Overlay for Field actions"
+    }
+  ],
+  "top25Visible": [
+    "d1",
+    "d2",
+    "d3",
+    "d4"
+  ],
+  "modernTouches": [],
+  "overlayPairs": 0,
+  "applyList": [],
+  "deltas": [
+    {
+      "primitiveType": "button",
+      "matchType": "exact",
+      "overlay": false,
+      "impact": 1,
+      "area": 2944,
+      "propCount": 1,
+      "weightFactor": 1,
+      "weight": 2944,
+      "mockupLabel": "Publish now",
+      "mockupSource": "../Refactor insurance/src/components/ui/button.tsx:39",
+      "appLabel": "Publish now",
+      "appSource": "frontend/src/components/ui/Button.tsx:38",
+      "appUsedAt": "frontend/src/components/shell/Sidebar.tsx:85",
+      "structuralDeltas": {
+        "styles": {},
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {
+        "count": {
+          "mockup": 1,
+          "app": 2
+        }
+      },
+      "layout": {
+        "offsetX": {
+          "mockup": -143,
+          "app": 207,
+          "delta": 350
+        },
+        "offsetY": {
+          "mockup": -96,
+          "app": -112,
+          "delta": -16
+        }
+      },
+      "appReactChain": [
+        "Button",
+        "DialogTrigger",
+        "DialogContext",
+        "DialogProvider",
+        "Dialog",
+        "PublishBar"
+      ],
+      "id": "d1",
+      "rank": 1
+    },
+    {
+      "primitiveType": "tab",
+      "matchType": "exact",
+      "overlay": false,
+      "impact": 1,
+      "area": 1896,
+      "propCount": 1,
+      "weightFactor": 1,
+      "weight": 1896,
+      "mockupLabel": "Visual",
+      "mockupSource": "../Refactor insurance/src/views/FormDesignerView.tsx:468",
+      "appLabel": "Visual",
+      "appSource": "frontend/src/features/admin/formBuilder/FormBuilderPage.tsx:128",
+      "appUsedAt": "frontend/src/features/admin/formBuilder/FormBuilderPage.tsx:128",
+      "structuralDeltas": {
+        "styles": {},
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {
+        "count": {
+          "mockup": 3,
+          "app": 2
+        }
+      },
+      "layout": {
+        "offsetX": {
+          "mockup": -855,
+          "app": -993,
+          "delta": -138
+        },
+        "offsetY": {
+          "mockup": -88,
+          "app": -108,
+          "delta": -20
+        }
+      },
+      "appReactChain": [
+        "FormBuilderPage",
+        "RouteId",
+        "IsDataRoute",
+        "Route",
+        "RenderedRoute",
+        "Outlet"
+      ],
+      "id": "d2",
+      "rank": 2
+    },
+    {
+      "primitiveType": "button",
+      "matchType": "exact",
+      "overlay": false,
+      "impact": 0,
+      "area": 4000,
+      "propCount": 0,
+      "weightFactor": 0,
+      "weight": 0,
+      "mockupLabel": "Form settings",
+      "mockupSource": "../Refactor insurance/src/components/ui/button.tsx:39",
+      "appLabel": "Form settings",
+      "appSource": "frontend/src/components/ui/Button.tsx:38",
+      "appUsedAt": "frontend/src/components/shell/Sidebar.tsx:85",
+      "structuralDeltas": {
+        "styles": {},
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {},
+      "layout": {
+        "offsetX": {
+          "mockup": -163,
+          "app": 130,
+          "delta": 293
+        },
+        "offsetY": {
+          "mockup": 4,
+          "app": -177,
+          "delta": -181
+        }
+      },
+      "appReactChain": [
+        "Button",
+        "DialogTrigger",
+        "DialogContext",
+        "DialogProvider",
+        "Dialog",
+        "FormSettingsDialog"
+      ],
+      "id": "d3",
+      "rank": 3
+    },
+    {
+      "primitiveType": "heading",
+      "matchType": "exact",
+      "overlay": false,
+      "impact": 0,
+      "area": 5560,
+      "propCount": 0,
+      "weightFactor": 0,
+      "weight": 0,
+      "mockupLabel": "Form configuration",
+      "mockupSource": "../Refactor insurance/src/views/FormDesignerView.tsx:60",
+      "appLabel": "Form configuration",
+      "appSource": "frontend/src/features/admin/formBuilder/FieldInspector.tsx:58",
+      "appUsedAt": "frontend/src/features/admin/formBuilder/FieldInspector.tsx:58",
+      "structuralDeltas": {
+        "styles": {},
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {},
+      "layout": {
+        "widthShare": {
+          "mockup": 20,
+          "app": 29,
+          "delta": 9
+        }
+      },
+      "stateComparison": "skipped-unprobed",
+      "appReactChain": [
+        "FieldInspector",
+        "FormBuilderPage",
+        "RouteId",
+        "IsDataRoute",
+        "Route",
+        "RenderedRoute"
+      ],
+      "id": "d4",
+      "rank": 4
+    }
+  ]
+}

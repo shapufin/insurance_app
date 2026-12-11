@@ -1,6 +1,6 @@
-# App
+# Veritas Cover
 
-App is an Albanian-language insurance quote and application portal. Applicants can create and track their own submissions. Administrators manage users, application forms, pricing, reviews, email, and site settings. Accounts are provisioned by an administrator; public sign-up is not available.
+Veritas Cover is a bilingual (Albanian and English) insurance quote and application portal. Applicants can calculate live quotes, create and track their own submissions, and export quote PDFs. Administrators manage users, application forms, pricing and visibility rules, reviews, email templates and logs, and site settings. Accounts are provisioned by an administrator; public sign-up is not available.
 
 ## Contents
 
@@ -15,12 +15,11 @@ App is an Albanian-language insurance quote and application portal. Applicants c
 
 ## Features
 
-- Albanian-language applicant portal for quotes, applications, status tracking, and profile management.
-- Admin portal for user provisioning, multi-form catalogue management, visual/JSON/preview form editing and versioned publishing, submission review, email templates and logs, and site settings.
-- Server-side quote calculation with decimal money values and published form-version checks.
+- Bilingual (EN/SQ, independently persisted for admin and client portal) applicant portal for live quotes, applications, status tracking, profile management, and quote PDF downloads.
+- Admin portal for analytics, user provisioning, multi-form catalogue management, visual/JSON/preview form editing with versioned publishing, submission review sheet with inline PDF preview, CSV/PDF export, email templates and logs, and site settings (including brand accent swatches and currency symbol).
+- Server-side quote calculation with decimal money values, conditional visibility validation, consent evidence, and published form-version checks.
 - Session authentication, CSRF protection, login throttling, role checks, and protection against deactivating or demoting the last active administrator.
 - Transactional email delivery with a captured mode when SMTP is not configured.
-- PDF/CSV export endpoints remain deferred until their API contract is approved.
 
 ## Technology
 

@@ -1,4 +1,5 @@
 import type { components } from "../types/api";
+import { activeMessages } from "./locale";
 
 export type UserOut = components["schemas"]["UserOut"];
 
@@ -34,7 +35,7 @@ async function errorMessage(response: Response): Promise<string> {
   } catch {
     // Non-JSON error bodies fall through to the generic message.
   }
-  return "Ndodhi një gabim. Provo përsëri.";
+  return activeMessages().errors.generic;
 }
 
 export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
@@ -52,5 +53,20 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
     throw new ApiError(response.status, await errorMessage(response));
   }
   if (response.status === 204) return undefined as T;
+  return (await response.json()) as T;
+}
+
+export async function apiFormData<T>(path: string, body: FormData): Promise<T> {
+  await ensureCsrf();
+  const headers = new Headers({ Accept: "application/json" });
+  const token = readCookie(CSRF_COOKIE);
+  if (token) headers.set(CSRF_HEADER, token);
+  const response = await fetch(path, {
+    method: "POST",
+    body,
+    headers,
+    credentials: "same-origin",
+  });
+  if (!response.ok) throw new ApiError(response.status, await errorMessage(response));
   return (await response.json()) as T;
 }

@@ -1,29 +1,43 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Archive, ArrowLeft, CheckCircle2, ChevronDown, Code2, FilePenLine, Redo2, Undo2 } from "lucide-react";
 import { Link, useBlocker, useParams } from "react-router";
 import { api, ApiError } from "../../../lib/api";
-import { sq } from "../../../lib/messages";
+import { useMessages } from "../../../lib/locale";
+import type { AdminMessages } from "../../../lib/messages.en";
 import { queryKeys } from "../../../lib/queryKeys";
 import { Alert } from "../../../components/ui/Alert";
 import { Button } from "../../../components/ui/Button";
-import { Card } from "../../../components/ui/Card";
 import { Dialog } from "../../../components/ui/Dialog";
 import { IconButton } from "../../../components/ui/IconButton";
-import { PageHeader } from "../../../components/ui/PageHeader";
+import { Sheet } from "../../../components/ui/Sheet";
+import { Skeleton } from "../../../components/ui/Skeleton";
 import { StatusChip } from "../../../components/ui/StatusChip";
 import { tabsTriggerClass } from "../../../components/ui/Tabs";
-import { TextField } from "../../../components/ui/TextField";
-import { TextareaField } from "../../../components/ui/TextareaField";
 import { FieldCanvas } from "./FieldCanvas";
-import { FormDesignManager } from "./FormDesignManager";
-import { FieldInspector } from "./FieldInspector";
 import { FieldPalette } from "./FieldPalette";
+import type { DesignVariant } from "./FormDesignManager";
+import { FormSettingsDialog } from "./FormSettingsDialog";
+import { FieldInspector } from "./FieldInspector";
+import { AddFieldDialog, type AddTarget } from "./AddFieldDialog";
 import { FormPreviewPane } from "./FormPreviewPane";
 import { JsonSchemaEditor } from "./JsonSchemaEditor";
-import { PublishBar } from "./PublishBar";
+import { PublishBar, PublishStatus } from "./PublishBar";
 import {
   OPTION_TYPES,
+  PRESET_IDS,
+  addToRow,
+  appendField,
+  detachFromRow,
+  dissolveRow,
+  duplicateInPlace,
+  joinFieldToRow,
+  joinWithNext,
+  moveFieldTo,
+  moveRowTo,
+  rowSpanFor,
+  presetInUse,
+  standardGroup,
   diffAgainstPublished,
   duplicateField,
   fromServer,
@@ -55,33 +69,64 @@ type HistoryState = {
 };
 const EMPTY_HISTORY: HistoryState = { present: null, past: [], future: [] };
 const DEFAULT_DESIGN_TOKENS: DesignTokens = { surface: "paper", accent: "blue", density: "comfortable", corners: "soft" };
-type NarrowPane = "palette" | "canvas" | "inspector";
-const PRIMARY_MODES: EditorMode[] = ["visual", "preview"];
-const NARROW_PANES: NarrowPane[] = ["palette", "canvas", "inspector"];
+const PRIMARY_MODES: EditorMode[] = ["visual", "preview", "json"];
 
-function statusChip(status: "draft" | "published" | "retired") {
+// From this width the field settings sit beside the canvas; below it they open in a sheet.
+const WIDE_QUERY = "(min-width: 64rem)";
+
+function useIsWide(): boolean {
+  return useSyncExternalStore(
+    (notify) => {
+      const query = window.matchMedia(WIDE_QUERY);
+      query.addEventListener("change", notify);
+      return () => query.removeEventListener("change", notify);
+    },
+    () => window.matchMedia(WIDE_QUERY).matches,
+  );
+}
+
+// Keeps focused and scrolled-to controls clear of the sticky bar (WCAG 2.4.11).
+function useStickyScrollPadding() {
+  const [node, setNode] = useState<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (!node) return;
+    const root = document.documentElement;
+    const observer = new ResizeObserver(() => {
+      root.style.scrollPaddingTop = `${parseFloat(getComputedStyle(node).top) + node.offsetHeight}px`;
+    });
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      root.style.scrollPaddingTop = "";
+    };
+  }, [node]);
+  return setNode;
+}
+
+function statusChip(m: AdminMessages, status: "draft" | "published" | "retired") {
   if (status === "published") {
     return (
       <StatusChip tone="success" icon={CheckCircle2}>
-        {sq.admin.form.state.published}
+        {m.admin.form.state.published}
       </StatusChip>
     );
   }
   if (status === "retired") {
     return (
       <StatusChip tone="neutral" icon={Archive}>
-        {sq.admin.form.state.retired}
+        {m.admin.form.state.retired}
       </StatusChip>
     );
   }
   return (
     <StatusChip tone="warning" icon={FilePenLine}>
-      <span className="text-text-primary">{sq.admin.form.state.draft}</span>
+      <span className="text-text-primary">{m.admin.form.state.draft}</span>
     </StatusChip>
   );
 }
 
 export function FormBuilderPage() {
+  const m = useMessages();
   const { key } = useParams();
   const formKey = key ?? "default";
   const queryClient = useQueryClient();
@@ -95,45 +140,43 @@ export function FormBuilderPage() {
   });
 
   const [loadedKey, setLoadedKey] = useState<string | null>(null);
+  const [pendingSplitUid, setPendingSplitUid] = useState<string | null>(null);
   const [fieldState, setFieldState] = useState<HistoryState>(EMPTY_HISTORY);
   const local = fieldState.present;
   const resetFields = (next: DraftField[] | null) =>
     setFieldState({ present: next, past: [], future: [] });
-  const [meta, setMeta] = useState<FormMetaDraft>({ title: "", description: "", design: "classic", design_tokens: DEFAULT_DESIGN_TOKENS });
+  const [meta, setMeta] = useState<FormMetaDraft>({ title: "", description: "", design: "classic", design_tokens: DEFAULT_DESIGN_TOKENS, base_fee: "0.00", pricing_version: 2, translations: {} });
   const [selectedUid, setSelectedUid] = useState<string | null>(null);
   const [mode, setMode] = useState<EditorMode>("visual");
-  const [narrowPane, setNarrowPane] = useState<NarrowPane>("canvas");
+  const isWide = useIsWide();
+  const stickyRef = useStickyScrollPadding();
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const sheetWantsLabel = useRef(false);
+  const [addTarget, setAddTarget] = useState<AddTarget | null>(null);
+  const addTriggerRef = useRef<HTMLElement | null>(null);
   const [jsonText, setJsonText] = useState("");
   const [jsonErrors, setJsonErrors] = useState<string[]>([]);
   const [message, setMessage] = useState<string | null>(null);
   const [conflictRemote, setConflictRemote] = useState<AdminFormDetail | null>(null);
   const [retireConfirmOpen, setRetireConfirmOpen] = useState(false);
-  const [advancedOpen, setAdvancedOpen] = useState(false);
-  const advancedMenuRef = useRef<HTMLDivElement | null>(null);
 
+  // A message already on screen was written in the previous language.
   useEffect(() => {
-    if (!advancedOpen) return;
-    const onPointerDown = (event: PointerEvent) => {
-      if (advancedMenuRef.current && !advancedMenuRef.current.contains(event.target as Node)) {
-        setAdvancedOpen(false);
-      }
-    };
-    document.addEventListener("pointerdown", onPointerDown);
-    return () => document.removeEventListener("pointerdown", onPointerDown);
-  }, [advancedOpen]);
+    setMessage(null);
+  }, [m]);
 
   useEffect(() => {
     setLoadedKey(null);
     resetFields(null);
     setSelectedUid(null);
     setMode("visual");
-    setNarrowPane("canvas");
+    setSheetOpen(false);
+    setAddTarget(null);
     setJsonText("");
     setJsonErrors([]);
     setMessage(null);
     setConflictRemote(null);
     setRetireConfirmOpen(false);
-    setAdvancedOpen(false);
   }, [formKey]);
 
   useEffect(() => {
@@ -146,11 +189,25 @@ export function FormBuilderPage() {
         description: draftQuery.data.description,
         design: (draftQuery.data.design ?? "classic") as FormDesign,
         design_tokens: draftQuery.data.design_tokens as DesignTokens,
+        base_fee: draftQuery.data.base_fee,
+        pricing_version: draftQuery.data.pricing_version,
+        translations: draftQuery.data.translations as Record<string, Record<string, string>>,
       });
       setJsonText(toDraftJson(serverFields));
       setJsonErrors([]);
     }
   }, [draftQuery.data, formKey, loadedKey, local]);
+
+  const designs = useQuery({
+    queryKey: ["admin", "form-designs"],
+    queryFn: () => api<DesignVariant[]>("/api/admin/form-designs"),
+  });
+  const variant = designs.data?.find((item) => item.key === meta.design);
+
+  useEffect(() => {
+    if (loadedKey !== formKey || !variant) return;
+    setMeta((prev) => ({ ...prev, design_tokens: variant.tokens }));
+  }, [loadedKey, formKey, variant?.key, variant?.tokens]);
 
   const saved = useMemo(
     () => (draftQuery.data ? fromServer(draftQuery.data) : []),
@@ -162,6 +219,9 @@ export function FormBuilderPage() {
       description: draftQuery.data?.description ?? "",
       design: (draftQuery.data?.design ?? "classic") as FormDesign,
       design_tokens: (draftQuery.data?.design_tokens as DesignTokens | undefined) ?? DEFAULT_DESIGN_TOKENS,
+      base_fee: draftQuery.data?.base_fee ?? "0.00",
+      pricing_version: draftQuery.data?.pricing_version ?? 1,
+      translations: (draftQuery.data?.translations as Record<string, Record<string, string>> | undefined) ?? {},
     }),
     [draftQuery.data],
   );
@@ -191,9 +251,9 @@ export function FormBuilderPage() {
       draftQuery.data?.latest_version !== undefined &&
       JSON.stringify(meta.design_tokens) !== JSON.stringify(draftQuery.data.published_design_tokens);
     return designChanged
-      ? [...fieldChanges, { kind: "changed" as const, label: sq.admin.form.designChanged }]
+      ? [...fieldChanges, { kind: "changed" as const, label: m.admin.form.designChanged }]
       : fieldChanges;
-  }, [fields, draftQuery.data, meta.design_tokens]);
+  }, [fields, draftQuery.data, meta.design_tokens, m]);
   const selected = fields.find((f) => f.uid === selectedUid) ?? null;
   const isRetired = draftQuery.data?.is_retired ?? false;
 
@@ -230,7 +290,7 @@ export function FormBuilderPage() {
         body: JSON.stringify(toPayload(vars.fields, vars.draftRevision, vars.meta)),
       }),
     onSuccess: async (data) => {
-      applyServerState(data, sq.admin.form.saved);
+      applyServerState(data, m.admin.form.saved);
       await queryClient.invalidateQueries({ queryKey: queryKeys.adminFormsRoot });
     },
     onError: async (error) => {
@@ -239,7 +299,7 @@ export function FormBuilderPage() {
         await fetchRemoteConflict();
         return;
       }
-      setMessage(error instanceof ApiError ? error.message : sq.admin.form.saveError);
+      setMessage(error instanceof ApiError ? error.message : m.admin.form.saveError);
     },
   });
 
@@ -259,7 +319,7 @@ export function FormBuilderPage() {
       await queryClient.invalidateQueries({ queryKey: queryKeys.publishedForm(formKey) });
       await queryClient.invalidateQueries({ queryKey: queryKeys.schema });
       setConflictRemote(null);
-      setMessage(sq.admin.form.published);
+      setMessage(m.admin.form.published);
     },
     onError: async (error) => {
       if (error instanceof ApiError && error.status === 409) {
@@ -267,7 +327,7 @@ export function FormBuilderPage() {
         await fetchRemoteConflict();
         return;
       }
-      setMessage(error instanceof ApiError ? error.message : sq.admin.form.publishError);
+      setMessage(error instanceof ApiError ? error.message : m.admin.form.publishError);
     },
   });
 
@@ -279,7 +339,7 @@ export function FormBuilderPage() {
       }),
     onSuccess: async (data) => {
       setRetireConfirmOpen(false);
-      applyServerState(data, sq.admin.form.retired);
+      applyServerState(data, m.admin.form.retired);
       await queryClient.invalidateQueries({ queryKey: queryKeys.adminFormsRoot });
       await queryClient.invalidateQueries({ queryKey: queryKeys.portalFormsRoot });
       await queryClient.invalidateQueries({ queryKey: queryKeys.publishedForm(formKey) });
@@ -292,7 +352,7 @@ export function FormBuilderPage() {
         await fetchRemoteConflict();
         return;
       }
-      setMessage(error instanceof ApiError ? error.message : sq.errors.generic);
+      setMessage(error instanceof ApiError ? error.message : m.errors.generic);
     },
   });
 
@@ -347,6 +407,8 @@ export function FormBuilderPage() {
     const onKeyDown = (event: KeyboardEvent) => {
       if (!(event.ctrlKey || event.metaKey)) return;
       const target = event.target as HTMLElement | null;
+      // Undo must not change the form behind an open dialog.
+      if (target?.closest('[role="dialog"]')) return;
       if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) {
         return;
       }
@@ -363,7 +425,14 @@ export function FormBuilderPage() {
   });
 
   if (draftQuery.isPending || (draftQuery.isSuccess && (local === null || loadedKey !== formKey))) {
-    return <p className="text-sm text-text-secondary">{sq.admin.form.loading}</p>;
+    return (
+      <div className="flex flex-col gap-4">
+        <p role="status" className="sr-only">{m.admin.form.loading}</p>
+        <Skeleton className="h-control w-full max-w-md" />
+        <Skeleton className="h-control w-full" />
+        <Skeleton className="h-96 w-full" />
+      </div>
+    );
   }
   if (draftQuery.isError) {
     return (
@@ -373,13 +442,13 @@ export function FormBuilderPage() {
           className="inline-flex w-fit items-center gap-2 rounded-md text-sm font-medium text-text-secondary underline underline-offset-2 hover:text-text-primary focus-visible:outline-2 focus-visible:outline-focus-ring"
         >
           <ArrowLeft aria-hidden="true" className="size-4 shrink-0" />
-          {sq.admin.form.backToCatalog}
+          {m.admin.form.backToCatalog}
         </Link>
         <Alert>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span>{draftQuery.error instanceof ApiError ? draftQuery.error.message : sq.admin.form.error}</span>
+            <span>{draftQuery.error instanceof ApiError ? draftQuery.error.message : m.admin.form.error}</span>
             <Button size="sm" variant="secondary" onClick={() => draftQuery.refetch()}>
-              {sq.admin.form.retry}
+              {m.admin.form.retry}
             </Button>
           </div>
         </Alert>
@@ -404,77 +473,115 @@ export function FormBuilderPage() {
   const updateField = (uid: string, patch: Partial<DraftField>) =>
     commitLocal((prev) => (prev ?? []).map((f) => (f.uid === uid ? { ...f, ...patch } : f)));
 
+  const focusLabelNow = () => {
+    const el = document.getElementById("inspector-label");
+    if (el) {
+      el.scrollIntoView({ block: "center", behavior: "instant" });
+      el.focus({ preventScroll: true });
+    }
+  };
+
   const focusInspectorLabel = () => {
-    setNarrowPane("inspector");
-    requestAnimationFrame(() => {
-      const el = document.getElementById("inspector-label");
-      if (el) {
-        el.scrollIntoView({ block: "center", behavior: "instant" });
-        el.focus({ preventScroll: true });
-      }
-    });
+    if (isWide) {
+      requestAnimationFrame(focusLabelNow);
+      return;
+    }
+    sheetWantsLabel.current = true;
+    setSheetOpen(true);
   };
 
-  const add = (type: FieldType) => {
-    if (isRetired) return;
+  const selectField = (uid: string) => {
+    setSelectedUid(uid);
+    if (!isWide) setSheetOpen(true);
+  };
+
+  // Places a new field at the modal's target in one commit. A row target refuses when the row is full.
+  const placeField = (field: DraftField, target: AddTarget): boolean => {
+    if (target.kind === "append") {
+      commitLocal((prev) => appendField(prev ?? [], field));
+      return true;
+    }
+    if (target.kind === "insert") {
+      commitLocal((prev) => {
+        const next = [...(prev ?? [])];
+        next.splice(target.index, 0, field);
+        return next;
+      });
+      return true;
+    }
+    if (!addToRow(fields, target.rowKey, field)) return false;
+    commitLocal((prev) => addToRow(prev ?? [], target.rowKey, field) ?? prev ?? []);
+    return true;
+  };
+
+  const addFieldAt = (target: AddTarget, type: FieldType) => {
+    if (isRetired || busy !== "idle") return;
     const field = newField(type, "");
-    commitLocal((prev) => [...(prev ?? []), field]);
+    if (!placeField(field, target)) return;
+    setAddTarget(null);
     setSelectedUid(field.uid);
-    setMessage(sq.admin.form.added);
+    setMessage(m.admin.form.added);
     focusInspectorLabel();
   };
 
-  const addPreset = (preset: FieldPresetId) => {
-    if (isRetired) return;
+  // A profile field appears once: a preset whose key is already in the form is refused (q11, q16).
+  const addPresetAt = (target: AddTarget, preset: FieldPresetId) => {
+    if (isRetired || busy !== "idle" || presetInUse(fields, preset)) return;
     const field = newPresetField(preset, fields);
-    commitLocal((prev) => [...(prev ?? []), field]);
+    if (!placeField(field, target)) return;
+    setAddTarget(null);
     setSelectedUid(field.uid);
-    setMessage(sq.admin.form.added);
+    setMessage(m.admin.form.added);
     focusInspectorLabel();
   };
 
-  const insertAt = (index: number, type: FieldType) => {
-    if (isRetired) return;
-    const field = newField(type, "");
-    commitLocal((prev) => {
-      const next = [...(prev ?? [])];
-      next.splice(index, 0, field);
-      return next;
-    });
-    setSelectedUid(field.uid);
-    setMessage(sq.admin.form.added);
+  const openAdd = (target: AddTarget) => {
+    if (isRetired || busy !== "idle") return;
+    addTriggerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setAddTarget(target);
+  };
+
+  // Radix has no Trigger element here, so focus returns to the opener explicitly on dismiss.
+  const dismissAdd = () => {
+    setAddTarget(null);
+    const trigger = addTriggerRef.current;
+    requestAnimationFrame(() => trigger?.focus());
+  };
+
+  const addStandardGroup = () => {
+    if (isRetired || busy !== "idle") return;
+    const group = standardGroup(fields);
+    if (!group) return;
+    commitLocal((prev) => [...(prev ?? []), ...group]);
+    setAddTarget(null);
+    setSelectedUid(group[0].uid);
+    setMessage(m.admin.form.added);
     focusInspectorLabel();
   };
+
+  const locked = isRetired || busy !== "idle";
 
   const duplicate = (uid: string) => {
-    if (isRetired) return;
+    if (locked) return;
     const list = fields;
     const idx = list.findIndex((f) => f.uid === uid);
     if (idx < 0) return;
     const copy = duplicateField(list[idx], list);
-    commitLocal((prev) => {
-      const current = prev ?? [];
-      const curIdx = current.findIndex((f) => f.uid === uid);
-      if (curIdx < 0) return current;
-      const next = [...current];
-      next.splice(curIdx + 1, 0, copy);
-      return next;
-    });
+    commitLocal((prev) => duplicateInPlace(prev ?? [], uid, copy));
     setSelectedUid(copy.uid);
-    setMessage(sq.admin.form.duplicated);
+    setMessage(m.admin.form.duplicated);
   };
 
   const remove = (uid: string) => {
-    if (isRetired) return;
+    if (locked) return;
     commitLocal((prev) => (prev ?? []).filter((f) => f.uid !== uid));
     setSelectedUid((curr) => (curr === uid ? null : curr));
-    setMessage(sq.admin.form.removed);
-    setNarrowPane("canvas");
+    setMessage(m.admin.form.removed);
     requestAnimationFrame(() => document.getElementById("canvas-title")?.focus());
   };
 
   const move = (uid: string, direction: -1 | 1) => {
-    if (isRetired) return;
+    if (locked) return;
     const idx = fields.findIndex((f) => f.uid === uid);
     if (idx < 0) return;
     const key = fields[idx].row_key;
@@ -518,35 +625,44 @@ export function FormBuilderPage() {
     });
     const targetPos = direction < 0 ? swapStart : start + 1;
     setMessage(
-      sq.admin.form.dragMoved(
-        fields[idx].label.trim() || sq.admin.form.label,
+      m.admin.form.dragMoved(
+        fields[idx].label.trim() || m.admin.form.label,
         targetPos + 1,
         fields.length,
       ),
     );
   };
 
-  const reorder = (fromIndex: number, toIndex: number) => {
-    if (isRetired || fromIndex === toIndex) return;
-    const moved = fields[fromIndex];
-    commitLocal((prev) => {
-      const list = [...(prev ?? [])];
-      if (fromIndex < 0 || toIndex < 0 || fromIndex >= list.length || toIndex >= list.length) {
-        return list;
-      }
-      const [item] = list.splice(fromIndex, 1);
-      list.splice(toIndex, 0, item);
-      return list;
-    });
-    if (moved) {
-      setMessage(
-        sq.admin.form.dragMoved(
-          moved.label.trim() || sq.admin.form.label,
-          toIndex + 1,
-          fields.length,
-        ),
-      );
+  const movedMessage = (next: DraftField[], uid: string) => {
+    const position = next.findIndex((f) => f.uid === uid);
+    return m.admin.form.dragMoved(next[position].label.trim() || m.admin.form.label, position + 1, next.length);
+  };
+
+  const moveField = (uid: string, beforeUid: string | null) => {
+    if (locked) return;
+    const next = moveFieldTo(fields, uid, beforeUid);
+    if (next === fields) return;
+    commitLocal((prev) => moveFieldTo(prev ?? [], uid, beforeUid));
+    setMessage(movedMessage(next, uid));
+  };
+
+  const moveRow = (rowKey: string, beforeUid: string | null) => {
+    if (locked) return;
+    const next = moveRowTo(fields, rowKey, beforeUid);
+    if (next === fields) return;
+    commitLocal((prev) => moveRowTo(prev ?? [], rowKey, beforeUid));
+    const first = next.find((f) => f.row_key === rowKey);
+    if (first) setMessage(movedMessage(next, first.uid));
+  };
+
+  const joinRow = (uid: string, rowKey: string) => {
+    if (locked || fields.find((f) => f.uid === uid)?.row_key === rowKey) return;
+    if (!joinFieldToRow(fields, uid, rowKey)) {
+      setMessage(m.admin.form.rowFull);
+      return;
     }
+    commitLocal((prev) => joinFieldToRow(prev ?? [], uid, rowKey) ?? prev);
+    setMessage(m.admin.form.rowJoined);
   };
 
   const changeType = (uid: string, type: FieldType) => {
@@ -561,50 +677,43 @@ export function FormBuilderPage() {
     );
   };
 
-  const joinWithNext = (uid: string) => {
-    if (isRetired) return;
-    const idx = fields.findIndex((f) => f.uid === uid);
-    if (idx < 0 || idx >= fields.length - 1) return;
-    const current = fields[idx];
-    const next = fields[idx + 1];
-    if (current.row_key && next.row_key === current.row_key) return;
-    // Join the field after into the current row when one exists, otherwise start a new row.
-    const rowKey = current.row_key || newRowKey();
-    const currentSpan = current.row_key ? current.col_span : 6;
-    const usedByOthers = fields
-      .filter((f) => f.row_key === rowKey && f.uid !== next.uid)
-      .reduce((sum, f) => sum + f.col_span, 0);
-    const nextSpan = Math.min(6, Math.max(1, 12 - usedByOthers));
-    const nextUid = next.uid;
-    commitLocal((prev) =>
-      (prev ?? []).map((f) => {
-        if (f.uid === uid) return { ...f, row_key: rowKey, col_span: currentSpan };
-        if (f.uid === nextUid) return { ...f, row_key: rowKey, col_span: nextSpan };
-        return f;
-      }),
-    );
-    setMessage(sq.admin.form.rowJoined);
+  const joinNext = (uid: string) => {
+    if (locked) return;
+    const rowKey = newRowKey();
+    if (!joinWithNext(fields, uid, rowKey)) return;
+    commitLocal((prev) => joinWithNext(prev ?? [], uid, rowKey) ?? prev);
+    setMessage(m.admin.form.rowJoined);
   };
 
   const splitRow = (uid: string) => {
-    if (isRetired) return;
-    updateField(uid, { row_key: "", col_span: 12 });
-    setMessage(sq.admin.form.rowSplit);
+    if (locked) return;
+    commitLocal((prev) => detachFromRow(prev ?? [], uid));
+    setMessage(m.admin.form.rowSplit);
   };
 
+  const splitWholeRow = (rowKey: string) => {
+    if (locked) return;
+    commitLocal((prev) => dissolveRow(prev ?? [], rowKey));
+    setMessage(m.admin.form.rowDissolved);
+  };
+
+  // Full width on a row member splits it out; that changes the row, so it asks first (q12).
+  // A narrower width is limited to the room the rest of the row leaves.
   const setSpan = (uid: string, span: number) => {
-    if (isRetired) return;
-    commitLocal((prev) => {
-      const list = [...(prev ?? [])];
-      const idx = list.findIndex((f) => f.uid === uid);
-      if (idx < 0) return list;
-      const field = list[idx];
-      if (span >= 12) {
-        return list.map((f) => (f.uid === uid ? { ...f, row_key: "", col_span: 12 } : f));
-      }
-      const rowKey = field.row_key || newRowKey();
-      return list.map((f) => (f.uid === uid ? { ...f, row_key: rowKey, col_span: span } : f));
-    });
+    if (locked) return;
+    const field = fields.find((f) => f.uid === uid);
+    if (!field) return;
+    const inRowWithOthers = field.row_key !== "" && fields.some((f) => f.row_key === field.row_key && f.uid !== uid);
+    if (span >= 12) {
+      if (inRowWithOthers) setPendingSplitUid(uid);
+      else commitLocal((prev) => detachFromRow(prev ?? [], uid));
+      return;
+    }
+    const allowed = rowSpanFor(fields, uid, span);
+    if (allowed < span) setMessage(m.admin.form.spanClamped(allowed));
+    if (allowed === field.col_span) return;
+    const rowKey = field.row_key || newRowKey();
+    commitLocal((prev) => (prev ?? []).map((f) => (f.uid === uid ? { ...f, row_key: rowKey, col_span: allowed } : f)));
   };
 
   const patchOption = (uid: string, index: number, patch: Partial<DraftOption>) =>
@@ -655,7 +764,7 @@ export function FormBuilderPage() {
 
   const handleJsonChange = (nextText: string) => {
     setJsonText(nextText);
-    const parsed = parseDraftJson(nextText, saved, fields);
+    const parsed = parseDraftJson(nextText, saved, fields, m.admin.form.json);
     if (parsed.ok) {
       commitLocal(() => parsed.fields);
       setJsonErrors([]);
@@ -668,14 +777,14 @@ export function FormBuilderPage() {
   };
 
   const handleJsonFormat = () => {
-    const parsed = parseDraftJson(jsonText, saved, fields);
+    const parsed = parseDraftJson(jsonText, saved, fields, m.admin.form.json);
     if (!parsed.ok) {
       setJsonErrors(parsed.errors);
       return;
     }
     setJsonText(toDraftJson(parsed.fields));
     setJsonErrors([]);
-    setMessage(sq.admin.form.json.formatted);
+    setMessage(m.admin.form.json.formatted);
   };
 
   const handleJsonReset = () => {
@@ -684,66 +793,204 @@ export function FormBuilderPage() {
     setJsonText(toDraftJson(saved));
     setJsonErrors([]);
     setSelectedUid(null);
-    setMessage(sq.admin.form.json.resetDone);
+    setMessage(m.admin.form.json.resetDone);
   };
 
-  const f = sq.admin.form;
+  const f = m.admin.form;
+  const titleError = metaTitleInvalid ? f.metaTitleRequired : undefined;
+  const changeMeta = (patch: Partial<FormMetaDraft>) => setMeta((prev) => ({ ...prev, ...patch }));
+  const selectedIndex = selected ? fields.indexOf(selected) : -1;
+  const nextField = selectedIndex >= 0 ? fields[selectedIndex + 1] : undefined;
+
+  const inspector = (
+    <FieldInspector
+      field={selected}
+      availableFields={fields}
+      error={selected ? errors[selected.uid] : undefined}
+      readOnly={locked}
+      onPatch={(patch) => selected && updateField(selected.uid, patch)}
+      onTypeChange={(type) => selected && changeType(selected.uid, type)}
+      onOptionPatch={(index, patch) => selected && patchOption(selected.uid, index, patch)}
+      onOptionAdd={() => selected && addOption(selected.uid)}
+      onOptionRemove={(index) => selected && removeOption(selected.uid, index)}
+      onSpanChange={(span) => selected && setSpan(selected.uid, span)}
+      onJoinNext={
+        selected && !selected.row_key && nextField && !nextField.row_key ? () => joinNext(selected.uid) : undefined
+      }
+      onSplit={selected?.row_key ? () => splitRow(selected.uid) : undefined}
+      formMeta={{
+        title: meta.title,
+        description: meta.description,
+        formKey: serverData.key,
+      }}
+      onMetaChange={changeMeta}
+    />
+  );
+  const formSettings = <FormSettingsDialog meta={meta} disabled={locked} titleError={titleError} onChange={changeMeta} />;
 
   return (
-    <div className="flex flex-col gap-6 pb-56 scroll-pb-56 sm:pb-36 sm:scroll-pb-36">
-      <div className="flex flex-col gap-3">
-        <Link
-          to="/admin/forms"
-          className="inline-flex w-fit items-center gap-2 rounded-md text-sm font-medium text-text-secondary underline underline-offset-2 hover:text-text-primary focus-visible:outline-2 focus-visible:outline-focus-ring"
-        >
-          <ArrowLeft aria-hidden="true" className="size-4 shrink-0" />
-          {f.backToCatalog}
-        </Link>
-
-        <PageHeader
-          title={f.title}
-          description={f.subtitle}
-          actions={
-            <div className="flex flex-wrap items-center gap-2">
-              {statusChip(serverData.status)}
-              <span className="rounded-sm border border-border bg-surface-subtle px-2 py-1 font-mono text-xs text-text-secondary">
-                {serverData.key}
-              </span>
-              {!isRetired ? (
-                <Dialog.Root open={retireConfirmOpen} onOpenChange={setRetireConfirmOpen}>
-                  <Dialog.Trigger asChild>
-                    <Button variant="destructive" size="sm" disabled={busy !== "idle"}>
-                      <Archive aria-hidden="true" className="size-4" />
-                      {f.retire}
+    <div className="flex flex-col gap-4">
+      <div
+        ref={stickyRef}
+        data-builder-bar=""
+        className="sticky top-10 z-20 flex flex-col bg-surface-page"
+      >
+        <div className="flex min-h-6 items-center">
+          <Link
+            to="/admin/forms"
+            className="inline-flex min-h-6 min-w-6 max-sm:min-h-7 max-sm:min-w-7 w-fit items-center gap-2 rounded-md text-sm font-medium text-text-secondary underline underline-offset-2 hover:text-text-primary focus-visible:outline-2 focus-visible:outline-focus-ring"
+          >
+            <ArrowLeft aria-hidden="true" className="size-4 shrink-0" />
+            <span className="sr-only sm:not-sr-only">{f.backToCatalog}</span>
+          </Link>
+        </div>
+        <div className="mt-1 flex min-h-8 flex-wrap items-center gap-2">
+          <input
+            aria-label={f.metaTitle}
+            aria-invalid={metaTitleInvalid || undefined}
+            aria-describedby={metaTitleInvalid ? "builder-title-error" : undefined}
+            value={meta.title}
+            maxLength={150}
+            disabled={locked}
+            onChange={(event) => changeMeta({ title: event.target.value })}
+            className="min-w-0 flex-1 basis-64 rounded-md border border-transparent bg-transparent px-2 py-0.5 font-display text-2xl font-semibold tracking-tight text-text-primary hover:border-border focus-visible:border-border-strong focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-50 aria-invalid:border-feedback-error"
+          />
+          {statusChip(m, serverData.status)}
+          <span className="max-w-full break-all rounded-sm border border-border bg-surface-subtle px-2 py-1 font-mono text-xs text-text-secondary">
+            {serverData.key}
+          </span>
+          {formSettings}
+          {!isRetired ? (
+            <Dialog.Root open={retireConfirmOpen} onOpenChange={setRetireConfirmOpen}>
+              <Dialog.Trigger asChild>
+                <Button
+                  variant="secondary"
+                  size="icon"
+                  aria-label={f.retire}
+                  title={f.retire}
+                  className="text-feedback-error!"
+                  disabled={busy !== "idle"}
+                >
+                  <Archive aria-hidden="true" className="size-4" />
+                </Button>
+              </Dialog.Trigger>
+              <Dialog.Content>
+                <Dialog.Title>{f.retireConfirmTitle}</Dialog.Title>
+                <Dialog.Description>{f.retireConfirmBody}</Dialog.Description>
+                <p className="rounded-md border border-border bg-surface-subtle px-3 py-2 text-sm font-medium text-text-primary">
+                  {meta.title || serverData.title} ·{" "}
+                  <span className="font-mono text-xs text-text-secondary">{serverData.key}</span>
+                </p>
+                <div className="flex flex-wrap justify-end gap-3 pt-2">
+                  <Dialog.Close asChild>
+                    <Button variant="secondary" disabled={retireMutation.isPending}>
+                      {f.confirmCancel}
                     </Button>
-                  </Dialog.Trigger>
-                  <Dialog.Content>
-                    <Dialog.Title>{f.retireConfirmTitle}</Dialog.Title>
-                    <Dialog.Description>{f.retireConfirmBody}</Dialog.Description>
-                    <p className="rounded-md border border-border bg-surface-subtle px-3 py-2 text-sm font-medium text-text-primary">
-                      {meta.title || serverData.title} ·{" "}
-                      <span className="font-mono text-xs text-text-secondary">{serverData.key}</span>
-                    </p>
-                    <div className="flex flex-wrap justify-end gap-3 pt-2">
-                      <Dialog.Close asChild>
-                        <Button variant="secondary" disabled={retireMutation.isPending}>
-                          {f.confirmCancel}
-                        </Button>
-                      </Dialog.Close>
-                      <Button
-                        variant="destructive"
-                        loading={retireMutation.isPending}
-                        onClick={() => retireMutation.mutate({ draftRevision: serverData.draft_revision })}
-                      >
-                        {retireMutation.isPending ? f.retiring : f.retireConfirmAction}
-                      </Button>
-                    </div>
-                  </Dialog.Content>
-                </Dialog.Root>
-              ) : null}
-            </div>
+                  </Dialog.Close>
+                  <Button
+                    variant="destructive"
+                    loading={retireMutation.isPending}
+                    onClick={() => retireMutation.mutate({ draftRevision: serverData.draft_revision })}
+                  >
+                    {retireMutation.isPending ? f.retiring : f.retireConfirmAction}
+                  </Button>
+                </div>
+              </Dialog.Content>
+            </Dialog.Root>
+          ) : null}
+        </div>
+        <h1 className="sr-only">{f.title}</h1>
+        {metaTitleInvalid ? (
+          <p id="builder-title-error" className="text-sm text-feedback-error">
+            {f.metaTitleRequired}
+          </p>
+        ) : null}
+        <div className="mt-7 flex flex-wrap items-center gap-x-2 gap-y-2">
+        <div
+          role="tablist"
+          aria-label={f.modes.label}
+          className="flex max-w-full items-center gap-1 overflow-x-auto rounded-md bg-surface-subtle p-1"
+          onKeyDown={(event) => {
+            const currentIdx = PRIMARY_MODES.indexOf(mode);
+            const idx = currentIdx >= 0 ? currentIdx : 0;
+            let nextIdx: number | null = null;
+            if (event.key === "ArrowRight") nextIdx = (idx + 1) % PRIMARY_MODES.length;
+            else if (event.key === "ArrowLeft") nextIdx = (idx - 1 + PRIMARY_MODES.length) % PRIMARY_MODES.length;
+            else if (event.key === "Home") nextIdx = 0;
+            else if (event.key === "End") nextIdx = PRIMARY_MODES.length - 1;
+            if (nextIdx !== null) {
+              event.preventDefault();
+              const nextMode = PRIMARY_MODES[nextIdx];
+              if (handleModeChange(nextMode)) {
+                requestAnimationFrame(() => document.getElementById(`mode-tab-${nextMode}`)?.focus());
+              }
+            }
+          }}
+        >
+          {PRIMARY_MODES.map((item) => {
+            const active = mode === item;
+            return (
+              <button
+                key={item}
+                id={`mode-tab-${item}`}
+                type="button"
+                role="tab"
+                tabIndex={active ? 0 : -1}
+                aria-selected={active}
+                aria-controls="editor-mode-panel"
+                data-state={active ? "active" : "inactive"}
+                onClick={() => handleModeChange(item)}
+                className={item === "json" ? `${tabsTriggerClass} gap-1.5` : tabsTriggerClass}
+              >
+                {item === "json" ? <Code2 aria-hidden={true} className="size-4" /> : null}
+                {item === "json" ? <>{f.modes.advanced}<ChevronDown aria-hidden={true} className="size-3.5" /></> : f.modes[item]}
+              </button>
+            );
+          })}
+        </div>
+        <div className="flex items-center gap-1">
+          <IconButton
+            type="button"
+            label={f.undo}
+            icon={<Undo2 aria-hidden={true} className="size-4" />}
+            disabled={!canUndo}
+            onClick={undo}
+          />
+          <IconButton
+            type="button"
+            label={f.redo}
+            icon={<Redo2 aria-hidden={true} className="size-4" />}
+            disabled={!canRedo}
+            onClick={redo}
+          />
+        </div>
+        <div className="ms-auto">
+        <PublishBar
+          formTitle={meta.title.trim() || serverData.title}
+          formKey={serverData.key}
+          isRetired={isRetired}
+          activeFieldCount={activeFieldCount}
+          jsonInvalid={mode === "json" && jsonErrors.length > 0}
+          hasConflict={conflictRemote !== null}
+          version={serverData.latest_version}
+          changes={changes}
+          unsaved={unsaved}
+          blocked={blocked}
+          busy={busy}
+          empty={fields.length === 0}
+          onSave={() => saveMutation.mutate({ fields, meta, draftRevision: serverData.draft_revision })}
+          onPublish={() =>
+            publishMutation.mutate({
+              draftRevision: serverData.draft_revision,
+              expectedLatestVersion: serverData.latest_version,
+            })
           }
         />
+        </div>
+      </div>
+        <div className="mt-2 border-b border-border pb-2.5">
+          <PublishStatus isRetired={isRetired} version={serverData.latest_version} changes={changes} unsaved={unsaved} message={message} />
+        </div>
       </div>
 
       {isRetired ? <Alert>{f.retiredBanner}</Alert> : null}
@@ -792,287 +1039,44 @@ export function FormBuilderPage() {
         </Alert>
       ) : null}
 
-      <Card padding={5}>
-        <div className="grid gap-4 md:grid-cols-12">
-          <div className="md:col-span-6">
-            <TextField
-              label={f.metaTitle}
-              value={meta.title}
-              disabled={isRetired || busy !== "idle"}
-              maxLength={150}
-              onChange={(event) => setMeta((prev) => ({ ...prev, title: event.target.value }))}
-              error={metaTitleInvalid ? f.metaTitleRequired : undefined}
-            />
-          </div>
-          <div className="md:col-span-6">
-            <TextareaField
-              label={f.metaDescription}
-              value={meta.description}
-              disabled={isRetired || busy !== "idle"}
-              maxLength={500}
-              rows={2}
-              className="min-h-control"
-              onChange={(event) => setMeta((prev) => ({ ...prev, description: event.target.value }))}
-            />
-          </div>
-        </div>
-      </Card>
-
-      <FormDesignManager
-        selected={meta.design}
-        onSelect={(design) => setMeta((prev) => ({ ...prev, design }))}
-        onTokensChange={(design_tokens) => setMeta((prev) => ({ ...prev, design_tokens }))}
-        disabled={isRetired || busy !== "idle"}
-      />
-
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <div
-            role="tablist"
-            aria-label={f.modes.label}
-            className="flex max-w-full items-center gap-1 overflow-x-auto rounded-md bg-surface-subtle p-1"
-            onKeyDown={(event) => {
-              const currentIdx = PRIMARY_MODES.indexOf(mode);
-              const idx = currentIdx >= 0 ? currentIdx : 0;
-              let nextIdx: number | null = null;
-              if (event.key === "ArrowRight") nextIdx = (idx + 1) % PRIMARY_MODES.length;
-              else if (event.key === "ArrowLeft")
-                nextIdx = (idx - 1 + PRIMARY_MODES.length) % PRIMARY_MODES.length;
-              else if (event.key === "Home") nextIdx = 0;
-              else if (event.key === "End") nextIdx = PRIMARY_MODES.length - 1;
-              if (nextIdx !== null) {
-                event.preventDefault();
-                const nextMode = PRIMARY_MODES[nextIdx];
-                if (handleModeChange(nextMode)) {
-                  requestAnimationFrame(() =>
-                    document.getElementById(`mode-tab-${nextMode}`)?.focus(),
-                  );
-                }
-              }
-            }}
-          >
-            {PRIMARY_MODES.map((m) => {
-              const active = mode === m;
-              return (
-                <button
-                  key={m}
-                  id={`mode-tab-${m}`}
-                  type="button"
-                  role="tab"
-                  tabIndex={active || (mode === "json" && m === "visual") ? 0 : -1}
-                  aria-selected={active}
-                  aria-controls="editor-mode-panel"
-                  data-state={active ? "active" : "inactive"}
-                  onClick={() => {
-                    setAdvancedOpen(false);
-                    handleModeChange(m);
-                  }}
-                  className={tabsTriggerClass}
-                >
-                  {f.modes[m]}
-                </button>
-              );
-            })}
-          </div>
-
-          <div
-            ref={advancedMenuRef}
-            className="relative"
-            onBlur={(event) => {
-              if (advancedOpen && !event.currentTarget.contains(event.relatedTarget as Node | null)) {
-                setAdvancedOpen(false);
-              }
-            }}
-            onKeyDown={(event) => {
-              if (event.key === "Escape" && advancedOpen) {
-                event.stopPropagation();
-                setAdvancedOpen(false);
-                requestAnimationFrame(() =>
-                  document.getElementById("advanced-menu-button")?.focus(),
-                );
-              }
-            }}
-          >
-            <Button
-              id="advanced-menu-button"
-              type="button"
-              variant={mode === "json" ? "secondary" : "ghost"}
-              size="sm"
-              aria-expanded={advancedOpen}
-              aria-haspopup="menu"
-              onClick={() => {
-                const next = !advancedOpen;
-                setAdvancedOpen(next);
-                if (next) {
-                  requestAnimationFrame(() =>
-                    document.getElementById("mode-tab-json")?.focus(),
-                  );
-                }
-              }}
-              className="gap-1.5"
-            >
-              <Code2 aria-hidden={true} className="size-4" />
-              <span>{mode === "json" ? `${f.modes.advanced}: ${f.modes.json}` : f.modes.advanced}</span>
-              <ChevronDown aria-hidden={true} className="size-3.5" />
-            </Button>
-            {advancedOpen ? (
-              <div
-                role="menu"
-                aria-labelledby="advanced-menu-button"
-                className="absolute start-0 top-full z-20 mt-1 min-w-44 rounded-md border border-border bg-surface p-1 shadow-(--elev-pop)"
-              >
-                <button
-                  id="mode-tab-json"
-                  type="button"
-                  role="menuitem"
-                  onClick={() => {
-                    setAdvancedOpen(false);
-                    if (handleModeChange("json")) {
-                      requestAnimationFrame(() =>
-                        document.getElementById("draft-json-editor")?.focus(),
-                      );
-                    }
-                  }}
-                  className="flex w-full items-center gap-2 rounded-sm px-3 py-2 text-start text-sm font-medium text-text-primary hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
-                >
-                  <Code2 aria-hidden={true} className="size-4 text-text-secondary" />
-                  {f.modes.advancedJson}
-                </button>
-              </div>
-            ) : null}
-          </div>
-          <div className="flex items-center gap-1 border-s border-border ps-2">
-            <IconButton
-              type="button"
-              label={f.undo}
-              icon={<Undo2 aria-hidden={true} className="size-4" />}
-              disabled={!canUndo}
-              onClick={undo}
-            />
-            <IconButton
-              type="button"
-              label={f.redo}
-              icon={<Redo2 aria-hidden={true} className="size-4" />}
-              disabled={!canRedo}
-              onClick={redo}
-            />
-          </div>
-        </div>
-
-        {mode === "visual" ? (
-          <div className="xl:hidden">
-            <div
-              role="tablist"
-              aria-label={f.panes.label}
-              className="flex max-w-full items-center gap-1 overflow-x-auto rounded-md bg-surface-subtle p-1"
-              onKeyDown={(event) => {
-                const idx = NARROW_PANES.indexOf(narrowPane);
-                let nextIdx: number | null = null;
-                if (event.key === "ArrowRight") nextIdx = (idx + 1) % NARROW_PANES.length;
-                else if (event.key === "ArrowLeft")
-                  nextIdx = (idx - 1 + NARROW_PANES.length) % NARROW_PANES.length;
-                else if (event.key === "Home") nextIdx = 0;
-                else if (event.key === "End") nextIdx = NARROW_PANES.length - 1;
-                if (nextIdx !== null) {
-                  event.preventDefault();
-                  const nextPane = NARROW_PANES[nextIdx];
-                  setNarrowPane(nextPane);
-                  requestAnimationFrame(() =>
-                    document.getElementById(`pane-tab-${nextPane}`)?.focus(),
-                  );
-                }
-              }}
-            >
-              {NARROW_PANES.map((pane) => {
-                const active = narrowPane === pane;
-                const label =
-                  pane === "canvas" ? `${f.panes.canvas} (${fields.length})` : f.panes[pane];
-                return (
-                  <button
-                    key={pane}
-                    id={`pane-tab-${pane}`}
-                    type="button"
-                    role="tab"
-                    tabIndex={active ? 0 : -1}
-                    aria-selected={active}
-                    aria-controls={`pane-${pane}`}
-                    data-state={active ? "active" : "inactive"}
-                    onClick={() => setNarrowPane(pane)}
-                    className={tabsTriggerClass}
-                  >
-                    {label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        ) : null}
-      </div>
-
       <div
         id="editor-mode-panel"
         role="tabpanel"
-        aria-labelledby={mode === "json" ? "advanced-menu-button" : `mode-tab-${mode}`}
+        aria-labelledby={`mode-tab-${mode}`}
       >
         {mode === "visual" ? (
-          <div className="flex flex-col gap-4 xl:flex-row xl:items-start">
-            <div
-              id="pane-palette"
-              role="tabpanel"
-              aria-labelledby="pane-tab-palette"
-              className={narrowPane === "palette" ? "block xl:w-56 xl:shrink-0 2xl:w-64" : "hidden xl:block xl:w-56 xl:shrink-0 2xl:w-64"}
-            >
+          <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_18rem] xl:grid-cols-[16rem_minmax(0,1fr)_20rem] xl:gap-4">
+            <div className="hidden min-w-0 xl:sticky xl:top-14 xl:block">
               <FieldPalette
-                onAdd={add}
-                onAddPreset={addPreset}
-                readOnly={isRetired || busy !== "idle"}
+                presetsInUse={PRESET_IDS.filter((p) => presetInUse(fields, p))}
+                readOnly={locked}
+                onAppendType={(type) => addFieldAt({ kind: "append" }, type)}
+                onAppendPreset={(preset) => addPresetAt({ kind: "append" }, preset)}
+                onAppendStandardGroup={addStandardGroup}
               />
             </div>
-            <div
-              id="pane-canvas"
-              role="tabpanel"
-              aria-labelledby="pane-tab-canvas"
-              className={narrowPane === "canvas" ? "block min-w-0 flex-1" : "hidden min-w-0 flex-1 xl:block"}
-            >
+            <div className="flex min-w-0 flex-col">
               <FieldCanvas
-                formTitle={meta.title}
+                formTitle={meta.title.trim() || serverData.title}
+                baseFee={meta.base_fee ?? "0.00"}
                 fields={fields}
                 selectedUid={selectedUid}
                 errors={errors}
-                readOnly={isRetired || busy !== "idle"}
-                onSelect={setSelectedUid}
-                onConfigure={(uid) => {
-                  setSelectedUid(uid);
-                  focusInspectorLabel();
-                }}
+                readOnly={locked}
+                onSelect={selectField}
                 onMove={move}
-                onReorder={reorder}
+                onMoveField={moveField}
+                onMoveRow={moveRow}
+                onJoinRow={joinRow}
+                onSplitWholeRow={splitWholeRow}
                 onDuplicate={duplicate}
                 onRemove={remove}
-                onInsertAt={insertAt}
-                onJoinWithNext={joinWithNext}
+                onRequestAdd={openAdd}
+                onJoinWithNext={joinNext}
                 onSplitRow={splitRow}
-                onAddFirst={() => add("text")}
               />
             </div>
-            <div
-              id="pane-inspector"
-              role="tabpanel"
-              aria-labelledby="pane-tab-inspector"
-              className={narrowPane === "inspector" ? "block min-w-0 xl:w-72 xl:shrink-0 2xl:w-80" : "hidden min-w-0 xl:block xl:w-72 xl:shrink-0 2xl:w-80"}
-            >
-              <FieldInspector
-                field={selected}
-                error={selected ? errors[selected.uid] : undefined}
-                readOnly={isRetired || busy !== "idle"}
-                onPatch={(patch) => selected && updateField(selected.uid, patch)}
-                onTypeChange={(type) => selected && changeType(selected.uid, type)}
-                onOptionPatch={(index, patch) => selected && patchOption(selected.uid, index, patch)}
-                onOptionAdd={() => selected && addOption(selected.uid)}
-                onOptionRemove={(index) => selected && removeOption(selected.uid, index)}
-                onSpanChange={(span) => selected && setSpan(selected.uid, span)}
-              />
-            </div>
+            {isWide ? <div className="min-w-0">{inspector}</div> : null}
           </div>
         ) : null}
 
@@ -1100,34 +1104,68 @@ export function FormBuilderPage() {
         ) : null}
       </div>
 
-      <PublishBar
-        formTitle={meta.title.trim() || serverData.title}
-        formKey={serverData.key}
-        isRetired={isRetired}
-        activeFieldCount={activeFieldCount}
-        jsonInvalid={mode === "json" && jsonErrors.length > 0}
-        hasConflict={conflictRemote !== null}
-        version={serverData.latest_version}
-        changes={changes}
-        unsaved={unsaved}
-        blocked={blocked}
-        busy={busy}
-        message={message}
-        empty={fields.length === 0}
-        onSave={() =>
-          saveMutation.mutate({
-            fields,
-            meta,
-            draftRevision: serverData.draft_revision,
-          })
-        }
-        onPublish={() =>
-          publishMutation.mutate({
-            draftRevision: serverData.draft_revision,
-            expectedLatestVersion: serverData.latest_version,
-          })
-        }
+      <Sheet
+        open={!isWide && sheetOpen && selected !== null && mode === "visual"}
+        onOpenChange={setSheetOpen}
+        title={f.inspectorTitle}
+        closeLabel={m.common.close}
+        onOpenAutoFocus={(event) => {
+          if (!sheetWantsLabel.current) return;
+          sheetWantsLabel.current = false;
+          event.preventDefault();
+          focusLabelNow();
+        }}
+        onCloseAutoFocus={(event) => {
+          event.preventDefault();
+          const card = document.querySelector<HTMLElement>(`[data-canvas-card="${selectedUid}"] button[aria-pressed]`);
+          (card ?? document.getElementById("canvas-title"))?.focus();
+        }}
+      >
+        {inspector}
+      </Sheet>
+
+      <AddFieldDialog
+        open={addTarget !== null}
+        target={addTarget ?? { kind: "append" }}
+        fields={fields}
+        presetsInUse={PRESET_IDS.filter((p) => presetInUse(fields, p))}
+        readOnly={isRetired || busy !== "idle"}
+        onOpenChange={(open) => {
+          if (!open) dismissAdd();
+        }}
+        onAdd={(type) => {
+          if (addTarget) addFieldAt(addTarget, type);
+        }}
+        onAddPreset={(preset) => {
+          if (addTarget) addPresetAt(addTarget, preset);
+        }}
+        onAddStandardGroup={addStandardGroup}
       />
+
+      <Dialog.Root
+        open={pendingSplitUid !== null}
+        onOpenChange={(open) => {
+          if (!open) setPendingSplitUid(null);
+        }}
+      >
+        <Dialog.Content>
+          <Dialog.Title>{f.splitConfirmTitle}</Dialog.Title>
+          <Dialog.Description>{f.splitConfirmBody}</Dialog.Description>
+          <div className="flex flex-wrap justify-end gap-3 pt-2">
+            <Button variant="secondary" onClick={() => setPendingSplitUid(null)}>
+              {f.splitCancel}
+            </Button>
+            <Button
+              onClick={() => {
+                if (pendingSplitUid && !locked) commitLocal((prev) => detachFromRow(prev ?? [], pendingSplitUid));
+                setPendingSplitUid(null);
+              }}
+            >
+              {f.splitConfirmAction}
+            </Button>
+          </div>
+        </Dialog.Content>
+      </Dialog.Root>
 
       <Dialog.Root
         open={blocker.state === "blocked"}

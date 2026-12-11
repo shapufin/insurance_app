@@ -25,7 +25,7 @@ if (!process.env.APP_E2E_RESET) {
 // Each run gets a fresh SQLite database under the OS temp directory, separate from user data.
 export default defineConfig({
   testDir: "e2e",
-  testIgnore: "**/forms-workspace.spec.ts",
+  testIgnore: ["**/forms-workspace.spec.ts", "**/forms-gates.spec.ts"],
   fullyParallel: false,
   workers: 1,
   use: {

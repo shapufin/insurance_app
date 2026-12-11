@@ -1,0 +1,450 @@
+{
+  "meta": {
+    "sourceUrl": "http://127.0.0.1:5203/?uig=admin_users",
+    "targetUrl": "http://127.0.0.1:5200/admin/users",
+    "generatedAt": "2026-12-10T18:30:50.186Z",
+    "weightFormula": "max(visible mockup area, visible app area) x min(differing props + 4 per missing state, 4); visible = non-zero box and opacity not 0"
+  },
+  "missingKeyframes": [
+    "swipe-out-left",
+    "swipe-out-right",
+    "swipe-out-up",
+    "swipe-out-down",
+    "sonner-fade-in",
+    "sonner-fade-out",
+    "sonner-spin"
+  ],
+  "missingInTarget": [
+    {
+      "id": "uig_ea0d4d8e",
+      "primitiveType": "button",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_ee096b82",
+      "primitiveType": "button",
+      "label": "Users & access 2"
+    },
+    {
+      "id": "uig_00c413f2",
+      "primitiveType": "button",
+      "label": "Overview"
+    },
+    {
+      "id": "uig_665281f1",
+      "primitiveType": "card_surface",
+      "label": "ED"
+    },
+    {
+      "id": "uig_7cf5c035",
+      "primitiveType": "disclosure",
+      "label": "Reset demo"
+    },
+    {
+      "id": "uig_5a6b8dca",
+      "primitiveType": "button",
+      "label": "SQ"
+    },
+    {
+      "id": "uig_8ddcedbb",
+      "primitiveType": "button",
+      "label": ""
+    },
+    {
+      "id": "uig_a9bffc33",
+      "primitiveType": "button",
+      "label": "New application"
+    },
+    {
+      "id": "uig_6f9c9d72",
+      "primitiveType": "heading",
+      "label": "Users & access control"
+    },
+    {
+      "id": "uig_3f5a5908",
+      "primitiveType": "card_surface",
+      "label": "Total accounts 7 Privileged staff 4 3 active Pending signups"
+    },
+    {
+      "id": "uig_193f1766",
+      "primitiveType": "tab",
+      "label": "Directory (7)"
+    },
+    {
+      "id": "uig_d06526e3",
+      "primitiveType": "input",
+      "label": "Search by name or email..."
+    },
+    {
+      "id": "uig_87ba2ab8",
+      "primitiveType": "card_surface",
+      "label": "Account Role Status Last active Actions Enri Demnushi · You "
+    },
+    {
+      "id": "uig_ea8e2ee5",
+      "primitiveType": "table_row",
+      "label": "Enri Demnushi · You enridemnushi@gmail.com Super Admin Activ"
+    },
+    {
+      "id": "uig_9e2f887e",
+      "primitiveType": "select_trigger",
+      "label": "Account actions"
+    },
+    {
+      "id": "uig_6e4673dd",
+      "primitiveType": "card_surface",
+      "label": "Granular Payload RBAC matrix These four roles compile direct"
+    },
+    {
+      "id": "uig_0a05ddfe",
+      "primitiveType": "heading",
+      "label": "Granular Payload RBAC matrix"
+    },
+    {
+      "id": "uig_overlay_uig_9e2f887e",
+      "primitiveType": "dropdown_menu",
+      "label": "Overlay for Account actions"
+    }
+  ],
+  "extraInTarget": [
+    {
+      "id": "uig_8b064dbf",
+      "primitiveType": "link",
+      "label": "Veritas Cover"
+    },
+    {
+      "id": "uig_6f0be874",
+      "primitiveType": "link",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_bcf256fd",
+      "primitiveType": "link",
+      "label": "Users & access"
+    },
+    {
+      "id": "uig_6d6ccdd9",
+      "primitiveType": "small_surface",
+      "label": "PA"
+    },
+    {
+      "id": "uig_bfdaf22b",
+      "primitiveType": "button",
+      "label": "Sign out"
+    },
+    {
+      "id": "uig_b1e0e6e7",
+      "primitiveType": "button",
+      "label": "SQ: Switch to Albanian"
+    },
+    {
+      "id": "uig_73228919",
+      "primitiveType": "button",
+      "label": "Switch to dark mode"
+    },
+    {
+      "id": "uig_0dfe319e",
+      "primitiveType": "link",
+      "label": "New application"
+    },
+    {
+      "id": "uig_ddcb62fd",
+      "primitiveType": "heading",
+      "label": "User list"
+    },
+    {
+      "id": "uig_911ba306",
+      "primitiveType": "card_surface",
+      "label": "Total users 7 Administrators 4 Active administrators 3"
+    },
+    {
+      "id": "uig_d7faba49",
+      "primitiveType": "small_surface",
+      "label": "Total users 7"
+    },
+    {
+      "id": "uig_059a10ab",
+      "primitiveType": "small_surface",
+      "label": "Administrators 4"
+    },
+    {
+      "id": "uig_6c13a7fc",
+      "primitiveType": "input",
+      "label": "Search name or email"
+    },
+    {
+      "id": "uig_808ccf2d",
+      "primitiveType": "card_surface",
+      "label": "Scrollable table"
+    },
+    {
+      "id": "uig_3b9320e9",
+      "primitiveType": "table_row",
+      "label": "Administrator admin@admin.com Administrator Active 2 Dec 202"
+    },
+    {
+      "id": "uig_a431a972",
+      "primitiveType": "select_trigger",
+      "label": "Account actions: Administrator"
+    },
+    {
+      "id": "uig_36704a88",
+      "primitiveType": "card_surface",
+      "label": "What each role can do Permissions are fixed per role and app"
+    },
+    {
+      "id": "uig_31243026",
+      "primitiveType": "heading",
+      "label": "What each role can do"
+    },
+    {
+      "id": "uig_overlay_uig_a431a972",
+      "primitiveType": "dropdown_menu",
+      "label": "Overlay for Account actions: Administrator"
+    }
+  ],
+  "top25Visible": [
+    "d1",
+    "d2",
+    "d3",
+    "d4"
+  ],
+  "modernTouches": [],
+  "overlayPairs": 1,
+  "applyList": [
+    {
+      "weight": 22610,
+      "element": "Overlay for All roles",
+      "property": "item-count",
+      "mockup": 5,
+      "app": 3,
+      "suggestion": "—"
+    },
+    {
+      "weight": 4140,
+      "element": "Add user",
+      "property": "padding-top",
+      "mockup": "8px",
+      "app": "0px",
+      "suggestion": "pt-[8px]"
+    }
+  ],
+  "deltas": [
+    {
+      "primitiveType": "select_trigger",
+      "matchType": "select",
+      "overlay": false,
+      "impact": 8,
+      "area": 6912,
+      "propCount": 7,
+      "weightFactor": 4,
+      "weight": 27648,
+      "mockupLabel": "All roles",
+      "mockupSource": "../Refactor insurance/src/components/ui/controls.tsx:76",
+      "appLabel": "All roles",
+      "appSource": "frontend/src/components/charts/DonutChart.tsx:90",
+      "appUsedAt": "frontend/src/components/charts/DonutChart.tsx:90",
+      "structuralDeltas": {
+        "styles": {},
+        "missingStates": [],
+        "stateValueDeltas": {
+          "focusDiff": {
+            "mockup": {
+              "borderTopColor": {
+                "from": "#cbd5e1",
+                "to": "#0f766e"
+              },
+              "boxShadow": {
+                "from": "none",
+                "to": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, 0 0 0 2px #0f756e66, transparent 0 0 0 0"
+              }
+            },
+            "app": {
+              "borderTopColor": {
+                "from": "#cbd5e1",
+                "to": "#0f766e"
+              },
+              "boxShadow": {
+                "from": "none",
+                "to": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, color(srgb 0.0588235 0.462745 0.431373 / 0.4) 0 0 0 2px, transparent 0 0 0 0"
+              },
+              "outlineColor": {
+                "from": "#0f172a",
+                "to": "#101010"
+              },
+              "outlineWidth": {
+                "from": "3px",
+                "to": "1px"
+              }
+            }
+          },
+          "openedOverlay": {
+            "mockup": {
+              "role": "listbox",
+              "text": "All roles Super Admin Underwriter Form Editor Client",
+              "itemCount": 5
+            },
+            "app": {
+              "role": "listbox",
+              "text": "All roles Administrator Client",
+              "itemCount": 3
+            }
+          }
+        },
+        "stateDiffs": {
+          "focusDiff": {
+            "mockup": {
+              "borderTopColor": {
+                "from": "#cbd5e1",
+                "to": "#0f766e"
+              },
+              "boxShadow": {
+                "from": "none",
+                "to": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, 0 0 0 2px #0f756e66, transparent 0 0 0 0"
+              }
+            },
+            "app": {
+              "borderTopColor": {
+                "from": "#cbd5e1",
+                "to": "#0f766e"
+              },
+              "boxShadow": {
+                "from": "none",
+                "to": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, color(srgb 0.0588235 0.462745 0.431373 / 0.4) 0 0 0 2px, transparent 0 0 0 0"
+              },
+              "outlineColor": {
+                "from": "#0f172a",
+                "to": "#101010"
+              },
+              "outlineWidth": {
+                "from": "3px",
+                "to": "1px"
+              }
+            }
+          }
+        }
+      },
+      "contentDeltas": {},
+      "layout": null,
+      "appReactChain": [
+        "PopperAnchor",
+        "SelectTrigger",
+        "SelectContext",
+        "SelectProvider",
+        "SelectCollectionProviderContext",
+        "SelectCollectionProviderProvider"
+      ],
+      "id": "d1",
+      "rank": 1
+    },
+    {
+      "primitiveType": "dropdown_menu",
+      "matchType": "overlay-trigger",
+      "overlay": true,
+      "impact": 1,
+      "area": 22610,
+      "propCount": 1,
+      "weightFactor": 1,
+      "weight": 22610,
+      "mockupLabel": "Overlay for All roles",
+      "mockupSource": "../Refactor insurance/src/components/ui/controls.tsx:104",
+      "appLabel": "Overlay for All roles",
+      "appSource": "frontend/src/components/ui/SelectField.tsx:114",
+      "appUsedAt": "frontend/src/features/admin/overview/OverviewPages.tsx:114",
+      "structuralDeltas": {
+        "styles": {
+          "itemCount": {
+            "mockup": 5,
+            "app": 3
+          }
+        },
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {},
+      "layout": null,
+      "appReactChain": [],
+      "id": "d2",
+      "rank": 2
+    },
+    {
+      "primitiveType": "button",
+      "matchType": "exact",
+      "overlay": false,
+      "impact": 1,
+      "area": 4140,
+      "propCount": 1,
+      "weightFactor": 1,
+      "weight": 4140,
+      "mockupLabel": "Add user",
+      "mockupSource": "../Refactor insurance/src/components/ui/button.tsx:39",
+      "appLabel": "Add user",
+      "appSource": "frontend/src/components/ui/Button.tsx:38",
+      "appUsedAt": "frontend/src/App.tsx:69",
+      "structuralDeltas": {
+        "styles": {
+          "paddingTop": {
+            "mockup": "8px",
+            "app": "0px"
+          }
+        },
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {},
+      "layout": null,
+      "appReactChain": [
+        "Button",
+        "PageHeader",
+        "UsersPage",
+        "RouteId",
+        "IsDataRoute",
+        "Route"
+      ],
+      "id": "d3",
+      "rank": 3
+    },
+    {
+      "primitiveType": "table",
+      "matchType": "scored(0.75)",
+      "overlay": false,
+      "impact": 0,
+      "area": 553410,
+      "propCount": 0,
+      "weightFactor": 0,
+      "weight": 0,
+      "mockupLabel": "Account Role Status Last active Actions Enri Demnushi · You ",
+      "mockupSource": "../Refactor insurance/src/components/ui/controls.tsx:61",
+      "appLabel": "Account Role Status Last active Actions Administrator admin@",
+      "appSource": "frontend/src/components/ui/Table.tsx:12",
+      "appUsedAt": "frontend/src/App.tsx:69",
+      "structuralDeltas": {
+        "styles": {},
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {},
+      "layout": {
+        "height": {
+          "mockup": 467,
+          "app": 495,
+          "delta": 28
+        }
+      },
+      "stateComparison": "skipped-unprobed",
+      "appReactChain": [
+        "Table",
+        "UsersPage",
+        "RouteId",
+        "IsDataRoute",
+        "Route",
+        "RenderedRoute"
+      ],
+      "id": "d4",
+      "rank": 4
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "meta": {
+    "sourceUrl": "http://127.0.0.1:3100/?view=client_profile",
+    "targetUrl": "http://127.0.0.1:5173/profile",
+    "generatedAt": "2026-12-10T09:08:28.368Z",
+    "weightFormula": "max(visible mockup area, visible app area) x min(differing props + 4 per missing state, 4); visible = non-zero box and opacity not 0"
+  },
+  "missingKeyframes": [
+    "swipe-out-left",
+    "swipe-out-right",
+    "swipe-out-up",
+    "swipe-out-down",
+    "sonner-fade-in",
+    "sonner-fade-out",
+    "sonner-spin"
+  ],
+  "missingInTarget": [
+    {
+      "id": "uig_ea0d4d8e",
+      "primitiveType": "button",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_00c413f2",
+      "primitiveType": "button",
+      "label": "Overview"
+    },
+    {
+      "id": "uig_2c7754b4",
+      "primitiveType": "button",
+      "label": "Profile & settings"
+    },
+    {
+      "id": "uig_665281f1",
+      "primitiveType": "card_surface",
+      "label": "ED"
+    },
+    {
+      "id": "uig_7cf5c035",
+      "primitiveType": "disclosure",
+      "label": "Reset demo"
+    },
+    {
+      "id": "uig_5a6b8dca",
+      "primitiveType": "button",
+      "label": "SQ"
+    },
+    {
+      "id": "uig_8ddcedbb",
+      "primitiveType": "button",
+      "label": ""
+    },
+    {
+      "id": "uig_a9bffc33",
+      "primitiveType": "button",
+      "label": "New application"
+    },
+    {
+      "id": "uig_6f9c9d72",
+      "primitiveType": "heading",
+      "label": "Profile & settings"
+    },
+    {
+      "id": "uig_36f887b7",
+      "primitiveType": "card_surface",
+      "label": "First name Last name Email address Phone number Save profile"
+    },
+    {
+      "id": "uig_c4e980af",
+      "primitiveType": "input",
+      "label": ""
+    },
+    {
+      "id": "uig_9fd6c57c",
+      "primitiveType": "button",
+      "label": "Save profile"
+    }
+  ],
+  "extraInTarget": [
+    {
+      "id": "uig_8b064dbf",
+      "primitiveType": "link",
+      "label": "App"
+    },
+    {
+      "id": "uig_11428c89",
+      "primitiveType": "link",
+      "label": "Analitika"
+    },
+    {
+      "id": "uig_7565c2c2",
+      "primitiveType": "link",
+      "label": "Profili dhe cilësimet"
+    },
+    {
+      "id": "uig_6d6ccdd9",
+      "primitiveType": "small_surface",
+      "label": "PA"
+    },
+    {
+      "id": "uig_cd9ee948",
+      "primitiveType": "button",
+      "label": "Dilni"
+    },
+    {
+      "id": "uig_c600c2f2",
+      "primitiveType": "button",
+      "label": "Kalo në pamjen e errët"
+    },
+    {
+      "id": "uig_ee3864bf",
+      "primitiveType": "link",
+      "label": "Aplikim i ri"
+    },
+    {
+      "id": "uig_637fff48",
+      "primitiveType": "heading",
+      "label": "Profili dhe cilësimet"
+    },
+    {
+      "id": "uig_36704a88",
+      "primitiveType": "card_surface",
+      "label": "Identiteti dhe kontakti Emri Mbiemri Emri i plotë Numri i te"
+    },
+    {
+      "id": "uig_31243026",
+      "primitiveType": "heading",
+      "label": "Identiteti dhe kontakti"
+    },
+    {
+      "id": "uig_6728680d",
+      "primitiveType": "input",
+      "label": "+355 69 000 0000"
+    },
+    {
+      "id": "uig_3f8db6ce",
+      "primitiveType": "select_trigger",
+      "label": "Zgjidh shtetin"
+    },
+    {
+      "id": "uig_8248c96e",
+      "primitiveType": "select_trigger",
+      "label": "Shqipëri Kosovë Maqedoni e Veriut Mali i Zi Itali Greqi Gjer"
+    },
+    {
+      "id": "uig_e7f9e9b2",
+      "primitiveType": "button",
+      "label": "Ruaj ndryshimet e profilit"
+    },
+    {
+      "id": "uig_4d89f1f8",
+      "primitiveType": "heading",
+      "label": "Pamja e errët"
+    },
+    {
+      "id": "uig_678d916a",
+      "primitiveType": "button",
+      "label": "Pamja e errët"
+    },
+    {
+      "id": "uig_b4eead54",
+      "primitiveType": "badge_pill",
+      "label": ""
+    }
+  ],
+  "top25Visible": [],
+  "modernTouches": [],
+  "overlayPairs": 0,
+  "applyList": [],
+  "deltas": []
+}

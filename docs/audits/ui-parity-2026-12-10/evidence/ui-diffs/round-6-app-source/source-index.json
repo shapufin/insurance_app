@@ -1,0 +1,501 @@
+{
+  "meta": {
+    "srcDir": "frontend/src",
+    "generatedAt": "2026-12-10T15:12:52.143Z",
+    "scannedFiles": 81
+  },
+  "variantMatrix": [
+    {
+      "file": "components/ui/Table.tsx",
+      "exports": [
+        "Table",
+        "THead",
+        "TBody",
+        "Tr",
+        "Th",
+        "Td"
+      ],
+      "variantKeys": [],
+      "callSiteCount": 134,
+      "importingFileCount": 5,
+      "topCallSites": [
+        "features/admin/comms/EmailsPage.tsx:183",
+        "features/admin/comms/EmailsPage.tsx:184",
+        "features/admin/comms/EmailsPage.tsx:186",
+        "features/admin/comms/EmailsPage.tsx:187",
+        "features/admin/comms/EmailsPage.tsx:188"
+      ]
+    },
+    {
+      "file": "components/ui/Button.tsx",
+      "exports": [
+        "Button"
+      ],
+      "variantKeys": [],
+      "callSiteCount": 128,
+      "importingFileCount": 25,
+      "topCallSites": [
+        "components/shell/Sidebar.tsx:171",
+        "components/shell/TopBar.tsx:55",
+        "components/shell/TopBar.tsx:79",
+        "components/ui/IconButton.tsx:16",
+        "components/ui/SignaturePad.tsx:178"
+      ]
+    },
+    {
+      "file": "components/ui/TextField.tsx",
+      "exports": [
+        "TextField"
+      ],
+      "variantKeys": [],
+      "callSiteCount": 62,
+      "importingFileCount": 11,
+      "topCallSites": [
+        "components/ui/SignaturePad.tsx:189",
+        "features/admin/comms/EmailsPage.tsx:310",
+        "features/admin/formBuilder/AddFieldDialog.tsx:178",
+        "features/admin/formBuilder/FieldInspector.tsx:138",
+        "features/admin/formBuilder/FieldInspector.tsx:145"
+      ]
+    },
+    {
+      "file": "components/ui/Alert.tsx",
+      "exports": [
+        "Alert"
+      ],
+      "variantKeys": [],
+      "callSiteCount": 45,
+      "importingFileCount": 15,
+      "topCallSites": [
+        "features/admin/comms/EmailsPage.tsx:197",
+        "features/admin/comms/EmailsPage.tsx:251",
+        "features/admin/comms/EmailsPage.tsx:349",
+        "features/admin/formBuilder/FormBuilderPage.tsx:447",
+        "features/admin/formBuilder/FormBuilderPage.tsx:996"
+      ]
+    },
+    {
+      "file": "components/ui/Skeleton.tsx",
+      "exports": [
+        "Skeleton"
+      ],
+      "variantKeys": [],
+      "callSiteCount": 37,
+      "importingFileCount": 9,
+      "topCallSites": [
+        "features/admin/comms/EmailsPage.tsx:187",
+        "features/admin/comms/EmailsPage.tsx:188",
+        "features/admin/comms/EmailsPage.tsx:189",
+        "features/admin/comms/EmailsPage.tsx:190",
+        "features/admin/comms/EmailsPage.tsx:242"
+      ]
+    },
+    {
+      "file": "components/ui/Card.tsx",
+      "exports": [
+        "Card"
+      ],
+      "variantKeys": [],
+      "callSiteCount": 33,
+      "importingFileCount": 13,
+      "topCallSites": [
+        "features/admin/comms/EmailsPage.tsx:296",
+        "features/admin/comms/EmailsPage.tsx:352",
+        "features/admin/formBuilder/FormDesignManager.tsx:104",
+        "features/admin/formBuilder/FormPreviewPane.tsx:50",
+        "features/admin/formBuilder/FormPreviewPane.tsx:55"
+      ]
+    },
+    {
+      "file": "components/ui/Tabs.tsx",
+      "exports": [
+        "Tabs",
+        "TabsList",
+        "TabsTrigger",
+        "TabsContent"
+      ],
+      "variantKeys": [],
+      "callSiteCount": 25,
+      "importingFileCount": 3,
+      "topCallSites": [
+        "features/admin/comms/EmailsPage.tsx:167",
+        "features/admin/comms/EmailsPage.tsx:168",
+        "features/admin/comms/EmailsPage.tsx:169",
+        "features/admin/comms/EmailsPage.tsx:173",
+        "features/admin/comms/EmailsPage.tsx:179"
+      ]
+    },
+    {
+      "file": "components/ui/SelectField.tsx",
+      "exports": [
+        "SelectField"
+      ],
+      "variantKeys": [],
+      "callSiteCount": 18,
+      "importingFileCount": 6,
+      "topCallSites": [
+        "features/admin/formBuilder/FieldInspector.tsx:198",
+        "features/admin/formBuilder/FieldInspector.tsx:380",
+        "features/admin/formBuilder/FieldInspector.tsx:399",
+        "features/admin/formBuilder/FieldInspector.tsx:417",
+        "features/admin/formBuilder/FieldInspector.tsx:425"
+      ]
+    },
+    {
+      "file": "components/ui/EmptyState.tsx",
+      "exports": [
+        "EmptyState"
+      ],
+      "variantKeys": [],
+      "callSiteCount": 15,
+      "importingFileCount": 10,
+      "topCallSites": [
+        "features/admin/comms/EmailsPage.tsx:205",
+        "features/admin/comms/EmailsPage.tsx:259",
+        "features/admin/formBuilder/AddFieldDialog.tsx:201",
+        "features/admin/formBuilder/FieldCanvas.tsx:163",
+        "features/admin/forms/AdminFormsCatalogPage.tsx:517"
+      ]
+    },
+    {
+      "file": "components/ui/StatusChip.tsx",
+      "exports": [
+        "StatusChip"
+      ],
+      "variantKeys": [],
+      "callSiteCount": 15,
+      "importingFileCount": 6,
+      "topCallSites": [
+        "features/admin/comms/EmailsPage.tsx:222",
+        "features/admin/comms/EmailsPage.tsx:283",
+        "features/admin/formBuilder/FormBuilderPage.tsx:109",
+        "features/admin/formBuilder/FormBuilderPage.tsx:116",
+        "features/admin/formBuilder/FormBuilderPage.tsx:122"
+      ]
+    },
+    {
+      "file": "components/ui/PageHeader.tsx",
+      "exports": [
+        "PageHeader"
+      ],
+      "variantKeys": [],
+      "callSiteCount": 13,
+      "importingFileCount": 8,
+      "topCallSites": [
+        "features/admin/comms/EmailsPage.tsx:151",
+        "features/admin/forms/AdminFormsCatalogPage.tsx:311",
+        "features/admin/ops/OpsPages.tsx:213",
+        "features/admin/ops/OpsPages.tsx:647",
+        "features/admin/ops/OpsPages.tsx:881"
+      ]
+    },
+    {
+      "file": "components/ui/IconButton.tsx",
+      "exports": [
+        "IconButton"
+      ],
+      "variantKeys": [],
+      "callSiteCount": 11,
+      "importingFileCount": 9,
+      "topCallSites": [
+        "components/shell/Sidebar.tsx:143",
+        "components/shell/TopBar.tsx:33",
+        "components/shell/TopBar.tsx:67",
+        "components/ui/Sheet.tsx:33",
+        "features/admin/formBuilder/AddFieldDialog.tsx:173"
+      ]
+    },
+    {
+      "file": "components/ui/TextareaField.tsx",
+      "exports": [
+        "TextareaField"
+      ],
+      "variantKeys": [],
+      "callSiteCount": 9,
+      "importingFileCount": 6,
+      "topCallSites": [
+        "features/admin/comms/EmailsPage.tsx:331",
+        "features/admin/formBuilder/FormSettingsDialog.tsx:65",
+        "features/admin/formBuilder/FormSettingsDialog.tsx:74",
+        "features/admin/formBuilder/FormSettingsDialog.tsx:82",
+        "features/admin/formBuilder/JsonSchemaEditor.tsx:55"
+      ]
+    },
+    {
+      "file": "components/ui/Switch.tsx",
+      "exports": [
+        "Switch"
+      ],
+      "variantKeys": [],
+      "callSiteCount": 6,
+      "importingFileCount": 4,
+      "topCallSites": [
+        "features/admin/comms/EmailsPage.tsx:343",
+        "features/admin/formBuilder/FieldInspector.tsx:215",
+        "features/admin/formBuilder/FieldInspector.tsx:409",
+        "features/admin/formBuilder/FieldInspector.tsx:480",
+        "features/admin/ops/OpsPages.tsx:967"
+      ]
+    },
+    {
+      "file": "components/ui/KpiStrip.tsx",
+      "exports": [
+        "KpiStrip"
+      ],
+      "variantKeys": [],
+      "callSiteCount": 3,
+      "importingFileCount": 3,
+      "topCallSites": [
+        "features/admin/ops/OpsPages.tsx:271",
+        "features/admin/overview/OverviewPages.tsx:230",
+        "features/portal/OverviewPage.tsx:106"
+      ]
+    },
+    {
+      "file": "components/ui/Menu.tsx",
+      "exports": [
+        "Menu"
+      ],
+      "variantKeys": [],
+      "callSiteCount": 3,
+      "importingFileCount": 3,
+      "topCallSites": [
+        "components/shell/TopBar.tsx:37",
+        "features/admin/formBuilder/FieldCanvas.tsx:549",
+        "features/admin/ops/OpsPages.tsx:410"
+      ]
+    },
+    {
+      "file": "components/ui/BrandMark.tsx",
+      "exports": [
+        "BrandMark"
+      ],
+      "variantKeys": [],
+      "callSiteCount": 2,
+      "importingFileCount": 2,
+      "topCallSites": [
+        "components/shell/Sidebar.tsx:141",
+        "features/auth/AuthScreens.tsx:45"
+      ]
+    },
+    {
+      "file": "components/ui/Sheet.tsx",
+      "exports": [
+        "Sheet"
+      ],
+      "variantKeys": [],
+      "callSiteCount": 1,
+      "importingFileCount": 1,
+      "topCallSites": [
+        "features/admin/formBuilder/FormBuilderPage.tsx:1107"
+      ]
+    },
+    {
+      "file": "components/ui/SignaturePad.tsx",
+      "exports": [
+        "SignaturePad"
+      ],
+      "variantKeys": [],
+      "callSiteCount": 1,
+      "importingFileCount": 1,
+      "topCallSites": [
+        "features/portal/DynamicFormGenerator.tsx:469"
+      ]
+    },
+    {
+      "file": "components/ui/Dialog.tsx",
+      "exports": [
+        "Dialog"
+      ],
+      "variantKeys": [],
+      "callSiteCount": 0,
+      "importingFileCount": 10,
+      "topCallSites": []
+    }
+  ],
+  "tokenConsolidation": {
+    "uniqueColors": 53,
+    "totalLiterals": 84,
+    "rawColorFiles": 2,
+    "nearDuplicateThreshold": 20,
+    "metric": "Euclidean RGB distance over 6-digit hex literals",
+    "nearDuplicateColors": [
+      {
+        "representative": "#ffffff",
+        "totalCount": 14,
+        "members": [
+          {
+            "hex": "#ffffff",
+            "count": 7,
+            "fileCount": 2
+          },
+          {
+            "hex": "#f1f5f9",
+            "count": 3,
+            "fileCount": 1
+          },
+          {
+            "hex": "#f0fdfa",
+            "count": 1,
+            "fileCount": 1
+          },
+          {
+            "hex": "#f7faf9",
+            "count": 1,
+            "fileCount": 1
+          },
+          {
+            "hex": "#f8fafc",
+            "count": 1,
+            "fileCount": 1
+          },
+          {
+            "hex": "#fef3f2",
+            "count": 1,
+            "fileCount": 1
+          }
+        ],
+        "maxDistance": 18
+      },
+      {
+        "representative": "#1e293b",
+        "totalCount": 6,
+        "members": [
+          {
+            "hex": "#1e293b",
+            "count": 2,
+            "fileCount": 1
+          },
+          {
+            "hex": "#1f3036",
+            "count": 2,
+            "fileCount": 1
+          },
+          {
+            "hex": "#1f2937",
+            "count": 1,
+            "fileCount": 1
+          },
+          {
+            "hex": "#27393f",
+            "count": 1,
+            "fileCount": 1
+          }
+        ],
+        "maxDistance": 19
+      },
+      {
+        "representative": "#94a3b8",
+        "totalCount": 5,
+        "members": [
+          {
+            "hex": "#94a3b8",
+            "count": 3,
+            "fileCount": 1
+          },
+          {
+            "hex": "#8ea3a8",
+            "count": 1,
+            "fileCount": 1
+          },
+          {
+            "hex": "#9aaeb2",
+            "count": 1,
+            "fileCount": 1
+          }
+        ],
+        "maxDistance": 17
+      },
+      {
+        "representative": "#0f172a",
+        "totalCount": 5,
+        "members": [
+          {
+            "hex": "#0f172a",
+            "count": 2,
+            "fileCount": 2
+          },
+          {
+            "hex": "#111827",
+            "count": 2,
+            "fileCount": 1
+          },
+          {
+            "hex": "#17252a",
+            "count": 1,
+            "fileCount": 1
+          }
+        ],
+        "maxDistance": 16
+      },
+      {
+        "representative": "#0f766e",
+        "totalCount": 4,
+        "members": [
+          {
+            "hex": "#0f766e",
+            "count": 3,
+            "fileCount": 1
+          },
+          {
+            "hex": "#087e78",
+            "count": 1,
+            "fileCount": 1
+          }
+        ],
+        "maxDistance": 15
+      },
+      {
+        "representative": "#475569",
+        "totalCount": 3,
+        "members": [
+          {
+            "hex": "#475569",
+            "count": 2,
+            "fileCount": 1
+          },
+          {
+            "hex": "#43565d",
+            "count": 1,
+            "fileCount": 1
+          }
+        ],
+        "maxDistance": 13
+      },
+      {
+        "representative": "#042f2e",
+        "totalCount": 2,
+        "members": [
+          {
+            "hex": "#042f2e",
+            "count": 1,
+            "fileCount": 1
+          },
+          {
+            "hex": "#052e2b",
+            "count": 1,
+            "fileCount": 1
+          }
+        ],
+        "maxDistance": 3
+      },
+      {
+        "representative": "#0a4f4a",
+        "totalCount": 2,
+        "members": [
+          {
+            "hex": "#0a4f4a",
+            "count": 1,
+            "fileCount": 1
+          },
+          {
+            "hex": "#134e4a",
+            "count": 1,
+            "fileCount": 1
+          }
+        ],
+        "maxDistance": 9
+      }
+    ]
+  }
+}

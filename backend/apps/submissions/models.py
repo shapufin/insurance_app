@@ -1,4 +1,5 @@
 import secrets
+import uuid
 from decimal import Decimal
 from typing import ClassVar
 
@@ -36,6 +37,7 @@ class Submission(models.Model):
     calculated_price = models.DecimalField(max_digits=10, decimal_places=2, default=Decimal("0.00"))
     price_breakdown = models.JSONField(default=list, encoder=DjangoJSONEncoder)
     values = models.JSONField(default=dict)
+    consent_evidence = models.JSONField(default=list, encoder=DjangoJSONEncoder)
     admin_notes = models.TextField(blank=True, default="")
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -61,3 +63,25 @@ class Submission(models.Model):
                 name="submission_reference_not_empty",
             ),
         ]
+
+
+class SubmissionUpload(models.Model):
+    """Scanned private file staged for a pinned form version, then retained with its submission."""
+
+    token = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="staged_uploads")
+    schema_version = models.ForeignKey(SchemaVersion, on_delete=models.PROTECT, related_name="uploads")
+    submission = models.ForeignKey(
+        Submission, on_delete=models.PROTECT, null=True, blank=True, related_name="uploads"
+    )
+    field_key = models.CharField(max_length=40)
+    storage_key = models.CharField(max_length=255, unique=True)
+    original_name = models.CharField(max_length=180)
+    content_type = models.CharField(max_length=80)
+    size_bytes = models.PositiveIntegerField()
+    sha256 = models.CharField(max_length=64)
+    created_at = models.DateTimeField(auto_now_add=True)
+    expires_at = models.DateTimeField(null=True, blank=True, db_index=True)
+
+    class Meta:
+        ordering: ClassVar[list[str]] = ["created_at", "id"]

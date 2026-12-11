@@ -19,9 +19,9 @@ export function PageHeader({ id, title, description, actions, bordered = true }:
         bordered && "border-b border-border pb-5",
       )}
     >
-      <div className="flex min-w-0 flex-col gap-2">
+      <div className="flex min-w-0 flex-col gap-1">
         <h1 id={id} className="font-display text-2xl font-semibold tracking-tight text-text-primary">{title}</h1>
-        {description ? <p className="max-w-prose text-sm text-text-secondary">{description}</p> : null}
+        {description ? <p className="max-w-3xl text-sm text-text-secondary">{description}</p> : null}
       </div>
       {actions ? <div className="flex flex-wrap items-center gap-3">{actions}</div> : null}
     </header>

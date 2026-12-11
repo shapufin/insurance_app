@@ -2,7 +2,7 @@ import { Select as SelectPrimitive } from "radix-ui";
 import { useId, useMemo, useState } from "react";
 import { ChevronDown, Check, Search, X } from "lucide-react";
 import { cn } from "../../lib/cn";
-import { sq } from "../../lib/messages";
+import { useMessages } from "../../lib/locale";
 
 export type SelectOption = { value: string; label: string };
 
@@ -20,6 +20,9 @@ type Props = {
   searchPlaceholder?: string;
   clearable?: boolean;
   clearLabel?: string;
+  labelSrOnly?: boolean;
+  labelClassName?: string;
+  triggerClassName?: string;
 };
 
 // Radix Select: the required replacement for a native select (CLAUDE.md rule 6, HANDOVER 11.4).
@@ -34,10 +37,16 @@ export function SelectField({
   required,
   ariaDescribedBy,
   searchable = false,
-  searchPlaceholder = sq.common.search_placeholder,
+  searchPlaceholder: searchPlaceholderProp,
   clearable = false,
-  clearLabel = sq.common.clear_selection,
+  clearLabel: clearLabelProp,
+  labelSrOnly = false,
+  labelClassName,
+  triggerClassName,
 }: Props) {
+  const m = useMessages();
+  const searchPlaceholder = searchPlaceholderProp ?? m.common.search_placeholder;
+  const clearLabel = clearLabelProp ?? m.common.clear_selection;
   const generated = useId();
   const triggerId = `${generated}-trigger`;
   const errorId = `${generated}-error`;
@@ -56,7 +65,7 @@ export function SelectField({
   return (
     <div className="flex flex-col gap-1">
       <div className="flex items-center justify-between gap-2">
-        <span id={`${generated}-label`} className="text-sm font-medium text-text-primary">
+        <span id={`${generated}-label`} className={cn("text-sm font-medium text-text-primary", labelSrOnly && "sr-only", labelClassName)}>
           {label}
         </span>
         {clearable && value && !disabled ? (
@@ -85,11 +94,12 @@ export function SelectField({
           aria-required={required ? true : undefined}
           aria-describedby={describedBy}
           className={cn(
-            "flex h-control w-full min-w-0 items-center justify-between gap-2 rounded-md border bg-surface px-3 text-start text-sm text-text-primary sm:h-control-md",
-            "shadow-btn-secondary transition-colors duration-fast ease-standard motion-reduce:transition-none",
+            "flex h-control w-full min-w-0 items-center justify-between gap-2 rounded-lg border bg-surface px-3 py-1.5 text-start text-xs text-text-primary sm:h-control-md",
+            "transition-colors duration-fast ease-standard motion-reduce:transition-none",
             "focus-visible:border-focus-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring-halo",
             "disabled:cursor-not-allowed disabled:opacity-50",
             error ? "border-feedback-error" : "border-border-strong hover:border-border-hover",
+            triggerClassName,
           )}
         >
           <SelectPrimitive.Value placeholder={placeholder} />
@@ -101,7 +111,7 @@ export function SelectField({
           <SelectPrimitive.Content
             position="popper"
             sideOffset={4}
-            className="z-50 max-h-72 min-w-(--radix-select-trigger-width) overflow-hidden rounded-md border border-border-strong bg-surface shadow-pop"
+            className="z-50 max-h-72 min-w-(--radix-select-trigger-width) overflow-hidden rounded-lg border border-border bg-surface shadow-lg"
           >
             {searchable ? (
               <div className="border-b border-border p-1.5">

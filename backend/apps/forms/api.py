@@ -1,8 +1,19 @@
 from datetime import datetime
+from decimal import Decimal
 from typing import Literal
 
 from django.db import IntegrityError
-from django.db.models import Count, DateTimeField, Exists, IntegerField, OuterRef, Q, Subquery
+from django.db.models import (
+    Count,
+    DateTimeField,
+    DecimalField,
+    Exists,
+    IntegerField,
+    JSONField,
+    OuterRef,
+    Q,
+    Subquery,
+)
 from django.db.models.functions import Coalesce
 from django.http import HttpRequest
 from ninja import Query, Router, Schema, Status
@@ -15,8 +26,8 @@ from apps.audit.services import record
 from .access import can_manage_schema, can_read_published
 from .models import FormDesign, FormField, FormSchema, SchemaVersion
 from .services import (
-    DEFAULT_SCHEMA_KEY,
     BUILTIN_DESIGN_TOKENS,
+    DEFAULT_SCHEMA_KEY,
     MAX_DRAFT_PAYLOAD_BYTES,
     clone_form,
     create_form,
@@ -40,6 +51,7 @@ class OptionIn(Schema):
     label: str
     price_delta: str | None = None
     price_multiplier: str | None = None
+    rate_per_day: str | None = None
 
 
 class DesignTokensIn(Schema):
@@ -80,6 +92,7 @@ class StrictOptionIn(Schema):
     label: str
     price_delta: str | None = None
     price_multiplier: str | None = None
+    rate_per_day: str | None = None
 
 
 class FieldOut(Schema):
@@ -92,6 +105,10 @@ class FieldOut(Schema):
     col_span: int = 12
     price_delta: str | None = None
     options: list[OptionIn] = Field(default_factory=list)
+    config: dict = Field(default_factory=dict)
+    translations: dict = Field(default_factory=dict)
+    visibility_rule: dict | None = None
+    pricing_rule: dict | None = None
 
 
 class PublishedOut(Schema):
@@ -101,6 +118,9 @@ class PublishedOut(Schema):
     version: int
     design: str = "classic"
     design_tokens: dict[str, str] = Field(default_factory=dict)
+    translations: dict = Field(default_factory=dict)
+    base_fee: str = "0.00"
+    pricing_version: int = 1
     # The id quote and submit must send back (O11). Not the display number.
     schema_version_id: int
     fields: list[FieldOut]
@@ -118,6 +138,10 @@ class DraftFieldOut(Schema):
     col_span: int = 12
     price_delta: str | None = None
     options: list[OptionIn] = Field(default_factory=list)
+    config: dict = Field(default_factory=dict)
+    translations: dict = Field(default_factory=dict)
+    visibility_rule: dict | None = None
+    pricing_rule: dict | None = None
 
 
 class DraftOut(Schema):
@@ -126,6 +150,9 @@ class DraftOut(Schema):
     description: str
     design: str = "classic"
     design_tokens: dict[str, str] = Field(default_factory=dict)
+    translations: dict = Field(default_factory=dict)
+    base_fee: str = "0.00"
+    pricing_version: int = 1
     is_retired: bool
     draft_revision: int
     latest_version: int | None
@@ -136,19 +163,8 @@ class DraftFieldIn(Schema):
     id: int | None = None
     field_key: str | None = None
     label: str
-    field_type: Literal[
-        "text",
-        "email",
-        "phone",
-        "country",
-        "number",
-        "date",
-        "boolean",
-        "select",
-        "radio",
-        "checkbox",
-        "price_tier",
-    ]
+    # Validated in services so an unknown type is a 400, not a schema 422.
+    field_type: str = Field(min_length=1, max_length=20)
     required: bool = False
     is_active: bool = True
     row_key: str = ""
@@ -174,6 +190,9 @@ class FormMetaPatchIn(Schema):
     description: str | None = None
     design: str | None = None
     design_tokens: DesignTokensIn | None = None
+    translations: dict | None = None
+    base_fee: str | None = None
+    pricing_version: int | None = None
 
 
 class FormDraftFieldIn(Schema):
@@ -182,25 +201,18 @@ class FormDraftFieldIn(Schema):
     id: int | None = None
     field_key: str | None = None
     label: str
-    field_type: Literal[
-        "text",
-        "email",
-        "phone",
-        "country",
-        "number",
-        "date",
-        "boolean",
-        "select",
-        "radio",
-        "checkbox",
-        "price_tier",
-    ]
+    # Validated in services so an unknown type is a 400, not a schema 422.
+    field_type: str = Field(min_length=1, max_length=20)
     required: bool = False
     is_active: bool = True
     row_key: str = ""
     col_span: int = 12
     price_delta: str | None = None
     options: list[StrictOptionIn] = Field(default_factory=list)
+    config: dict = Field(default_factory=dict)
+    translations: dict = Field(default_factory=dict)
+    visibility_rule: dict | None = None
+    pricing_rule: dict | None = None
 
 
 class FormCreateIn(Schema):
@@ -212,6 +224,9 @@ class FormCreateIn(Schema):
     design: str = "classic"
     design_tokens: DesignTokensIn | None = None
     fields: list[FormDraftFieldIn] = Field(default_factory=list)
+    translations: dict = Field(default_factory=dict)
+    base_fee: str = "0.00"
+    pricing_version: int = 1
 
 
 class FormDraftSaveIn(Schema):
@@ -223,6 +238,9 @@ class FormDraftSaveIn(Schema):
     design: str | None = None
     design_tokens: DesignTokensIn | None = None
     fields: list[FormDraftFieldIn]
+    translations: dict | None = None
+    base_fee: str | None = None
+    pricing_version: int | None = None
 
 
 class FormPublishIn(Schema):
@@ -274,6 +292,9 @@ class AdminFormDetailOut(Schema):
     description: str
     design: str = "classic"
     design_tokens: dict[str, str] = Field(default_factory=dict)
+    translations: dict = Field(default_factory=dict)
+    base_fee: str = "0.00"
+    pricing_version: int = 1
     published_design_tokens: dict[str, str] = Field(default_factory=dict)
     status: Literal["draft", "published", "retired"]
     is_retired: bool
@@ -291,9 +312,12 @@ class PublishedFormSummaryOut(Schema):
     key: str
     title: str
     description: str
+    translations: dict = Field(default_factory=dict)
     latest_version: int
     schema_version_id: int
     published_at: datetime
+    base_fee: str = "0.00"
+    field_count: int = 0
 
 
 class PublishedFormPageOut(Schema):
@@ -319,6 +343,10 @@ def _published_fields(version: SchemaVersion) -> list[FieldOut]:
             col_span=f.get("col_span", 12),
             price_delta=f.get("price_delta"),
             options=[OptionIn(**o) for o in f.get("options", [])],
+            config=f.get("config", {}),
+            translations=f.get("translations", {}),
+            visibility_rule=f.get("visibility_rule"),
+            pricing_rule=f.get("pricing_rule"),
         )
         for f in version.snapshot
         if f.get("is_active", True)
@@ -333,6 +361,9 @@ def _published_out(schema: FormSchema, version: SchemaVersion) -> PublishedOut:
         version=version.number,
         design=version.design or "classic",
         design_tokens=version.design_tokens or design_tokens_for(version.design or "classic"),
+        translations=version.translations,
+        base_fee=str(version.base_fee),
+        pricing_version=version.pricing_version,
         schema_version_id=version.pk,
         fields=_published_fields(version),
     )
@@ -351,6 +382,10 @@ def _draft_field_out(field: FormField) -> DraftFieldOut:
         col_span=field.col_span,
         price_delta=None if field.price_delta is None else str(field.price_delta),
         options=[OptionIn(**o) for o in field.options],
+        config=field.config,
+        translations=field.translations,
+        visibility_rule=field.visibility_rule,
+        pricing_rule=field.pricing_rule,
     )
 
 
@@ -363,6 +398,9 @@ def _draft_out(schema: FormSchema) -> DraftOut:
         description=schema.description,
         design=schema.design,
         design_tokens=schema.design_tokens or design_tokens_for(schema.design),
+        translations=schema.translations,
+        base_fee=str(schema.base_fee),
+        pricing_version=schema.pricing_version,
         is_retired=schema.retired_at is not None,
         draft_revision=schema.draft_revision,
         latest_version=version.number if version else None,
@@ -381,6 +419,9 @@ def _admin_detail_out(schema: FormSchema) -> AdminFormDetailOut:
         description=schema.description,
         design=schema.design,
         design_tokens=schema.design_tokens or design_tokens_for(schema.design),
+        translations=schema.translations,
+        base_fee=str(schema.base_fee),
+        pricing_version=schema.pricing_version,
         published_design_tokens=(version.design_tokens or design_tokens_for(version.design)) if version else {},
         status=form_status(is_retired, latest_num),
         is_retired=is_retired,
@@ -586,6 +627,9 @@ def admin_create_form(request: HttpRequest, payload: FormCreateIn):
         fields=[f.model_dump() for f in payload.fields],
         design=payload.design,
         design_tokens=payload.design_tokens.model_dump() if payload.design_tokens else None,
+        translations=payload.translations,
+        base_fee=payload.base_fee,
+        pricing_version=payload.pricing_version,
     )
     return _admin_detail_out(schema)
 
@@ -609,6 +653,9 @@ def admin_patch_form(request: HttpRequest, key: str, payload: FormMetaPatchIn):
         description=payload.description,
         design=payload.design,
         design_tokens=payload.design_tokens.model_dump() if payload.design_tokens else None,
+        translations=payload.translations,
+        base_fee=payload.base_fee,
+        pricing_version=payload.pricing_version,
     )
     return _admin_detail_out(updated)
 
@@ -627,6 +674,9 @@ def admin_put_form_draft(request: HttpRequest, key: str, payload: FormDraftSaveI
         description=payload.description,
         design=payload.design,
         design_tokens=payload.design_tokens.model_dump() if payload.design_tokens else None,
+        translations=payload.translations,
+        base_fee=payload.base_fee,
+        pricing_version=payload.pricing_version,
     )
     return _admin_detail_out(updated)
 
@@ -717,6 +767,21 @@ def portal_list_forms(
         .order_by("-number")
         .values("description")[:1]
     )
+    latest_ver_translations_sq = (
+        SchemaVersion.objects.filter(schema=OuterRef("pk"))
+        .order_by("-number")
+        .values("translations")[:1]
+    )
+    latest_ver_snapshot_sq = (
+        SchemaVersion.objects.filter(schema=OuterRef("pk"))
+        .order_by("-number")
+        .values("snapshot")[:1]
+    )
+    latest_ver_base_fee_sq = (
+        SchemaVersion.objects.filter(schema=OuterRef("pk"))
+        .order_by("-number")
+        .values("base_fee")[:1]
+    )
 
     qs = (
         FormSchema.objects.filter(retired_at__isnull=True)
@@ -727,6 +792,12 @@ def portal_list_forms(
             published_at_val=Subquery(latest_ver_created_sq, output_field=DateTimeField()),
             published_title_val=Subquery(latest_ver_title_sq),
             published_description_val=Subquery(latest_ver_description_sq),
+            published_translations_val=Subquery(latest_ver_translations_sq, output_field=JSONField()),
+            published_snapshot_val=Subquery(latest_ver_snapshot_sq, output_field=JSONField()),
+            published_base_fee_val=Subquery(
+                latest_ver_base_fee_sq,
+                output_field=DecimalField(max_digits=10, decimal_places=2),
+            ),
         )
     )
     total_count = qs.count()
@@ -739,6 +810,13 @@ def portal_list_forms(
         published_title = getattr(row, "published_title_val", None)
         published_description = getattr(row, "published_description_val", None)
         title = str(published_title or row.title)
+        snapshot = getattr(row, "published_snapshot_val", None)
+        field_count = sum(
+            1
+            for field in snapshot
+            if isinstance(field, dict) and field.get("is_active", True)
+        ) if isinstance(snapshot, list) else 0
+        base_fee = getattr(row, "published_base_fee_val", None) or Decimal("0.00")
         description = str(
             published_description
             if published_title and published_description is not None
@@ -749,9 +827,12 @@ def portal_list_forms(
                 key=row.key,
                 title=title,
                 description=description,
+                translations=row.published_translations_val or {},  # type: ignore[attr-defined]
                 latest_version=row.latest_version_num,  # type: ignore[attr-defined]
                 schema_version_id=row.schema_version_id_val,  # type: ignore[attr-defined]
                 published_at=row.published_at_val,  # type: ignore[attr-defined]
+                base_fee=f"{base_fee:.2f}",
+                field_count=field_count,
             )
         )
     return PublishedFormPageOut(items=items, total_count=total_count, has_more=has_more)

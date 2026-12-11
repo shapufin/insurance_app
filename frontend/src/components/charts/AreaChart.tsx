@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { cn } from "../../lib/cn";
 import { niceTicks, scaleLinear, yDomain } from "./chartScale";
 
-export type AreaPoint = { label: string; value: number };
+export type AreaPoint = { label: string; value: number; secondary?: number };
 
 type Props = {
   points: AreaPoint[];
@@ -12,8 +12,10 @@ type Props = {
   ariaLabel: string;
   emptyText: string;
   className?: string;
+  // Optional second line (approved bound) and a dashed period average, as in the mockup.
+  secondaryFormatY?: (value: number) => string;
+  referenceValue?: number;
 };
-
 const CHART_SPACING = {
   top: "--chart-pad-top",
   right: "--chart-pad-right",
@@ -27,6 +29,46 @@ function spacingInPixels(element: HTMLElement | null, token: string): number {
   const rems = Number.parseFloat(getComputedStyle(element).getPropertyValue(token));
   const rootSize = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
   return Number.isFinite(rems) && Number.isFinite(rootSize) ? rems * rootSize : 0;
+}
+
+// Monotone cubic (Fritsch-Carlson) to cubic Bezier, matching the smooth
+// `monotone` line the mockup draws without dipping below a zero baseline. A
+// single point or an empty list returns an empty path.
+function smoothPath(points: { px: number; py: number }[]): string {
+  if (points.length === 0) return "";
+  if (points.length === 1) return `M${points[0].px.toFixed(2)},${points[0].py.toFixed(2)}`;
+
+  const n = points.length;
+  const dx: number[] = [];
+  const slope: number[] = [];
+  for (let i = 0; i < n - 1; i += 1) {
+    const h = points[i + 1].px - points[i].px || 1;
+    dx.push(h);
+    slope.push((points[i + 1].py - points[i].py) / h);
+  }
+  const tangent: number[] = new Array(n).fill(0);
+  tangent[0] = slope[0];
+  tangent[n - 1] = slope[n - 2];
+  for (let i = 1; i < n - 1; i += 1) {
+    if (slope[i - 1] * slope[i] <= 0) {
+      tangent[i] = 0;
+    } else {
+      const m = (slope[i - 1] + slope[i]) / 2;
+      const limit = 3 * Math.min(Math.abs(slope[i - 1]), Math.abs(slope[i]));
+      tangent[i] = Math.abs(m) > limit ? Math.sign(m) * limit : m;
+    }
+  }
+
+  let path = `M${points[0].px.toFixed(2)},${points[0].py.toFixed(2)}`;
+  for (let i = 0; i < n - 1; i += 1) {
+    const h = dx[i];
+    const c1x = points[i].px + h / 3;
+    const c1y = points[i].py + (tangent[i] * h) / 3;
+    const c2x = points[i + 1].px - h / 3;
+    const c2y = points[i + 1].py - (tangent[i + 1] * h) / 3;
+    path += ` C${c1x.toFixed(2)},${c1y.toFixed(2)} ${c2x.toFixed(2)},${c2y.toFixed(2)} ${points[i + 1].px.toFixed(2)},${points[i + 1].py.toFixed(2)}`;
+  }
+  return path;
 }
 
 function useMeasure<T extends HTMLElement>() {
@@ -49,11 +91,12 @@ function useMeasure<T extends HTMLElement>() {
 
 // Hand-built SVG area chart on tokens (D3). No animation, so prefers-reduced-motion
 // needs no special path. role="img" plus a visually hidden table carry the data.
-export function AreaChart({ points, formatY, formatX, ariaLabel, emptyText, className }: Props) {
+export function AreaChart({ points, formatY, formatX, ariaLabel, emptyText, className, secondaryFormatY, referenceValue }: Props) {
   const { ref, size } = useMeasure<HTMLDivElement>();
   const [leftGutter, setLeftGutter] = useState(0);
   const [xLabelWidth, setXLabelWidth] = useState(0);
-  const values = points.map((p) => p.value);
+  const hasSecondary = points.some((p) => p.secondary !== undefined);
+  const values = points.flatMap((p) => (p.secondary === undefined ? [p.value] : [p.value, p.secondary]));
   const domain = yDomain(values);
 
   const padTop = spacingInPixels(ref.current, CHART_SPACING.top);
@@ -72,13 +115,14 @@ export function AreaChart({ points, formatY, formatX, ariaLabel, emptyText, clas
 
   const coords = points.map((p, i) => ({ px: x(i), py: y ? y(p.value) : 0 }));
   const baselineY = y ? y(Math.min(0, domain?.min ?? 0)) : padTop + plotH;
-  const linePath =
-    coords.length > 0
-      ? coords.map((c, i) => `${i === 0 ? "M" : "L"}${c.px.toFixed(2)},${c.py.toFixed(2)}`).join(" ")
-      : "";
+  const linePath = smoothPath(coords);
   const areaPath =
     linePath && coords.length > 0
       ? `${linePath} L${coords[coords.length - 1].px.toFixed(2)},${baselineY.toFixed(2)} L${coords[0].px.toFixed(2)},${baselineY.toFixed(2)} Z`
+      : "";
+  const secondaryPath =
+    hasSecondary && y
+      ? smoothPath(points.map((p, i) => ({ px: x(i), py: y(p.secondary ?? 0) })))
       : "";
 
   const formattedXLabels = points.map((point) => (formatX ? formatX(point.label) : point.label));
@@ -172,6 +216,7 @@ export function AreaChart({ points, formatY, formatX, ariaLabel, emptyText, clas
                     y2={ty}
                     className="stroke-chart-grid"
                     strokeWidth={1}
+                    strokeDasharray="3 3"
                   />
                   <text
                     x={leftGutter - axisGap}
@@ -190,6 +235,27 @@ export function AreaChart({ points, formatY, formatX, ariaLabel, emptyText, clas
                 d={linePath}
                 className="fill-none stroke-chart-series"
                 strokeWidth={2}
+                strokeLinejoin="round"
+                strokeLinecap="round"
+              />
+            ) : null}
+            {referenceValue !== undefined && y ? (
+              <line
+                x1={leftGutter}
+                x2={leftGutter + plotW}
+                y1={y(referenceValue)}
+                y2={y(referenceValue)}
+                className="stroke-chart-axis"
+                strokeWidth={1}
+                strokeDasharray="4 4"
+                strokeOpacity={0.5}
+              />
+            ) : null}
+            {secondaryPath ? (
+              <path
+                d={secondaryPath}
+                className="fill-none stroke-chart-approved"
+                strokeWidth={1.75}
                 strokeLinejoin="round"
                 strokeLinecap="round"
               />
@@ -240,6 +306,7 @@ export function AreaChart({ points, formatY, formatX, ariaLabel, emptyText, clas
               <tr key={p.label}>
                 <td>{p.label}</td>
                 <td>{formatY(p.value)}</td>
+                {hasSecondary ? <td>{(secondaryFormatY ?? formatY)(p.secondary ?? 0)}</td> : null}
               </tr>
             ))}
           </tbody>

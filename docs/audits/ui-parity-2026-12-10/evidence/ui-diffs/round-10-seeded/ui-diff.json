@@ -1,0 +1,348 @@
+{
+  "meta": {
+    "sourceUrl": "http://localhost:3000/?view=refactor-mockup-applications",
+    "targetUrl": "http://127.0.0.1:5203/submissions?seeded-applications=1",
+    "generatedAt": "2026-12-10T16:30:32.214Z",
+    "weightFormula": "max(visible mockup area, visible app area) x min(differing props + 4 per missing state, 4); visible = non-zero box and opacity not 0"
+  },
+  "missingKeyframes": [
+    "swipe-out-left",
+    "swipe-out-right",
+    "swipe-out-up",
+    "swipe-out-down",
+    "sonner-fade-in",
+    "sonner-fade-out",
+    "sonner-spin"
+  ],
+  "missingInTarget": [
+    {
+      "id": "uig_ea0d4d8e",
+      "primitiveType": "button",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_00c413f2",
+      "primitiveType": "button",
+      "label": "Overview"
+    },
+    {
+      "id": "uig_2c7754b4",
+      "primitiveType": "button",
+      "label": "My applications"
+    },
+    {
+      "id": "uig_665281f1",
+      "primitiveType": "card_surface",
+      "label": "ED"
+    },
+    {
+      "id": "uig_7cf5c035",
+      "primitiveType": "disclosure",
+      "label": "Reset demo"
+    },
+    {
+      "id": "uig_5a6b8dca",
+      "primitiveType": "button",
+      "label": "SQ"
+    },
+    {
+      "id": "uig_8ddcedbb",
+      "primitiveType": "button",
+      "label": ""
+    },
+    {
+      "id": "uig_a9bffc33",
+      "primitiveType": "button",
+      "label": "New application"
+    },
+    {
+      "id": "uig_9fd6c57c",
+      "primitiveType": "button",
+      "label": "New application"
+    },
+    {
+      "id": "uig_87ba2ab8",
+      "primitiveType": "card_surface",
+      "label": "Reference Product Status Premium Submitted PDF VC-3A4ECEEE T"
+    },
+    {
+      "id": "uig_c6fb695d",
+      "primitiveType": "button",
+      "label": "Quote PDF"
+    }
+  ],
+  "extraInTarget": [
+    {
+      "id": "uig_8b064dbf",
+      "primitiveType": "link",
+      "label": "Veritas Cover"
+    },
+    {
+      "id": "uig_6f0be874",
+      "primitiveType": "link",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_bcf256fd",
+      "primitiveType": "link",
+      "label": "My applications"
+    },
+    {
+      "id": "uig_6d6ccdd9",
+      "primitiveType": "small_surface",
+      "label": "PA"
+    },
+    {
+      "id": "uig_bfdaf22b",
+      "primitiveType": "button",
+      "label": "Sign out"
+    },
+    {
+      "id": "uig_b1e0e6e7",
+      "primitiveType": "button",
+      "label": "SQ: Switch to Albanian"
+    },
+    {
+      "id": "uig_73228919",
+      "primitiveType": "button",
+      "label": "Switch to dark mode"
+    },
+    {
+      "id": "uig_0dfe319e",
+      "primitiveType": "link",
+      "label": "New application"
+    },
+    {
+      "id": "uig_df7fc1d0",
+      "primitiveType": "link",
+      "label": "New application"
+    },
+    {
+      "id": "uig_808ccf2d",
+      "primitiveType": "card_surface",
+      "label": "Scrollable table"
+    },
+    {
+      "id": "uig_8fcee27b",
+      "primitiveType": "table_header",
+      "label": "PDF"
+    },
+    {
+      "id": "uig_3a595502",
+      "primitiveType": "link",
+      "label": "VC-3A4ECEEE"
+    }
+  ],
+  "top25Visible": [
+    "d1",
+    "d2",
+    "d3",
+    "d4"
+  ],
+  "modernTouches": [],
+  "overlayPairs": 0,
+  "applyList": [
+    {
+      "weight": 136396,
+      "element": "VC-3A4ECEEE Travel & Medical Shield Under review €454.25 5 D",
+      "property": "font-size",
+      "mockup": "14px",
+      "app": "16px",
+      "suggestion": "text-[14px]"
+    }
+  ],
+  "deltas": [
+    {
+      "primitiveType": "table_row",
+      "matchType": "scored(0.64)",
+      "overlay": false,
+      "impact": 5,
+      "area": 68198,
+      "propCount": 2,
+      "weightFactor": 2,
+      "weight": 136396,
+      "mockupLabel": "VC-3A4ECEEE Travel & Medical Shield Under review €454.25 5 D",
+      "mockupSource": "../Refactor insurance/src/views/ClientPortalViews.tsx:222",
+      "appLabel": "VC-3A4ECEEE Travel & Medical Shield Under review €454.25 5 D",
+      "appSource": "frontend/src/components/ui/Table.tsx:46",
+      "appUsedAt": "frontend/src/App.tsx:24",
+      "structuralDeltas": {
+        "styles": {
+          "fontSize": {
+            "mockup": "14px",
+            "app": "16px"
+          }
+        },
+        "missingStates": [],
+        "stateValueDeltas": {
+          "hoverDiff": {
+            "mockup": {
+              "backgroundColor": {
+                "from": "transparent",
+                "to": "#f0f5fa66"
+              }
+            },
+            "app": {
+              "backgroundColor": {
+                "from": "transparent",
+                "to": "#f1f5f9"
+              }
+            }
+          }
+        },
+        "stateDiffs": {
+          "hoverDiff": {
+            "mockup": {
+              "backgroundColor": {
+                "from": "transparent",
+                "to": "#f0f5fa66"
+              }
+            },
+            "app": {
+              "backgroundColor": {
+                "from": "transparent",
+                "to": "#f1f5f9"
+              }
+            }
+          }
+        }
+      },
+      "contentDeltas": {},
+      "layout": null,
+      "appReactChain": [
+        "Tr",
+        "TBody",
+        "Table",
+        "SubmissionsListPage",
+        "RouteId",
+        "IsDataRoute"
+      ],
+      "id": "d1",
+      "rank": 1
+    },
+    {
+      "primitiveType": "table_header",
+      "matchType": "exact",
+      "overlay": false,
+      "impact": 1,
+      "area": 6560,
+      "propCount": 1,
+      "weightFactor": 1,
+      "weight": 6560,
+      "mockupLabel": "Reference",
+      "mockupSource": "../Refactor insurance/src/views/ClientPortalViews.tsx:222",
+      "appLabel": "Reference",
+      "appSource": "frontend/src/components/ui/Table.tsx:62",
+      "appUsedAt": "frontend/src/features/submissions/SubmissionsPages.tsx:31",
+      "structuralDeltas": {
+        "styles": {},
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {
+        "count": {
+          "mockup": 3,
+          "app": 4
+        }
+      },
+      "layout": null,
+      "stateComparison": "skipped-unprobed",
+      "appReactChain": [
+        "Th",
+        "THead",
+        "Table",
+        "SubmissionsListPage",
+        "RouteId",
+        "IsDataRoute"
+      ],
+      "id": "d2",
+      "rank": 2
+    },
+    {
+      "primitiveType": "table_header",
+      "matchType": "exact",
+      "overlay": false,
+      "impact": 1,
+      "area": 5002,
+      "propCount": 1,
+      "weightFactor": 1,
+      "weight": 5002,
+      "mockupLabel": "Premium",
+      "mockupSource": "../Refactor insurance/src/views/ClientPortalViews.tsx:222",
+      "appLabel": "Premium",
+      "appSource": "frontend/src/components/ui/Table.tsx:62",
+      "appUsedAt": "frontend/src/features/submissions/SubmissionsPages.tsx:31",
+      "structuralDeltas": {
+        "styles": {},
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {
+        "count": {
+          "mockup": 3,
+          "app": 1
+        }
+      },
+      "layout": {
+        "offsetX": {
+          "mockup": 608,
+          "app": 650,
+          "delta": 42
+        }
+      },
+      "stateComparison": "skipped-unprobed",
+      "appReactChain": [
+        "Th",
+        "THead",
+        "Table",
+        "SubmissionsListPage",
+        "RouteId",
+        "IsDataRoute"
+      ],
+      "id": "d3",
+      "rank": 3
+    },
+    {
+      "primitiveType": "table",
+      "matchType": "exact",
+      "overlay": false,
+      "impact": 0,
+      "area": 181116,
+      "propCount": 0,
+      "weightFactor": 0,
+      "weight": 0,
+      "mockupLabel": "Reference Product Status Premium Submitted PDF VC-3A4ECEEE T",
+      "mockupSource": "../Refactor insurance/src/views/ClientPortalViews.tsx:222",
+      "appLabel": "Reference Product Status Premium Submitted on PDF VC-3A4ECEE",
+      "appSource": "frontend/src/components/ui/Table.tsx:12",
+      "appUsedAt": "frontend/src/App.tsx:24",
+      "structuralDeltas": {
+        "styles": {},
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {},
+      "layout": {
+        "height": {
+          "mockup": 162,
+          "app": 158,
+          "delta": -4
+        }
+      },
+      "stateComparison": "skipped-unprobed",
+      "appReactChain": [
+        "Table",
+        "SubmissionsListPage",
+        "RouteId",
+        "IsDataRoute",
+        "Route",
+        "RenderedRoute"
+      ],
+      "id": "d4",
+      "rank": 4
+    }
+  ]
+}

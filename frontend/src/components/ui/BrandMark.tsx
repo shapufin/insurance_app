@@ -1,6 +1,7 @@
 import { ShieldCheck } from "lucide-react";
 import { Link } from "react-router";
-import { sq } from "../../lib/messages";
+import { useMessages } from "../../lib/locale";
+import { useSiteConfig } from "../../lib/useSiteConfig";
 
 // Brand lockup used in both shells and the auth screens. The icon is decorative; the name carries meaning.
 // size="sm" is the shell/auth lockup: h-6 badge, ShieldCheck h-3.5, text-sm semibold (01-design-system 3.1).
@@ -13,6 +14,9 @@ export function BrandMark({
   size?: "md" | "sm";
   onClick?: () => void;
 }) {
+  const m = useMessages();
+  const { data: site } = useSiteConfig();
+  const brand = site?.site_name || m.appName;
   if (size === "sm") {
     return (
       <Link
@@ -23,7 +27,7 @@ export function BrandMark({
         <span className="flex size-6 items-center justify-center rounded-sm bg-action-primary text-action-primary-text">
           <ShieldCheck aria-hidden="true" className="size-3.5" />
         </span>
-        <span className="text-sm font-semibold tracking-tight text-text-primary">{sq.appName}</span>
+        <span className="text-sm font-semibold tracking-tight text-text-primary">{brand}</span>
       </Link>
     );
   }
@@ -32,7 +36,7 @@ export function BrandMark({
       <span className="flex size-9 items-center justify-center rounded-md bg-action-primary text-action-primary-text">
         <ShieldCheck aria-hidden="true" className="size-5" />
       </span>
-      <span className="font-display text-lg font-semibold text-text-primary">{sq.appName}</span>
+      <span className="font-display text-lg font-semibold text-text-primary">{brand}</span>
     </Link>
   );
 }

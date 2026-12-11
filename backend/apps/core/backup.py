@@ -8,8 +8,8 @@ Exports and restores:
 Does NOT export or overwrite SMTP credentials, user accounts, or submission PII.
 """
 
-from datetime import UTC, datetime
 import re
+from datetime import UTC, datetime
 from typing import Any
 
 from django.db.models import Prefetch
@@ -22,11 +22,13 @@ from apps.audit.services import record
 from apps.comms.models import EmailTemplate
 from apps.forms.models import FormDesign, FormField, FormSchema, SchemaVersion
 from apps.forms.services import (
-    FORM_KEY_RE,
     BUILTIN_DESIGN_TOKENS,
+    FORM_KEY_RE,
+    _normalize_form_pricing,
+    _normalize_localized,
     _sqlite_or_tx,
-    field_to_dict,
     design_tokens_for,
+    field_to_dict,
     normalize_description,
     normalize_design,
     normalize_draft_fields,
@@ -79,6 +81,9 @@ def export_backup(actor: User | None = None) -> dict[str, Any]:
                 "description": ver.description,
                 "design": ver.design,
                 "design_tokens": ver.design_tokens or design_tokens_for(ver.design),
+                "translations": ver.translations,
+                "base_fee": str(ver.base_fee),
+                "pricing_version": ver.pricing_version,
                 "snapshot": ver.snapshot,
             }
             for ver in schema.versions.all()
@@ -90,6 +95,9 @@ def export_backup(actor: User | None = None) -> dict[str, Any]:
                 "description": schema.description,
                 "design": schema.design,
                 "design_tokens": schema.design_tokens or design_tokens_for(schema.design),
+                "translations": schema.translations,
+                "base_fee": str(schema.base_fee),
+                "pricing_version": schema.pricing_version,
                 "draft_revision": schema.draft_revision,
                 "retired_at": schema.retired_at.isoformat() if schema.retired_at else None,
                 "draft_fields": draft_fields,
@@ -191,6 +199,10 @@ def _normalize_snapshot(raw_snapshot: Any, key: str, num: int) -> list[dict[str,
     if not isinstance(raw_snapshot, list):
         raise HttpError(422, f"Snapshot i pavlefshëm në versionin {num} të '{key}'.")
     normalized = normalize_draft_fields(raw_snapshot)
+    for source, target in zip(raw_snapshot, normalized, strict=True):
+        for name in ("config", "translations", "visibility_rule", "pricing_rule"):
+            if name not in source:
+                target.pop(name, None)
     for field in normalized:
         if field["price_delta"] is not None:
             field["price_delta"] = str(field["price_delta"])
@@ -236,19 +248,23 @@ def _validate_forms(raw: Any, bundled_designs: dict[str, dict[str, str]] | None 
                 raise HttpError(422, f"Numër versioni i pavlefshëm në formularin '{key}'.")
             seen_nums.add(num)
             snapshot = _normalize_snapshot(ver.get("snapshot"), key, num)
+            raw_version_design = ver.get("design", design)
+            if raw_version_design in (bundled_designs or {}):
+                version_design = raw_version_design
+            else:
+                version_design = normalize_design(raw_version_design, fallback=design)
             versions.append(
                 {
                     "number": num,
                     "title": str(ver.get("title", ""))[:150],
                     "description": str(ver.get("description", "")),
-                    "design": (
-                        ver["design"]
-                        if ver.get("design") in (bundled_designs or {})
-                        else normalize_design(ver.get("design"), fallback=design)
-                    ),
+                    "design": version_design,
                     "design_tokens": _validate_token_values(
-                        ver.get("design_tokens"), ver.get("design", design), bundled_designs
+                        ver.get("design_tokens"), version_design, bundled_designs
                     ),
+                    "translations": _normalize_localized(ver.get("translations", {})),
+                    "base_fee": str(_normalize_form_pricing(ver.get("base_fee", "0.00"), ver.get("pricing_version", 1))[0]),
+                    "pricing_version": _normalize_form_pricing(ver.get("base_fee", "0.00"), ver.get("pricing_version", 1))[1],
                     "snapshot": snapshot,
                 }
             )
@@ -260,6 +276,9 @@ def _validate_forms(raw: Any, bundled_designs: dict[str, dict[str, str]] | None 
                 "description": description,
                 "design": design,
                 "design_tokens": _validate_token_values(item.get("design_tokens"), design, bundled_designs),
+                "translations": _normalize_localized(item.get("translations", {})),
+                "base_fee": str(_normalize_form_pricing(item.get("base_fee", "0.00"), item.get("pricing_version", 1))[0]),
+                "pricing_version": _normalize_form_pricing(item.get("base_fee", "0.00"), item.get("pricing_version", 1))[1],
                 "retired_at": retired_at,
                 "draft_fields": normalized_fields,
                 "versions": versions,
@@ -271,9 +290,10 @@ def _validate_forms(raw: Any, bundled_designs: dict[str, dict[str, str]] | None 
 def _validate_token_values(
     raw: Any, design: str, bundled_designs: dict[str, dict[str, str]] | None
 ) -> dict[str, str]:
+    available_bundled_designs = bundled_designs or {}
     if raw is None:
-        if design in (bundled_designs or {}):
-            raw = bundled_designs[design]
+        if design in available_bundled_designs:
+            raw = available_bundled_designs[design]
         if raw is None:
             raw = design_tokens_for(design)
     allowed = {
@@ -390,6 +410,9 @@ def restore_backup(
                     description=form["description"],
                     design=form["design"],
                     design_tokens=form["design_tokens"],
+                    translations=form["translations"],
+                    base_fee=form["base_fee"],
+                    pricing_version=form["pricing_version"],
                     retired_at=form["retired_at"],
                     draft_revision=1,
                 )
@@ -399,6 +422,9 @@ def restore_backup(
                 schema.description = form["description"]
                 schema.design = form["design"]
                 schema.design_tokens = form["design_tokens"]
+                schema.translations = form["translations"]
+                schema.base_fee = form["base_fee"]
+                schema.pricing_version = form["pricing_version"]
                 if form["retired_at"] is not None:
                     schema.retired_at = form["retired_at"]
                 schema.draft_revision += 1
@@ -408,6 +434,9 @@ def restore_backup(
                         "description",
                         "design",
                         "design_tokens",
+                        "translations",
+                        "base_fee",
+                        "pricing_version",
                         "retired_at",
                         "draft_revision",
                         "updated_at",
@@ -429,6 +458,9 @@ def restore_backup(
                     description=ver["description"],
                     design=ver["design"],
                     design_tokens=ver["design_tokens"],
+                    translations=ver["translations"],
+                    base_fee=ver["base_fee"],
+                    pricing_version=ver["pricing_version"],
                     snapshot=ver["snapshot"],
                 )
                 for ver in form["versions"]

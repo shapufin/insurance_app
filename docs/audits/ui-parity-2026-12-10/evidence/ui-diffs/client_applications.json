@@ -1,0 +1,171 @@
+{
+  "meta": {
+    "sourceUrl": "http://127.0.0.1:3100/?view=client_applications",
+    "targetUrl": "http://127.0.0.1:5173/submissions",
+    "generatedAt": "2026-12-10T09:08:28.224Z",
+    "weightFormula": "max(visible mockup area, visible app area) x min(differing props + 4 per missing state, 4); visible = non-zero box and opacity not 0"
+  },
+  "missingKeyframes": [
+    "swipe-out-left",
+    "swipe-out-right",
+    "swipe-out-up",
+    "swipe-out-down",
+    "sonner-fade-in",
+    "sonner-fade-out",
+    "sonner-spin"
+  ],
+  "missingInTarget": [
+    {
+      "id": "uig_ea0d4d8e",
+      "primitiveType": "button",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_00c413f2",
+      "primitiveType": "button",
+      "label": "Overview"
+    },
+    {
+      "id": "uig_2c7754b4",
+      "primitiveType": "button",
+      "label": "My applications"
+    },
+    {
+      "id": "uig_665281f1",
+      "primitiveType": "card_surface",
+      "label": "ED"
+    },
+    {
+      "id": "uig_7cf5c035",
+      "primitiveType": "disclosure",
+      "label": "Reset demo"
+    },
+    {
+      "id": "uig_5a6b8dca",
+      "primitiveType": "button",
+      "label": "SQ"
+    },
+    {
+      "id": "uig_8ddcedbb",
+      "primitiveType": "button",
+      "label": ""
+    },
+    {
+      "id": "uig_a9bffc33",
+      "primitiveType": "button",
+      "label": "New application"
+    },
+    {
+      "id": "uig_6f9c9d72",
+      "primitiveType": "heading",
+      "label": "My applications"
+    },
+    {
+      "id": "uig_9fd6c57c",
+      "primitiveType": "button",
+      "label": "New application"
+    },
+    {
+      "id": "uig_87ba2ab8",
+      "primitiveType": "card_surface",
+      "label": "Reference Product Status Premium Submitted PDF VC-3A4ECEEE T"
+    },
+    {
+      "id": "uig_68760ac1",
+      "primitiveType": "table",
+      "label": "Reference Product Status Premium Submitted PDF VC-3A4ECEEE T"
+    },
+    {
+      "id": "uig_961b1e9b",
+      "primitiveType": "table_header",
+      "label": "Reference Product Status Premium Submitted PDF"
+    },
+    {
+      "id": "uig_97232e34",
+      "primitiveType": "table_header",
+      "label": "Reference"
+    },
+    {
+      "id": "uig_aceca600",
+      "primitiveType": "table_header",
+      "label": "Premium"
+    },
+    {
+      "id": "uig_ccad8543",
+      "primitiveType": "table_row",
+      "label": "VC-3A4ECEEE Travel & Medical Shield Under review €454.25 5 D"
+    },
+    {
+      "id": "uig_c6fb695d",
+      "primitiveType": "button",
+      "label": "Quote PDF"
+    }
+  ],
+  "extraInTarget": [
+    {
+      "id": "uig_8b064dbf",
+      "primitiveType": "link",
+      "label": "App"
+    },
+    {
+      "id": "uig_11428c89",
+      "primitiveType": "link",
+      "label": "Analitika"
+    },
+    {
+      "id": "uig_7565c2c2",
+      "primitiveType": "link",
+      "label": "Aplikimet e mia"
+    },
+    {
+      "id": "uig_6d6ccdd9",
+      "primitiveType": "small_surface",
+      "label": "PA"
+    },
+    {
+      "id": "uig_cd9ee948",
+      "primitiveType": "button",
+      "label": "Dilni"
+    },
+    {
+      "id": "uig_c600c2f2",
+      "primitiveType": "button",
+      "label": "Kalo në pamjen e errët"
+    },
+    {
+      "id": "uig_ee3864bf",
+      "primitiveType": "link",
+      "label": "Aplikim i ri"
+    },
+    {
+      "id": "uig_ddcb62fd",
+      "primitiveType": "heading",
+      "label": "Aplikimet e mia"
+    },
+    {
+      "id": "uig_179e22cd",
+      "primitiveType": "link",
+      "label": "Aplikim i ri"
+    },
+    {
+      "id": "uig_6123d174",
+      "primitiveType": "card_surface",
+      "label": "Nuk u gjet asnjë aplikim Aplikimet, vendimet dhe vlerat tuaj"
+    },
+    {
+      "id": "uig_3ae94012",
+      "primitiveType": "badge_pill",
+      "label": ""
+    },
+    {
+      "id": "uig_e8339c46",
+      "primitiveType": "heading",
+      "label": "Nuk u gjet asnjë aplikim"
+    }
+  ],
+  "top25Visible": [],
+  "modernTouches": [],
+  "overlayPairs": 0,
+  "applyList": [],
+  "deltas": []
+}

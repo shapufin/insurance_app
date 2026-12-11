@@ -1,0 +1,131 @@
+{
+  "meta": {
+    "sourceUrl": "http://localhost:3000/?view=refactor-mockup-forms",
+    "targetUrl": "http://127.0.0.1:5203/forms",
+    "generatedAt": "2026-12-10T16:18:42.525Z",
+    "weightFormula": "max(visible mockup area, visible app area) x min(differing props + 4 per missing state, 4); visible = non-zero box and opacity not 0"
+  },
+  "missingKeyframes": [
+    "swipe-out-left",
+    "swipe-out-right",
+    "swipe-out-up",
+    "swipe-out-down",
+    "sonner-fade-in",
+    "sonner-fade-out",
+    "sonner-spin"
+  ],
+  "missingInTarget": [
+    {
+      "id": "uig_ea0d4d8e",
+      "primitiveType": "button",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_00c413f2",
+      "primitiveType": "button",
+      "label": "Overview"
+    },
+    {
+      "id": "uig_2c7754b4",
+      "primitiveType": "button",
+      "label": "Forms"
+    },
+    {
+      "id": "uig_665281f1",
+      "primitiveType": "card_surface",
+      "label": "ED"
+    },
+    {
+      "id": "uig_7cf5c035",
+      "primitiveType": "disclosure",
+      "label": "Reset demo"
+    },
+    {
+      "id": "uig_5a6b8dca",
+      "primitiveType": "button",
+      "label": "SQ"
+    },
+    {
+      "id": "uig_8ddcedbb",
+      "primitiveType": "button",
+      "label": ""
+    },
+    {
+      "id": "uig_a9bffc33",
+      "primitiveType": "button",
+      "label": "New application"
+    },
+    {
+      "id": "uig_91ce3d84",
+      "primitiveType": "card_surface",
+      "label": "Travel & Health · Version 3 · 14 fields Travel & Medical Shi"
+    },
+    {
+      "id": "uig_1c1e9092",
+      "primitiveType": "heading",
+      "label": "Travel & Medical Shield"
+    },
+    {
+      "id": "uig_8677ef51",
+      "primitiveType": "disclosure",
+      "label": "Start application"
+    }
+  ],
+  "extraInTarget": [
+    {
+      "id": "uig_8b064dbf",
+      "primitiveType": "link",
+      "label": "Veritas Cover"
+    },
+    {
+      "id": "uig_6f0be874",
+      "primitiveType": "link",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_bcf256fd",
+      "primitiveType": "link",
+      "label": "Forms"
+    },
+    {
+      "id": "uig_6d6ccdd9",
+      "primitiveType": "small_surface",
+      "label": "PA"
+    },
+    {
+      "id": "uig_bfdaf22b",
+      "primitiveType": "button",
+      "label": "Sign out"
+    },
+    {
+      "id": "uig_b1e0e6e7",
+      "primitiveType": "button",
+      "label": "SQ: Switch to Albanian"
+    },
+    {
+      "id": "uig_73228919",
+      "primitiveType": "button",
+      "label": "Switch to dark mode"
+    },
+    {
+      "id": "uig_36704a88",
+      "primitiveType": "card_surface",
+      "label": "Version 1 · 10 fields Formulari i aplikimit Base fee: €0.00 "
+    },
+    {
+      "id": "uig_b793e32a",
+      "primitiveType": "heading",
+      "label": "Formulari i aplikimit"
+    },
+    {
+      "id": "uig_51543451",
+      "primitiveType": "link",
+      "label": "Start application"
+    }
+  ],
+  "top25Visible": [],
+  "modernTouches": [],
+  "overlayPairs": 0,
+  "applyList": [],
+  "deltas": []
+}

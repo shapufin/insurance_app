@@ -60,6 +60,10 @@ DRAFT_COLUMNS = [
     "col_span",
     "price_delta",
     "options",
+    "config",
+    "translations",
+    "visibility_rule",
+    "pricing_rule",
 ]
 
 _SQLITE_FORM_LOCK = threading.RLock()
@@ -278,12 +282,16 @@ def _normalize_options(raw_options: list[dict[str, Any]]) -> list[dict[str, Any]
         if not label or len(label) > MAX_OPTION_LABEL_LENGTH:
             raise HttpError(422, "Çdo opsion duhet të ketë emërtim të vlefshëm.")
         multiplier = _multiplier(raw.get("price_multiplier"))
+        rate_per_day = _money(raw.get("rate_per_day"))
+        if rate_per_day is not None and rate_per_day < 0:
+            raise HttpError(422, "Daily rate must be non-negative.")
         options.append(
             {
                 "value": value,
                 "label": label,
                 "price_delta": _text(_money(raw.get("price_delta"))),
                 "price_multiplier": _text(multiplier),
+                "rate_per_day": _text(rate_per_day),
             }
         )
     return options
@@ -303,6 +311,94 @@ def _normalize_pricing(item: dict[str, Any]) -> dict[str, Any]:
     if field_type == "checkbox":
         return {"options": [], "price_delta": _money(item.get("price_delta"))}
     return {"options": [], "price_delta": None}
+
+
+def _bounded_json_object(value: Any, name: str, *, nullable: bool = False) -> dict[str, Any] | None:
+    if value is None and nullable:
+        return None
+    if not isinstance(value, dict):
+        raise HttpError(422, f"{name} must be an object.")
+    import json
+
+    try:
+        encoded = json.dumps(value, ensure_ascii=False, allow_nan=False)
+    except (TypeError, ValueError) as exc:
+        raise HttpError(422, f"{name} must contain JSON values.") from exc
+    if len(encoded.encode("utf-8")) > 16 * 1024:
+        raise HttpError(422, f"{name} exceeds 16 KB.")
+    return value
+
+
+def _normalize_localized(raw: Any) -> dict[str, Any]:
+    value = _bounded_json_object(raw, "translations")
+    assert value is not None
+    if set(value) - {"en", "sq"}:
+        raise HttpError(422, "translations supports only en and sq.")
+    for content in value.values():
+        if not isinstance(content, dict) or any(
+            key not in {"label", "title", "description", "help_text", "placeholder", "consent_text"}
+            or not isinstance(text, str)
+            or len(text) > 2000
+            for key, text in content.items()
+        ):
+            raise HttpError(422, "Each translation must contain bounded supported text fields.")
+        if any(len(text) > (MAX_TITLE_LENGTH if key in {"title", "label"} else MAX_DESCRIPTION_LENGTH) for key, text in content.items()):
+            raise HttpError(422, "Translated title, label, or description exceeds its length limit.")
+    return value
+
+
+def _normalize_form_pricing(base_fee: Any, pricing_version: Any) -> tuple[Decimal, int]:
+    fee = _money(base_fee)
+    if fee is None or fee < 0:
+        raise HttpError(422, "Base fee must be a non-negative amount.")
+    if isinstance(pricing_version, bool) or pricing_version not in {1, 2}:
+        raise HttpError(422, "Unsupported pricing version.")
+    return fee, int(pricing_version)
+
+
+def _normalize_rules(item: dict[str, Any]) -> dict[str, Any]:
+    visibility = _bounded_json_object(item.get("visibility_rule"), "visibility_rule", nullable=True)
+    if visibility is not None:
+        if set(visibility) - {"enabled", "source_field_key", "sourceFieldKey", "operator", "value"}:
+            raise HttpError(422, "Visibility rule contains unsupported properties.")
+        source = visibility.get("source_field_key", visibility.get("sourceFieldKey"))
+        operator = visibility.get("operator", "is_filled")
+        if not isinstance(source, str) or not FIELD_KEY_RE.fullmatch(source):
+            raise HttpError(422, "Visibility rule needs a valid source field key.")
+        if operator not in {"equals", "not_equals", "greater_than", "contains", "is_filled"}:
+            raise HttpError(422, "Unsupported visibility operator.")
+        if "enabled" in visibility and not isinstance(visibility["enabled"], bool):
+            raise HttpError(422, "Visibility rule enabled must be boolean.")
+        if len(str(visibility.get("value", ""))) > MAX_LABEL_LENGTH:
+            raise HttpError(422, "Visibility rule value is too long.")
+
+    pricing = _bounded_json_object(item.get("pricing_rule"), "pricing_rule", nullable=True)
+    if pricing is not None:
+        if set(pricing) - {"mode", "amount", "rate", "dateRangeFieldKey", "date_range_field_key", "description"}:
+            raise HttpError(422, "Pricing rule contains unsupported properties.")
+        mode = pricing.get("mode", "none")
+        if mode not in {"none", "fixed_option", "per_day_option", "per_day_flat", "per_unit", "per_item"}:
+            raise HttpError(422, "Unsupported pricing rule mode.")
+        field_type = item.get("field_type")
+        compatible = {
+            "fixed_option": set(OPTION_FIELD_TYPES),
+            "per_day_option": set(OPTION_FIELD_TYPES),
+            "per_day_flat": {"date_range"},
+            "per_unit": {"number_stepper"},
+            "per_item": {"repeatable_group"},
+            "none": set(FormField.FieldType.values),
+        }
+        if field_type not in compatible[mode]:
+            raise HttpError(422, "Pricing rule does not match this field type.")
+        amount = pricing.get("amount", pricing.get("rate"))
+        if amount is not None:
+            parsed_amount = _money(amount)
+            if parsed_amount is None or parsed_amount < 0:
+                raise HttpError(422, "Pricing rule amount must be non-negative.")
+        linked_date = pricing.get("dateRangeFieldKey", pricing.get("date_range_field_key"))
+        if linked_date is not None and (not isinstance(linked_date, str) or not FIELD_KEY_RE.fullmatch(linked_date)):
+            raise HttpError(422, "Pricing rule date range key is invalid.")
+    return {"visibility_rule": visibility, "pricing_rule": pricing}
 
 
 def get_schema_by_key(key: str) -> FormSchema:
@@ -328,11 +424,16 @@ def create_form(
     fields: list[dict[str, Any]] | None = None,
     design: str = "classic",
     design_tokens: dict[str, Any] | None = None,
+    translations: dict[str, Any] | None = None,
+    base_fee: Any = "0.00",
+    pricing_version: int = 1,
 ) -> FormSchema:
     norm_title = normalize_title(title)
     norm_desc = normalize_description(description)
     norm_key = normalize_form_key(key, norm_title)
     norm_design = normalize_design(design)
+    norm_translations = _normalize_localized(translations or {})
+    norm_base_fee, norm_pricing_version = _normalize_form_pricing(base_fee, pricing_version)
     with _sqlite_or_tx():
         if FormSchema.objects.filter(key=norm_key).exists():
             raise HttpError(409, "Një formular me këtë çelës ekziston tashmë.")
@@ -343,6 +444,9 @@ def create_form(
                 description=norm_desc,
                 design=norm_design,
                 design_tokens=validate_design_tokens(design_tokens, norm_design),
+                translations=norm_translations,
+                base_fee=norm_base_fee,
+                pricing_version=norm_pricing_version,
                 draft_revision=1,
             )
         except IntegrityError as exc:
@@ -378,6 +482,10 @@ def field_to_dict(field: FormField, position: int) -> dict[str, Any]:
         "col_span": field.col_span,
         "price_delta": str(field.price_delta) if field.price_delta is not None else None,
         "options": field.options,
+        "config": field.config,
+        "translations": field.translations,
+        "visibility_rule": field.visibility_rule,
+        "pricing_rule": field.pricing_rule,
     }
 
 
@@ -465,12 +573,21 @@ def update_form_metadata(
     description: str | None = None,
     design: str | None = None,
     design_tokens: dict[str, Any] | None = None,
+    translations: dict[str, Any] | None = None,
+    base_fee: Any | None = None,
+    pricing_version: int | None = None,
 ) -> FormSchema:
-    if title is None and description is None and design is None and design_tokens is None:
+    if all(value is None for value in (title, description, design, design_tokens, translations, base_fee, pricing_version)):
         raise HttpError(422, "Nuk ka asnjë ndryshim për të ruajtur.")
     norm_title = normalize_title(title) if title is not None else None
     norm_desc = normalize_description(description) if description is not None else None
     norm_design = normalize_design(design, fallback="classic") if design is not None else None
+    norm_translations = _normalize_localized(translations) if translations is not None else None
+    norm_fee = _money(base_fee) if base_fee is not None else None
+    if norm_fee is not None and norm_fee < 0:
+        raise HttpError(422, "Base fee must be a non-negative amount.")
+    if pricing_version is not None and (isinstance(pricing_version, bool) or pricing_version not in {1, 2}):
+        raise HttpError(422, "Unsupported pricing version.")
 
     with lock_form_schema(key) as locked:
         if locked.retired_at is not None:
@@ -485,10 +602,22 @@ def update_form_metadata(
             locked.design = norm_design
         if norm_design is not None or design_tokens is not None:
             locked.design_tokens = validate_design_tokens(design_tokens, norm_design or locked.design)
+        if norm_translations is not None:
+            locked.translations = norm_translations
+        if base_fee is not None:
+            locked.base_fee = norm_fee if norm_fee is not None else Decimal("0.00")
+        if pricing_version is not None:
+            locked.pricing_version = pricing_version
         locked.draft_revision += 1
         update_fields = ["title", "description", "design", "draft_revision", "updated_at"]
         if norm_design is not None or design_tokens is not None:
             update_fields.append("design_tokens")
+        if norm_translations is not None:
+            update_fields.append("translations")
+        if base_fee is not None:
+            update_fields.append("base_fee")
+        if pricing_version is not None:
+            update_fields.append("pricing_version")
         locked.save(update_fields=update_fields)
         record(
             actor,
@@ -499,20 +628,24 @@ def update_form_metadata(
         return locked
 
 
+def validate_field_type(raw: Any) -> str:
+    """An unknown field type is a client error (400) and is never persisted."""
+    if raw not in FormField.FieldType.values:
+        raise HttpError(400, f"Lloj fushe i pavlefshëm: '{raw}'.")
+    return str(raw)
+
+
 def normalize_draft_fields(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Validate and normalize a standalone list of draft field dicts (used by backup/restore)."""
     if len(items) > MAX_FIELDS_PER_FORM:
         raise HttpError(422, f"Formulari nuk mund të ketë më shumë se {MAX_FIELDS_PER_FORM} fusha.")
-    valid_types = set(FormField.FieldType.values)
     layout = normalize_layout(items)
     seen_keys: set[str] = set()
     normalized: list[dict[str, Any]] = []
     for position, item in enumerate(items):
         if not isinstance(item, dict):
             raise HttpError(422, "Fushë e pavlefshme në draft.")
-        ftype = item.get("field_type")
-        if ftype not in valid_types:
-            raise HttpError(422, f"Lloj fushe i pavlefshëm: '{ftype}'.")
+        ftype = validate_field_type(item.get("field_type"))
         label = str(item.get("label", "")).strip()
         if not label or len(label) > MAX_LABEL_LENGTH:
             raise HttpError(422, "Etiketa e fushës duhet të jetë 1 deri në 150 karaktere.")
@@ -542,6 +675,9 @@ def normalize_draft_fields(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 "row_key": row_key,
                 "col_span": col_span,
                 **_normalize_pricing(item),
+                "config": _bounded_json_object(item.get("config", {}), "config") or {},
+                "translations": _normalize_localized(item.get("translations", {})),
+                **_normalize_rules(item),
             }
         )
     return normalized
@@ -557,6 +693,9 @@ def save_draft(
     description: str | None = None,
     design: str | None = None,
     design_tokens: dict[str, Any] | None = None,
+    translations: dict[str, Any] | None = None,
+    base_fee: Any | None = None,
+    pricing_version: int | None = None,
 ) -> FormSchema:
     """Validate and replace mutable draft fields transactionally under the form lock."""
     target_key = schema if isinstance(schema, str) else schema.key
@@ -574,6 +713,12 @@ def save_draft(
             raise HttpError(409, CONFLICT_DRAFT_MESSAGE)
 
         existing = {f.pk: f for f in locked.fields.all()}
+        norm_translations = _normalize_localized(translations) if translations is not None else None
+        norm_fee = _money(base_fee) if base_fee is not None else None
+        if norm_fee is not None and norm_fee < 0:
+            raise HttpError(422, "Base fee must be a non-negative amount.")
+        if pricing_version is not None and (isinstance(pricing_version, bool) or pricing_version not in {1, 2}):
+            raise HttpError(422, "Unsupported pricing version.")
         seen_ids: set[int] = set()
         seen_keys: set[str] = set()
         kept_ids: set[int] = set()
@@ -581,6 +726,7 @@ def save_draft(
         creates: list[FormField] = []
 
         for position, item in enumerate(items):
+            field_type = validate_field_type(item.get("field_type"))
             field_id = item.get("id")
             if field_id is not None:
                 if field_id in seen_ids:
@@ -616,13 +762,16 @@ def save_draft(
 
             values = {
                 "label": label,
-                "field_type": item["field_type"],
+                "field_type": field_type,
                 "required": item.get("required", False),
                 "position": position,
                 "is_active": item.get("is_active", True),
                 "row_key": layout[position][0],
                 "col_span": layout[position][1],
                 **_normalize_pricing(item),
+                "config": _bounded_json_object(item.get("config", {}), "config") or {},
+                "translations": _normalize_localized(item.get("translations", {})),
+                **_normalize_rules(item),
             }
             if row is not None:
                 for attr, value in values.items():
@@ -648,6 +797,15 @@ def save_draft(
         if norm_design is not None or design_tokens is not None:
             locked.design_tokens = validate_design_tokens(design_tokens, norm_design or locked.design)
             update_fields.append("design_tokens")
+        if norm_translations is not None:
+            locked.translations = norm_translations
+            update_fields.append("translations")
+        if base_fee is not None:
+            locked.base_fee = norm_fee if norm_fee is not None else Decimal("0.00")
+            update_fields.append("base_fee")
+        if pricing_version is not None:
+            locked.pricing_version = pricing_version
+            update_fields.append("pricing_version")
         locked.draft_revision += 1
         locked.save(update_fields=update_fields)
 
@@ -695,6 +853,10 @@ def publish(
             raise HttpError(
                 422, "Formulari duhet të ketë të paktën një fushë aktive para publikimit."
             )
+        from apps.submissions.services.private_uploads import upload_policy_configured
+
+        if any(f.is_active and f.field_type == "file_upload" for f in fields) and not upload_policy_configured():
+            raise HttpError(422, "File upload cannot be published until private storage and retention policy are configured.")
 
         number = (current_ver + 1) if current_ver is not None else 1
         snapshot = [
@@ -709,6 +871,10 @@ def publish(
                 "col_span": f.col_span,
                 "price_delta": _text(f.price_delta),
                 "options": f.options,
+                "config": f.config,
+                "translations": f.translations,
+                "visibility_rule": f.visibility_rule,
+                "pricing_rule": f.pricing_rule,
             }
             for f in fields
         ]
@@ -719,6 +885,9 @@ def publish(
             description=locked.description,
             design=locked.design,
             design_tokens=validate_design_tokens(locked.design_tokens, locked.design),
+            translations=locked.translations,
+            base_fee=locked.base_fee,
+            pricing_version=locked.pricing_version,
             snapshot=snapshot,
         )
         locked.updated_at = timezone.now()

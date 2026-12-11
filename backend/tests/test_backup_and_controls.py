@@ -321,7 +321,8 @@ def test_backup_restore_rejects_bad_snapshot_and_preserves_retired_forms(admin: 
         }
     )
     bad = call(admin, "post", "/api/admin/backup/restore", {"bundle": bad_bundle, "dry_run": True})
-    assert bad.status_code == 422
+    # An unknown field type is a client error (400), same as save_draft.
+    assert bad.status_code == 400
 
 
 @pytest.mark.django_db

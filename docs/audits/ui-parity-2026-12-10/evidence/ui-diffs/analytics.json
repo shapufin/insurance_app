@@ -1,0 +1,318 @@
+{
+  "meta": {
+    "sourceUrl": "http://127.0.0.1:3100/?view=admin_analytics",
+    "targetUrl": "http://127.0.0.1:5173/admin/analytics",
+    "generatedAt": "2026-12-10T09:08:26.715Z",
+    "weightFormula": "max(visible mockup area, visible app area) x min(differing props + 4 per missing state, 4); visible = non-zero box and opacity not 0"
+  },
+  "missingKeyframes": [
+    "swipe-out-left",
+    "swipe-out-right",
+    "swipe-out-up",
+    "swipe-out-down",
+    "sonner-fade-in",
+    "sonner-fade-out",
+    "sonner-spin"
+  ],
+  "missingInTarget": [
+    {
+      "id": "uig_ee096b82",
+      "primitiveType": "button",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_ea0d4d8e",
+      "primitiveType": "button",
+      "label": "Applications & PDF 4"
+    },
+    {
+      "id": "uig_00c413f2",
+      "primitiveType": "button",
+      "label": "Overview"
+    },
+    {
+      "id": "uig_665281f1",
+      "primitiveType": "card_surface",
+      "label": "ED"
+    },
+    {
+      "id": "uig_7cf5c035",
+      "primitiveType": "disclosure",
+      "label": "Reset demo"
+    },
+    {
+      "id": "uig_5a6b8dca",
+      "primitiveType": "button",
+      "label": "SQ"
+    },
+    {
+      "id": "uig_8ddcedbb",
+      "primitiveType": "button",
+      "label": ""
+    },
+    {
+      "id": "uig_a9bffc33",
+      "primitiveType": "button",
+      "label": "New application"
+    },
+    {
+      "id": "uig_6f9c9d72",
+      "primitiveType": "heading",
+      "label": "Operations analytics"
+    },
+    {
+      "id": "uig_ce91df2e",
+      "primitiveType": "button",
+      "label": "Open queue"
+    },
+    {
+      "id": "uig_9fd6c57c",
+      "primitiveType": "button",
+      "label": "Edit form"
+    },
+    {
+      "id": "uig_3f5a5908",
+      "primitiveType": "card_surface",
+      "label": "Written premium €4,341.75 €2,611.75 bound Under review 4 Awa"
+    },
+    {
+      "id": "uig_e6186263",
+      "primitiveType": "button",
+      "label": "2 signup requests pending"
+    },
+    {
+      "id": "uig_ab84936d",
+      "primitiveType": "card_surface",
+      "label": "Portfolio quote volume Submitted quote value versus approved"
+    },
+    {
+      "id": "uig_c411d23b",
+      "primitiveType": "heading",
+      "label": "Portfolio quote volume"
+    },
+    {
+      "id": "uig_ef300b2a",
+      "primitiveType": "button",
+      "label": "Volume (€)"
+    },
+    {
+      "id": "uig_ff4fece3",
+      "primitiveType": "button",
+      "label": "Applications"
+    },
+    {
+      "id": "uig_212a18d9",
+      "primitiveType": "card_surface",
+      "label": "Underwriting mix Hover a segment to inspect share 83% Approv"
+    },
+    {
+      "id": "uig_acbb54e9",
+      "primitiveType": "badge_pill",
+      "label": ""
+    },
+    {
+      "id": "uig_8de337a9",
+      "primitiveType": "badge_pill",
+      "label": ""
+    },
+    {
+      "id": "uig_eac339b3",
+      "primitiveType": "card_surface",
+      "label": "Queue awaiting review Click any item to open the underwritin"
+    },
+    {
+      "id": "uig_a7952756",
+      "primitiveType": "disclosure",
+      "label": "View all"
+    },
+    {
+      "id": "uig_af7291f6",
+      "primitiveType": "button",
+      "label": "VC-309C2E6F · Driton Hoxha Travel & Medical Shield · 8 Dec 2"
+    }
+  ],
+  "extraInTarget": [
+    {
+      "id": "uig_8b064dbf",
+      "primitiveType": "link",
+      "label": "App"
+    },
+    {
+      "id": "uig_11428c89",
+      "primitiveType": "link",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_6d6ccdd9",
+      "primitiveType": "small_surface",
+      "label": "PA"
+    },
+    {
+      "id": "uig_cd9ee948",
+      "primitiveType": "button",
+      "label": "Sign out"
+    },
+    {
+      "id": "uig_5936d15c",
+      "primitiveType": "button",
+      "label": "SQ: Switch to Albanian"
+    },
+    {
+      "id": "uig_c600c2f2",
+      "primitiveType": "button",
+      "label": "Switch to dark mode"
+    },
+    {
+      "id": "uig_ee3864bf",
+      "primitiveType": "link",
+      "label": "New application"
+    },
+    {
+      "id": "uig_637fff48",
+      "primitiveType": "heading",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_b3e384d9",
+      "primitiveType": "card_surface",
+      "label": "Total value €6,181.00 Under review 4 Approved 5 Rejected 3"
+    },
+    {
+      "id": "uig_bf82a528",
+      "primitiveType": "small_surface",
+      "label": "Under review 4"
+    },
+    {
+      "id": "uig_69747346",
+      "primitiveType": "small_surface",
+      "label": "Approved 5"
+    },
+    {
+      "id": "uig_011ea188",
+      "primitiveType": "small_surface",
+      "label": "Rejected 3"
+    },
+    {
+      "id": "uig_0cf25768",
+      "primitiveType": "card_surface",
+      "label": "Analytics Daily premium volume collected from applications Q"
+    },
+    {
+      "id": "uig_31243026",
+      "primitiveType": "heading",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_32b2773c",
+      "primitiveType": "tab",
+      "label": "Quote value"
+    },
+    {
+      "id": "uig_648e8953",
+      "primitiveType": "table",
+      "label": "Analytics: Quote value 2026-11-11 €0.00 2026-11-12 €0.00 202"
+    },
+    {
+      "id": "uig_c1302922",
+      "primitiveType": "table_row",
+      "label": "2026-11-11 €0.00"
+    },
+    {
+      "id": "uig_7d4bf654",
+      "primitiveType": "card_surface",
+      "label": "Status Në shqyrtim 4 Miratuar 5 Refuzuar 3 Status: Under rev"
+    },
+    {
+      "id": "uig_808ccf2d",
+      "primitiveType": "card_surface",
+      "label": "Scrollable table"
+    },
+    {
+      "id": "uig_b8236fb2",
+      "primitiveType": "table",
+      "label": "Status Count Share Në shqyrtim 4 33% Miratuar 5 42% Refuzuar"
+    },
+    {
+      "id": "uig_961b1e9b",
+      "primitiveType": "table_header",
+      "label": "Status Count Share"
+    },
+    {
+      "id": "uig_80b7bd9e",
+      "primitiveType": "table_header",
+      "label": "Status"
+    },
+    {
+      "id": "uig_5aec8fcb",
+      "primitiveType": "table_header",
+      "label": "Count"
+    },
+    {
+      "id": "uig_3b9320e9",
+      "primitiveType": "table_row",
+      "label": "Në shqyrtim 4 33%"
+    }
+  ],
+  "top25Visible": [
+    "d1"
+  ],
+  "modernTouches": [],
+  "overlayPairs": 0,
+  "applyList": [
+    {
+      "weight": 6308,
+      "element": "14D 30D All",
+      "property": "border-radius",
+      "mockup": "10px",
+      "app": "8px",
+      "suggestion": "rounded-[10px]"
+    }
+  ],
+  "deltas": [
+    {
+      "primitiveType": "small_surface",
+      "matchType": "scored(0.54)",
+      "overlay": false,
+      "impact": 1,
+      "area": 6308,
+      "propCount": 1,
+      "weightFactor": 1,
+      "weight": 6308,
+      "mockupLabel": "14D 30D All",
+      "mockupSource": null,
+      "appLabel": "14D 30D All",
+      "appSource": null,
+      "appUsedAt": null,
+      "structuralDeltas": {
+        "styles": {
+          "borderRadiusNorm": {
+            "mockup": "10px",
+            "app": "8px"
+          }
+        },
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {},
+      "layout": {
+        "height": {
+          "mockup": 32,
+          "app": 38,
+          "delta": 6
+        }
+      },
+      "stateComparison": "skipped-unprobed",
+      "appReactChain": [
+        "RovingFocusGroupProvider",
+        "RovingFocusGroupImpl",
+        "RovingFocusGroupCollectionSlot.Slot",
+        "RovingFocusGroupCollectionSlot",
+        "RovingFocusGroupCollectionProviderProvider",
+        "RovingFocusGroupCollectionProvider"
+      ],
+      "id": "d1",
+      "rank": 1
+    }
+  ]
+}

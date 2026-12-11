@@ -4,6 +4,7 @@ import { cn } from "../../lib/cn";
 
 type Props = InputHTMLAttributes<HTMLInputElement> & {
   label: string;
+  labelClassName?: string;
   error?: string;
   hint?: ReactNode;
 };
@@ -16,7 +17,7 @@ const inputBase =
   "disabled:cursor-not-allowed disabled:opacity-60";
 
 export const TextField = forwardRef<HTMLInputElement, Props>(function TextField(
-  { label, error, hint, className, id, "aria-describedby": ariaDescribedBy, ...rest },
+  { label, labelClassName, error, hint, className, id, "aria-describedby": ariaDescribedBy, ...rest },
   ref,
 ) {
   const generated = useId();
@@ -28,7 +29,7 @@ export const TextField = forwardRef<HTMLInputElement, Props>(function TextField(
     .join(" ");
   return (
     <div className="flex min-w-0 flex-col gap-2">
-      <label htmlFor={inputId} className="text-sm font-medium text-text-primary">
+      <label htmlFor={inputId} className={cn("text-sm font-medium text-text-primary", labelClassName)}>
         {label}
       </label>
       <input

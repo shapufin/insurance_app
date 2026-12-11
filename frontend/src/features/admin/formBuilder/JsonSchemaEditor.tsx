@@ -3,7 +3,7 @@ import { Alert } from "../../../components/ui/Alert";
 import { Button } from "../../../components/ui/Button";
 import { Card } from "../../../components/ui/Card";
 import { TextareaField } from "../../../components/ui/TextareaField";
-import { sq } from "../../../lib/messages";
+import { useMessages } from "../../../lib/locale";
 
 type Props = {
   text: string;
@@ -15,7 +15,8 @@ type Props = {
 };
 
 export function JsonSchemaEditor({ text, errors, readOnly = false, onChange, onFormat, onReset }: Props) {
-  const j = sq.admin.form.json;
+  const m = useMessages();
+  const j = m.admin.form.json;
   return (
     <Card padding={5} className="gap-4">
       <div className="flex flex-wrap items-start justify-between gap-3">

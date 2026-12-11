@@ -1,0 +1,212 @@
+{
+  "meta": {
+    "srcDir": "..\\Refactor insurance\\src",
+    "generatedAt": "2026-12-10T15:23:23.217Z",
+    "scannedFiles": 29
+  },
+  "variantMatrix": [
+    {
+      "file": "components/ui/controls.tsx",
+      "exports": [
+        "Switch",
+        "Tabs",
+        "TabsList",
+        "TabsTrigger",
+        "TabsContent",
+        "Select",
+        "SelectValue",
+        "SelectTrigger",
+        "SelectContent",
+        "SelectItem"
+      ],
+      "variantKeys": [],
+      "callSiteCount": 129,
+      "importingFileCount": 8,
+      "topCallSites": [
+        "components/applications/ApplicationReviewDrawer.tsx:154",
+        "components/applications/ApplicationReviewDrawer.tsx:155",
+        "components/applications/ApplicationReviewDrawer.tsx:156",
+        "components/applications/ApplicationReviewDrawer.tsx:160",
+        "components/designer/FieldInspector.tsx:53"
+      ]
+    },
+    {
+      "file": "components/ui/input.tsx",
+      "exports": [
+        "Input",
+        "Textarea",
+        "Label"
+      ],
+      "variantKeys": [],
+      "callSiteCount": 97,
+      "importingFileCount": 9,
+      "topCallSites": [
+        "components/applications/ApplicationReviewDrawer.tsx:231",
+        "components/applications/ApplicationReviewDrawer.tsx:232",
+        "components/applications/ApplicationReviewDrawer.tsx:240",
+        "components/applications/ApplicationReviewDrawer.tsx:241",
+        "components/designer/FieldInspector.tsx:61"
+      ]
+    },
+    {
+      "file": "components/ui/button.tsx",
+      "exports": [
+        "Button"
+      ],
+      "variantKeys": [
+        "variant",
+        "size"
+      ],
+      "callSiteCount": 52,
+      "importingFileCount": 12,
+      "topCallSites": [
+        "App.tsx:270",
+        "App.tsx:293",
+        "App.tsx:303",
+        "App.tsx:313",
+        "components/applications/ApplicationReviewDrawer.tsx:167"
+      ]
+    },
+    {
+      "file": "components/ui/dialog.tsx",
+      "exports": [
+        "Dialog",
+        "DialogTrigger",
+        "DialogPortal",
+        "DialogClose",
+        "DialogOverlay",
+        "DialogContent",
+        "DialogHeader",
+        "DialogFooter",
+        "DialogTitle",
+        "DialogDescription"
+      ],
+      "variantKeys": [],
+      "callSiteCount": 18,
+      "importingFileCount": 2,
+      "topCallSites": [
+        "views/FormDesignerView.tsx:626",
+        "views/FormDesignerView.tsx:627",
+        "views/FormDesignerView.tsx:628",
+        "views/FormDesignerView.tsx:629",
+        "views/FormDesignerView.tsx:630"
+      ]
+    },
+    {
+      "file": "components/ui/dropdown-menu.tsx",
+      "exports": [
+        "DropdownMenu",
+        "DropdownMenuTrigger",
+        "DropdownMenuGroup",
+        "DropdownMenuContent",
+        "DropdownMenuItem",
+        "DropdownMenuSeparator",
+        "DropdownMenuLabel"
+      ],
+      "variantKeys": [],
+      "callSiteCount": 8,
+      "importingFileCount": 1,
+      "topCallSites": [
+        "views/UsersAccessView.tsx:259",
+        "views/UsersAccessView.tsx:260",
+        "views/UsersAccessView.tsx:266",
+        "views/UsersAccessView.tsx:267",
+        "views/UsersAccessView.tsx:268"
+      ]
+    },
+    {
+      "file": "components/ui/sheet.tsx",
+      "exports": [
+        "Sheet",
+        "SheetTrigger",
+        "SheetClose",
+        "SheetPortal",
+        "SheetOverlay",
+        "SheetContent",
+        "SheetHeader",
+        "SheetTitle",
+        "SheetDescription"
+      ],
+      "variantKeys": [],
+      "callSiteCount": 7,
+      "importingFileCount": 2,
+      "topCallSites": [
+        "App.tsx:259",
+        "App.tsx:260",
+        "components/applications/ApplicationReviewDrawer.tsx:130",
+        "components/applications/ApplicationReviewDrawer.tsx:131",
+        "components/applications/ApplicationReviewDrawer.tsx:134"
+      ]
+    }
+  ],
+  "tokenConsolidation": {
+    "uniqueColors": 26,
+    "totalLiterals": 65,
+    "rawColorFiles": 7,
+    "nearDuplicateThreshold": 20,
+    "metric": "Euclidean RGB distance over 6-digit hex literals",
+    "nearDuplicateColors": [
+      {
+        "representative": "#f1f5f9",
+        "totalCount": 14,
+        "members": [
+          {
+            "hex": "#f1f5f9",
+            "count": 6,
+            "fileCount": 1
+          },
+          {
+            "hex": "#ffffff",
+            "count": 6,
+            "fileCount": 1
+          },
+          {
+            "hex": "#f0fdfa",
+            "count": 1,
+            "fileCount": 1
+          },
+          {
+            "hex": "#f8fafc",
+            "count": 1,
+            "fileCount": 1
+          }
+        ],
+        "maxDistance": 18
+      },
+      {
+        "representative": "#0f172a",
+        "totalCount": 8,
+        "members": [
+          {
+            "hex": "#0f172a",
+            "count": 6,
+            "fileCount": 2
+          },
+          {
+            "hex": "#111827",
+            "count": 2,
+            "fileCount": 1
+          }
+        ],
+        "maxDistance": 4
+      },
+      {
+        "representative": "#1e293b",
+        "totalCount": 3,
+        "members": [
+          {
+            "hex": "#1e293b",
+            "count": 2,
+            "fileCount": 1
+          },
+          {
+            "hex": "#1f2937",
+            "count": 1,
+            "fileCount": 1
+          }
+        ],
+        "maxDistance": 4
+      }
+    ]
+  }
+}

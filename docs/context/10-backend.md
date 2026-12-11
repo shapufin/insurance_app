@@ -1,7 +1,7 @@
 # Backend
 
-last_verified: 2026-12-04
-verified_by: backend pytest -> 171 passed, 12 warnings (2026-12-05; isolated temporary SQLite with Windows WMI compatibility shim); Ruff -> All checks passed; mypy apps config -> no issues in 55 source files; migration drift -> none; frontend tsc -> exit 0; Playwright forms workspace -> 13 passed with clean exit; browser verification -> 76/76 checks passed (`SETUP/ui-refactor/review/forms-workspace/report.json`); independent multi-form review -> PASS. Docker/PostgreSQL/TLS runtime NOT RUN.
+last_verified: 2026-12-10
+verified_by: backend pytest -> 257 passed (with inline PDF framing regression test); mypy apps config -> clean across 68 source files; makemigrations --check --dry-run -> no changes; ruff on touched files clean (1 pre-existing I001 in unchanged tests/test_reference_codes.py:1). Docker/PostgreSQL/ClamAV/WeasyPrint runtime NOT RUN.
 
 - Location: `backend/`. Python version is pinned in `backend/.python-version`. Run with `uv run`, never the system Python.
 - Settings: `config/settings/{base,dev,prod}.py`. manage.py and pytest default to dev. asgi.py and wsgi.py default to prod.
@@ -69,5 +69,10 @@ verified_by: backend pytest -> 171 passed, 12 warnings (2026-12-05; isolated tem
 - Validation: one scoped transactional lookup owns field ownership, duplicate ids and duplicate field keys; bounds are 512 KB payload, 500 fields, 100 options, 150-char labels/titles, 500-char description, money `<= 99999999.99` at 2 dp, multiplier `(0, 1000]` up to 6 dp. Keys are normalized and immutable; duplicate display titles are allowed; duplicate keys return 409.
 - Quote/submit take `form_key` plus `schema_version_id`; an unknown key is 404, a retired or stale version is 409, and a version belonging to another form is 422. The version must belong to that key and be the latest for new submissions. Pricing stays server-side; audit `record()` calls and post-commit email scheduling are unchanged. Portal catalogue and historical submission labels use the published metadata pinned to the selected version.
 - Fresh checks (2026-12-04): full backend suite 171 passed, 12 warnings; `ruff check apps tests` clean; `mypy apps config` clean (55 source files); `makemigrations --check --dry-run` found no drift; frontend `tsc --noEmit --incremental false` exited 0; browser harness 76/76 checks passed; independent senior review PASS. Targeted browser artifacts are in `SETUP/ui-refactor/review/forms-workspace/`.
-- Playwright E2E: 13 passed with a clean exit after adding a guarded Windows global teardown for the suite's verified backend/Vite listeners (`frontend/e2e/forms-global-teardown.mjs`). The suite used an isolated temporary SQLite database. Docker, Compose runtime, live PostgreSQL multi-process locking/migrations, TLS proxy, and backup/restore remain NOT RUN on this host.
+- Docker/PostgreSQL multi-process locking, live ClamAV scanning (`PRIVATE_UPLOAD_ROOT`, `CLAMD_HOST`, `CLAMD_PORT`), TLS proxy, and backup/restore remain NOT RUN on this host.
+
+## UI parity & PDF/CSV/SiteSettings additions (2026-12-10)
+- Form types & pricing (`apps/forms`, `apps/submissions/services/pricing.py`): supports section divider, date range, number stepper, formula display, repeatable group, file upload (`SubmissionUpload` staged private uploads), consent checkbox (`consent_evidence` JSON recording text, locale, version, timestamp), visibility rules, and localized EN/SQ field copy.
+- Quote PDF (`apps/submissions/services/pdf.py`, `GET /api/submissions/{id}/quote.pdf`): pure-Python PDF using stored `calculated_price` and `_money(value, symbol)` formatting (`€` folds to ASCII `EUR`). Inline preview (`?inline=1`) returns `Content-Disposition: inline` and `X-Frame-Options: SAMEORIGIN` (matching `deploy/nginx/default.conf.template` `/quote.pdf` location `frame-ancestors 'self'`); attachment downloads keep `X-Frame-Options: DENY`.
+- SiteSettings & Admin Users (`apps/core`, `apps/accounts`): `SiteSettings` includes `brand_accent` swatches and `currency_symbol`/`currency_code`; `GET /api/admin/users` includes nullable `last_login`; `apps/ai/` provides submission summary support for admin review.
 

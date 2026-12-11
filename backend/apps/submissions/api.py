@@ -1,7 +1,8 @@
+import json
 from datetime import datetime, timedelta
-from typing import Any, Literal
+from typing import Any, Literal, cast
 
-from django.http import HttpRequest
+from django.http import FileResponse, HttpRequest, HttpResponse
 from django.utils import timezone
 from ninja import Query, Router, Schema
 from ninja.errors import HttpError
@@ -12,8 +13,12 @@ from apps.comms.models import EmailLog, EmailTemplate
 from apps.comms.sending import send_submission_template
 
 from .access import editable_submission, is_admin, listable_submissions, readable_submission
-from .models import Submission
+from .models import Submission, SubmissionUpload
+from .services.pdf import render_quote_pdf
+from .services.pricing import _visible
+from .services.private_uploads import MAX_UPLOAD_BYTES, private_storage, stage_upload
 from .services.submissions import (
+    _validate_and_filter_values,
     create_submission,
     current_version_or_409,
     quote_for,
@@ -39,6 +44,7 @@ class QuoteIn(Schema):
     schema_version_id: int
     values: dict[str, Any] = Field(default_factory=dict)
     form_key: str | None = None
+    locale: Literal["sq", "en"] = "sq"
 
 
 class QuoteOut(Schema):
@@ -50,6 +56,7 @@ class QuoteOut(Schema):
 
 class SubmissionEditIn(Schema):
     values: dict[str, Any] = Field(default_factory=dict)
+    locale: Literal["sq", "en"] = "sq"
 
 
 class AdminReviewIn(Schema):
@@ -63,6 +70,27 @@ class FieldValueOut(Schema):
     field_type: str
     value: Any = None
     display_value: str = ""
+    config: dict[str, Any] = Field(default_factory=dict)
+    translations: dict[str, Any] = Field(default_factory=dict)
+    options: list[dict[str, Any]] = Field(default_factory=list)
+
+
+class SubmissionAttachmentOut(Schema):
+    id: int
+    field_key: str
+    name: str
+    size_bytes: int
+    content_type: str
+    created_at: datetime
+
+
+class ConsentEvidenceOut(Schema):
+    field_key: str
+    accepted_text: str
+    locale: Literal["sq", "en"]
+    schema_version_id: int
+    schema_version: int
+    accepted_at: datetime
 
 
 class SubmissionOut(Schema):
@@ -79,6 +107,8 @@ class SubmissionOut(Schema):
     calculated_price: str
     price_breakdown: list[dict[str, str]]
     values: dict[str, Any]
+    consent_evidence: list[ConsentEvidenceOut] = Field(default_factory=list)
+    attachments: list[SubmissionAttachmentOut] = Field(default_factory=list)
     field_values: list[FieldValueOut] = Field(default_factory=list)
     admin_notes: str | None = None
     created_at: datetime
@@ -133,6 +163,14 @@ def _field_values(submission: Submission) -> list[FieldValueOut]:
         seen.add(key)
         value = values.get(key)
         field_type = str(field.get("field_type", "text"))
+        if field_type in ("section_divider", "formula_display"):
+            continue
+        if field_type == "file_upload":
+            value = list(
+                submission.uploads.filter(field_key=key, submission__isnull=False)
+                .order_by("created_at", "id")
+                .values_list("original_name", flat=True)
+            )
         options = field.get("options") or []
         rows.append(
             FieldValueOut(
@@ -141,6 +179,9 @@ def _field_values(submission: Submission) -> list[FieldValueOut]:
                 field_type=field_type,
                 value=value,
                 display_value=_display_value(field_type, value, options),
+                config=field.get("config") or {},
+                translations=field.get("translations") or {},
+                options=options,
             )
         )
     for key in values.keys() - seen:
@@ -157,9 +198,27 @@ def _field_values(submission: Submission) -> list[FieldValueOut]:
     return rows
 
 
+def _signature_keys(submission: Submission) -> set[str]:
+    """Field keys whose answers are signature images or typed names from the pinned snapshot."""
+    return {
+        str(field.get("field_key"))
+        for field in submission.schema_version.snapshot or []
+        if isinstance(field, dict)
+        and field.get("field_type") == "signature"
+        and field.get("field_key")
+    }
+
+
 def _out(
-    submission: Submission, include_admin_notes: bool, include_field_values: bool = False
+    submission: Submission,
+    include_admin_notes: bool,
+    include_field_values: bool = False,
+    redact_signatures: bool = False,
 ) -> SubmissionOut:
+    values = submission.values
+    if redact_signatures:
+        hidden = _signature_keys(submission)
+        values = {key: value for key, value in (values or {}).items() if key not in hidden}
     return SubmissionOut(
         id=submission.pk,
         reference_code=submission.reference_code,
@@ -173,7 +232,23 @@ def _out(
         schema_version=submission.schema_version.number,
         calculated_price=str(submission.calculated_price),
         price_breakdown=submission.price_breakdown,
-        values=submission.values,
+        values=values,
+        consent_evidence=submission.consent_evidence if include_field_values else [],
+        attachments=(
+            [
+                SubmissionAttachmentOut(
+                    id=upload.pk,
+                    field_key=upload.field_key,
+                    name=upload.original_name,
+                    size_bytes=upload.size_bytes,
+                    content_type=upload.content_type,
+                    created_at=upload.created_at,
+                )
+                for upload in submission.uploads.filter(submission__isnull=False).order_by("created_at", "id")
+            ]
+            if include_field_values
+            else []
+        ),
         field_values=_field_values(submission) if include_field_values else [],
         admin_notes=submission.admin_notes if include_admin_notes else None,
         created_at=submission.created_at,
@@ -183,9 +258,12 @@ def _out(
 @router.post("/quote", response={200: QuoteOut, 401: dict, 404: dict, 409: dict, 422: dict})
 def post_quote(request: HttpRequest, payload: QuoteIn):
     _check_answer_payload_size(request)
-    current_user(request)
+    user = current_user(request)
     version = current_version_or_409(payload.schema_version_id, form_key=payload.form_key)
-    quote = quote_for(version, payload.values)
+    cleaned = _validate_and_filter_values(
+        version, payload.values, enforce_required=False, upload_owner=user
+    )
+    quote = quote_for(version, cleaned)
     return QuoteOut(
         form_key=version.schema.key,
         schema_version_id=version.pk,
@@ -208,7 +286,7 @@ def list_submissions(
     rows = listable_submissions(request, scope)
     if limit is not None:
         rows = rows.order_by("-created_at", "-id")[offset : offset + limit]
-    return [_out(s, admin_view) for s in rows]
+    return [_out(s, admin_view, redact_signatures=True) for s in rows]
 
 
 @router.post(
@@ -219,15 +297,99 @@ def post_submission(request: HttpRequest, payload: QuoteIn):
     _check_answer_payload_size(request)
     user = current_user(request)
     submission = create_submission(
-        user, payload.schema_version_id, payload.values, form_key=payload.form_key
+        user, payload.schema_version_id, payload.values, form_key=payload.form_key, locale=payload.locale
     )
     return _out(submission, include_admin_notes=False)
+
+
+@router.post("/uploads/stage", response={200: dict, 401: dict, 409: dict, 422: dict, 503: dict})
+def post_stage_upload(request: HttpRequest):
+    enforce_csrf(request)
+    user = current_user(request)
+    try:
+        content_length = int(request.META.get("CONTENT_LENGTH") or 0)
+    except ValueError as exc:
+        raise HttpError(422, "The upload request size is invalid.") from exc
+    if content_length > MAX_UPLOAD_BYTES + 1024 * 1024:
+        raise HttpError(422, "The upload request is too large.")
+    uploaded = request.FILES.get("file")
+    if uploaded is None:
+        raise HttpError(422, "Choose a file to upload.")
+    form_key = str(request.POST.get("form_key", "default"))
+    try:
+        version_id = int(request.POST.get("schema_version_id", ""))
+        values = json.loads(request.POST.get("values", "{}"))
+    except (TypeError, ValueError, json.JSONDecodeError) as exc:
+        raise HttpError(422, "The form version or values are invalid.") from exc
+    if not isinstance(values, dict):
+        raise HttpError(422, "The form values are invalid.")
+    version = current_version_or_409(version_id, form_key=form_key)
+    field_key = str(request.POST.get("field_key", ""))
+    field = next(
+        (
+            candidate
+            for candidate in version.snapshot or []
+            if isinstance(candidate, dict)
+            and candidate.get("field_key") == field_key
+            and candidate.get("field_type") == "file_upload"
+            and candidate.get("is_active", True)
+        ),
+        None,
+    )
+    if field is None:
+        raise HttpError(422, "The upload field does not belong to this published form.")
+    cleaned = _validate_and_filter_values(version, values, enforce_required=False, upload_owner=user)
+    if not _visible(field, cleaned):
+        raise HttpError(422, "This upload field is not currently visible.")
+    staged = stage_upload(owner=user, version=version, field_key=field_key, uploaded_file=uploaded)
+    return {
+        "token": str(staged.token),
+        "name": staged.original_name,
+        "size_bytes": staged.size_bytes,
+        "content_type": staged.content_type,
+    }
 
 
 @router.get("/submissions/{submission_id}", response={200: SubmissionOut, 401: dict, 404: dict})
 def get_submission(request: HttpRequest, submission_id: int):
     submission = readable_submission(request, submission_id)
     return _out(submission, include_admin_notes=is_admin(request), include_field_values=True)
+
+
+@router.get("/submissions/{submission_id}/quote.pdf", response={401: dict, 404: dict})
+def get_submission_quote_pdf(request: HttpRequest, submission_id: int, inline: bool = Query(False)):
+    """Quote PDF for one readable submission. The total is the stored price, never a request value."""
+    submission = readable_submission(request, submission_id)
+    response = HttpResponse(render_quote_pdf(submission), content_type="application/pdf")
+    disposition = "inline" if inline else "attachment"
+    response["Content-Disposition"] = f'{disposition}; filename="quote-{submission.reference_code}.pdf"'
+    if inline:
+        # Review sheet embeds ?inline=1 in an iframe; keep attachment downloads on DENY.
+        response["X-Frame-Options"] = "SAMEORIGIN"
+    return response
+
+
+@router.get("/submissions/{submission_id}/attachments/{attachment_id}", response={401: dict, 404: dict})
+def get_submission_attachment(request: HttpRequest, submission_id: int, attachment_id: int):
+    submission = readable_submission(request, submission_id)
+    upload = SubmissionUpload.objects.filter(
+        pk=attachment_id, submission=submission, submission__deleted_at__isnull=True
+    ).first()
+    if upload is None:
+        raise HttpError(404, "The attachment was not found.")
+    try:
+        stream = private_storage().open(upload.storage_key, "rb")
+    except (FileNotFoundError, OSError) as exc:
+        raise HttpError(404, "The attachment file is unavailable.") from exc
+    response = FileResponse(
+        stream,
+        as_attachment=True,
+        filename=upload.original_name,
+        content_type="application/octet-stream",
+    )
+    response["Cache-Control"] = "private, no-store"
+    response["X-Content-Type-Options"] = "nosniff"
+    return response
 
 
 @router.patch(
@@ -238,7 +400,7 @@ def patch_submission(request: HttpRequest, submission_id: int, payload: Submissi
     enforce_csrf(request)
     _check_answer_payload_size(request)
     submission = editable_submission(request, submission_id)
-    updated = update_pending_values(current_user(request), submission.pk, payload.values)
+    updated = update_pending_values(current_user(request), submission.pk, payload.values, payload.locale)
     return _out(updated, include_admin_notes=False)
 
 
@@ -302,7 +464,11 @@ def resend_approval_email(request: HttpRequest, submission_id: int):
         submission,
         created_by=admin,
     )
-    return ApprovalEmailDeliveryOut(id=log.pk, status=log.status, error_message=log.error_message)
+    return ApprovalEmailDeliveryOut(
+        id=log.pk,
+        status=cast(Literal["sent", "captured", "failed"], log.status),
+        error_message=log.error_message,
+    )
 
 
 @router.delete(

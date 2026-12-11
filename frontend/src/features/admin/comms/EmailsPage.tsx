@@ -1,14 +1,16 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { CircleCheck, CircleX, FileText, Inbox, Mail, Pencil, Settings } from "lucide-react";
+import { CircleCheck, CircleX, FileText, Inbox, Mail, Settings } from "lucide-react";
 import { useLocation, useNavigate } from "react-router";
 import { api, ApiError } from "../../../lib/api";
-import { formatDateTime } from "../../../lib/format";
+import { useDateTime } from "../../../lib/useDateTime";
 import { queryKeys } from "../../../lib/queryKeys";
-import { sq } from "../../../lib/messages";
+import { useMessages } from "../../../lib/locale";
+import { useSiteConfig } from "../../../lib/useSiteConfig";
+import { cn } from "../../../lib/cn";
 import { Alert } from "../../../components/ui/Alert";
 import { Button } from "../../../components/ui/Button";
-import { Dialog } from "../../../components/ui/Dialog";
+import { Card } from "../../../components/ui/Card";
 import { EmptyState } from "../../../components/ui/EmptyState";
 import { PageHeader } from "../../../components/ui/PageHeader";
 import { Skeleton } from "../../../components/ui/Skeleton";
@@ -31,23 +33,25 @@ type EmailLogOut = {
   created_at: string;
 };
 
-const e = sq.admin.screens.emails;
-const t = sq.emails;
 
 const PLACEHOLDERS = [
-  "{reference}",
-  "{status}",
-  "{site_name}",
-  "{submission_price}",
-  "{recipient_name}",
-  "{form_title}",
+  "{{reference_code}}",
+  "{{status_label}}",
+  "{{total}}",
+  "{{applicant_email}}",
+  "{{status}}",
 ];
 
 // Delivery logs are read-only; templates and SMTP transport settings are configured here.
 export function EmailsPage() {
+  const m = useMessages();
+  const formatDate = useDateTime();
+  const t = m.emails;
+  const e = m.admin.screens.emails;
   const location = useLocation();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const { data: siteConfig } = useSiteConfig();
   const templates = useQuery({
     queryKey: queryKeys.adminEmailTemplates,
     queryFn: () => api<TemplateOut[]>("/api/admin/email-templates"),
@@ -57,7 +61,7 @@ export function EmailsPage() {
     queryFn: () => api<EmailLogOut[]>("/api/admin/email-logs"),
   });
 
-  const [editing, setEditing] = useState<TemplateOut | null>(null);
+  const [selected, setSelected] = useState<TemplateOut | null>(null);
   const [subject, setSubject] = useState("");
   const [body, setBody] = useState("");
   const [active, setActive] = useState(true);
@@ -70,8 +74,8 @@ export function EmailsPage() {
     }
   }, [location.search, navigate]);
 
-  const openEditor = (template: TemplateOut) => {
-    setEditing(template);
+  const selectTemplate = (template: TemplateOut) => {
+    setSelected(template);
     setSubject(template.subject_template);
     setBody(template.body_template);
     setActive(template.is_active);
@@ -79,10 +83,14 @@ export function EmailsPage() {
     setSavedKey(null);
   };
 
-  const closeEditor = () => {
-    setEditing(null);
-    setFormError(null);
-  };
+  useEffect(() => {
+    if (selected !== null || !templates.data || templates.data.length === 0) return;
+    const first = templates.data[0];
+    setSelected(first);
+    setSubject(first.subject_template);
+    setBody(first.body_template);
+    setActive(first.is_active);
+  }, [selected, templates.data]);
 
   const save = useMutation({
     mutationFn: (payload: { key: string; subject: string; body: string; active: boolean }) =>
@@ -98,21 +106,51 @@ export function EmailsPage() {
       queryClient.setQueryData<TemplateOut[]>(queryKeys.adminEmailTemplates, (prev) =>
         prev ? prev.map((item) => (item.key === data.key ? data : item)) : prev,
       );
+      setSelected(data);
+      setSubject(data.subject_template);
+      setBody(data.body_template);
+      setActive(data.is_active);
+      setFormError(null);
       setSavedKey(data.key);
-      closeEditor();
     },
     onError: (err) =>
       setFormError(err instanceof ApiError ? err.message : t.saveError),
   });
 
   const submitEditor = () => {
-    if (!editing) return;
+    if (!selected) return;
     if (subject.trim() === "" || body.trim() === "") {
       setFormError(t.saveError);
       return;
     }
     setFormError(null);
-    save.mutate({ key: editing.key, subject: subject.trim(), body, active });
+    save.mutate({ key: selected.key, subject: subject.trim(), body, active });
+  };
+
+  const previewSamples: Record<string, string> = {
+    "{{reference_code}}": m.emails.previewSamples.reference,
+    "{{status_label}}": m.emails.previewSamples.status,
+    "{{status}}": m.emails.previewSamples.status,
+    "{{total}}": m.emails.previewSamples.submissionPrice,
+    "{{applicant_email}}": "elira.berisha@example.test",
+    "{{site_name}}": siteConfig?.site_name || m.appName,
+    "{{recipient_name}}": m.emails.previewSamples.recipientName,
+    "{{form_title}}": m.emails.previewSamples.formTitle,
+    "{reference}": m.emails.previewSamples.reference,
+    "{status}": m.emails.previewSamples.status,
+    "{site_name}": siteConfig?.site_name || m.appName,
+    "{submission_price}": m.emails.previewSamples.submissionPrice,
+    "{recipient_name}": m.emails.previewSamples.recipientName,
+    "{form_title}": m.emails.previewSamples.formTitle,
+  };
+  const renderPreview = (text: string) =>
+    Object.entries(previewSamples).reduce(
+      (acc, [token, value]) => acc.split(token).join(value),
+      text,
+    );
+
+  const appendPlaceholder = (token: string) => {
+    setBody((prev) => `${prev}${prev !== "" && !prev.endsWith(" ") ? " " : ""}${token}`);
   };
 
   return (
@@ -133,15 +171,15 @@ export function EmailsPage() {
         </p>
       ) : null}
 
-      <Tabs defaultValue="logs">
+      <Tabs defaultValue="templates">
         <TabsList aria-label={e.title}>
-          <TabsTrigger value="logs">
-            {sq.emails.tab_logs}
-            {logs.data ? ` (${logs.data.length})` : ""}
-          </TabsTrigger>
           <TabsTrigger value="templates">
-            {sq.emails.tab_templates}
+            {m.emails.tab_templates}
             {templates.data ? ` (${templates.data.length})` : ""}
+          </TabsTrigger>
+          <TabsTrigger value="logs">
+            {m.emails.tab_logs}
+            {logs.data ? ` (${logs.data.length})` : ""}
           </TabsTrigger>
         </TabsList>
 
@@ -165,7 +203,12 @@ export function EmailsPage() {
           ) : null}
           {logs.isError ? <Alert>{e.error}</Alert> : null}
           {logs.isSuccess && logs.data.length === 0 ? (
-            <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+            <div
+              tabIndex={0}
+              role="region"
+              aria-label={e.emptyLogs}
+              className="overflow-x-auto rounded-lg border border-border bg-surface focus-visible:outline-2 focus-visible:outline-focus-ring"
+            >
               <EmptyState bare icon={Mail} title={e.emptyLogs} body={e.subtitle} />
             </div>
           ) : null}
@@ -174,7 +217,7 @@ export function EmailsPage() {
               <THead>
                 <Th>{e.columns.to}</Th>
                 <Th>{e.columns.subject}</Th>
-                <Th>{sq.table.delivery_status}</Th>
+                <Th>{m.table.delivery_status}</Th>
                 <Th numeric>{e.columns.sent}</Th>
               </THead>
               <TBody>
@@ -187,7 +230,7 @@ export function EmailsPage() {
                         {row.status === "sent" ? e.statusSent : row.status === "captured" ? e.statusCaptured : e.statusFailed}
                       </StatusChip>
                     </Td>
-                    <Td numeric className="whitespace-nowrap text-text-secondary">{formatDateTime(row.created_at)}</Td>
+                    <Td numeric className="whitespace-nowrap text-text-secondary">{formatDate(row.created_at)}</Td>
                   </Tr>
                 ))}
               </TBody>
@@ -214,99 +257,122 @@ export function EmailsPage() {
           ) : null}
           {templates.isError ? <Alert>{e.error}</Alert> : null}
           {templates.isSuccess && templates.data.length === 0 ? (
-            <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+            <div
+              tabIndex={0}
+              role="region"
+              aria-label={e.emptyTemplates}
+              className="overflow-x-auto rounded-lg border border-border bg-surface focus-visible:outline-2 focus-visible:outline-focus-ring"
+            >
               <EmptyState bare icon={FileText} title={e.emptyTemplates} body={e.subtitle} />
             </div>
           ) : null}
           {templates.isSuccess && templates.data.length > 0 ? (
-            <Table className="min-w-md">
-              <THead>
-                <Th>{e.columns.template}</Th>
-                <Th>{e.columns.subject}</Th>
-                <Th>{e.columns.status}</Th>
-                <Th>{e.columns.action}</Th>
-              </THead>
-              <TBody>
-                {templates.data.map((template) => (
-                  <Tr key={template.key}>
-                    <Td className="font-mono tabular-nums">{template.key}</Td>
-                    <Td>{template.subject_template}</Td>
-                    <Td>
-                      <StatusChip tone={template.is_active ? "success" : "neutral"} icon={template.is_active ? CircleCheck : CircleX}>
+            <div className="grid items-start gap-6 lg:grid-cols-12">
+              <aside className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-surface lg:col-span-4">
+                {templates.data.map((template) => {
+                  const isSelected = selected?.key === template.key;
+                  return (
+                    <button
+                      key={template.key}
+                      type="button"
+                      onClick={() => selectTemplate(template)}
+                      aria-current={isSelected || undefined}
+                      className={cn(
+                        "flex w-full items-start justify-between gap-3 px-4 py-3.5 text-start transition-colors duration-fast ease-standard motion-reduce:transition-none",
+                        "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring",
+                        isSelected ? "bg-action-primary-tint" : "hover:bg-surface-subtle",
+                      )}
+                    >
+                      <span className="flex min-w-0 flex-col gap-0.5">
+                        <span className="font-mono text-xs font-medium text-text-primary">{template.key}</span>
+                        <span className="truncate text-xs text-text-secondary">{template.subject_template}</span>
+                      </span>
+                      <StatusChip
+                        tone={template.is_active ? "success" : "neutral"}
+                        icon={template.is_active ? CircleCheck : CircleX}
+                        className="shrink-0"
+                      >
                         {template.is_active ? e.active : e.inactive}
                       </StatusChip>
-                    </Td>
-                    <Td>
-                      <Button
-                        variant="secondary"
-                        size="sm"
-                        onClick={() => openEditor(template)}
-                        aria-label={`${t.editAction}: ${template.key}`}
-                      >
-                        <Pencil aria-hidden="true" className="size-4" />
-                        {t.edit}
-                      </Button>
-                    </Td>
-                  </Tr>
-                ))}
-              </TBody>
-            </Table>
+                    </button>
+                  );
+                })}
+              </aside>
+              {selected ? (
+                <div className="flex flex-col gap-5 lg:col-span-8">
+                  <Card
+                    header={{
+                      title: <span className="font-mono">{selected.key}</span>,
+                      description: t.lastUpdated(formatDate(selected.updated_at)),
+                    }}
+                    footer={
+                      <div className="flex flex-wrap items-center justify-end gap-3">
+                        <Button loading={save.isPending} onClick={submitEditor}>
+                          {save.isPending ? t.saving : t.save}
+                        </Button>
+                      </div>
+                    }
+                  >
+                    <div className="flex flex-col gap-4">
+                      <TextField
+                        label={t.subject}
+                        value={subject}
+                        maxLength={200}
+                        onChange={(event) => setSubject(event.target.value)}
+                      />
+                      <div className="flex flex-col gap-1.5">
+                        <span className="text-xs font-medium text-text-secondary">{t.placeholdersTitle}</span>
+                        <div className="flex flex-wrap gap-1.5">
+                          {PLACEHOLDERS.map((token) => (
+                            <button
+                              key={token}
+                              type="button"
+                              onClick={() => appendPlaceholder(token)}
+                              className="rounded-sm px-1.5 py-0.5 font-mono text-xs text-action-primary transition-colors duration-fast ease-standard hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring motion-reduce:transition-none"
+                            >
+                              {token}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                      <TextareaField
+                        label={t.body}
+                        value={body}
+                        rows={10}
+                        maxLength={5000}
+                        className="font-mono text-xs leading-relaxed"
+                        onChange={(event) => setBody(event.target.value)}
+                      />
+                      <div className="flex items-center justify-between gap-4">
+                        <span id="template-active-label" className="text-sm font-medium text-text-primary">
+                          {t.active}
+                        </span>
+                        <Switch
+                          checked={active}
+                          onCheckedChange={setActive}
+                          aria-labelledby="template-active-label"
+                        />
+                      </div>
+                      {formError ? <Alert>{formError}</Alert> : null}
+                    </div>
+                  </Card>
+                  <Card header={{ title: t.previewTitle }}>
+                    <div className="flex flex-col gap-2.5 rounded-lg border border-border bg-surface-subtle p-4 text-sm">
+                      <p className="text-text-primary">
+                        <span className="font-medium text-text-secondary">{t.subject}:</span>{" "}
+                        <span>{renderPreview(subject)}</span>
+                      </p>
+                      <div className="h-px bg-border" />
+                      <p className="whitespace-pre-line text-text-secondary">{renderPreview(body)}</p>
+                    </div>
+                  </Card>
+                </div>
+              ) : null}
+            </div>
           ) : null}
         </TabsContent>
 
       </Tabs>
-
-      <Dialog.Root
-        open={editing !== null}
-        onOpenChange={(open) => {
-          if (!open) closeEditor();
-        }}
-      >
-        <Dialog.Content aria-describedby="template-editor-desc">
-          <Dialog.Title>{t.editorTitle}</Dialog.Title>
-          <Dialog.Description id="template-editor-desc">{t.editorDescription}</Dialog.Description>
-          <div className="flex flex-col gap-4">
-            <TextField
-              label={t.subject}
-              value={subject}
-              maxLength={200}
-              onChange={(event) => setSubject(event.target.value)}
-            />
-            <TextareaField
-              label={t.body}
-              value={body}
-              rows={8}
-              maxLength={5000}
-              onChange={(event) => setBody(event.target.value)}
-            />
-            <div className="flex items-center justify-between gap-4">
-              <span id="template-active-label" className="text-sm font-medium text-text-primary">
-                {t.active}
-              </span>
-              <Switch
-                checked={active}
-                onCheckedChange={setActive}
-                aria-labelledby="template-active-label"
-              />
-            </div>
-            <div className="rounded-md border border-border bg-surface-subtle p-3">
-              <p className="text-xs font-medium text-text-secondary">{t.placeholdersTitle}</p>
-              <p className="mt-1 font-mono text-xs text-text-primary break-words">
-                {PLACEHOLDERS.join("  ")}
-              </p>
-            </div>
-            {formError ? <Alert>{formError}</Alert> : null}
-            <div className="flex flex-wrap justify-end gap-2">
-              <Dialog.Close asChild>
-                <Button variant="secondary">{t.cancel}</Button>
-              </Dialog.Close>
-              <Button loading={save.isPending} onClick={submitEditor}>
-                {save.isPending ? t.saving : t.save}
-              </Button>
-            </div>
-          </div>
-        </Dialog.Content>
-      </Dialog.Root>
     </section>
   );
 }

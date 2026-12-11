@@ -1,0 +1,268 @@
+{
+  "meta": {
+    "sourceUrl": "http://localhost:3000/?view=refactor-mockup-profile",
+    "targetUrl": "http://127.0.0.1:5204/profile",
+    "generatedAt": "2026-12-10T17:16:54.378Z",
+    "weightFormula": "max(visible mockup area, visible app area) x min(differing props + 4 per missing state, 4); visible = non-zero box and opacity not 0"
+  },
+  "missingKeyframes": [
+    "swipe-out-left",
+    "swipe-out-right",
+    "swipe-out-up",
+    "swipe-out-down",
+    "sonner-fade-in",
+    "sonner-fade-out",
+    "sonner-spin"
+  ],
+  "missingInTarget": [
+    {
+      "id": "uig_ea0d4d8e",
+      "primitiveType": "button",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_00c413f2",
+      "primitiveType": "button",
+      "label": "Overview"
+    },
+    {
+      "id": "uig_2c7754b4",
+      "primitiveType": "button",
+      "label": "Profile & settings"
+    },
+    {
+      "id": "uig_665281f1",
+      "primitiveType": "card_surface",
+      "label": "ED"
+    },
+    {
+      "id": "uig_7cf5c035",
+      "primitiveType": "disclosure",
+      "label": "Reset demo"
+    },
+    {
+      "id": "uig_5a6b8dca",
+      "primitiveType": "button",
+      "label": "SQ"
+    },
+    {
+      "id": "uig_8ddcedbb",
+      "primitiveType": "button",
+      "label": ""
+    },
+    {
+      "id": "uig_a9bffc33",
+      "primitiveType": "button",
+      "label": "New application"
+    },
+    {
+      "id": "uig_c4e980af",
+      "primitiveType": "input",
+      "label": ""
+    }
+  ],
+  "extraInTarget": [
+    {
+      "id": "uig_8b064dbf",
+      "primitiveType": "link",
+      "label": "Veritas Cover"
+    },
+    {
+      "id": "uig_6f0be874",
+      "primitiveType": "link",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_bcf256fd",
+      "primitiveType": "link",
+      "label": "Profile & settings"
+    },
+    {
+      "id": "uig_6d6ccdd9",
+      "primitiveType": "small_surface",
+      "label": "PA"
+    },
+    {
+      "id": "uig_bfdaf22b",
+      "primitiveType": "button",
+      "label": "Sign out"
+    },
+    {
+      "id": "uig_b1e0e6e7",
+      "primitiveType": "button",
+      "label": "SQ: Switch to Albanian"
+    },
+    {
+      "id": "uig_73228919",
+      "primitiveType": "button",
+      "label": "Switch to dark mode"
+    },
+    {
+      "id": "uig_0dfe319e",
+      "primitiveType": "link",
+      "label": "New application"
+    },
+    {
+      "id": "uig_6728680d",
+      "primitiveType": "input",
+      "label": "+355 69 000 0000"
+    }
+  ],
+  "top25Visible": [
+    "d1",
+    "d2"
+  ],
+  "modernTouches": [],
+  "overlayPairs": 0,
+  "applyList": [
+    {
+      "weight": 495936,
+      "element": "First name Last name Email address Phone number Save profile",
+      "property": "box-shadow",
+      "mockup": "none",
+      "app": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0",
+      "suggestion": "shadow-none"
+    },
+    {
+      "weight": 495936,
+      "element": "First name Last name Email address Phone number Save profile",
+      "property": "padding-top",
+      "mockup": "24px",
+      "app": "0px",
+      "suggestion": "pt-[24px]"
+    },
+    {
+      "weight": 495936,
+      "element": "First name Last name Email address Phone number Save profile",
+      "property": "padding-right",
+      "mockup": "24px",
+      "app": "0px",
+      "suggestion": "pr-[24px]"
+    },
+    {
+      "weight": 9648,
+      "element": "Save profile",
+      "property": "padding-top",
+      "mockup": "8px",
+      "app": "0px",
+      "suggestion": "pt-[8px]"
+    }
+  ],
+  "deltas": [
+    {
+      "primitiveType": "card_surface",
+      "matchType": "scored(0.57)",
+      "overlay": false,
+      "impact": 3,
+      "area": 165312,
+      "propCount": 3,
+      "weightFactor": 3,
+      "weight": 495936,
+      "mockupLabel": "First name Last name Email address Phone number Save profile",
+      "mockupSource": "../Refactor insurance/src/views/ClientPortalViews.tsx:317",
+      "appLabel": "First name Last name Email address Phone number Save profile",
+      "appSource": "frontend/src/components/ui/Card.tsx:16",
+      "appUsedAt": "frontend/src/App.tsx:37",
+      "structuralDeltas": {
+        "styles": {
+          "boxShadowNorm": {
+            "mockup": "none",
+            "app": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0"
+          },
+          "paddingTop": {
+            "mockup": "24px",
+            "app": "0px"
+          },
+          "paddingRight": {
+            "mockup": "24px",
+            "app": "0px"
+          }
+        },
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {},
+      "layout": null,
+      "stateComparison": "skipped-unprobed",
+      "appReactChain": [
+        "Card",
+        "ProfilePage",
+        "RouteId",
+        "IsDataRoute",
+        "Route",
+        "RenderedRoute"
+      ],
+      "id": "d1",
+      "rank": 1
+    },
+    {
+      "primitiveType": "button",
+      "matchType": "exact",
+      "overlay": false,
+      "impact": 5,
+      "area": 4824,
+      "propCount": 2,
+      "weightFactor": 2,
+      "weight": 9648,
+      "mockupLabel": "Save profile",
+      "mockupSource": "../Refactor insurance/src/components/ui/button.tsx:39",
+      "appLabel": "Save profile",
+      "appSource": "frontend/src/components/ui/Button.tsx:38",
+      "appUsedAt": "frontend/src/App.tsx:37",
+      "structuralDeltas": {
+        "styles": {
+          "paddingTop": {
+            "mockup": "8px",
+            "app": "0px"
+          }
+        },
+        "missingStates": [],
+        "stateValueDeltas": {
+          "hoverDiff": {
+            "mockup": {
+              "backgroundColor": {
+                "from": "#0f766e",
+                "to": "#10766ee6"
+              }
+            },
+            "app": {
+              "backgroundColor": {
+                "from": "#0f766e",
+                "to": "#0d5e58"
+              }
+            }
+          }
+        },
+        "stateDiffs": {
+          "hoverDiff": {
+            "mockup": {
+              "backgroundColor": {
+                "from": "#0f766e",
+                "to": "#10766ee6"
+              }
+            },
+            "app": {
+              "backgroundColor": {
+                "from": "#0f766e",
+                "to": "#0d5e58"
+              }
+            }
+          }
+        }
+      },
+      "contentDeltas": {},
+      "layout": null,
+      "appReactChain": [
+        "Button",
+        "Card",
+        "ProfilePage",
+        "RouteId",
+        "IsDataRoute",
+        "Route"
+      ],
+      "id": "d2",
+      "rank": 2
+    }
+  ]
+}

@@ -16,8 +16,7 @@ Read this first. Then open only the one topic file that matches your task.
 Code facts are not stored here.
 
 ## Index & search routing (read this before searching)
-- **Mockup reference (`../veridian-cover/`)**: Indexed by Graphify at `../graphify-out/` (`.graphify_root` points to `veridian-cover`). From `Insurance_App/`, run `graphify query "<topic>" --budget 2000` or `graphify explain "<Symbol>"`. Never query Graphify expecting `insurance/` app symbols.
-- **App source (`insurance/`)**: Not indexed by Graphify. Use `trace-mcp` (`get_symbol` / caller impact) or targeted `rg` + bounded `read_file` calls, starting with `context/10-backend.md` or `context/20-frontend.md`.
+- **Production app (`insurance/`)**: Indexed by Graphify at `insurance/graphify-out/` (also check `Refactor insurance/graphify-out/` for the mockup reference). Run `graphify query "<topic>" --budget 2000` or `graphify explain "<Symbol>"` before broad grep/read; never open raw `graph.json` or `GRAPH_REPORT.md`.
 
-last_verified: 2026-12-05
-verified_by: backend pytest -> 171 passed, 12 warnings; ruff/mypy/migration drift clean; frontend tsc/build clean; forms-workspace harness -> 76/76 checks; Playwright forms-workspace -> 13 passed (clean exit); default Playwright -> 9/9 passed. Docker/PostgreSQL/TLS/Linux PDF NOT RUN.
+last_verified: 2026-12-10
+verified_by: backend pytest -> 257 passed (after inline PDF regression test); ruff changed files clean (1 pre-existing I001 in unchanged tests/test_reference_codes.py:1); mypy apps config -> 68 source files clean; makemigrations --check --dry-run -> clean; frontend typecheck/build/vitest (104 passed)/check-copy (missing: 0) -> clean; round-17 visual parity audit (1440px/1280px/280px light & dark). Docker/PostgreSQL/ClamAV/WeasyPrint Linux PDF NOT RUN.

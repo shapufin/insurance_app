@@ -34,7 +34,7 @@ if (!process.env.APP_FORMS_E2E_INIT) {
 
 export default defineConfig({
   testDir: "e2e",
-  testMatch: "**/forms-workspace.spec.ts",
+  testMatch: ["**/forms-workspace.spec.ts", "**/forms-gates.spec.ts"],
   globalTeardown: "./e2e/forms-global-teardown.mjs",
   fullyParallel: false,
   workers: 1,

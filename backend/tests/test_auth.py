@@ -100,6 +100,19 @@ def test_anonymous_on_admin_route_is_401_and_user_is_403(user: User) -> None:
 
 
 @pytest.mark.django_db
+def test_admin_user_directory_includes_last_login(admin: User, user: User) -> None:
+    client = Client()
+    assert login(client, "admin@example.com").status_code == 200
+    response = client.get("/api/admin/users")
+    assert response.status_code == 200
+    row = next(item for item in response.json()["items"] if item["id"] == user.pk)
+    assert "last_login" in row
+    assert row["last_login"] is None
+    admin_row = next(item for item in response.json()["items"] if item["id"] == admin.pk)
+    assert admin_row["last_login"] is not None
+
+
+@pytest.mark.django_db
 def test_demoted_admin_is_403_on_next_request(admin: User) -> None:
     client = Client()
     login(client, "admin@example.com")

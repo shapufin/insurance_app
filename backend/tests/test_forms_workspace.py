@@ -466,7 +466,7 @@ def test_draft_concurrency_foreign_duplicate_ids_and_validation_bounds(
     )
     assert bad_key_change.status_code == 422
 
-    # Unsupported types & arbitrary extra keys are rejected (422).
+    # An unknown field type is a 400; arbitrary extra keys are rejected (422).
     assert (
         call(
             admin_client,
@@ -477,7 +477,7 @@ def test_draft_concurrency_foreign_duplicate_ids_and_validation_bounds(
                 "fields": [{"label": "Bio", "field_type": "textarea"}],
             },
         ).status_code
-        == 422
+        == 400
     )
     assert (
         call(
@@ -813,13 +813,13 @@ def test_form_scoped_quote_submit_and_immediate_retirement(
         == 409
     )
 
-    # Historical submission stays readable, pending owner edit reprices on pinned version, admin review works.
+    # Historical submission stays readable; a pending owner edit on the retired
+    # form is refused 409, while admin review still works.
     fetched = user_client.get(f"/api/submissions/{sub_body['id']}")
     assert fetched.status_code == 200
     assert fetched.json()["form_key"] == "shendeti"
     edited = call(user_client, "patch", f"/api/submissions/{sub_body['id']}", {"values": {"plani": "base"}})
-    assert edited.status_code == 200
-    assert edited.json()["calculated_price"] == "150.00"
+    assert edited.status_code == 409
     reviewed = call(
         admin_client,
         "patch",
@@ -888,6 +888,8 @@ def test_catalogue_and_editor_query_bounds_and_payload_limits(
     assert portal_body["has_more"] is True
     assert portal_body["total_count"] == 180
     assert all("fields" not in item and "snapshot" not in item for item in portal_body["items"])
+    assert portal_body["items"][0]["field_count"] == 1
+    assert portal_body["items"][0]["base_fee"] == "0.00"
 
     # 500 fields succeeds in O(1) queries; 501 fails with 422.
     fields_500 = [{"label": f"Fusha {i}", "field_type": "text"} for i in range(500)]

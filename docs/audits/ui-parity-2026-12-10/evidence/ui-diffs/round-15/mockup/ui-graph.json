@@ -1,0 +1,5461 @@
+{
+  "meta": {
+    "schemaVersion": "3.0",
+    "url": "http://127.0.0.1:5203/?uig=admin_emails",
+    "title": "Veritas Portal — Form Operations & Underwriting CMS",
+    "capturedAt": "2026-12-10T18:31:34.995Z",
+    "viewport": "1440x900",
+    "theme": "light",
+    "tokenCount": 76,
+    "keyframeCount": 7,
+    "nodeCount": 22,
+    "edgeCount": 9,
+    "nodeCapHit": false,
+    "probeStopReason": null,
+    "probeTruncated": false,
+    "navigationGuard": false,
+    "restoreMismatch": [],
+    "probedPatterns": 14,
+    "skippedPatterns": 0
+  },
+  "tokens": {
+    "--border": "#e2e8f0",
+    "--color-amber-400": "oklch(82.8% 0.189 84.429)",
+    "--text-2xl": "1.5rem",
+    "--card": "#ffffff",
+    "--leading-relaxed": "1.625",
+    "--color-slate-200": "oklch(92.9% 0.013 255.508)",
+    "--leading-snug": "1.375",
+    "--accent": "#f0fdfa",
+    "--color-slate-700": "oklch(37.2% 0.044 257.287)",
+    "--text-lg": "1.125rem",
+    "--default-transition-timing-function": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "--color-teal-400": "oklch(77.7% 0.152 181.912)",
+    "--primary-foreground": "#ffffff",
+    "--color-amber-600": "oklch(66.6% 0.179 58.318)",
+    "--color-teal-700": "oklch(51.1% 0.096 186.391)",
+    "--color-slate-800": "oklch(27.9% 0.041 260.031)",
+    "--color-slate-500": "oklch(55.4% 0.046 257.417)",
+    "--color-slate-900": "oklch(20.8% 0.042 265.755)",
+    "--card-foreground": "#0f172a",
+    "--text-2xl--line-height": "calc(2 / 1.5)",
+    "--color-slate-600": "oklch(44.6% 0.043 257.281)",
+    "--secondary-foreground": "#0f172a",
+    "--text-base--line-height": "calc(1.5 / 1)",
+    "--spacing": "0.25rem",
+    "--color-emerald-700": "oklch(50.8% 0.118 165.612)",
+    "--background": "#f8fafc",
+    "--muted": "#f1f5f9",
+    "--accent-foreground": "#0f766e",
+    "--color-slate-950": "oklch(12.9% 0.042 264.695)",
+    "--color-slate-300": "oklch(86.9% 0.022 252.894)",
+    "--text-xl--line-height": "calc(1.75 / 1.25)",
+    "--font-weight-semibold": "600",
+    "--color-red-700": "oklch(50.5% 0.213 27.518)",
+    "--container-3xl": "48rem",
+    "--color-slate-100": "oklch(96.8% 0.007 247.896)",
+    "--text-sm": "0.875rem",
+    "--popover": "#ffffff",
+    "--ring": "#0f766e",
+    "--color-emerald-600": "oklch(59.6% 0.145 163.225)",
+    "--color-amber-700": "oklch(55.5% 0.163 48.998)",
+    "--text-lg--line-height": "calc(1.75 / 1.125)",
+    "--color-white": "#fff",
+    "--color-red-400": "oklch(70.4% 0.191 22.216)",
+    "--color-slate-400": "oklch(70.4% 0.04 256.788)",
+    "--muted-foreground": "#475569",
+    "--font-sans": "\"Public Sans\", -apple-system, BlinkMacSystemFont, sans-serif",
+    "--radius": "0.625rem",
+    "--font-weight-bold": "700",
+    "--popover-foreground": "#0f172a",
+    "--color-red-600": "oklch(57.7% 0.245 27.325)",
+    "--container-2xl": "42rem",
+    "--text-sm--line-height": "calc(1.25 / 0.875)",
+    "--input": "#cbd5e1",
+    "--text-3xl--line-height": "calc(2.25 / 1.875)",
+    "--text-3xl": "1.875rem",
+    "--text-xs": "0.75rem",
+    "--default-font-family": "\"Public Sans\", -apple-system, BlinkMacSystemFont, sans-serif",
+    "--text-xs--line-height": "calc(1 / 0.75)",
+    "--destructive": "#b91c1c",
+    "--font-weight-medium": "500",
+    "--font-weight-normal": "400",
+    "--container-lg": "32rem",
+    "--color-emerald-400": "oklch(76.5% 0.177 163.223)",
+    "--radius-xs": "0.125rem",
+    "--destructive-foreground": "#ffffff",
+    "--default-transition-duration": "150ms",
+    "--font-display": "\"Plus Jakarta Sans\", -apple-system, BlinkMacSystemFont, sans-serif",
+    "--container-xl": "36rem",
+    "--primary": "#0f766e",
+    "--text-xl": "1.25rem",
+    "--foreground": "#0f172a",
+    "--text-base": "1rem",
+    "--secondary": "#f1f5f9",
+    "--blur-sm": "8px",
+    "--default-mono-font-family": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, monospace",
+    "--tracking-tight": "-0.025em"
+  },
+  "tokenDetails": {
+    "--toast-icon-margin-start": {
+      "light": "4px"
+    },
+    "--toast-icon-margin-end": {
+      "light": "-3px"
+    },
+    "--toast-svg-margin-start": {
+      "light": "0px"
+    },
+    "--toast-svg-margin-end": {
+      "light": "-1px"
+    },
+    "--toast-button-margin-start": {
+      "light": "0"
+    },
+    "--toast-button-margin-end": {
+      "light": "auto"
+    },
+    "--toast-close-button-start": {
+      "light": "unset"
+    },
+    "--toast-close-button-end": {
+      "light": "0"
+    },
+    "--toast-close-button-transform": {
+      "light": "translate(35%, -35%)"
+    },
+    "--font-sans": {
+      "light": "\"Public Sans\", -apple-system, BlinkMacSystemFont, sans-serif"
+    },
+    "--color-red-400": {
+      "light": "oklch(70.4% 0.191 22.216)"
+    },
+    "--color-red-600": {
+      "light": "oklch(57.7% 0.245 27.325)"
+    },
+    "--color-red-700": {
+      "light": "oklch(50.5% 0.213 27.518)"
+    },
+    "--color-amber-400": {
+      "light": "oklch(82.8% 0.189 84.429)"
+    },
+    "--color-amber-600": {
+      "light": "oklch(66.6% 0.179 58.318)"
+    },
+    "--color-amber-700": {
+      "light": "oklch(55.5% 0.163 48.998)"
+    },
+    "--color-emerald-400": {
+      "light": "oklch(76.5% 0.177 163.223)"
+    },
+    "--color-emerald-600": {
+      "light": "oklch(59.6% 0.145 163.225)"
+    },
+    "--color-emerald-700": {
+      "light": "oklch(50.8% 0.118 165.612)"
+    },
+    "--color-teal-400": {
+      "light": "oklch(77.7% 0.152 181.912)"
+    },
+    "--color-teal-700": {
+      "light": "oklch(51.1% 0.096 186.391)"
+    },
+    "--color-slate-100": {
+      "light": "oklch(96.8% 0.007 247.896)"
+    },
+    "--color-slate-200": {
+      "light": "oklch(92.9% 0.013 255.508)"
+    },
+    "--color-slate-300": {
+      "light": "oklch(86.9% 0.022 252.894)"
+    },
+    "--color-slate-400": {
+      "light": "oklch(70.4% 0.04 256.788)"
+    },
+    "--color-slate-500": {
+      "light": "oklch(55.4% 0.046 257.417)"
+    },
+    "--color-slate-600": {
+      "light": "oklch(44.6% 0.043 257.281)"
+    },
+    "--color-slate-700": {
+      "light": "oklch(37.2% 0.044 257.287)"
+    },
+    "--color-slate-800": {
+      "light": "oklch(27.9% 0.041 260.031)"
+    },
+    "--color-slate-900": {
+      "light": "oklch(20.8% 0.042 265.755)"
+    },
+    "--color-slate-950": {
+      "light": "oklch(12.9% 0.042 264.695)"
+    },
+    "--color-white": {
+      "light": "#fff"
+    },
+    "--spacing": {
+      "light": "0.25rem"
+    },
+    "--container-lg": {
+      "light": "32rem"
+    },
+    "--container-xl": {
+      "light": "36rem"
+    },
+    "--container-2xl": {
+      "light": "42rem"
+    },
+    "--container-3xl": {
+      "light": "48rem"
+    },
+    "--text-xs": {
+      "light": "0.75rem"
+    },
+    "--text-xs--line-height": {
+      "light": "calc(1 / 0.75)"
+    },
+    "--text-sm": {
+      "light": "0.875rem"
+    },
+    "--text-sm--line-height": {
+      "light": "calc(1.25 / 0.875)"
+    },
+    "--text-base": {
+      "light": "1rem"
+    },
+    "--text-base--line-height": {
+      "light": "calc(1.5 / 1)"
+    },
+    "--text-lg": {
+      "light": "1.125rem"
+    },
+    "--text-lg--line-height": {
+      "light": "calc(1.75 / 1.125)"
+    },
+    "--text-xl": {
+      "light": "1.25rem"
+    },
+    "--text-xl--line-height": {
+      "light": "calc(1.75 / 1.25)"
+    },
+    "--text-2xl": {
+      "light": "1.5rem"
+    },
+    "--text-2xl--line-height": {
+      "light": "calc(2 / 1.5)"
+    },
+    "--text-3xl": {
+      "light": "1.875rem"
+    },
+    "--text-3xl--line-height": {
+      "light": "calc(2.25 / 1.875)"
+    },
+    "--font-weight-normal": {
+      "light": "400"
+    },
+    "--font-weight-medium": {
+      "light": "500"
+    },
+    "--font-weight-semibold": {
+      "light": "600"
+    },
+    "--font-weight-bold": {
+      "light": "700"
+    },
+    "--tracking-tight": {
+      "light": "-0.025em"
+    },
+    "--leading-snug": {
+      "light": "1.375"
+    },
+    "--leading-relaxed": {
+      "light": "1.625"
+    },
+    "--radius-xs": {
+      "light": "0.125rem"
+    },
+    "--blur-sm": {
+      "light": "8px"
+    },
+    "--default-transition-duration": {
+      "light": "150ms"
+    },
+    "--default-transition-timing-function": {
+      "light": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    "--default-font-family": {
+      "light": "\"Public Sans\", -apple-system, BlinkMacSystemFont, sans-serif"
+    },
+    "--default-mono-font-family": {
+      "light": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, monospace"
+    },
+    "--font-display": {
+      "light": "\"Plus Jakarta Sans\", -apple-system, BlinkMacSystemFont, sans-serif"
+    },
+    "--background": {
+      "light": "#f8fafc",
+      "dark": "#0b1117"
+    },
+    "--foreground": {
+      "light": "#0f172a",
+      "dark": "#f1f5f9"
+    },
+    "--card": {
+      "light": "#ffffff",
+      "dark": "#111827"
+    },
+    "--card-foreground": {
+      "light": "#0f172a",
+      "dark": "#f1f5f9"
+    },
+    "--popover": {
+      "light": "#ffffff",
+      "dark": "#111827"
+    },
+    "--popover-foreground": {
+      "light": "#0f172a",
+      "dark": "#f1f5f9"
+    },
+    "--primary": {
+      "light": "#0f766e",
+      "dark": "#14b8a6"
+    },
+    "--primary-foreground": {
+      "light": "#ffffff",
+      "dark": "#042f2e"
+    },
+    "--secondary": {
+      "light": "#f1f5f9",
+      "dark": "#1e293b"
+    },
+    "--secondary-foreground": {
+      "light": "#0f172a",
+      "dark": "#f1f5f9"
+    },
+    "--muted": {
+      "light": "#f1f5f9",
+      "dark": "#1e293b"
+    },
+    "--muted-foreground": {
+      "light": "#475569",
+      "dark": "#94a3b8"
+    },
+    "--accent": {
+      "light": "#f0fdfa",
+      "dark": "#134e4a"
+    },
+    "--accent-foreground": {
+      "light": "#0f766e",
+      "dark": "#99f6e4"
+    },
+    "--destructive": {
+      "light": "#b91c1c",
+      "dark": "#dc2626"
+    },
+    "--destructive-foreground": {
+      "light": "#ffffff",
+      "dark": "#ffffff"
+    },
+    "--border": {
+      "light": "#e2e8f0",
+      "dark": "#1f2937"
+    },
+    "--input": {
+      "light": "#cbd5e1",
+      "dark": "#334155"
+    },
+    "--ring": {
+      "light": "#0f766e",
+      "dark": "#14b8a6"
+    },
+    "--radius": {
+      "light": "0.625rem"
+    }
+  },
+  "keyframes": [
+    {
+      "name": "swipe-out-left",
+      "cssText": "@keyframes swipe-out-left { \n  0% { transform: var(--y) translateX(var(--swipe-amount-x)); opacity: 1; }\n  100% { transform: var(--y) translateX(calc(var(--swipe-amount-x) - 100%)); opacity: 0; }\n}"
+    },
+    {
+      "name": "swipe-out-right",
+      "cssText": "@keyframes swipe-out-right { \n  0% { transform: var(--y) translateX(var(--swipe-amount-x)); opacity: 1; }\n  100% { transform: var(--y) translateX(calc(var(--swipe-amount-x) + 100%)); opacity: 0; }\n}"
+    },
+    {
+      "name": "swipe-out-up",
+      "cssText": "@keyframes swipe-out-up { \n  0% { transform: var(--y) translateY(var(--swipe-amount-y)); opacity: 1; }\n  100% { transform: var(--y) translateY(calc(var(--swipe-amount-y) - 100%)); opacity: 0; }\n}"
+    },
+    {
+      "name": "swipe-out-down",
+      "cssText": "@keyframes swipe-out-down { \n  0% { transform: var(--y) translateY(var(--swipe-amount-y)); opacity: 1; }\n  100% { transform: var(--y) translateY(calc(var(--swipe-amount-y) + 100%)); opacity: 0; }\n}"
+    },
+    {
+      "name": "sonner-fade-in",
+      "cssText": "@keyframes sonner-fade-in { \n  0% { opacity: 0; transform: scale(0.8); }\n  100% { opacity: 1; transform: scale(1); }\n}"
+    },
+    {
+      "name": "sonner-fade-out",
+      "cssText": "@keyframes sonner-fade-out { \n  0% { opacity: 1; transform: scale(1); }\n  100% { opacity: 0; transform: scale(0.8); }\n}"
+    },
+    {
+      "name": "sonner-spin",
+      "cssText": "@keyframes sonner-spin { \n  0% { opacity: 1; }\n  100% { opacity: 0.15; }\n}"
+    }
+  ],
+  "a11yFindings": [],
+  "layoutTree": {
+    "tag": "main",
+    "display": "block",
+    "children": [
+      {
+        "tag": "div",
+        "display": "block",
+        "children": [
+          {
+            "tag": "div",
+            "display": "block",
+            "children": [
+              {
+                "tag": "div",
+                "display": "flex",
+                "children": [
+                  {
+                    "tag": "button",
+                    "type": "button",
+                    "display": "flex"
+                  }
+                ]
+              },
+              {
+                "tag": "div",
+                "display": "grid",
+                "cols": 12,
+                "children": [
+                  {
+                    "tag": "aside",
+                    "type": "card_surface",
+                    "display": "block",
+                    "children": [
+                      {
+                        "tag": "button",
+                        "type": "button",
+                        "display": "flex"
+                      },
+                      {
+                        "tag": "button",
+                        "type": "button",
+                        "display": "flex"
+                      },
+                      {
+                        "tag": "button",
+                        "type": "button",
+                        "display": "flex"
+                      },
+                      {
+                        "tag": "button",
+                        "type": "button",
+                        "display": "flex"
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "div",
+                    "display": "block",
+                    "children": [
+                      {
+                        "tag": "div",
+                        "type": "card_surface",
+                        "display": "block",
+                        "children": [
+                          {
+                            "tag": "div",
+                            "display": "flex",
+                            "children": [
+                              {
+                                "tag": "div",
+                                "display": "flex"
+                              }
+                            ]
+                          },
+                          {
+                            "tag": "div",
+                            "display": "block",
+                            "children": [
+                              {
+                                "tag": "input",
+                                "type": "input",
+                                "display": "flex"
+                              }
+                            ]
+                          },
+                          {
+                            "tag": "div",
+                            "display": "block",
+                            "children": [
+                              {
+                                "tag": "div",
+                                "display": "flex"
+                              },
+                              {
+                                "tag": "textarea",
+                                "type": "textarea",
+                                "display": "flex"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "tag": "div",
+                        "type": "card_surface",
+                        "display": "block",
+                        "children": [
+                          {
+                            "tag": "div",
+                            "display": "flex"
+                          },
+                          {
+                            "tag": "div",
+                            "type": "card_surface",
+                            "display": "block"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "probedOverlays": [],
+  "nodes": [
+    {
+      "id": "uig_ea0d4d8e",
+      "primitiveType": "button",
+      "tag": "button",
+      "role": null,
+      "hasPopup": null,
+      "count": 5,
+      "sampleLabels": [
+        "Analytics",
+        "Applications & PDF 4",
+        "Form designer"
+      ],
+      "sampleSelector": "[data-uig-id=\"uig_ea0d4d8e\"]",
+      "reactComponents": [
+        "PortalShell",
+        "WorkspaceProvider",
+        "App"
+      ],
+      "bbox": {
+        "x": 12,
+        "y": 97,
+        "w": 231,
+        "h": 32
+      },
+      "classList": [
+        "flex",
+        "w-full",
+        "items-center",
+        "justify-between",
+        "gap-2",
+        "rounded-lg",
+        "px-2.5",
+        "py-2",
+        "text-xs",
+        "font-medium",
+        "transition-colors",
+        "cursor-pointer",
+        "text-muted-foreground",
+        "hover:bg-secondary",
+        "hover:text-foreground"
+      ],
+      "computed": {
+        "display": "flex",
+        "position": "static",
+        "fontFamily": "\"Public Sans\", -apple-system, BlinkMacSystemFont, sans-serif",
+        "fontSize": "12px",
+        "fontWeight": "500",
+        "lineHeight": "16px",
+        "letterSpacing": "normal",
+        "color": "rgb(71, 85, 105)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopWidth": "0px",
+        "borderTopStyle": "solid",
+        "borderTopColor": "rgb(226, 232, 240)",
+        "borderBottomWidth": "0px",
+        "borderBottomColor": "rgb(226, 232, 240)",
+        "borderRadius": "10px",
+        "boxShadow": "none",
+        "paddingTop": "8px",
+        "paddingRight": "10px",
+        "paddingBottom": "8px",
+        "paddingLeft": "10px",
+        "gap": "8px",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "animationTimingFunction": "ease",
+        "opacity": "1",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(71, 85, 105)",
+        "outlineOffset": "0px",
+        "cursor": "pointer",
+        "transitionProperty": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+        "transitionDuration": "150ms",
+        "transitionTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "transform": "none",
+        "backdropFilter": "none",
+        "outlineWidth": "3px",
+        "backgroundGradient": "none",
+        "colorHex": "#475569",
+        "backgroundColorHex": "transparent",
+        "borderTopColorHex": null,
+        "borderBottomColorHex": null,
+        "outlineColorHex": "#475569",
+        "boxShadowNorm": "none",
+        "borderRadiusNorm": "10px",
+        "fontFamilyPrimary": "Public Sans"
+      },
+      "states": {
+        "probed": true,
+        "hoverDiff": {
+          "color": {
+            "from": "#475569",
+            "to": "#0f172a"
+          },
+          "backgroundColor": {
+            "from": "transparent",
+            "to": "#f1f5f9"
+          },
+          "outlineColor": {
+            "from": "#475569",
+            "to": "#0f172a"
+          }
+        },
+        "variance": {
+          "instancesProbed": 5,
+          "hoverDistinct": 1,
+          "focusDistinct": 1
+        },
+        "instances": [
+          {
+            "instance": 0,
+            "hoverDiff": {
+              "color": {
+                "from": "#475569",
+                "to": "#0f172a"
+              },
+              "backgroundColor": {
+                "from": "transparent",
+                "to": "#f1f5f9"
+              },
+              "outlineColor": {
+                "from": "#475569",
+                "to": "#0f172a"
+              }
+            }
+          },
+          {
+            "instance": 1,
+            "hoverDiff": {
+              "color": {
+                "from": "#475569",
+                "to": "#0f172a"
+              },
+              "backgroundColor": {
+                "from": "transparent",
+                "to": "#f1f5f9"
+              },
+              "outlineColor": {
+                "from": "#475569",
+                "to": "#0f172a"
+              }
+            }
+          },
+          {
+            "instance": 2,
+            "hoverDiff": {
+              "color": {
+                "from": "#475569",
+                "to": "#0f172a"
+              },
+              "backgroundColor": {
+                "from": "transparent",
+                "to": "#f1f5f9"
+              },
+              "outlineColor": {
+                "from": "#475569",
+                "to": "#0f172a"
+              }
+            }
+          },
+          {
+            "instance": 3,
+            "hoverDiff": {
+              "color": {
+                "from": "#475569",
+                "to": "#0f172a"
+              },
+              "backgroundColor": {
+                "from": "transparent",
+                "to": "#f1f5f9"
+              },
+              "outlineColor": {
+                "from": "#475569",
+                "to": "#0f172a"
+              }
+            }
+          },
+          {
+            "instance": 4,
+            "hoverDiff": {
+              "color": {
+                "from": "#475569",
+                "to": "#0f172a"
+              },
+              "backgroundColor": {
+                "from": "transparent",
+                "to": "#f1f5f9"
+              },
+              "outlineColor": {
+                "from": "#475569",
+                "to": "#0f172a"
+              }
+            }
+          }
+        ]
+      },
+      "declared": {
+        "box-sizing": "border-box",
+        "margin": "0",
+        "padding": "0",
+        "border": "0 solid",
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px",
+        "border-top-width": "0px",
+        "border-right-width": "0px",
+        "border-bottom-width": "0px",
+        "border-left-width": "0px",
+        "border-top-style": "solid",
+        "border-right-style": "solid",
+        "border-bottom-style": "solid",
+        "border-left-style": "solid",
+        "border-top-color": "currentcolor",
+        "border-right-color": "currentcolor",
+        "border-bottom-color": "currentcolor",
+        "border-left-color": "currentcolor",
+        "border-image-source": "none",
+        "border-image-slice": "100%",
+        "border-image-width": "1",
+        "border-image-outset": "0",
+        "border-image-repeat": "stretch",
+        "border-color": "var(--border)",
+        "font": "inherit",
+        "font-feature-settings": "inherit",
+        "font-variation-settings": "inherit",
+        "letter-spacing": "inherit",
+        "color": "var(--muted-foreground)",
+        "border-radius": "var(--radius)",
+        "background-color": "transparent",
+        "opacity": "1",
+        "font-style": "inherit",
+        "font-variant-ligatures": "inherit",
+        "font-variant-caps": "inherit",
+        "font-variant-numeric": "inherit",
+        "font-variant-east-asian": "inherit",
+        "font-variant-alternates": "inherit",
+        "font-variant-position": "inherit",
+        "font-variant-emoji": "inherit",
+        "font-weight": "var(--font-weight-medium)",
+        "font-stretch": "inherit",
+        "font-size": "var(--text-xs)",
+        "line-height": "var(--tw-leading, var(--text-xs--line-height))",
+        "font-family": "inherit",
+        "font-optical-sizing": "inherit",
+        "font-size-adjust": "inherit",
+        "font-kerning": "inherit",
+        "font-language-override": "inherit",
+        "border-top-left-radius": "0px",
+        "border-top-right-radius": "0px",
+        "border-bottom-right-radius": "0px",
+        "border-bottom-left-radius": "0px",
+        "appearance": "button",
+        "--tw-space-y-reverse": "0",
+        "margin-block-start": "calc(var(--spacing) * var(--tw-space-y-reverse))",
+        "margin-block-end": "calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse)))",
+        "display": "flex",
+        "width": "100%",
+        "cursor": "pointer",
+        "align-items": "center",
+        "justify-content": "space-between",
+        "gap": "calc(var(--spacing) * 2)",
+        "padding-inline": "calc(var(--spacing) * 2.5)",
+        "padding-block": "calc(var(--spacing) * 2)",
+        "--tw-font-weight": "var(--font-weight-medium)",
+        "transition-property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+        "transition-timing-function": "var(--tw-ease, var(--default-transition-timing-function))",
+        "transition-duration": "var(--tw-duration, var(--default-transition-duration))"
+      },
+      "inheritedCount": 8,
+      "classBuckets": {
+        "animation": [],
+        "transition": [
+          "transition-colors"
+        ],
+        "color": [
+          "text-muted-foreground",
+          "hover:bg-secondary",
+          "hover:text-foreground"
+        ],
+        "border": [],
+        "radius": [
+          "rounded-lg"
+        ],
+        "shadow": [],
+        "spacing": [
+          "gap-2",
+          "px-2.5",
+          "py-2"
+        ],
+        "typography": [
+          "text-xs",
+          "font-medium"
+        ],
+        "layout": [
+          "flex",
+          "w-full",
+          "items-center",
+          "justify-between"
+        ],
+        "stateVariants": [
+          "hover:bg-secondary",
+          "hover:text-foreground"
+        ],
+        "other": [
+          "cursor-pointer"
+        ]
+      }
+    },
+    {
+      "id": "uig_ee096b82",
+      "primitiveType": "button",
+      "tag": "button",
+      "role": null,
+      "hasPopup": null,
+      "count": 1,
+      "sampleLabels": [
+        "Emails & templates"
+      ],
+      "sampleSelector": "[data-uig-id=\"uig_ee096b82\"]",
+      "reactComponents": [
+        "PortalShell",
+        "WorkspaceProvider",
+        "App"
+      ],
+      "bbox": {
+        "x": 12,
+        "y": 277,
+        "w": 231,
+        "h": 32
+      },
+      "classList": [
+        "flex",
+        "w-full",
+        "items-center",
+        "justify-between",
+        "gap-2",
+        "rounded-lg",
+        "px-2.5",
+        "py-2",
+        "text-xs",
+        "font-medium",
+        "transition-colors",
+        "cursor-pointer",
+        "bg-accent",
+        "text-accent-foreground"
+      ],
+      "computed": {
+        "display": "flex",
+        "position": "static",
+        "fontFamily": "\"Public Sans\", -apple-system, BlinkMacSystemFont, sans-serif",
+        "fontSize": "12px",
+        "fontWeight": "500",
+        "lineHeight": "16px",
+        "letterSpacing": "normal",
+        "color": "rgb(15, 118, 110)",
+        "backgroundColor": "rgb(240, 253, 250)",
+        "borderTopWidth": "0px",
+        "borderTopStyle": "solid",
+        "borderTopColor": "rgb(226, 232, 240)",
+        "borderBottomWidth": "0px",
+        "borderBottomColor": "rgb(226, 232, 240)",
+        "borderRadius": "10px",
+        "boxShadow": "none",
+        "paddingTop": "8px",
+        "paddingRight": "10px",
+        "paddingBottom": "8px",
+        "paddingLeft": "10px",
+        "gap": "8px",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "animationTimingFunction": "ease",
+        "opacity": "1",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(15, 118, 110)",
+        "outlineOffset": "0px",
+        "cursor": "pointer",
+        "transitionProperty": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+        "transitionDuration": "150ms",
+        "transitionTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "transform": "none",
+        "backdropFilter": "none",
+        "outlineWidth": "3px",
+        "backgroundGradient": "none",
+        "colorHex": "#0f766e",
+        "backgroundColorHex": "#f0fdfa",
+        "borderTopColorHex": null,
+        "borderBottomColorHex": null,
+        "outlineColorHex": "#0f766e",
+        "boxShadowNorm": "none",
+        "borderRadiusNorm": "10px",
+        "fontFamilyPrimary": "Public Sans"
+      },
+      "states": {
+        "probed": true,
+        "variance": {
+          "instancesProbed": 1,
+          "hoverDistinct": 1,
+          "focusDistinct": 1
+        },
+        "instances": [
+          {
+            "instance": 0
+          }
+        ]
+      },
+      "declared": {
+        "box-sizing": "border-box",
+        "margin": "0",
+        "padding": "0",
+        "border": "0 solid",
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px",
+        "border-top-width": "0px",
+        "border-right-width": "0px",
+        "border-bottom-width": "0px",
+        "border-left-width": "0px",
+        "border-top-style": "solid",
+        "border-right-style": "solid",
+        "border-bottom-style": "solid",
+        "border-left-style": "solid",
+        "border-top-color": "currentcolor",
+        "border-right-color": "currentcolor",
+        "border-bottom-color": "currentcolor",
+        "border-left-color": "currentcolor",
+        "border-image-source": "none",
+        "border-image-slice": "100%",
+        "border-image-width": "1",
+        "border-image-outset": "0",
+        "border-image-repeat": "stretch",
+        "border-color": "var(--border)",
+        "font": "inherit",
+        "font-feature-settings": "inherit",
+        "font-variation-settings": "inherit",
+        "letter-spacing": "inherit",
+        "color": "var(--accent-foreground)",
+        "border-radius": "var(--radius)",
+        "background-color": "var(--accent)",
+        "opacity": "1",
+        "font-style": "inherit",
+        "font-variant-ligatures": "inherit",
+        "font-variant-caps": "inherit",
+        "font-variant-numeric": "inherit",
+        "font-variant-east-asian": "inherit",
+        "font-variant-alternates": "inherit",
+        "font-variant-position": "inherit",
+        "font-variant-emoji": "inherit",
+        "font-weight": "var(--font-weight-medium)",
+        "font-stretch": "inherit",
+        "font-size": "var(--text-xs)",
+        "line-height": "var(--tw-leading, var(--text-xs--line-height))",
+        "font-family": "inherit",
+        "font-optical-sizing": "inherit",
+        "font-size-adjust": "inherit",
+        "font-kerning": "inherit",
+        "font-language-override": "inherit",
+        "border-top-left-radius": "0px",
+        "border-top-right-radius": "0px",
+        "border-bottom-right-radius": "0px",
+        "border-bottom-left-radius": "0px",
+        "appearance": "button",
+        "display": "flex",
+        "width": "100%",
+        "cursor": "pointer",
+        "align-items": "center",
+        "justify-content": "space-between",
+        "gap": "calc(var(--spacing) * 2)",
+        "padding-inline": "calc(var(--spacing) * 2.5)",
+        "padding-block": "calc(var(--spacing) * 2)",
+        "--tw-font-weight": "var(--font-weight-medium)",
+        "transition-property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+        "transition-timing-function": "var(--tw-ease, var(--default-transition-timing-function))",
+        "transition-duration": "var(--tw-duration, var(--default-transition-duration))"
+      },
+      "inheritedCount": 8,
+      "classBuckets": {
+        "animation": [],
+        "transition": [
+          "transition-colors"
+        ],
+        "color": [
+          "bg-accent",
+          "text-accent-foreground"
+        ],
+        "border": [],
+        "radius": [
+          "rounded-lg"
+        ],
+        "shadow": [],
+        "spacing": [
+          "gap-2",
+          "px-2.5",
+          "py-2"
+        ],
+        "typography": [
+          "text-xs",
+          "font-medium"
+        ],
+        "layout": [
+          "flex",
+          "w-full",
+          "items-center",
+          "justify-between"
+        ],
+        "stateVariants": [],
+        "other": [
+          "cursor-pointer"
+        ]
+      }
+    },
+    {
+      "id": "uig_00c413f2",
+      "primitiveType": "button",
+      "tag": "button",
+      "role": null,
+      "hasPopup": null,
+      "count": 4,
+      "sampleLabels": [
+        "Overview",
+        "Forms",
+        "My applications"
+      ],
+      "sampleSelector": "[data-uig-id=\"uig_00c413f2\"]",
+      "reactComponents": [
+        "PortalShell",
+        "WorkspaceProvider",
+        "App"
+      ],
+      "bbox": {
+        "x": 12,
+        "y": 357,
+        "w": 231,
+        "h": 32
+      },
+      "classList": [
+        "flex",
+        "w-full",
+        "items-center",
+        "gap-2.5",
+        "rounded-lg",
+        "px-2.5",
+        "py-2",
+        "text-xs",
+        "font-medium",
+        "transition-colors",
+        "cursor-pointer",
+        "text-muted-foreground",
+        "hover:bg-secondary",
+        "hover:text-foreground"
+      ],
+      "computed": {
+        "display": "flex",
+        "position": "static",
+        "fontFamily": "\"Public Sans\", -apple-system, BlinkMacSystemFont, sans-serif",
+        "fontSize": "12px",
+        "fontWeight": "500",
+        "lineHeight": "16px",
+        "letterSpacing": "normal",
+        "color": "rgb(71, 85, 105)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopWidth": "0px",
+        "borderTopStyle": "solid",
+        "borderTopColor": "rgb(226, 232, 240)",
+        "borderBottomWidth": "0px",
+        "borderBottomColor": "rgb(226, 232, 240)",
+        "borderRadius": "10px",
+        "boxShadow": "none",
+        "paddingTop": "8px",
+        "paddingRight": "10px",
+        "paddingBottom": "8px",
+        "paddingLeft": "10px",
+        "gap": "10px",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "animationTimingFunction": "ease",
+        "opacity": "1",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(71, 85, 105)",
+        "outlineOffset": "0px",
+        "cursor": "pointer",
+        "transitionProperty": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+        "transitionDuration": "150ms",
+        "transitionTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "transform": "none",
+        "backdropFilter": "none",
+        "outlineWidth": "3px",
+        "backgroundGradient": "none",
+        "colorHex": "#475569",
+        "backgroundColorHex": "transparent",
+        "borderTopColorHex": null,
+        "borderBottomColorHex": null,
+        "outlineColorHex": "#475569",
+        "boxShadowNorm": "none",
+        "borderRadiusNorm": "10px",
+        "fontFamilyPrimary": "Public Sans"
+      },
+      "states": {
+        "probed": true,
+        "hoverDiff": {
+          "color": {
+            "from": "#475569",
+            "to": "#0f172a"
+          },
+          "backgroundColor": {
+            "from": "transparent",
+            "to": "#f1f5f9"
+          },
+          "outlineColor": {
+            "from": "#475569",
+            "to": "#0f172a"
+          }
+        },
+        "variance": {
+          "instancesProbed": 4,
+          "hoverDistinct": 1,
+          "focusDistinct": 1
+        },
+        "instances": [
+          {
+            "instance": 0,
+            "hoverDiff": {
+              "color": {
+                "from": "#475569",
+                "to": "#0f172a"
+              },
+              "backgroundColor": {
+                "from": "transparent",
+                "to": "#f1f5f9"
+              },
+              "outlineColor": {
+                "from": "#475569",
+                "to": "#0f172a"
+              }
+            }
+          },
+          {
+            "instance": 1,
+            "hoverDiff": {
+              "color": {
+                "from": "#475569",
+                "to": "#0f172a"
+              },
+              "backgroundColor": {
+                "from": "transparent",
+                "to": "#f1f5f9"
+              },
+              "outlineColor": {
+                "from": "#475569",
+                "to": "#0f172a"
+              }
+            }
+          },
+          {
+            "instance": 2,
+            "hoverDiff": {
+              "color": {
+                "from": "#475569",
+                "to": "#0f172a"
+              },
+              "backgroundColor": {
+                "from": "transparent",
+                "to": "#f1f5f9"
+              },
+              "outlineColor": {
+                "from": "#475569",
+                "to": "#0f172a"
+              }
+            }
+          },
+          {
+            "instance": 3,
+            "hoverDiff": {
+              "color": {
+                "from": "#475569",
+                "to": "#0f172a"
+              },
+              "backgroundColor": {
+                "from": "transparent",
+                "to": "#f1f5f9"
+              },
+              "outlineColor": {
+                "from": "#475569",
+                "to": "#0f172a"
+              }
+            }
+          }
+        ]
+      },
+      "declared": {
+        "box-sizing": "border-box",
+        "margin": "0",
+        "padding": "0",
+        "border": "0 solid",
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px",
+        "border-top-width": "0px",
+        "border-right-width": "0px",
+        "border-bottom-width": "0px",
+        "border-left-width": "0px",
+        "border-top-style": "solid",
+        "border-right-style": "solid",
+        "border-bottom-style": "solid",
+        "border-left-style": "solid",
+        "border-top-color": "currentcolor",
+        "border-right-color": "currentcolor",
+        "border-bottom-color": "currentcolor",
+        "border-left-color": "currentcolor",
+        "border-image-source": "none",
+        "border-image-slice": "100%",
+        "border-image-width": "1",
+        "border-image-outset": "0",
+        "border-image-repeat": "stretch",
+        "border-color": "var(--border)",
+        "font": "inherit",
+        "font-feature-settings": "inherit",
+        "font-variation-settings": "inherit",
+        "letter-spacing": "inherit",
+        "color": "var(--muted-foreground)",
+        "border-radius": "var(--radius)",
+        "background-color": "transparent",
+        "opacity": "1",
+        "font-style": "inherit",
+        "font-variant-ligatures": "inherit",
+        "font-variant-caps": "inherit",
+        "font-variant-numeric": "inherit",
+        "font-variant-east-asian": "inherit",
+        "font-variant-alternates": "inherit",
+        "font-variant-position": "inherit",
+        "font-variant-emoji": "inherit",
+        "font-weight": "var(--font-weight-medium)",
+        "font-stretch": "inherit",
+        "font-size": "var(--text-xs)",
+        "line-height": "var(--tw-leading, var(--text-xs--line-height))",
+        "font-family": "inherit",
+        "font-optical-sizing": "inherit",
+        "font-size-adjust": "inherit",
+        "font-kerning": "inherit",
+        "font-language-override": "inherit",
+        "border-top-left-radius": "0px",
+        "border-top-right-radius": "0px",
+        "border-bottom-right-radius": "0px",
+        "border-bottom-left-radius": "0px",
+        "appearance": "button",
+        "--tw-space-y-reverse": "0",
+        "margin-block-start": "calc(var(--spacing) * var(--tw-space-y-reverse))",
+        "margin-block-end": "calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse)))",
+        "display": "flex",
+        "width": "100%",
+        "cursor": "pointer",
+        "align-items": "center",
+        "gap": "calc(var(--spacing) * 2.5)",
+        "padding-inline": "calc(var(--spacing) * 2.5)",
+        "padding-block": "calc(var(--spacing) * 2)",
+        "--tw-font-weight": "var(--font-weight-medium)",
+        "transition-property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+        "transition-timing-function": "var(--tw-ease, var(--default-transition-timing-function))",
+        "transition-duration": "var(--tw-duration, var(--default-transition-duration))"
+      },
+      "inheritedCount": 8,
+      "classBuckets": {
+        "animation": [],
+        "transition": [
+          "transition-colors"
+        ],
+        "color": [
+          "text-muted-foreground",
+          "hover:bg-secondary",
+          "hover:text-foreground"
+        ],
+        "border": [],
+        "radius": [
+          "rounded-lg"
+        ],
+        "shadow": [],
+        "spacing": [
+          "gap-2.5",
+          "px-2.5",
+          "py-2"
+        ],
+        "typography": [
+          "text-xs",
+          "font-medium"
+        ],
+        "layout": [
+          "flex",
+          "w-full",
+          "items-center"
+        ],
+        "stateVariants": [
+          "hover:bg-secondary",
+          "hover:text-foreground"
+        ],
+        "other": [
+          "cursor-pointer"
+        ]
+      }
+    },
+    {
+      "id": "uig_665281f1",
+      "primitiveType": "card_surface",
+      "tag": "div",
+      "role": null,
+      "hasPopup": null,
+      "count": 1,
+      "sampleLabels": [
+        "ED"
+      ],
+      "sampleSelector": "[data-uig-id=\"uig_665281f1\"]",
+      "reactComponents": [
+        "PortalShell",
+        "WorkspaceProvider",
+        "App"
+      ],
+      "bbox": {
+        "x": 20,
+        "y": 814,
+        "w": 32,
+        "h": 32
+      },
+      "classList": [
+        "flex",
+        "h-8",
+        "w-8",
+        "shrink-0",
+        "items-center",
+        "justify-center",
+        "rounded-md",
+        "border",
+        "border-border",
+        "bg-secondary",
+        "font-display",
+        "text-xs",
+        "font-semibold",
+        "text-foreground"
+      ],
+      "computed": {
+        "display": "flex",
+        "position": "static",
+        "fontFamily": "\"Plus Jakarta Sans\", -apple-system, BlinkMacSystemFont, sans-serif",
+        "fontSize": "12px",
+        "fontWeight": "600",
+        "lineHeight": "16px",
+        "letterSpacing": "normal",
+        "color": "rgb(15, 23, 42)",
+        "backgroundColor": "rgb(241, 245, 249)",
+        "borderTopWidth": "1px",
+        "borderTopStyle": "solid",
+        "borderTopColor": "rgb(226, 232, 240)",
+        "borderBottomWidth": "1px",
+        "borderBottomColor": "rgb(226, 232, 240)",
+        "borderRadius": "8px",
+        "boxShadow": "none",
+        "paddingTop": "0px",
+        "paddingRight": "0px",
+        "paddingBottom": "0px",
+        "paddingLeft": "0px",
+        "gap": "normal",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "animationTimingFunction": "ease",
+        "opacity": "1",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(15, 23, 42)",
+        "outlineOffset": "0px",
+        "cursor": "auto",
+        "transitionProperty": "all",
+        "transitionDuration": "0ms",
+        "transitionTimingFunction": "ease",
+        "transform": "none",
+        "backdropFilter": "none",
+        "outlineWidth": "3px",
+        "backgroundGradient": "none",
+        "colorHex": "#0f172a",
+        "backgroundColorHex": "#f1f5f9",
+        "borderTopColorHex": "#e2e8f0",
+        "borderBottomColorHex": "#e2e8f0",
+        "outlineColorHex": "#0f172a",
+        "boxShadowNorm": "none",
+        "borderRadiusNorm": "8px",
+        "fontFamilyPrimary": "Plus Jakarta Sans"
+      },
+      "states": {
+        "probed": false
+      },
+      "declared": {
+        "box-sizing": "border-box",
+        "margin": "0",
+        "padding": "0",
+        "border": "0 solid",
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px",
+        "border-top-width": "1px",
+        "border-right-width": "1px",
+        "border-bottom-width": "1px",
+        "border-left-width": "1px",
+        "border-top-style": "solid",
+        "border-right-style": "solid",
+        "border-bottom-style": "solid",
+        "border-left-style": "solid",
+        "border-top-color": "currentcolor",
+        "border-right-color": "currentcolor",
+        "border-bottom-color": "currentcolor",
+        "border-left-color": "currentcolor",
+        "border-image-source": "none",
+        "border-image-slice": "100%",
+        "border-image-width": "1",
+        "border-image-outset": "0",
+        "border-image-repeat": "stretch",
+        "border-color": "var(--border)",
+        "display": "flex",
+        "height": "calc(var(--spacing) * 8)",
+        "width": "calc(var(--spacing) * 8)",
+        "flex-shrink": "0",
+        "align-items": "center",
+        "justify-content": "center",
+        "border-radius": "calc(var(--radius) - 2px)",
+        "border-style": "var(--tw-border-style)",
+        "border-width": "1px",
+        "background-color": "var(--secondary)",
+        "font-family": "\"Plus Jakarta Sans\", -apple-system, BlinkMacSystemFont, sans-serif",
+        "font-size": "var(--text-xs)",
+        "line-height": "var(--tw-leading, var(--text-xs--line-height))",
+        "--tw-font-weight": "var(--font-weight-semibold)",
+        "font-weight": "var(--font-weight-semibold)",
+        "color": "var(--foreground)"
+      },
+      "inheritedCount": 8,
+      "classBuckets": {
+        "animation": [],
+        "transition": [],
+        "color": [
+          "bg-secondary",
+          "text-foreground"
+        ],
+        "border": [
+          "border",
+          "border-border"
+        ],
+        "radius": [
+          "rounded-md"
+        ],
+        "shadow": [],
+        "spacing": [],
+        "typography": [
+          "font-display",
+          "text-xs",
+          "font-semibold"
+        ],
+        "layout": [
+          "flex",
+          "h-8",
+          "w-8",
+          "items-center",
+          "justify-center"
+        ],
+        "stateVariants": [],
+        "other": [
+          "shrink-0"
+        ]
+      }
+    },
+    {
+      "id": "uig_7cf5c035",
+      "primitiveType": "disclosure",
+      "tag": "button",
+      "role": null,
+      "hasPopup": null,
+      "count": 1,
+      "sampleLabels": [
+        "Reset demo"
+      ],
+      "sampleSelector": "[data-uig-id=\"uig_7cf5c035\"]",
+      "reactComponents": [
+        "PortalShell",
+        "WorkspaceProvider",
+        "App"
+      ],
+      "bbox": {
+        "x": 12,
+        "y": 860,
+        "w": 231,
+        "h": 28
+      },
+      "classList": [
+        "flex",
+        "w-full",
+        "items-center",
+        "gap-2",
+        "rounded-lg",
+        "px-2.5",
+        "py-1.5",
+        "text-xs",
+        "text-muted-foreground",
+        "transition-colors",
+        "hover:bg-secondary",
+        "hover:text-foreground",
+        "cursor-pointer"
+      ],
+      "computed": {
+        "display": "flex",
+        "position": "static",
+        "fontFamily": "\"Public Sans\", -apple-system, BlinkMacSystemFont, sans-serif",
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "lineHeight": "16px",
+        "letterSpacing": "normal",
+        "color": "rgb(71, 85, 105)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopWidth": "0px",
+        "borderTopStyle": "solid",
+        "borderTopColor": "rgb(226, 232, 240)",
+        "borderBottomWidth": "0px",
+        "borderBottomColor": "rgb(226, 232, 240)",
+        "borderRadius": "10px",
+        "boxShadow": "none",
+        "paddingTop": "6px",
+        "paddingRight": "10px",
+        "paddingBottom": "6px",
+        "paddingLeft": "10px",
+        "gap": "8px",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "animationTimingFunction": "ease",
+        "opacity": "1",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(71, 85, 105)",
+        "outlineOffset": "0px",
+        "cursor": "pointer",
+        "transitionProperty": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+        "transitionDuration": "150ms",
+        "transitionTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "transform": "none",
+        "backdropFilter": "none",
+        "outlineWidth": "3px",
+        "backgroundGradient": "none",
+        "colorHex": "#475569",
+        "backgroundColorHex": "transparent",
+        "borderTopColorHex": null,
+        "borderBottomColorHex": null,
+        "outlineColorHex": "#475569",
+        "boxShadowNorm": "none",
+        "borderRadiusNorm": "10px",
+        "fontFamilyPrimary": "Public Sans"
+      },
+      "states": {
+        "probed": true,
+        "hoverDiff": {
+          "color": {
+            "from": "#475569",
+            "to": "#0f172a"
+          },
+          "backgroundColor": {
+            "from": "transparent",
+            "to": "#f1f5f9"
+          },
+          "outlineColor": {
+            "from": "#475569",
+            "to": "#0f172a"
+          }
+        },
+        "expandedDiff": {},
+        "expandedChildren": [
+          {
+            "tag": "ol",
+            "role": null,
+            "classList": [],
+            "bbox": {
+              "x": 1060,
+              "y": 876,
+              "w": 356,
+              "h": 0
+            },
+            "computed": {
+              "color": "#0f172a",
+              "backgroundColor": "transparent",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "paddingTop": "0px",
+              "borderRadius": "0px",
+              "boxShadow": "none"
+            }
+          },
+          {
+            "tag": "li",
+            "role": null,
+            "classList": [],
+            "bbox": {
+              "x": 1060,
+              "y": 823,
+              "w": 356,
+              "h": 54
+            },
+            "computed": {
+              "color": "#008a2e",
+              "backgroundColor": "#ecfdf3",
+              "fontSize": "13px",
+              "fontWeight": "400",
+              "paddingTop": "16px",
+              "borderRadius": "8px",
+              "boxShadow": "0 4px 12px #0000001a"
+            }
+          },
+          {
+            "tag": "div",
+            "role": null,
+            "classList": [],
+            "bbox": {
+              "x": 1074,
+              "y": 841,
+              "w": 16,
+              "h": 16
+            },
+            "computed": {
+              "color": "#008a2e",
+              "backgroundColor": "transparent",
+              "fontSize": "13px",
+              "fontWeight": "400",
+              "paddingTop": "0px",
+              "borderRadius": "0px",
+              "boxShadow": "none"
+            }
+          },
+          {
+            "tag": "svg",
+            "role": null,
+            "classList": [],
+            "bbox": {
+              "x": 1073,
+              "y": 839,
+              "w": 20,
+              "h": 20
+            },
+            "computed": {
+              "color": "#008a2e",
+              "backgroundColor": "transparent",
+              "fontSize": "13px",
+              "fontWeight": "400",
+              "paddingTop": "0px",
+              "borderRadius": "0px",
+              "boxShadow": "none"
+            }
+          },
+          {
+            "tag": "path",
+            "role": null,
+            "classList": [],
+            "bbox": {
+              "x": 1075,
+              "y": 841,
+              "w": 16,
+              "h": 16
+            },
+            "computed": {
+              "color": "#008a2e",
+              "backgroundColor": "transparent",
+              "fontSize": "13px",
+              "fontWeight": "400",
+              "paddingTop": "0px",
+              "borderRadius": "0px",
+              "boxShadow": "none"
+            }
+          },
+          {
+            "tag": "div",
+            "role": null,
+            "classList": [],
+            "bbox": {
+              "x": 1100,
+              "y": 840,
+              "w": 299,
+              "h": 20
+            },
+            "computed": {
+              "color": "#008a2e",
+              "backgroundColor": "transparent",
+              "fontSize": "13px",
+              "fontWeight": "400",
+              "paddingTop": "0px",
+              "borderRadius": "0px",
+              "boxShadow": "none"
+            }
+          },
+          {
+            "tag": "div",
+            "role": null,
+            "classList": [],
+            "bbox": {
+              "x": 1100,
+              "y": 840,
+              "w": 299,
+              "h": 20
+            },
+            "computed": {
+              "color": "#008a2e",
+              "backgroundColor": "transparent",
+              "fontSize": "13px",
+              "fontWeight": "500",
+              "paddingTop": "0px",
+              "borderRadius": "0px",
+              "boxShadow": "none"
+            }
+          }
+        ],
+        "collapseRestored": false,
+        "variance": {
+          "instancesProbed": 1,
+          "hoverDistinct": 1,
+          "focusDistinct": 1,
+          "expandedDistinct": 1
+        },
+        "instances": [
+          {
+            "instance": 0,
+            "hoverDiff": {
+              "color": {
+                "from": "#475569",
+                "to": "#0f172a"
+              },
+              "backgroundColor": {
+                "from": "transparent",
+                "to": "#f1f5f9"
+              },
+              "outlineColor": {
+                "from": "#475569",
+                "to": "#0f172a"
+              }
+            },
+            "expandedDiff": {},
+            "collapseRestored": false
+          }
+        ]
+      },
+      "declared": {
+        "box-sizing": "border-box",
+        "margin": "0",
+        "padding": "0",
+        "border": "0 solid",
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px",
+        "border-top-width": "0px",
+        "border-right-width": "0px",
+        "border-bottom-width": "0px",
+        "border-left-width": "0px",
+        "border-top-style": "solid",
+        "border-right-style": "solid",
+        "border-bottom-style": "solid",
+        "border-left-style": "solid",
+        "border-top-color": "currentcolor",
+        "border-right-color": "currentcolor",
+        "border-bottom-color": "currentcolor",
+        "border-left-color": "currentcolor",
+        "border-image-source": "none",
+        "border-image-slice": "100%",
+        "border-image-width": "1",
+        "border-image-outset": "0",
+        "border-image-repeat": "stretch",
+        "border-color": "var(--border)",
+        "font": "inherit",
+        "font-feature-settings": "inherit",
+        "font-variation-settings": "inherit",
+        "letter-spacing": "inherit",
+        "color": "var(--muted-foreground)",
+        "border-radius": "var(--radius)",
+        "background-color": "transparent",
+        "opacity": "1",
+        "font-style": "inherit",
+        "font-variant-ligatures": "inherit",
+        "font-variant-caps": "inherit",
+        "font-variant-numeric": "inherit",
+        "font-variant-east-asian": "inherit",
+        "font-variant-alternates": "inherit",
+        "font-variant-position": "inherit",
+        "font-variant-emoji": "inherit",
+        "font-weight": "inherit",
+        "font-stretch": "inherit",
+        "font-size": "var(--text-xs)",
+        "line-height": "var(--tw-leading, var(--text-xs--line-height))",
+        "font-family": "inherit",
+        "font-optical-sizing": "inherit",
+        "font-size-adjust": "inherit",
+        "font-kerning": "inherit",
+        "font-language-override": "inherit",
+        "border-top-left-radius": "0px",
+        "border-top-right-radius": "0px",
+        "border-bottom-right-radius": "0px",
+        "border-bottom-left-radius": "0px",
+        "appearance": "button",
+        "display": "flex",
+        "width": "100%",
+        "cursor": "pointer",
+        "align-items": "center",
+        "gap": "calc(var(--spacing) * 2)",
+        "padding-inline": "calc(var(--spacing) * 2.5)",
+        "padding-block": "calc(var(--spacing) * 1.5)",
+        "transition-property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+        "transition-timing-function": "var(--tw-ease, var(--default-transition-timing-function))",
+        "transition-duration": "var(--tw-duration, var(--default-transition-duration))"
+      },
+      "inheritedCount": 7,
+      "classBuckets": {
+        "animation": [],
+        "transition": [
+          "transition-colors"
+        ],
+        "color": [
+          "text-muted-foreground",
+          "hover:bg-secondary",
+          "hover:text-foreground"
+        ],
+        "border": [],
+        "radius": [
+          "rounded-lg"
+        ],
+        "shadow": [],
+        "spacing": [
+          "gap-2",
+          "px-2.5",
+          "py-1.5"
+        ],
+        "typography": [
+          "text-xs"
+        ],
+        "layout": [
+          "flex",
+          "w-full",
+          "items-center"
+        ],
+        "stateVariants": [
+          "hover:bg-secondary",
+          "hover:text-foreground"
+        ],
+        "other": [
+          "cursor-pointer"
+        ]
+      }
+    },
+    {
+      "id": "uig_5a6b8dca",
+      "primitiveType": "button",
+      "tag": "button",
+      "role": null,
+      "hasPopup": null,
+      "count": 1,
+      "sampleLabels": [
+        "SQ"
+      ],
+      "sampleSelector": "[data-uig-id=\"uig_5a6b8dca\"]",
+      "reactComponents": [
+        "Button",
+        "PortalShell",
+        "WorkspaceProvider",
+        "App"
+      ],
+      "bbox": {
+        "x": 1217,
+        "y": 12,
+        "w": 34,
+        "h": 32
+      },
+      "classList": [
+        "inline-flex",
+        "items-center",
+        "justify-center",
+        "gap-2",
+        "whitespace-nowrap",
+        "shrink-0",
+        "rounded-lg",
+        "font-medium",
+        "transition-all",
+        "duration-150",
+        "focus-visible:outline-none",
+        "focus-visible:ring-2",
+        "focus-visible:ring-ring",
+        "focus-visible:ring-offset-2",
+        "focus-visible:ring-offset-background",
+        "disabled:pointer-events-none",
+        "disabled:opacity-50",
+        "active:scale-[0.98]",
+        "cursor-pointer",
+        "text-muted-foreground",
+        "hover:bg-secondary",
+        "hover:text-foreground",
+        "h-8",
+        "px-2.5",
+        "font-mono",
+        "text-xs"
+      ],
+      "computed": {
+        "display": "flex",
+        "position": "static",
+        "fontFamily": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, monospace",
+        "fontSize": "12px",
+        "fontWeight": "500",
+        "lineHeight": "16px",
+        "letterSpacing": "normal",
+        "color": "rgb(71, 85, 105)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopWidth": "0px",
+        "borderTopStyle": "solid",
+        "borderTopColor": "rgb(226, 232, 240)",
+        "borderBottomWidth": "0px",
+        "borderBottomColor": "rgb(226, 232, 240)",
+        "borderRadius": "10px",
+        "boxShadow": "none",
+        "paddingTop": "0px",
+        "paddingRight": "10px",
+        "paddingBottom": "0px",
+        "paddingLeft": "10px",
+        "gap": "8px",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "animationTimingFunction": "ease",
+        "opacity": "1",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(71, 85, 105)",
+        "outlineOffset": "0px",
+        "cursor": "pointer",
+        "transitionProperty": "all",
+        "transitionDuration": "150ms",
+        "transitionTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "transform": "none",
+        "backdropFilter": "none",
+        "outlineWidth": "3px",
+        "backgroundGradient": "none",
+        "colorHex": "#475569",
+        "backgroundColorHex": "transparent",
+        "borderTopColorHex": null,
+        "borderBottomColorHex": null,
+        "outlineColorHex": "#475569",
+        "boxShadowNorm": "none",
+        "borderRadiusNorm": "10px",
+        "fontFamilyPrimary": "JetBrains Mono"
+      },
+      "states": {
+        "probed": true,
+        "hoverDiff": {
+          "color": {
+            "from": "#475569",
+            "to": "#0f172a"
+          },
+          "backgroundColor": {
+            "from": "transparent",
+            "to": "#f1f5f9"
+          },
+          "outlineColor": {
+            "from": "#475569",
+            "to": "#0f172a"
+          }
+        },
+        "variance": {
+          "instancesProbed": 1,
+          "hoverDistinct": 1,
+          "focusDistinct": 1
+        },
+        "instances": [
+          {
+            "instance": 0,
+            "hoverDiff": {
+              "color": {
+                "from": "#475569",
+                "to": "#0f172a"
+              },
+              "backgroundColor": {
+                "from": "transparent",
+                "to": "#f1f5f9"
+              },
+              "outlineColor": {
+                "from": "#475569",
+                "to": "#0f172a"
+              }
+            }
+          }
+        ]
+      },
+      "declared": {
+        "box-sizing": "border-box",
+        "margin": "0",
+        "padding": "0",
+        "border": "0 solid",
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px",
+        "border-top-width": "0px",
+        "border-right-width": "0px",
+        "border-bottom-width": "0px",
+        "border-left-width": "0px",
+        "border-top-style": "solid",
+        "border-right-style": "solid",
+        "border-bottom-style": "solid",
+        "border-left-style": "solid",
+        "border-top-color": "currentcolor",
+        "border-right-color": "currentcolor",
+        "border-bottom-color": "currentcolor",
+        "border-left-color": "currentcolor",
+        "border-image-source": "none",
+        "border-image-slice": "100%",
+        "border-image-width": "1",
+        "border-image-outset": "0",
+        "border-image-repeat": "stretch",
+        "border-color": "var(--border)",
+        "font": "inherit",
+        "font-feature-settings": "inherit",
+        "font-variation-settings": "inherit",
+        "letter-spacing": "inherit",
+        "color": "var(--muted-foreground)",
+        "border-radius": "var(--radius)",
+        "background-color": "transparent",
+        "opacity": "1",
+        "font-style": "inherit",
+        "font-variant-ligatures": "inherit",
+        "font-variant-caps": "inherit",
+        "font-variant-numeric": "inherit",
+        "font-variant-east-asian": "inherit",
+        "font-variant-alternates": "inherit",
+        "font-variant-position": "inherit",
+        "font-variant-emoji": "inherit",
+        "font-weight": "var(--font-weight-medium)",
+        "font-stretch": "inherit",
+        "font-size": "var(--text-xs)",
+        "line-height": "var(--tw-leading, var(--text-xs--line-height))",
+        "font-family": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, monospace",
+        "font-optical-sizing": "inherit",
+        "font-size-adjust": "inherit",
+        "font-kerning": "inherit",
+        "font-language-override": "inherit",
+        "border-top-left-radius": "0px",
+        "border-top-right-radius": "0px",
+        "border-bottom-right-radius": "0px",
+        "border-bottom-left-radius": "0px",
+        "appearance": "button",
+        "display": "inline-flex",
+        "height": "calc(var(--spacing) * 8)",
+        "flex-shrink": "0",
+        "cursor": "pointer",
+        "align-items": "center",
+        "justify-content": "center",
+        "gap": "calc(var(--spacing) * 2)",
+        "padding-inline": "calc(var(--spacing) * 2.5)",
+        "--tw-font-weight": "var(--font-weight-medium)",
+        "white-space": "nowrap",
+        "white-space-collapse": "collapse",
+        "text-wrap-mode": "nowrap",
+        "transition-property": "all",
+        "transition-timing-function": "var(--tw-ease, var(--default-transition-timing-function))",
+        "transition-duration": "150ms",
+        "--tw-duration": "150ms"
+      },
+      "inheritedCount": 7,
+      "classBuckets": {
+        "animation": [],
+        "transition": [
+          "transition-all",
+          "duration-150"
+        ],
+        "color": [
+          "text-muted-foreground",
+          "hover:bg-secondary",
+          "hover:text-foreground"
+        ],
+        "border": [
+          "focus-visible:outline-none",
+          "focus-visible:ring-2",
+          "focus-visible:ring-ring",
+          "focus-visible:ring-offset-2",
+          "focus-visible:ring-offset-background"
+        ],
+        "radius": [
+          "rounded-lg"
+        ],
+        "shadow": [],
+        "spacing": [
+          "gap-2",
+          "px-2.5"
+        ],
+        "typography": [
+          "whitespace-nowrap",
+          "font-medium",
+          "font-mono",
+          "text-xs"
+        ],
+        "layout": [
+          "inline-flex",
+          "items-center",
+          "justify-center",
+          "h-8"
+        ],
+        "stateVariants": [
+          "focus-visible:outline-none",
+          "focus-visible:ring-2",
+          "focus-visible:ring-ring",
+          "focus-visible:ring-offset-2",
+          "focus-visible:ring-offset-background",
+          "disabled:pointer-events-none",
+          "disabled:opacity-50",
+          "active:scale-[0.98]",
+          "hover:bg-secondary",
+          "hover:text-foreground"
+        ],
+        "other": [
+          "shrink-0",
+          "disabled:pointer-events-none",
+          "disabled:opacity-50",
+          "active:scale-[0.98]",
+          "cursor-pointer"
+        ]
+      }
+    },
+    {
+      "id": "uig_8ddcedbb",
+      "primitiveType": "button",
+      "tag": "button",
+      "role": null,
+      "hasPopup": null,
+      "count": 1,
+      "sampleLabels": [],
+      "sampleSelector": "[data-uig-id=\"uig_8ddcedbb\"]",
+      "reactComponents": [
+        "Button",
+        "PortalShell",
+        "WorkspaceProvider",
+        "App"
+      ],
+      "bbox": {
+        "x": 1260,
+        "y": 12,
+        "w": 32,
+        "h": 32
+      },
+      "classList": [
+        "inline-flex",
+        "items-center",
+        "justify-center",
+        "gap-2",
+        "whitespace-nowrap",
+        "shrink-0",
+        "rounded-lg",
+        "text-sm",
+        "font-medium",
+        "transition-all",
+        "duration-150",
+        "focus-visible:outline-none",
+        "focus-visible:ring-2",
+        "focus-visible:ring-ring",
+        "focus-visible:ring-offset-2",
+        "focus-visible:ring-offset-background",
+        "disabled:pointer-events-none",
+        "disabled:opacity-50",
+        "active:scale-[0.98]",
+        "cursor-pointer",
+        "border",
+        "border-border",
+        "bg-card",
+        "text-foreground",
+        "hover:bg-secondary",
+        "hover:text-secondary-foreground",
+        "p-0",
+        "h-8",
+        "w-8"
+      ],
+      "computed": {
+        "display": "flex",
+        "position": "static",
+        "fontFamily": "\"Public Sans\", -apple-system, BlinkMacSystemFont, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "lineHeight": "20px",
+        "letterSpacing": "normal",
+        "color": "rgb(15, 23, 42)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "borderTopWidth": "1px",
+        "borderTopStyle": "solid",
+        "borderTopColor": "rgb(226, 232, 240)",
+        "borderBottomWidth": "1px",
+        "borderBottomColor": "rgb(226, 232, 240)",
+        "borderRadius": "10px",
+        "boxShadow": "none",
+        "paddingTop": "0px",
+        "paddingRight": "0px",
+        "paddingBottom": "0px",
+        "paddingLeft": "0px",
+        "gap": "8px",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "animationTimingFunction": "ease",
+        "opacity": "1",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(15, 23, 42)",
+        "outlineOffset": "0px",
+        "cursor": "pointer",
+        "transitionProperty": "all",
+        "transitionDuration": "150ms",
+        "transitionTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "transform": "none",
+        "backdropFilter": "none",
+        "outlineWidth": "3px",
+        "backgroundGradient": "none",
+        "colorHex": "#0f172a",
+        "backgroundColorHex": "#ffffff",
+        "borderTopColorHex": "#e2e8f0",
+        "borderBottomColorHex": "#e2e8f0",
+        "outlineColorHex": "#0f172a",
+        "boxShadowNorm": "none",
+        "borderRadiusNorm": "10px",
+        "fontFamilyPrimary": "Public Sans"
+      },
+      "states": {
+        "probed": true,
+        "hoverDiff": {
+          "backgroundColor": {
+            "from": "#ffffff",
+            "to": "#f1f5f9"
+          }
+        },
+        "variance": {
+          "instancesProbed": 1,
+          "hoverDistinct": 1,
+          "focusDistinct": 1
+        },
+        "instances": [
+          {
+            "instance": 0,
+            "hoverDiff": {
+              "backgroundColor": {
+                "from": "#ffffff",
+                "to": "#f1f5f9"
+              }
+            }
+          }
+        ]
+      },
+      "declared": {
+        "box-sizing": "border-box",
+        "margin": "0",
+        "padding": "0px",
+        "border": "0 solid",
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px",
+        "border-top-width": "1px",
+        "border-right-width": "1px",
+        "border-bottom-width": "1px",
+        "border-left-width": "1px",
+        "border-top-style": "solid",
+        "border-right-style": "solid",
+        "border-bottom-style": "solid",
+        "border-left-style": "solid",
+        "border-top-color": "currentcolor",
+        "border-right-color": "currentcolor",
+        "border-bottom-color": "currentcolor",
+        "border-left-color": "currentcolor",
+        "border-image-source": "none",
+        "border-image-slice": "100%",
+        "border-image-width": "1",
+        "border-image-outset": "0",
+        "border-image-repeat": "stretch",
+        "border-color": "var(--border)",
+        "font": "inherit",
+        "font-feature-settings": "inherit",
+        "font-variation-settings": "inherit",
+        "letter-spacing": "inherit",
+        "color": "var(--foreground)",
+        "border-radius": "var(--radius)",
+        "background-color": "var(--card)",
+        "opacity": "1",
+        "font-style": "inherit",
+        "font-variant-ligatures": "inherit",
+        "font-variant-caps": "inherit",
+        "font-variant-numeric": "inherit",
+        "font-variant-east-asian": "inherit",
+        "font-variant-alternates": "inherit",
+        "font-variant-position": "inherit",
+        "font-variant-emoji": "inherit",
+        "font-weight": "var(--font-weight-medium)",
+        "font-stretch": "inherit",
+        "font-size": "var(--text-sm)",
+        "line-height": "var(--tw-leading, var(--text-sm--line-height))",
+        "font-family": "inherit",
+        "font-optical-sizing": "inherit",
+        "font-size-adjust": "inherit",
+        "font-kerning": "inherit",
+        "font-language-override": "inherit",
+        "border-top-left-radius": "0px",
+        "border-top-right-radius": "0px",
+        "border-bottom-right-radius": "0px",
+        "border-bottom-left-radius": "0px",
+        "appearance": "button",
+        "display": "inline-flex",
+        "height": "calc(var(--spacing) * 8)",
+        "width": "calc(var(--spacing) * 8)",
+        "flex-shrink": "0",
+        "cursor": "pointer",
+        "align-items": "center",
+        "justify-content": "center",
+        "gap": "calc(var(--spacing) * 2)",
+        "border-style": "var(--tw-border-style)",
+        "border-width": "1px",
+        "--tw-font-weight": "var(--font-weight-medium)",
+        "white-space": "nowrap",
+        "white-space-collapse": "collapse",
+        "text-wrap-mode": "nowrap",
+        "transition-property": "all",
+        "transition-timing-function": "var(--tw-ease, var(--default-transition-timing-function))",
+        "transition-duration": "150ms",
+        "--tw-duration": "150ms"
+      },
+      "inheritedCount": 7,
+      "classBuckets": {
+        "animation": [],
+        "transition": [
+          "transition-all",
+          "duration-150"
+        ],
+        "color": [
+          "bg-card",
+          "text-foreground",
+          "hover:bg-secondary",
+          "hover:text-secondary-foreground"
+        ],
+        "border": [
+          "focus-visible:outline-none",
+          "focus-visible:ring-2",
+          "focus-visible:ring-ring",
+          "focus-visible:ring-offset-2",
+          "focus-visible:ring-offset-background",
+          "border",
+          "border-border"
+        ],
+        "radius": [
+          "rounded-lg"
+        ],
+        "shadow": [],
+        "spacing": [
+          "gap-2",
+          "p-0"
+        ],
+        "typography": [
+          "whitespace-nowrap",
+          "text-sm",
+          "font-medium"
+        ],
+        "layout": [
+          "inline-flex",
+          "items-center",
+          "justify-center",
+          "h-8",
+          "w-8"
+        ],
+        "stateVariants": [
+          "focus-visible:outline-none",
+          "focus-visible:ring-2",
+          "focus-visible:ring-ring",
+          "focus-visible:ring-offset-2",
+          "focus-visible:ring-offset-background",
+          "disabled:pointer-events-none",
+          "disabled:opacity-50",
+          "active:scale-[0.98]",
+          "hover:bg-secondary",
+          "hover:text-secondary-foreground"
+        ],
+        "other": [
+          "shrink-0",
+          "disabled:pointer-events-none",
+          "disabled:opacity-50",
+          "active:scale-[0.98]",
+          "cursor-pointer"
+        ]
+      }
+    },
+    {
+      "id": "uig_a9bffc33",
+      "primitiveType": "button",
+      "tag": "button",
+      "role": null,
+      "hasPopup": null,
+      "count": 1,
+      "sampleLabels": [
+        "New application"
+      ],
+      "sampleSelector": "[data-uig-id=\"uig_a9bffc33\"]",
+      "reactComponents": [
+        "Button",
+        "PortalShell",
+        "WorkspaceProvider",
+        "App"
+      ],
+      "bbox": {
+        "x": 1300,
+        "y": 12,
+        "w": 116,
+        "h": 32
+      },
+      "classList": [
+        "inline-flex",
+        "items-center",
+        "justify-center",
+        "gap-2",
+        "whitespace-nowrap",
+        "shrink-0",
+        "rounded-lg",
+        "font-medium",
+        "transition-all",
+        "duration-150",
+        "focus-visible:outline-none",
+        "focus-visible:ring-2",
+        "focus-visible:ring-ring",
+        "focus-visible:ring-offset-2",
+        "focus-visible:ring-offset-background",
+        "disabled:pointer-events-none",
+        "disabled:opacity-50",
+        "active:scale-[0.98]",
+        "cursor-pointer",
+        "border",
+        "border-border",
+        "bg-card",
+        "text-foreground",
+        "hover:bg-secondary",
+        "hover:text-secondary-foreground",
+        "px-3",
+        "h-8",
+        "text-xs"
+      ],
+      "computed": {
+        "display": "flex",
+        "position": "static",
+        "fontFamily": "\"Public Sans\", -apple-system, BlinkMacSystemFont, sans-serif",
+        "fontSize": "12px",
+        "fontWeight": "500",
+        "lineHeight": "16px",
+        "letterSpacing": "normal",
+        "color": "rgb(15, 23, 42)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "borderTopWidth": "1px",
+        "borderTopStyle": "solid",
+        "borderTopColor": "rgb(226, 232, 240)",
+        "borderBottomWidth": "1px",
+        "borderBottomColor": "rgb(226, 232, 240)",
+        "borderRadius": "10px",
+        "boxShadow": "none",
+        "paddingTop": "0px",
+        "paddingRight": "12px",
+        "paddingBottom": "0px",
+        "paddingLeft": "12px",
+        "gap": "8px",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "animationTimingFunction": "ease",
+        "opacity": "1",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(15, 23, 42)",
+        "outlineOffset": "0px",
+        "cursor": "pointer",
+        "transitionProperty": "all",
+        "transitionDuration": "150ms",
+        "transitionTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "transform": "none",
+        "backdropFilter": "none",
+        "outlineWidth": "3px",
+        "backgroundGradient": "none",
+        "colorHex": "#0f172a",
+        "backgroundColorHex": "#ffffff",
+        "borderTopColorHex": "#e2e8f0",
+        "borderBottomColorHex": "#e2e8f0",
+        "outlineColorHex": "#0f172a",
+        "boxShadowNorm": "none",
+        "borderRadiusNorm": "10px",
+        "fontFamilyPrimary": "Public Sans"
+      },
+      "states": {
+        "probed": true,
+        "hoverDiff": {
+          "backgroundColor": {
+            "from": "#ffffff",
+            "to": "#f1f5f9"
+          }
+        },
+        "variance": {
+          "instancesProbed": 1,
+          "hoverDistinct": 1,
+          "focusDistinct": 1
+        },
+        "instances": [
+          {
+            "instance": 0,
+            "hoverDiff": {
+              "backgroundColor": {
+                "from": "#ffffff",
+                "to": "#f1f5f9"
+              }
+            }
+          }
+        ]
+      },
+      "declared": {
+        "box-sizing": "border-box",
+        "margin": "0",
+        "padding": "0",
+        "border": "0 solid",
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px",
+        "border-top-width": "1px",
+        "border-right-width": "1px",
+        "border-bottom-width": "1px",
+        "border-left-width": "1px",
+        "border-top-style": "solid",
+        "border-right-style": "solid",
+        "border-bottom-style": "solid",
+        "border-left-style": "solid",
+        "border-top-color": "currentcolor",
+        "border-right-color": "currentcolor",
+        "border-bottom-color": "currentcolor",
+        "border-left-color": "currentcolor",
+        "border-image-source": "none",
+        "border-image-slice": "100%",
+        "border-image-width": "1",
+        "border-image-outset": "0",
+        "border-image-repeat": "stretch",
+        "border-color": "var(--border)",
+        "font": "inherit",
+        "font-feature-settings": "inherit",
+        "font-variation-settings": "inherit",
+        "letter-spacing": "inherit",
+        "color": "var(--foreground)",
+        "border-radius": "var(--radius)",
+        "background-color": "var(--card)",
+        "opacity": "1",
+        "font-style": "inherit",
+        "font-variant-ligatures": "inherit",
+        "font-variant-caps": "inherit",
+        "font-variant-numeric": "inherit",
+        "font-variant-east-asian": "inherit",
+        "font-variant-alternates": "inherit",
+        "font-variant-position": "inherit",
+        "font-variant-emoji": "inherit",
+        "font-weight": "var(--font-weight-medium)",
+        "font-stretch": "inherit",
+        "font-size": "var(--text-xs)",
+        "line-height": "var(--tw-leading, var(--text-xs--line-height))",
+        "font-family": "inherit",
+        "font-optical-sizing": "inherit",
+        "font-size-adjust": "inherit",
+        "font-kerning": "inherit",
+        "font-language-override": "inherit",
+        "border-top-left-radius": "0px",
+        "border-top-right-radius": "0px",
+        "border-bottom-right-radius": "0px",
+        "border-bottom-left-radius": "0px",
+        "appearance": "button",
+        "display": "inline-flex",
+        "height": "calc(var(--spacing) * 8)",
+        "flex-shrink": "0",
+        "cursor": "pointer",
+        "align-items": "center",
+        "justify-content": "center",
+        "gap": "calc(var(--spacing) * 2)",
+        "border-style": "var(--tw-border-style)",
+        "border-width": "1px",
+        "padding-inline": "calc(var(--spacing) * 3)",
+        "--tw-font-weight": "var(--font-weight-medium)",
+        "white-space": "nowrap",
+        "white-space-collapse": "collapse",
+        "text-wrap-mode": "nowrap",
+        "transition-property": "all",
+        "transition-timing-function": "var(--tw-ease, var(--default-transition-timing-function))",
+        "transition-duration": "150ms",
+        "--tw-duration": "150ms"
+      },
+      "inheritedCount": 7,
+      "classBuckets": {
+        "animation": [],
+        "transition": [
+          "transition-all",
+          "duration-150"
+        ],
+        "color": [
+          "bg-card",
+          "text-foreground",
+          "hover:bg-secondary",
+          "hover:text-secondary-foreground"
+        ],
+        "border": [
+          "focus-visible:outline-none",
+          "focus-visible:ring-2",
+          "focus-visible:ring-ring",
+          "focus-visible:ring-offset-2",
+          "focus-visible:ring-offset-background",
+          "border",
+          "border-border"
+        ],
+        "radius": [
+          "rounded-lg"
+        ],
+        "shadow": [],
+        "spacing": [
+          "gap-2",
+          "px-3"
+        ],
+        "typography": [
+          "whitespace-nowrap",
+          "font-medium",
+          "text-xs"
+        ],
+        "layout": [
+          "inline-flex",
+          "items-center",
+          "justify-center",
+          "h-8"
+        ],
+        "stateVariants": [
+          "focus-visible:outline-none",
+          "focus-visible:ring-2",
+          "focus-visible:ring-ring",
+          "focus-visible:ring-offset-2",
+          "focus-visible:ring-offset-background",
+          "disabled:pointer-events-none",
+          "disabled:opacity-50",
+          "active:scale-[0.98]",
+          "hover:bg-secondary",
+          "hover:text-secondary-foreground"
+        ],
+        "other": [
+          "shrink-0",
+          "disabled:pointer-events-none",
+          "disabled:opacity-50",
+          "active:scale-[0.98]",
+          "cursor-pointer"
+        ]
+      }
+    },
+    {
+      "id": "uig_6f9c9d72",
+      "primitiveType": "heading",
+      "tag": "h1",
+      "role": null,
+      "hasPopup": null,
+      "count": 1,
+      "sampleLabels": [
+        "Emails & templates"
+      ],
+      "sampleSelector": "[data-uig-id=\"uig_6f9c9d72\"]",
+      "reactComponents": [
+        "EmailsTemplatesView",
+        "MotionDOMComponent",
+        "PopChildMeasure",
+        "PopChild",
+        "PresenceChild",
+        "AnimatePresence"
+      ],
+      "bbox": {
+        "x": 288,
+        "y": 88,
+        "w": 668,
+        "h": 32
+      },
+      "classList": [
+        "font-display",
+        "text-2xl",
+        "font-semibold",
+        "tracking-tight",
+        "text-foreground"
+      ],
+      "computed": {
+        "display": "block",
+        "position": "static",
+        "fontFamily": "\"Plus Jakarta Sans\", -apple-system, BlinkMacSystemFont, sans-serif",
+        "fontSize": "24px",
+        "fontWeight": "600",
+        "lineHeight": "32px",
+        "letterSpacing": "-0.6px",
+        "color": "rgb(15, 23, 42)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopWidth": "0px",
+        "borderTopStyle": "solid",
+        "borderTopColor": "rgb(226, 232, 240)",
+        "borderBottomWidth": "0px",
+        "borderBottomColor": "rgb(226, 232, 240)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "paddingTop": "0px",
+        "paddingRight": "0px",
+        "paddingBottom": "0px",
+        "paddingLeft": "0px",
+        "gap": "normal",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "animationTimingFunction": "ease",
+        "opacity": "1",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(15, 23, 42)",
+        "outlineOffset": "0px",
+        "cursor": "auto",
+        "transitionProperty": "all",
+        "transitionDuration": "0ms",
+        "transitionTimingFunction": "ease",
+        "transform": "none",
+        "backdropFilter": "none",
+        "outlineWidth": "3px",
+        "backgroundGradient": "none",
+        "colorHex": "#0f172a",
+        "backgroundColorHex": "transparent",
+        "borderTopColorHex": null,
+        "borderBottomColorHex": null,
+        "outlineColorHex": "#0f172a",
+        "boxShadowNorm": "none",
+        "borderRadiusNorm": "0px",
+        "fontFamilyPrimary": "Plus Jakarta Sans"
+      },
+      "states": {
+        "probed": false
+      },
+      "declared": {
+        "box-sizing": "border-box",
+        "margin": "0",
+        "padding": "0",
+        "border": "0 solid",
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px",
+        "border-top-width": "0px",
+        "border-right-width": "0px",
+        "border-bottom-width": "0px",
+        "border-left-width": "0px",
+        "border-top-style": "solid",
+        "border-right-style": "solid",
+        "border-bottom-style": "solid",
+        "border-left-style": "solid",
+        "border-top-color": "currentcolor",
+        "border-right-color": "currentcolor",
+        "border-bottom-color": "currentcolor",
+        "border-left-color": "currentcolor",
+        "border-image-source": "none",
+        "border-image-slice": "100%",
+        "border-image-width": "1",
+        "border-image-outset": "0",
+        "border-image-repeat": "stretch",
+        "border-color": "var(--border)",
+        "font-size": "var(--text-2xl)",
+        "font-weight": "var(--font-weight-semibold)",
+        "font-family": "\"Plus Jakarta Sans\", -apple-system, BlinkMacSystemFont, sans-serif",
+        "text-wrap": "balance",
+        "text-wrap-mode": "initial",
+        "text-wrap-style": "balance",
+        "line-height": "var(--tw-leading, var(--text-2xl--line-height))",
+        "--tw-font-weight": "var(--font-weight-semibold)",
+        "--tw-tracking": "var(--tracking-tight)",
+        "letter-spacing": "var(--tracking-tight)",
+        "color": "var(--foreground)"
+      },
+      "inheritedCount": 10,
+      "classBuckets": {
+        "animation": [],
+        "transition": [],
+        "color": [
+          "text-foreground"
+        ],
+        "border": [],
+        "radius": [],
+        "shadow": [],
+        "spacing": [],
+        "typography": [
+          "font-display",
+          "text-2xl",
+          "font-semibold",
+          "tracking-tight"
+        ],
+        "layout": [],
+        "stateVariants": [],
+        "other": []
+      }
+    },
+    {
+      "id": "uig_9fd6c57c",
+      "primitiveType": "button",
+      "tag": "button",
+      "role": null,
+      "hasPopup": null,
+      "count": 1,
+      "sampleLabels": [
+        "Save template"
+      ],
+      "sampleSelector": "[data-uig-id=\"uig_9fd6c57c\"]",
+      "reactComponents": [
+        "Button",
+        "EmailsTemplatesView",
+        "MotionDOMComponent",
+        "PopChildMeasure",
+        "PopChild",
+        "PresenceChild"
+      ],
+      "bbox": {
+        "x": 1258,
+        "y": 108,
+        "w": 150,
+        "h": 36
+      },
+      "classList": [
+        "inline-flex",
+        "items-center",
+        "justify-center",
+        "gap-2",
+        "whitespace-nowrap",
+        "shrink-0",
+        "rounded-lg",
+        "text-sm",
+        "font-medium",
+        "transition-all",
+        "duration-150",
+        "focus-visible:outline-none",
+        "focus-visible:ring-2",
+        "focus-visible:ring-ring",
+        "focus-visible:ring-offset-2",
+        "focus-visible:ring-offset-background",
+        "disabled:pointer-events-none",
+        "disabled:opacity-50",
+        "active:scale-[0.98]",
+        "cursor-pointer",
+        "bg-primary",
+        "text-primary-foreground",
+        "hover:bg-primary/90",
+        "h-9",
+        "px-4",
+        "py-2"
+      ],
+      "computed": {
+        "display": "flex",
+        "position": "static",
+        "fontFamily": "\"Public Sans\", -apple-system, BlinkMacSystemFont, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "lineHeight": "20px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "backgroundColor": "rgb(15, 118, 110)",
+        "borderTopWidth": "0px",
+        "borderTopStyle": "solid",
+        "borderTopColor": "rgb(226, 232, 240)",
+        "borderBottomWidth": "0px",
+        "borderBottomColor": "rgb(226, 232, 240)",
+        "borderRadius": "10px",
+        "boxShadow": "none",
+        "paddingTop": "8px",
+        "paddingRight": "16px",
+        "paddingBottom": "8px",
+        "paddingLeft": "16px",
+        "gap": "8px",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "animationTimingFunction": "ease",
+        "opacity": "1",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(255, 255, 255)",
+        "outlineOffset": "0px",
+        "cursor": "pointer",
+        "transitionProperty": "all",
+        "transitionDuration": "150ms",
+        "transitionTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "transform": "none",
+        "backdropFilter": "none",
+        "outlineWidth": "3px",
+        "backgroundGradient": "none",
+        "colorHex": "#ffffff",
+        "backgroundColorHex": "#0f766e",
+        "borderTopColorHex": null,
+        "borderBottomColorHex": null,
+        "outlineColorHex": "#ffffff",
+        "boxShadowNorm": "none",
+        "borderRadiusNorm": "10px",
+        "fontFamilyPrimary": "Public Sans"
+      },
+      "states": {
+        "probed": true,
+        "hoverDiff": {
+          "backgroundColor": {
+            "from": "#0f766e",
+            "to": "#10766ee6"
+          }
+        },
+        "variance": {
+          "instancesProbed": 1,
+          "hoverDistinct": 1,
+          "focusDistinct": 1
+        },
+        "instances": [
+          {
+            "instance": 0,
+            "hoverDiff": {
+              "backgroundColor": {
+                "from": "#0f766e",
+                "to": "#10766ee6"
+              }
+            }
+          }
+        ]
+      },
+      "declared": {
+        "box-sizing": "border-box",
+        "margin": "0",
+        "padding": "0",
+        "border": "0 solid",
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px",
+        "border-top-width": "0px",
+        "border-right-width": "0px",
+        "border-bottom-width": "0px",
+        "border-left-width": "0px",
+        "border-top-style": "solid",
+        "border-right-style": "solid",
+        "border-bottom-style": "solid",
+        "border-left-style": "solid",
+        "border-top-color": "currentcolor",
+        "border-right-color": "currentcolor",
+        "border-bottom-color": "currentcolor",
+        "border-left-color": "currentcolor",
+        "border-image-source": "none",
+        "border-image-slice": "100%",
+        "border-image-width": "1",
+        "border-image-outset": "0",
+        "border-image-repeat": "stretch",
+        "border-color": "var(--border)",
+        "font": "inherit",
+        "font-feature-settings": "inherit",
+        "font-variation-settings": "inherit",
+        "letter-spacing": "inherit",
+        "color": "var(--primary-foreground)",
+        "border-radius": "var(--radius)",
+        "background-color": "var(--primary)",
+        "opacity": "1",
+        "font-style": "inherit",
+        "font-variant-ligatures": "inherit",
+        "font-variant-caps": "inherit",
+        "font-variant-numeric": "inherit",
+        "font-variant-east-asian": "inherit",
+        "font-variant-alternates": "inherit",
+        "font-variant-position": "inherit",
+        "font-variant-emoji": "inherit",
+        "font-weight": "var(--font-weight-medium)",
+        "font-stretch": "inherit",
+        "font-size": "var(--text-sm)",
+        "line-height": "var(--tw-leading, var(--text-sm--line-height))",
+        "font-family": "inherit",
+        "font-optical-sizing": "inherit",
+        "font-size-adjust": "inherit",
+        "font-kerning": "inherit",
+        "font-language-override": "inherit",
+        "border-top-left-radius": "0px",
+        "border-top-right-radius": "0px",
+        "border-bottom-right-radius": "0px",
+        "border-bottom-left-radius": "0px",
+        "appearance": "button",
+        "display": "inline-flex",
+        "height": "calc(var(--spacing) * 9)",
+        "flex-shrink": "0",
+        "cursor": "pointer",
+        "align-items": "center",
+        "justify-content": "center",
+        "gap": "calc(var(--spacing) * 2)",
+        "padding-inline": "calc(var(--spacing) * 4)",
+        "padding-block": "calc(var(--spacing) * 2)",
+        "--tw-font-weight": "var(--font-weight-medium)",
+        "white-space": "nowrap",
+        "white-space-collapse": "collapse",
+        "text-wrap-mode": "nowrap",
+        "transition-property": "all",
+        "transition-timing-function": "var(--tw-ease, var(--default-transition-timing-function))",
+        "transition-duration": "150ms",
+        "--tw-duration": "150ms"
+      },
+      "inheritedCount": 9,
+      "classBuckets": {
+        "animation": [],
+        "transition": [
+          "transition-all",
+          "duration-150"
+        ],
+        "color": [
+          "bg-primary",
+          "text-primary-foreground",
+          "hover:bg-primary/90"
+        ],
+        "border": [
+          "focus-visible:outline-none",
+          "focus-visible:ring-2",
+          "focus-visible:ring-ring",
+          "focus-visible:ring-offset-2",
+          "focus-visible:ring-offset-background"
+        ],
+        "radius": [
+          "rounded-lg"
+        ],
+        "shadow": [],
+        "spacing": [
+          "gap-2",
+          "px-4",
+          "py-2"
+        ],
+        "typography": [
+          "whitespace-nowrap",
+          "text-sm",
+          "font-medium"
+        ],
+        "layout": [
+          "inline-flex",
+          "items-center",
+          "justify-center",
+          "h-9"
+        ],
+        "stateVariants": [
+          "focus-visible:outline-none",
+          "focus-visible:ring-2",
+          "focus-visible:ring-ring",
+          "focus-visible:ring-offset-2",
+          "focus-visible:ring-offset-background",
+          "disabled:pointer-events-none",
+          "disabled:opacity-50",
+          "active:scale-[0.98]",
+          "hover:bg-primary/90"
+        ],
+        "other": [
+          "shrink-0",
+          "disabled:pointer-events-none",
+          "disabled:opacity-50",
+          "active:scale-[0.98]",
+          "cursor-pointer"
+        ]
+      }
+    },
+    {
+      "id": "uig_e4090af5",
+      "primitiveType": "card_surface",
+      "tag": "aside",
+      "role": null,
+      "hasPopup": null,
+      "count": 1,
+      "sampleLabels": [
+        "Application received application_received Active Policy appr"
+      ],
+      "sampleSelector": "[data-uig-id=\"uig_e4090af5\"]",
+      "reactComponents": [
+        "EmailsTemplatesView",
+        "MotionDOMComponent",
+        "PopChildMeasure",
+        "PopChild",
+        "PresenceChild",
+        "AnimatePresence"
+      ],
+      "bbox": {
+        "x": 288,
+        "y": 168,
+        "w": 357,
+        "h": 255
+      },
+      "classList": [
+        "rounded-xl",
+        "border",
+        "border-border",
+        "bg-card",
+        "divide-y",
+        "divide-border",
+        "lg:col-span-4",
+        "overflow-hidden"
+      ],
+      "computed": {
+        "display": "block",
+        "position": "static",
+        "fontFamily": "\"Public Sans\", -apple-system, BlinkMacSystemFont, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(15, 23, 42)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "borderTopWidth": "1px",
+        "borderTopStyle": "solid",
+        "borderTopColor": "rgb(226, 232, 240)",
+        "borderBottomWidth": "1px",
+        "borderBottomColor": "rgb(226, 232, 240)",
+        "borderRadius": "14px",
+        "boxShadow": "none",
+        "paddingTop": "0px",
+        "paddingRight": "0px",
+        "paddingBottom": "0px",
+        "paddingLeft": "0px",
+        "gap": "normal",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "animationTimingFunction": "ease",
+        "opacity": "1",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(15, 23, 42)",
+        "outlineOffset": "0px",
+        "cursor": "auto",
+        "transitionProperty": "all",
+        "transitionDuration": "0ms",
+        "transitionTimingFunction": "ease",
+        "transform": "none",
+        "backdropFilter": "none",
+        "outlineWidth": "3px",
+        "backgroundGradient": "none",
+        "colorHex": "#0f172a",
+        "backgroundColorHex": "#ffffff",
+        "borderTopColorHex": "#e2e8f0",
+        "borderBottomColorHex": "#e2e8f0",
+        "outlineColorHex": "#0f172a",
+        "boxShadowNorm": "none",
+        "borderRadiusNorm": "14px",
+        "fontFamilyPrimary": "Public Sans"
+      },
+      "states": {
+        "probed": false
+      },
+      "declared": {
+        "box-sizing": "border-box",
+        "margin": "0",
+        "padding": "0",
+        "border": "0 solid",
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px",
+        "border-top-width": "1px",
+        "border-right-width": "1px",
+        "border-bottom-width": "1px",
+        "border-left-width": "1px",
+        "border-top-style": "solid",
+        "border-right-style": "solid",
+        "border-bottom-style": "solid",
+        "border-left-style": "solid",
+        "border-top-color": "currentcolor",
+        "border-right-color": "currentcolor",
+        "border-bottom-color": "currentcolor",
+        "border-left-color": "currentcolor",
+        "border-image-source": "none",
+        "border-image-slice": "100%",
+        "border-image-width": "1",
+        "border-image-outset": "0",
+        "border-image-repeat": "stretch",
+        "border-color": "var(--border)",
+        "overflow": "hidden",
+        "overflow-x": "hidden",
+        "overflow-y": "hidden",
+        "border-radius": "calc(var(--radius) + 4px)",
+        "border-style": "var(--tw-border-style)",
+        "border-width": "1px",
+        "background-color": "var(--card)",
+        "grid-column": "span 4 / span 4",
+        "grid-column-start": "span 4",
+        "grid-column-end": "span 4"
+      },
+      "inheritedCount": 9,
+      "classBuckets": {
+        "animation": [],
+        "transition": [],
+        "color": [
+          "bg-card"
+        ],
+        "border": [
+          "border",
+          "border-border",
+          "divide-y",
+          "divide-border"
+        ],
+        "radius": [
+          "rounded-xl"
+        ],
+        "shadow": [],
+        "spacing": [],
+        "typography": [],
+        "layout": [
+          "overflow-hidden"
+        ],
+        "stateVariants": [],
+        "other": [
+          "lg:col-span-4"
+        ]
+      }
+    },
+    {
+      "id": "uig_1bb0706a",
+      "primitiveType": "button",
+      "tag": "button",
+      "role": null,
+      "hasPopup": null,
+      "count": 1,
+      "sampleLabels": [
+        "Application received application_received Active"
+      ],
+      "sampleSelector": "[data-uig-id=\"uig_1bb0706a\"]",
+      "reactComponents": [
+        "EmailsTemplatesView",
+        "MotionDOMComponent",
+        "PopChildMeasure",
+        "PopChild",
+        "PresenceChild",
+        "AnimatePresence"
+      ],
+      "bbox": {
+        "x": 289,
+        "y": 169,
+        "w": 355,
+        "h": 64
+      },
+      "classList": [
+        "flex",
+        "w-full",
+        "items-start",
+        "justify-between",
+        "gap-3",
+        "px-4",
+        "py-3.5",
+        "text-left",
+        "transition-colors",
+        "cursor-pointer",
+        "bg-accent/60"
+      ],
+      "computed": {
+        "display": "flex",
+        "position": "static",
+        "fontFamily": "\"Public Sans\", -apple-system, BlinkMacSystemFont, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(15, 23, 42)",
+        "backgroundColor": "oklab(0.983572 -0.0141551 -0.000159144 / 0.6)",
+        "borderTopWidth": "0px",
+        "borderTopStyle": "solid",
+        "borderTopColor": "rgb(226, 232, 240)",
+        "borderBottomWidth": "1px",
+        "borderBottomColor": "rgb(226, 232, 240)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "paddingTop": "14px",
+        "paddingRight": "16px",
+        "paddingBottom": "14px",
+        "paddingLeft": "16px",
+        "gap": "12px",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "animationTimingFunction": "ease",
+        "opacity": "1",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(15, 23, 42)",
+        "outlineOffset": "0px",
+        "cursor": "pointer",
+        "transitionProperty": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+        "transitionDuration": "150ms",
+        "transitionTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "transform": "none",
+        "backdropFilter": "none",
+        "outlineWidth": "3px",
+        "backgroundGradient": "none",
+        "colorHex": "#0f172a",
+        "backgroundColorHex": "#f0fdfa99",
+        "borderTopColorHex": null,
+        "borderBottomColorHex": "#e2e8f0",
+        "outlineColorHex": "#0f172a",
+        "boxShadowNorm": "none",
+        "borderRadiusNorm": "0px",
+        "fontFamilyPrimary": "Public Sans"
+      },
+      "states": {
+        "probed": true,
+        "variance": {
+          "instancesProbed": 1,
+          "hoverDistinct": 1,
+          "focusDistinct": 1
+        },
+        "instances": [
+          {
+            "instance": 0
+          }
+        ]
+      },
+      "declared": {
+        "box-sizing": "border-box",
+        "margin": "0",
+        "padding": "0",
+        "border": "0 solid",
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px",
+        "border-top-width": "calc(1px * var(--tw-divide-y-reverse))",
+        "border-right-width": "0px",
+        "border-bottom-width": "calc(1px * calc(1 - var(--tw-divide-y-reverse)))",
+        "border-left-width": "0px",
+        "border-top-style": "var(--tw-border-style)",
+        "border-right-style": "solid",
+        "border-bottom-style": "var(--tw-border-style)",
+        "border-left-style": "solid",
+        "border-top-color": "currentcolor",
+        "border-right-color": "currentcolor",
+        "border-bottom-color": "currentcolor",
+        "border-left-color": "currentcolor",
+        "border-image-source": "none",
+        "border-image-slice": "100%",
+        "border-image-width": "1",
+        "border-image-outset": "0",
+        "border-image-repeat": "stretch",
+        "border-color": "var(--border)",
+        "font": "inherit",
+        "font-feature-settings": "inherit",
+        "font-variation-settings": "inherit",
+        "letter-spacing": "inherit",
+        "color": "inherit",
+        "border-radius": "0",
+        "background-color": "color-mix(in oklab, var(--accent) 60%, transparent)",
+        "opacity": "1",
+        "font-style": "inherit",
+        "font-variant-ligatures": "inherit",
+        "font-variant-caps": "inherit",
+        "font-variant-numeric": "inherit",
+        "font-variant-east-asian": "inherit",
+        "font-variant-alternates": "inherit",
+        "font-variant-position": "inherit",
+        "font-variant-emoji": "inherit",
+        "font-weight": "inherit",
+        "font-stretch": "inherit",
+        "font-size": "inherit",
+        "line-height": "inherit",
+        "font-family": "inherit",
+        "font-optical-sizing": "inherit",
+        "font-size-adjust": "inherit",
+        "font-kerning": "inherit",
+        "font-language-override": "inherit",
+        "border-top-left-radius": "0px",
+        "border-top-right-radius": "0px",
+        "border-bottom-right-radius": "0px",
+        "border-bottom-left-radius": "0px",
+        "appearance": "button",
+        "--tw-divide-y-reverse": "0",
+        "display": "flex",
+        "width": "100%",
+        "cursor": "pointer",
+        "align-items": "flex-start",
+        "justify-content": "space-between",
+        "gap": "calc(var(--spacing) * 3)",
+        "padding-inline": "calc(var(--spacing) * 4)",
+        "padding-block": "calc(var(--spacing) * 3.5)",
+        "text-align": "left",
+        "transition-property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+        "transition-timing-function": "var(--tw-ease, var(--default-transition-timing-function))",
+        "transition-duration": "var(--tw-duration, var(--default-transition-duration))"
+      },
+      "inheritedCount": 10,
+      "classBuckets": {
+        "animation": [],
+        "transition": [
+          "transition-colors"
+        ],
+        "color": [
+          "bg-accent/60"
+        ],
+        "border": [],
+        "radius": [],
+        "shadow": [],
+        "spacing": [
+          "gap-3",
+          "px-4",
+          "py-3.5"
+        ],
+        "typography": [
+          "text-left"
+        ],
+        "layout": [
+          "flex",
+          "w-full",
+          "items-start",
+          "justify-between"
+        ],
+        "stateVariants": [],
+        "other": [
+          "cursor-pointer"
+        ]
+      }
+    },
+    {
+      "id": "uig_e9efb91a",
+      "primitiveType": "button",
+      "tag": "button",
+      "role": null,
+      "hasPopup": null,
+      "count": 3,
+      "sampleLabels": [
+        "Policy approved & PDF ready application_approved Active",
+        "Application requires revision application_rejected Active",
+        "Account signup approved account_approved Active"
+      ],
+      "sampleSelector": "[data-uig-id=\"uig_e9efb91a\"]",
+      "reactComponents": [
+        "EmailsTemplatesView",
+        "MotionDOMComponent",
+        "PopChildMeasure",
+        "PopChild",
+        "PresenceChild",
+        "AnimatePresence"
+      ],
+      "bbox": {
+        "x": 289,
+        "y": 233,
+        "w": 355,
+        "h": 64
+      },
+      "classList": [
+        "flex",
+        "w-full",
+        "items-start",
+        "justify-between",
+        "gap-3",
+        "px-4",
+        "py-3.5",
+        "text-left",
+        "transition-colors",
+        "cursor-pointer",
+        "hover:bg-secondary/40"
+      ],
+      "computed": {
+        "display": "flex",
+        "position": "static",
+        "fontFamily": "\"Public Sans\", -apple-system, BlinkMacSystemFont, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(15, 23, 42)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopWidth": "0px",
+        "borderTopStyle": "solid",
+        "borderTopColor": "rgb(226, 232, 240)",
+        "borderBottomWidth": "1px",
+        "borderBottomColor": "rgb(226, 232, 240)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "paddingTop": "14px",
+        "paddingRight": "16px",
+        "paddingBottom": "14px",
+        "paddingLeft": "16px",
+        "gap": "12px",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "animationTimingFunction": "ease",
+        "opacity": "1",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(15, 23, 42)",
+        "outlineOffset": "0px",
+        "cursor": "pointer",
+        "transitionProperty": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+        "transitionDuration": "150ms",
+        "transitionTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "transform": "none",
+        "backdropFilter": "none",
+        "outlineWidth": "3px",
+        "backgroundGradient": "none",
+        "colorHex": "#0f172a",
+        "backgroundColorHex": "transparent",
+        "borderTopColorHex": null,
+        "borderBottomColorHex": "#e2e8f0",
+        "outlineColorHex": "#0f172a",
+        "boxShadowNorm": "none",
+        "borderRadiusNorm": "0px",
+        "fontFamilyPrimary": "Public Sans"
+      },
+      "states": {
+        "probed": true,
+        "hoverDiff": {
+          "backgroundColor": {
+            "from": "transparent",
+            "to": "#f0f5fa66"
+          }
+        },
+        "variance": {
+          "instancesProbed": 3,
+          "hoverDistinct": 1,
+          "focusDistinct": 1
+        },
+        "instances": [
+          {
+            "instance": 0,
+            "hoverDiff": {
+              "backgroundColor": {
+                "from": "transparent",
+                "to": "#f0f5fa66"
+              }
+            }
+          },
+          {
+            "instance": 1,
+            "hoverDiff": {
+              "backgroundColor": {
+                "from": "transparent",
+                "to": "#f0f5fa66"
+              }
+            }
+          },
+          {
+            "instance": 2,
+            "hoverDiff": {
+              "backgroundColor": {
+                "from": "transparent",
+                "to": "#f0f5fa66"
+              }
+            }
+          }
+        ]
+      },
+      "declared": {
+        "box-sizing": "border-box",
+        "margin": "0",
+        "padding": "0",
+        "border": "0 solid",
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px",
+        "border-top-width": "calc(1px * var(--tw-divide-y-reverse))",
+        "border-right-width": "0px",
+        "border-bottom-width": "calc(1px * calc(1 - var(--tw-divide-y-reverse)))",
+        "border-left-width": "0px",
+        "border-top-style": "var(--tw-border-style)",
+        "border-right-style": "solid",
+        "border-bottom-style": "var(--tw-border-style)",
+        "border-left-style": "solid",
+        "border-top-color": "currentcolor",
+        "border-right-color": "currentcolor",
+        "border-bottom-color": "currentcolor",
+        "border-left-color": "currentcolor",
+        "border-image-source": "none",
+        "border-image-slice": "100%",
+        "border-image-width": "1",
+        "border-image-outset": "0",
+        "border-image-repeat": "stretch",
+        "border-color": "var(--border)",
+        "font": "inherit",
+        "font-feature-settings": "inherit",
+        "font-variation-settings": "inherit",
+        "letter-spacing": "inherit",
+        "color": "inherit",
+        "border-radius": "0",
+        "background-color": "transparent",
+        "opacity": "1",
+        "font-style": "inherit",
+        "font-variant-ligatures": "inherit",
+        "font-variant-caps": "inherit",
+        "font-variant-numeric": "inherit",
+        "font-variant-east-asian": "inherit",
+        "font-variant-alternates": "inherit",
+        "font-variant-position": "inherit",
+        "font-variant-emoji": "inherit",
+        "font-weight": "inherit",
+        "font-stretch": "inherit",
+        "font-size": "inherit",
+        "line-height": "inherit",
+        "font-family": "inherit",
+        "font-optical-sizing": "inherit",
+        "font-size-adjust": "inherit",
+        "font-kerning": "inherit",
+        "font-language-override": "inherit",
+        "border-top-left-radius": "0px",
+        "border-top-right-radius": "0px",
+        "border-bottom-right-radius": "0px",
+        "border-bottom-left-radius": "0px",
+        "appearance": "button",
+        "--tw-divide-y-reverse": "0",
+        "display": "flex",
+        "width": "100%",
+        "cursor": "pointer",
+        "align-items": "flex-start",
+        "justify-content": "space-between",
+        "gap": "calc(var(--spacing) * 3)",
+        "padding-inline": "calc(var(--spacing) * 4)",
+        "padding-block": "calc(var(--spacing) * 3.5)",
+        "text-align": "left",
+        "transition-property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+        "transition-timing-function": "var(--tw-ease, var(--default-transition-timing-function))",
+        "transition-duration": "var(--tw-duration, var(--default-transition-duration))"
+      },
+      "inheritedCount": 10,
+      "classBuckets": {
+        "animation": [],
+        "transition": [
+          "transition-colors"
+        ],
+        "color": [
+          "hover:bg-secondary/40"
+        ],
+        "border": [],
+        "radius": [],
+        "shadow": [],
+        "spacing": [
+          "gap-3",
+          "px-4",
+          "py-3.5"
+        ],
+        "typography": [
+          "text-left"
+        ],
+        "layout": [
+          "flex",
+          "w-full",
+          "items-start",
+          "justify-between"
+        ],
+        "stateVariants": [
+          "hover:bg-secondary/40"
+        ],
+        "other": [
+          "cursor-pointer"
+        ]
+      }
+    },
+    {
+      "id": "uig_36f887b7",
+      "primitiveType": "card_surface",
+      "tag": "div",
+      "role": null,
+      "hasPopup": null,
+      "count": 1,
+      "sampleLabels": [
+        "Application received Hook: application_received Auto-send Su"
+      ],
+      "sampleSelector": "[data-uig-id=\"uig_36f887b7\"]",
+      "reactComponents": [
+        "EmailsTemplatesView",
+        "MotionDOMComponent",
+        "PopChildMeasure",
+        "PopChild",
+        "PresenceChild",
+        "AnimatePresence"
+      ],
+      "bbox": {
+        "x": 669,
+        "y": 168,
+        "w": 739,
+        "h": 366
+      },
+      "classList": [
+        "rounded-xl",
+        "border",
+        "border-border",
+        "bg-card",
+        "p-6",
+        "space-y-4"
+      ],
+      "computed": {
+        "display": "block",
+        "position": "static",
+        "fontFamily": "\"Public Sans\", -apple-system, BlinkMacSystemFont, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(15, 23, 42)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "borderTopWidth": "1px",
+        "borderTopStyle": "solid",
+        "borderTopColor": "rgb(226, 232, 240)",
+        "borderBottomWidth": "1px",
+        "borderBottomColor": "rgb(226, 232, 240)",
+        "borderRadius": "14px",
+        "boxShadow": "none",
+        "paddingTop": "24px",
+        "paddingRight": "24px",
+        "paddingBottom": "24px",
+        "paddingLeft": "24px",
+        "gap": "normal",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "animationTimingFunction": "ease",
+        "opacity": "1",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(15, 23, 42)",
+        "outlineOffset": "0px",
+        "cursor": "auto",
+        "transitionProperty": "all",
+        "transitionDuration": "0ms",
+        "transitionTimingFunction": "ease",
+        "transform": "none",
+        "backdropFilter": "none",
+        "outlineWidth": "3px",
+        "backgroundGradient": "none",
+        "colorHex": "#0f172a",
+        "backgroundColorHex": "#ffffff",
+        "borderTopColorHex": "#e2e8f0",
+        "borderBottomColorHex": "#e2e8f0",
+        "outlineColorHex": "#0f172a",
+        "boxShadowNorm": "none",
+        "borderRadiusNorm": "14px",
+        "fontFamilyPrimary": "Public Sans"
+      },
+      "states": {
+        "probed": false
+      },
+      "declared": {
+        "box-sizing": "border-box",
+        "margin": "0",
+        "padding": "calc(var(--spacing) * 6)",
+        "border": "0 solid",
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px",
+        "border-top-width": "1px",
+        "border-right-width": "1px",
+        "border-bottom-width": "1px",
+        "border-left-width": "1px",
+        "border-top-style": "solid",
+        "border-right-style": "solid",
+        "border-bottom-style": "solid",
+        "border-left-style": "solid",
+        "border-top-color": "currentcolor",
+        "border-right-color": "currentcolor",
+        "border-bottom-color": "currentcolor",
+        "border-left-color": "currentcolor",
+        "border-image-source": "none",
+        "border-image-slice": "100%",
+        "border-image-width": "1",
+        "border-image-outset": "0",
+        "border-image-repeat": "stretch",
+        "border-color": "var(--border)",
+        "--tw-space-y-reverse": "0",
+        "margin-block-start": "calc(calc(var(--spacing) * 5) * var(--tw-space-y-reverse))",
+        "margin-block-end": "calc(calc(var(--spacing) * 5) * calc(1 - var(--tw-space-y-reverse)))",
+        "border-radius": "calc(var(--radius) + 4px)",
+        "border-style": "var(--tw-border-style)",
+        "border-width": "1px",
+        "background-color": "var(--card)"
+      },
+      "inheritedCount": 10,
+      "classBuckets": {
+        "animation": [],
+        "transition": [],
+        "color": [
+          "bg-card"
+        ],
+        "border": [
+          "border",
+          "border-border"
+        ],
+        "radius": [
+          "rounded-xl"
+        ],
+        "shadow": [],
+        "spacing": [
+          "p-6",
+          "space-y-4"
+        ],
+        "typography": [],
+        "layout": [],
+        "stateVariants": [],
+        "other": []
+      }
+    },
+    {
+      "id": "uig_c411d23b",
+      "primitiveType": "heading",
+      "tag": "h2",
+      "role": null,
+      "hasPopup": null,
+      "count": 1,
+      "sampleLabels": [
+        "Application received"
+      ],
+      "sampleSelector": "[data-uig-id=\"uig_c411d23b\"]",
+      "reactComponents": [
+        "EmailsTemplatesView",
+        "MotionDOMComponent",
+        "PopChildMeasure",
+        "PopChild",
+        "PresenceChild",
+        "AnimatePresence"
+      ],
+      "bbox": {
+        "x": 694,
+        "y": 193,
+        "w": 187,
+        "h": 20
+      },
+      "classList": [
+        "text-sm",
+        "font-semibold",
+        "text-foreground"
+      ],
+      "computed": {
+        "display": "block",
+        "position": "static",
+        "fontFamily": "\"Plus Jakarta Sans\", -apple-system, BlinkMacSystemFont, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "600",
+        "lineHeight": "20px",
+        "letterSpacing": "normal",
+        "color": "rgb(15, 23, 42)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopWidth": "0px",
+        "borderTopStyle": "solid",
+        "borderTopColor": "rgb(226, 232, 240)",
+        "borderBottomWidth": "0px",
+        "borderBottomColor": "rgb(226, 232, 240)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "paddingTop": "0px",
+        "paddingRight": "0px",
+        "paddingBottom": "0px",
+        "paddingLeft": "0px",
+        "gap": "normal",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "animationTimingFunction": "ease",
+        "opacity": "1",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(15, 23, 42)",
+        "outlineOffset": "0px",
+        "cursor": "auto",
+        "transitionProperty": "all",
+        "transitionDuration": "0ms",
+        "transitionTimingFunction": "ease",
+        "transform": "none",
+        "backdropFilter": "none",
+        "outlineWidth": "3px",
+        "backgroundGradient": "none",
+        "colorHex": "#0f172a",
+        "backgroundColorHex": "transparent",
+        "borderTopColorHex": null,
+        "borderBottomColorHex": null,
+        "outlineColorHex": "#0f172a",
+        "boxShadowNorm": "none",
+        "borderRadiusNorm": "0px",
+        "fontFamilyPrimary": "Plus Jakarta Sans"
+      },
+      "states": {
+        "probed": false
+      },
+      "declared": {
+        "box-sizing": "border-box",
+        "margin": "0",
+        "padding": "0",
+        "border": "0 solid",
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px",
+        "border-top-width": "0px",
+        "border-right-width": "0px",
+        "border-bottom-width": "0px",
+        "border-left-width": "0px",
+        "border-top-style": "solid",
+        "border-right-style": "solid",
+        "border-bottom-style": "solid",
+        "border-left-style": "solid",
+        "border-top-color": "currentcolor",
+        "border-right-color": "currentcolor",
+        "border-bottom-color": "currentcolor",
+        "border-left-color": "currentcolor",
+        "border-image-source": "none",
+        "border-image-slice": "100%",
+        "border-image-width": "1",
+        "border-image-outset": "0",
+        "border-image-repeat": "stretch",
+        "border-color": "var(--border)",
+        "font-size": "var(--text-sm)",
+        "font-weight": "var(--font-weight-semibold)",
+        "font-family": "var(--font-display)",
+        "text-wrap": "balance",
+        "text-wrap-mode": "initial",
+        "text-wrap-style": "balance",
+        "line-height": "var(--tw-leading, var(--text-sm--line-height))",
+        "--tw-font-weight": "var(--font-weight-semibold)",
+        "color": "var(--foreground)"
+      },
+      "inheritedCount": 13,
+      "classBuckets": {
+        "animation": [],
+        "transition": [],
+        "color": [
+          "text-foreground"
+        ],
+        "border": [],
+        "radius": [],
+        "shadow": [],
+        "spacing": [],
+        "typography": [
+          "text-sm",
+          "font-semibold"
+        ],
+        "layout": [],
+        "stateVariants": [],
+        "other": []
+      }
+    },
+    {
+      "id": "uig_8f267771",
+      "primitiveType": "button",
+      "tag": "button",
+      "role": "switch",
+      "hasPopup": null,
+      "count": 1,
+      "sampleLabels": [],
+      "sampleSelector": "[data-uig-id=\"uig_8f267771\"]",
+      "reactComponents": [
+        "SwitchTrigger",
+        "SwitchContext",
+        "SwitchProvider",
+        "Switch",
+        "EmailsTemplatesView",
+        "MotionDOMComponent"
+      ],
+      "bbox": {
+        "x": 1347,
+        "y": 201,
+        "w": 36,
+        "h": 20
+      },
+      "classList": [
+        "peer",
+        "inline-flex",
+        "h-5",
+        "w-9",
+        "shrink-0",
+        "cursor-pointer",
+        "items-center",
+        "rounded-full",
+        "border-2",
+        "border-transparent",
+        "transition-colors",
+        "focus-visible:outline-none",
+        "focus-visible:ring-2",
+        "focus-visible:ring-ring",
+        "focus-visible:ring-offset-2",
+        "focus-visible:ring-offset-background",
+        "disabled:cursor-not-allowed",
+        "disabled:opacity-50",
+        "data-[state=checked]:bg-primary",
+        "data-[state=unchecked]:bg-input"
+      ],
+      "computed": {
+        "display": "flex",
+        "position": "static",
+        "fontFamily": "\"Public Sans\", -apple-system, BlinkMacSystemFont, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(15, 23, 42)",
+        "backgroundColor": "rgb(15, 118, 110)",
+        "borderTopWidth": "2px",
+        "borderTopStyle": "solid",
+        "borderTopColor": "rgba(0, 0, 0, 0)",
+        "borderBottomWidth": "2px",
+        "borderBottomColor": "rgba(0, 0, 0, 0)",
+        "borderRadius": "3.35544e+07px",
+        "boxShadow": "none",
+        "paddingTop": "0px",
+        "paddingRight": "0px",
+        "paddingBottom": "0px",
+        "paddingLeft": "0px",
+        "gap": "normal",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "animationTimingFunction": "ease",
+        "opacity": "1",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(15, 23, 42)",
+        "outlineOffset": "0px",
+        "cursor": "pointer",
+        "transitionProperty": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+        "transitionDuration": "150ms",
+        "transitionTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "transform": "none",
+        "backdropFilter": "none",
+        "outlineWidth": "3px",
+        "backgroundGradient": "none",
+        "colorHex": "#0f172a",
+        "backgroundColorHex": "#0f766e",
+        "borderTopColorHex": "transparent",
+        "borderBottomColorHex": "transparent",
+        "outlineColorHex": "#0f172a",
+        "boxShadowNorm": "none",
+        "borderRadiusNorm": "full",
+        "fontFamilyPrimary": "Public Sans"
+      },
+      "states": {
+        "probed": true,
+        "variance": {
+          "instancesProbed": 1,
+          "hoverDistinct": 1,
+          "focusDistinct": 1
+        },
+        "instances": [
+          {
+            "instance": 0
+          }
+        ]
+      },
+      "declared": {
+        "box-sizing": "border-box",
+        "margin": "0",
+        "padding": "0",
+        "border": "0 solid",
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px",
+        "border-top-width": "2px",
+        "border-right-width": "2px",
+        "border-bottom-width": "2px",
+        "border-left-width": "2px",
+        "border-top-style": "solid",
+        "border-right-style": "solid",
+        "border-bottom-style": "solid",
+        "border-left-style": "solid",
+        "border-top-color": "transparent",
+        "border-right-color": "transparent",
+        "border-bottom-color": "transparent",
+        "border-left-color": "transparent",
+        "border-image-source": "none",
+        "border-image-slice": "100%",
+        "border-image-width": "1",
+        "border-image-outset": "0",
+        "border-image-repeat": "stretch",
+        "border-color": "transparent",
+        "font": "inherit",
+        "font-feature-settings": "inherit",
+        "font-variation-settings": "inherit",
+        "letter-spacing": "inherit",
+        "color": "inherit",
+        "border-radius": "calc(infinity * 1px)",
+        "background-color": "var(--primary)",
+        "opacity": "1",
+        "font-style": "inherit",
+        "font-variant-ligatures": "inherit",
+        "font-variant-caps": "inherit",
+        "font-variant-numeric": "inherit",
+        "font-variant-east-asian": "inherit",
+        "font-variant-alternates": "inherit",
+        "font-variant-position": "inherit",
+        "font-variant-emoji": "inherit",
+        "font-weight": "inherit",
+        "font-stretch": "inherit",
+        "font-size": "inherit",
+        "line-height": "inherit",
+        "font-family": "inherit",
+        "font-optical-sizing": "inherit",
+        "font-size-adjust": "inherit",
+        "font-kerning": "inherit",
+        "font-language-override": "inherit",
+        "border-top-left-radius": "calc(infinity * 1px)",
+        "border-top-right-radius": "calc(infinity * 1px)",
+        "border-bottom-right-radius": "calc(infinity * 1px)",
+        "border-bottom-left-radius": "calc(infinity * 1px)",
+        "appearance": "button",
+        "display": "inline-flex",
+        "height": "calc(var(--spacing) * 5)",
+        "width": "calc(var(--spacing) * 9)",
+        "flex-shrink": "0",
+        "cursor": "pointer",
+        "align-items": "center",
+        "border-style": "var(--tw-border-style)",
+        "border-width": "2px",
+        "transition-property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+        "transition-timing-function": "var(--tw-ease, var(--default-transition-timing-function))",
+        "transition-duration": "var(--tw-duration, var(--default-transition-duration))"
+      },
+      "inheritedCount": 13,
+      "classBuckets": {
+        "animation": [],
+        "transition": [
+          "transition-colors"
+        ],
+        "color": [
+          "data-[state=checked]:bg-primary",
+          "data-[state=unchecked]:bg-input"
+        ],
+        "border": [
+          "border-2",
+          "border-transparent",
+          "focus-visible:outline-none",
+          "focus-visible:ring-2",
+          "focus-visible:ring-ring",
+          "focus-visible:ring-offset-2",
+          "focus-visible:ring-offset-background"
+        ],
+        "radius": [
+          "rounded-full"
+        ],
+        "shadow": [],
+        "spacing": [],
+        "typography": [],
+        "layout": [
+          "inline-flex",
+          "h-5",
+          "w-9",
+          "items-center"
+        ],
+        "stateVariants": [
+          "focus-visible:outline-none",
+          "focus-visible:ring-2",
+          "focus-visible:ring-ring",
+          "focus-visible:ring-offset-2",
+          "focus-visible:ring-offset-background",
+          "disabled:cursor-not-allowed",
+          "disabled:opacity-50",
+          "data-[state=checked]:bg-primary",
+          "data-[state=unchecked]:bg-input"
+        ],
+        "other": [
+          "peer",
+          "shrink-0",
+          "cursor-pointer",
+          "disabled:cursor-not-allowed",
+          "disabled:opacity-50"
+        ]
+      }
+    },
+    {
+      "id": "uig_1ccf9684",
+      "primitiveType": "badge_pill",
+      "tag": "span",
+      "role": null,
+      "hasPopup": null,
+      "count": 1,
+      "sampleLabels": [],
+      "sampleSelector": "[data-uig-id=\"uig_1ccf9684\"]",
+      "reactComponents": [
+        "SwitchThumb",
+        "SwitchTrigger",
+        "SwitchContext",
+        "SwitchProvider",
+        "Switch",
+        "EmailsTemplatesView"
+      ],
+      "bbox": {
+        "x": 1365,
+        "y": 203,
+        "w": 16,
+        "h": 16
+      },
+      "classList": [
+        "pointer-events-none",
+        "block",
+        "h-4",
+        "w-4",
+        "rounded-full",
+        "bg-white",
+        "shadow-sm",
+        "transition-transform",
+        "data-[state=checked]:translate-x-4",
+        "data-[state=unchecked]:translate-x-0"
+      ],
+      "computed": {
+        "display": "block",
+        "position": "static",
+        "fontFamily": "\"Public Sans\", -apple-system, BlinkMacSystemFont, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(15, 23, 42)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "borderTopWidth": "0px",
+        "borderTopStyle": "solid",
+        "borderTopColor": "rgb(226, 232, 240)",
+        "borderBottomWidth": "0px",
+        "borderBottomColor": "rgb(226, 232, 240)",
+        "borderRadius": "3.35544e+07px",
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+        "paddingTop": "0px",
+        "paddingRight": "0px",
+        "paddingBottom": "0px",
+        "paddingLeft": "0px",
+        "gap": "normal",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "animationTimingFunction": "ease",
+        "opacity": "1",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(15, 23, 42)",
+        "outlineOffset": "0px",
+        "cursor": "pointer",
+        "transitionProperty": "transform, translate, scale, rotate",
+        "transitionDuration": "150ms",
+        "transitionTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "transform": "none",
+        "backdropFilter": "none",
+        "outlineWidth": "3px",
+        "backgroundGradient": "none",
+        "colorHex": "#0f172a",
+        "backgroundColorHex": "#ffffff",
+        "borderTopColorHex": null,
+        "borderBottomColorHex": null,
+        "outlineColorHex": "#0f172a",
+        "boxShadowNorm": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, 0 1px 3px #0000001a, 0 1px 2px -1px #0000001a",
+        "borderRadiusNorm": "full",
+        "fontFamilyPrimary": "Public Sans"
+      },
+      "states": {
+        "probed": false
+      },
+      "declared": {
+        "box-sizing": "border-box",
+        "margin": "0",
+        "padding": "0",
+        "border": "0 solid",
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px",
+        "border-top-width": "0px",
+        "border-right-width": "0px",
+        "border-bottom-width": "0px",
+        "border-left-width": "0px",
+        "border-top-style": "solid",
+        "border-right-style": "solid",
+        "border-bottom-style": "solid",
+        "border-left-style": "solid",
+        "border-top-color": "currentcolor",
+        "border-right-color": "currentcolor",
+        "border-bottom-color": "currentcolor",
+        "border-left-color": "currentcolor",
+        "border-image-source": "none",
+        "border-image-slice": "100%",
+        "border-image-width": "1",
+        "border-image-outset": "0",
+        "border-image-repeat": "stretch",
+        "border-color": "var(--border)",
+        "pointer-events": "none",
+        "display": "block",
+        "height": "calc(var(--spacing) * 4)",
+        "width": "calc(var(--spacing) * 4)",
+        "border-radius": "calc(infinity * 1px)",
+        "border-top-left-radius": "calc(infinity * 1px)",
+        "border-top-right-radius": "calc(infinity * 1px)",
+        "border-bottom-right-radius": "calc(infinity * 1px)",
+        "border-bottom-left-radius": "calc(infinity * 1px)",
+        "background-color": "var(--color-white)",
+        "--tw-shadow": "0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1))",
+        "box-shadow": "var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)",
+        "transition-property": "transform, translate, scale, rotate",
+        "transition-timing-function": "var(--tw-ease, var(--default-transition-timing-function))",
+        "transition-duration": "var(--tw-duration, var(--default-transition-duration))",
+        "--tw-translate-x": "calc(var(--spacing) * 4)",
+        "translate": "var(--tw-translate-x) var(--tw-translate-y)"
+      },
+      "inheritedCount": 14,
+      "classBuckets": {
+        "animation": [],
+        "transition": [
+          "transition-transform"
+        ],
+        "color": [
+          "bg-white"
+        ],
+        "border": [],
+        "radius": [
+          "rounded-full"
+        ],
+        "shadow": [
+          "shadow-sm"
+        ],
+        "spacing": [],
+        "typography": [],
+        "layout": [
+          "block",
+          "h-4",
+          "w-4"
+        ],
+        "stateVariants": [
+          "data-[state=checked]:translate-x-4",
+          "data-[state=unchecked]:translate-x-0"
+        ],
+        "other": [
+          "pointer-events-none",
+          "data-[state=checked]:translate-x-4",
+          "data-[state=unchecked]:translate-x-0"
+        ]
+      }
+    },
+    {
+      "id": "uig_c4e980af",
+      "primitiveType": "input",
+      "tag": "input",
+      "role": null,
+      "hasPopup": null,
+      "count": 1,
+      "sampleLabels": [],
+      "sampleSelector": "[data-uig-id=\"uig_c4e980af\"]",
+      "reactComponents": [
+        "Input",
+        "EmailsTemplatesView",
+        "MotionDOMComponent",
+        "PopChildMeasure",
+        "PopChild",
+        "PresenceChild"
+      ],
+      "bbox": {
+        "x": 694,
+        "y": 286,
+        "w": 689,
+        "h": 36
+      },
+      "classList": [
+        "flex",
+        "h-9",
+        "w-full",
+        "rounded-lg",
+        "border",
+        "border-input",
+        "bg-card",
+        "px-3",
+        "py-1.5",
+        "text-sm",
+        "text-foreground",
+        "transition-colors",
+        "file:border-0",
+        "file:bg-transparent",
+        "file:text-sm",
+        "file:font-medium",
+        "placeholder:text-muted-foreground/70",
+        "focus-visible:outline-none",
+        "focus-visible:ring-2",
+        "focus-visible:ring-ring/40",
+        "focus-visible:border-primary",
+        "disabled:cursor-not-allowed",
+        "disabled:opacity-50"
+      ],
+      "computed": {
+        "display": "flex",
+        "position": "static",
+        "fontFamily": "\"Public Sans\", -apple-system, BlinkMacSystemFont, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px",
+        "letterSpacing": "normal",
+        "color": "rgb(15, 23, 42)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "borderTopWidth": "1px",
+        "borderTopStyle": "solid",
+        "borderTopColor": "rgb(203, 213, 225)",
+        "borderBottomWidth": "1px",
+        "borderBottomColor": "rgb(203, 213, 225)",
+        "borderRadius": "10px",
+        "boxShadow": "none",
+        "paddingTop": "6px",
+        "paddingRight": "12px",
+        "paddingBottom": "6px",
+        "paddingLeft": "12px",
+        "gap": "normal",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "animationTimingFunction": "ease",
+        "opacity": "1",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(15, 23, 42)",
+        "outlineOffset": "0px",
+        "cursor": "text",
+        "transitionProperty": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+        "transitionDuration": "150ms",
+        "transitionTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "transform": "none",
+        "backdropFilter": "none",
+        "outlineWidth": "3px",
+        "backgroundGradient": "none",
+        "colorHex": "#0f172a",
+        "backgroundColorHex": "#ffffff",
+        "borderTopColorHex": "#cbd5e1",
+        "borderBottomColorHex": "#cbd5e1",
+        "outlineColorHex": "#0f172a",
+        "boxShadowNorm": "none",
+        "borderRadiusNorm": "10px",
+        "fontFamilyPrimary": "Public Sans"
+      },
+      "states": {
+        "probed": true,
+        "focusDiff": {
+          "borderTopColor": {
+            "from": "#cbd5e1",
+            "to": "#0f766e"
+          },
+          "boxShadow": {
+            "from": "none",
+            "to": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, 0 0 0 2px #0f756e66, transparent 0 0 0 0"
+          },
+          "outlineColor": {
+            "from": "#0f172a",
+            "to": "#101010"
+          },
+          "outlineWidth": {
+            "from": "3px",
+            "to": "1px"
+          }
+        },
+        "focusVisibleMatched": true,
+        "variance": {
+          "instancesProbed": 1,
+          "hoverDistinct": 1,
+          "focusDistinct": 1
+        },
+        "instances": [
+          {
+            "instance": 0,
+            "focusDiff": {
+              "borderTopColor": {
+                "from": "#cbd5e1",
+                "to": "#0f766e"
+              },
+              "boxShadow": {
+                "from": "none",
+                "to": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, 0 0 0 2px #0f756e66, transparent 0 0 0 0"
+              },
+              "outlineColor": {
+                "from": "#0f172a",
+                "to": "#101010"
+              },
+              "outlineWidth": {
+                "from": "3px",
+                "to": "1px"
+              }
+            }
+          }
+        ]
+      },
+      "declared": {
+        "box-sizing": "border-box",
+        "margin": "0",
+        "padding": "0",
+        "border": "0 solid",
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px",
+        "border-top-width": "1px",
+        "border-right-width": "1px",
+        "border-bottom-width": "1px",
+        "border-left-width": "1px",
+        "border-top-style": "solid",
+        "border-right-style": "solid",
+        "border-bottom-style": "solid",
+        "border-left-style": "solid",
+        "border-top-color": "currentcolor",
+        "border-right-color": "currentcolor",
+        "border-bottom-color": "currentcolor",
+        "border-left-color": "currentcolor",
+        "border-image-source": "none",
+        "border-image-slice": "100%",
+        "border-image-width": "1",
+        "border-image-outset": "0",
+        "border-image-repeat": "stretch",
+        "border-color": "var(--input)",
+        "font": "inherit",
+        "font-feature-settings": "inherit",
+        "font-variation-settings": "inherit",
+        "letter-spacing": "inherit",
+        "color": "var(--foreground)",
+        "border-radius": "var(--radius)",
+        "background-color": "var(--card)",
+        "opacity": "1",
+        "font-style": "inherit",
+        "font-variant-ligatures": "inherit",
+        "font-variant-caps": "inherit",
+        "font-variant-numeric": "inherit",
+        "font-variant-east-asian": "inherit",
+        "font-variant-alternates": "inherit",
+        "font-variant-position": "inherit",
+        "font-variant-emoji": "inherit",
+        "font-weight": "inherit",
+        "font-stretch": "inherit",
+        "font-size": "var(--text-sm)",
+        "line-height": "var(--tw-leading, var(--text-sm--line-height))",
+        "font-family": "inherit",
+        "font-optical-sizing": "inherit",
+        "font-size-adjust": "inherit",
+        "font-kerning": "inherit",
+        "font-language-override": "inherit",
+        "border-top-left-radius": "0px",
+        "border-top-right-radius": "0px",
+        "border-bottom-right-radius": "0px",
+        "border-bottom-left-radius": "0px",
+        "display": "flex",
+        "height": "calc(var(--spacing) * 9)",
+        "width": "100%",
+        "border-style": "var(--tw-border-style)",
+        "border-width": "1px",
+        "padding-inline": "calc(var(--spacing) * 3)",
+        "padding-block": "calc(var(--spacing) * 1.5)",
+        "transition-property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+        "transition-timing-function": "var(--tw-ease, var(--default-transition-timing-function))",
+        "transition-duration": "var(--tw-duration, var(--default-transition-duration))"
+      },
+      "inheritedCount": 12,
+      "classBuckets": {
+        "animation": [],
+        "transition": [
+          "transition-colors"
+        ],
+        "color": [
+          "bg-card",
+          "text-foreground",
+          "file:bg-transparent",
+          "placeholder:text-muted-foreground/70"
+        ],
+        "border": [
+          "border",
+          "border-input",
+          "file:border-0",
+          "focus-visible:outline-none",
+          "focus-visible:ring-2",
+          "focus-visible:ring-ring/40",
+          "focus-visible:border-primary"
+        ],
+        "radius": [
+          "rounded-lg"
+        ],
+        "shadow": [],
+        "spacing": [
+          "px-3",
+          "py-1.5"
+        ],
+        "typography": [
+          "text-sm",
+          "file:text-sm",
+          "file:font-medium"
+        ],
+        "layout": [
+          "flex",
+          "h-9",
+          "w-full"
+        ],
+        "stateVariants": [
+          "focus-visible:outline-none",
+          "focus-visible:ring-2",
+          "focus-visible:ring-ring/40",
+          "focus-visible:border-primary",
+          "disabled:cursor-not-allowed",
+          "disabled:opacity-50"
+        ],
+        "other": [
+          "disabled:cursor-not-allowed",
+          "disabled:opacity-50"
+        ]
+      }
+    },
+    {
+      "id": "uig_ea60b1b5",
+      "primitiveType": "button",
+      "tag": "button",
+      "role": null,
+      "hasPopup": null,
+      "count": 6,
+      "sampleLabels": [
+        "{{applicantName}}",
+        "{{reference}}",
+        "{{formTitle}}"
+      ],
+      "sampleSelector": "[data-uig-id=\"uig_ea60b1b5\"]",
+      "reactComponents": [
+        "EmailsTemplatesView",
+        "MotionDOMComponent",
+        "PopChildMeasure",
+        "PopChild",
+        "PresenceChild",
+        "AnimatePresence"
+      ],
+      "bbox": {
+        "x": 825,
+        "y": 338,
+        "w": 102,
+        "h": 15
+      },
+      "classList": [
+        "font-mono",
+        "text-[10px]",
+        "text-primary",
+        "hover:underline",
+        "cursor-pointer"
+      ],
+      "computed": {
+        "display": "block",
+        "position": "static",
+        "fontFamily": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, monospace",
+        "fontSize": "10px",
+        "fontWeight": "400",
+        "lineHeight": "15px",
+        "letterSpacing": "normal",
+        "color": "rgb(15, 118, 110)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopWidth": "0px",
+        "borderTopStyle": "solid",
+        "borderTopColor": "rgb(226, 232, 240)",
+        "borderBottomWidth": "0px",
+        "borderBottomColor": "rgb(226, 232, 240)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "paddingTop": "0px",
+        "paddingRight": "0px",
+        "paddingBottom": "0px",
+        "paddingLeft": "0px",
+        "gap": "normal",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "animationTimingFunction": "ease",
+        "opacity": "1",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(15, 118, 110)",
+        "outlineOffset": "0px",
+        "cursor": "pointer",
+        "transitionProperty": "all",
+        "transitionDuration": "0ms",
+        "transitionTimingFunction": "ease",
+        "transform": "none",
+        "backdropFilter": "none",
+        "outlineWidth": "3px",
+        "backgroundGradient": "none",
+        "colorHex": "#0f766e",
+        "backgroundColorHex": "transparent",
+        "borderTopColorHex": null,
+        "borderBottomColorHex": null,
+        "outlineColorHex": "#0f766e",
+        "boxShadowNorm": "none",
+        "borderRadiusNorm": "0px",
+        "fontFamilyPrimary": "JetBrains Mono"
+      },
+      "states": {
+        "probed": true,
+        "variance": {
+          "instancesProbed": 5,
+          "hoverDistinct": 1,
+          "focusDistinct": 1
+        },
+        "instances": [
+          {
+            "instance": 0
+          },
+          {
+            "instance": 1
+          },
+          {
+            "instance": 2
+          },
+          {
+            "instance": 3
+          },
+          {
+            "instance": 4
+          }
+        ]
+      },
+      "declared": {
+        "box-sizing": "border-box",
+        "margin": "0",
+        "padding": "0",
+        "border": "0 solid",
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px",
+        "border-top-width": "0px",
+        "border-right-width": "0px",
+        "border-bottom-width": "0px",
+        "border-left-width": "0px",
+        "border-top-style": "solid",
+        "border-right-style": "solid",
+        "border-bottom-style": "solid",
+        "border-left-style": "solid",
+        "border-top-color": "currentcolor",
+        "border-right-color": "currentcolor",
+        "border-bottom-color": "currentcolor",
+        "border-left-color": "currentcolor",
+        "border-image-source": "none",
+        "border-image-slice": "100%",
+        "border-image-width": "1",
+        "border-image-outset": "0",
+        "border-image-repeat": "stretch",
+        "border-color": "var(--border)",
+        "font": "inherit",
+        "font-feature-settings": "inherit",
+        "font-variation-settings": "inherit",
+        "letter-spacing": "inherit",
+        "color": "var(--primary)",
+        "border-radius": "0",
+        "background-color": "transparent",
+        "opacity": "1",
+        "font-style": "inherit",
+        "font-variant-ligatures": "inherit",
+        "font-variant-caps": "inherit",
+        "font-variant-numeric": "inherit",
+        "font-variant-east-asian": "inherit",
+        "font-variant-alternates": "inherit",
+        "font-variant-position": "inherit",
+        "font-variant-emoji": "inherit",
+        "font-weight": "inherit",
+        "font-stretch": "inherit",
+        "font-size": "10px",
+        "line-height": "inherit",
+        "font-family": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, monospace",
+        "font-optical-sizing": "inherit",
+        "font-size-adjust": "inherit",
+        "font-kerning": "inherit",
+        "font-language-override": "inherit",
+        "border-top-left-radius": "0px",
+        "border-top-right-radius": "0px",
+        "border-bottom-right-radius": "0px",
+        "border-bottom-left-radius": "0px",
+        "appearance": "button",
+        "cursor": "pointer"
+      },
+      "inheritedCount": 14,
+      "classBuckets": {
+        "animation": [],
+        "transition": [],
+        "color": [
+          "text-primary"
+        ],
+        "border": [],
+        "radius": [],
+        "shadow": [],
+        "spacing": [],
+        "typography": [
+          "font-mono",
+          "text-[10px]"
+        ],
+        "layout": [],
+        "stateVariants": [
+          "hover:underline"
+        ],
+        "other": [
+          "hover:underline",
+          "cursor-pointer"
+        ]
+      }
+    },
+    {
+      "id": "uig_1e96363b",
+      "primitiveType": "textarea",
+      "tag": "textarea",
+      "role": null,
+      "hasPopup": null,
+      "count": 1,
+      "sampleLabels": [
+        "Hello {{applicantName}}, Thank you for submitting {{formTitl"
+      ],
+      "sampleSelector": "[data-uig-id=\"uig_1e96363b\"]",
+      "reactComponents": [
+        "Textarea",
+        "EmailsTemplatesView",
+        "MotionDOMComponent",
+        "PopChildMeasure",
+        "PopChild",
+        "PresenceChild"
+      ],
+      "bbox": {
+        "x": 694,
+        "y": 359,
+        "w": 689,
+        "h": 150
+      },
+      "classList": [
+        "flex",
+        "w-full",
+        "rounded-lg",
+        "border",
+        "border-input",
+        "bg-card",
+        "px-3",
+        "py-2",
+        "text-foreground",
+        "transition-colors",
+        "placeholder:text-muted-foreground/70",
+        "focus-visible:outline-none",
+        "focus-visible:ring-2",
+        "focus-visible:ring-ring/40",
+        "focus-visible:border-primary",
+        "disabled:cursor-not-allowed",
+        "disabled:opacity-50",
+        "min-h-[150px]",
+        "font-mono",
+        "text-xs",
+        "leading-relaxed"
+      ],
+      "computed": {
+        "display": "flex",
+        "position": "static",
+        "fontFamily": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, monospace",
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "lineHeight": "19.5px",
+        "letterSpacing": "normal",
+        "color": "rgb(15, 23, 42)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "borderTopWidth": "1px",
+        "borderTopStyle": "solid",
+        "borderTopColor": "rgb(203, 213, 225)",
+        "borderBottomWidth": "1px",
+        "borderBottomColor": "rgb(203, 213, 225)",
+        "borderRadius": "10px",
+        "boxShadow": "none",
+        "paddingTop": "8px",
+        "paddingRight": "12px",
+        "paddingBottom": "8px",
+        "paddingLeft": "12px",
+        "gap": "normal",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "animationTimingFunction": "ease",
+        "opacity": "1",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(15, 23, 42)",
+        "outlineOffset": "0px",
+        "cursor": "text",
+        "transitionProperty": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+        "transitionDuration": "150ms",
+        "transitionTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "transform": "none",
+        "backdropFilter": "none",
+        "outlineWidth": "3px",
+        "backgroundGradient": "none",
+        "colorHex": "#0f172a",
+        "backgroundColorHex": "#ffffff",
+        "borderTopColorHex": "#cbd5e1",
+        "borderBottomColorHex": "#cbd5e1",
+        "outlineColorHex": "#0f172a",
+        "boxShadowNorm": "none",
+        "borderRadiusNorm": "10px",
+        "fontFamilyPrimary": "JetBrains Mono"
+      },
+      "states": {
+        "probed": true,
+        "focusDiff": {
+          "borderTopColor": {
+            "from": "#cbd5e1",
+            "to": "#0f766e"
+          },
+          "boxShadow": {
+            "from": "none",
+            "to": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, 0 0 0 2px #0f756e66, transparent 0 0 0 0"
+          },
+          "outlineColor": {
+            "from": "#0f172a",
+            "to": "#101010"
+          },
+          "outlineWidth": {
+            "from": "3px",
+            "to": "1px"
+          }
+        },
+        "focusVisibleMatched": true,
+        "variance": {
+          "instancesProbed": 1,
+          "hoverDistinct": 1,
+          "focusDistinct": 1
+        },
+        "instances": [
+          {
+            "instance": 0,
+            "focusDiff": {
+              "borderTopColor": {
+                "from": "#cbd5e1",
+                "to": "#0f766e"
+              },
+              "boxShadow": {
+                "from": "none",
+                "to": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, 0 0 0 2px #0f756e66, transparent 0 0 0 0"
+              },
+              "outlineColor": {
+                "from": "#0f172a",
+                "to": "#101010"
+              },
+              "outlineWidth": {
+                "from": "3px",
+                "to": "1px"
+              }
+            }
+          }
+        ]
+      },
+      "declared": {
+        "box-sizing": "border-box",
+        "margin": "0",
+        "padding": "0",
+        "border": "0 solid",
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px",
+        "border-top-width": "1px",
+        "border-right-width": "1px",
+        "border-bottom-width": "1px",
+        "border-left-width": "1px",
+        "border-top-style": "solid",
+        "border-right-style": "solid",
+        "border-bottom-style": "solid",
+        "border-left-style": "solid",
+        "border-top-color": "currentcolor",
+        "border-right-color": "currentcolor",
+        "border-bottom-color": "currentcolor",
+        "border-left-color": "currentcolor",
+        "border-image-source": "none",
+        "border-image-slice": "100%",
+        "border-image-width": "1",
+        "border-image-outset": "0",
+        "border-image-repeat": "stretch",
+        "border-color": "var(--input)",
+        "font": "inherit",
+        "font-feature-settings": "inherit",
+        "font-variation-settings": "inherit",
+        "letter-spacing": "inherit",
+        "color": "var(--foreground)",
+        "border-radius": "var(--radius)",
+        "background-color": "var(--card)",
+        "opacity": "1",
+        "font-style": "inherit",
+        "font-variant-ligatures": "inherit",
+        "font-variant-caps": "inherit",
+        "font-variant-numeric": "inherit",
+        "font-variant-east-asian": "inherit",
+        "font-variant-alternates": "inherit",
+        "font-variant-position": "inherit",
+        "font-variant-emoji": "inherit",
+        "font-weight": "inherit",
+        "font-stretch": "inherit",
+        "font-size": "var(--text-xs)",
+        "line-height": "var(--leading-relaxed)",
+        "font-family": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, monospace",
+        "font-optical-sizing": "inherit",
+        "font-size-adjust": "inherit",
+        "font-kerning": "inherit",
+        "font-language-override": "inherit",
+        "border-top-left-radius": "0px",
+        "border-top-right-radius": "0px",
+        "border-bottom-right-radius": "0px",
+        "border-bottom-left-radius": "0px",
+        "resize": "vertical",
+        "display": "flex",
+        "min-height": "150px",
+        "width": "100%",
+        "border-style": "var(--tw-border-style)",
+        "border-width": "1px",
+        "padding-inline": "calc(var(--spacing) * 3)",
+        "padding-block": "calc(var(--spacing) * 2)",
+        "--tw-leading": "var(--leading-relaxed)",
+        "transition-property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+        "transition-timing-function": "var(--tw-ease, var(--default-transition-timing-function))",
+        "transition-duration": "var(--tw-duration, var(--default-transition-duration))"
+      },
+      "inheritedCount": 12,
+      "classBuckets": {
+        "animation": [],
+        "transition": [
+          "transition-colors"
+        ],
+        "color": [
+          "bg-card",
+          "text-foreground",
+          "placeholder:text-muted-foreground/70"
+        ],
+        "border": [
+          "border",
+          "border-input",
+          "focus-visible:outline-none",
+          "focus-visible:ring-2",
+          "focus-visible:ring-ring/40",
+          "focus-visible:border-primary"
+        ],
+        "radius": [
+          "rounded-lg"
+        ],
+        "shadow": [],
+        "spacing": [
+          "px-3",
+          "py-2"
+        ],
+        "typography": [
+          "font-mono",
+          "text-xs",
+          "leading-relaxed"
+        ],
+        "layout": [
+          "flex",
+          "w-full",
+          "min-h-[150px]"
+        ],
+        "stateVariants": [
+          "focus-visible:outline-none",
+          "focus-visible:ring-2",
+          "focus-visible:ring-ring/40",
+          "focus-visible:border-primary",
+          "disabled:cursor-not-allowed",
+          "disabled:opacity-50"
+        ],
+        "other": [
+          "disabled:cursor-not-allowed",
+          "disabled:opacity-50"
+        ]
+      }
+    },
+    {
+      "id": "uig_33f882fe",
+      "primitiveType": "card_surface",
+      "tag": "div",
+      "role": null,
+      "hasPopup": null,
+      "count": 1,
+      "sampleLabels": [
+        "Rendered sample preview Subject: We received your applicatio"
+      ],
+      "sampleSelector": "[data-uig-id=\"uig_33f882fe\"]",
+      "reactComponents": [
+        "EmailsTemplatesView",
+        "MotionDOMComponent",
+        "PopChildMeasure",
+        "PopChild",
+        "PresenceChild",
+        "AnimatePresence"
+      ],
+      "bbox": {
+        "x": 669,
+        "y": 554,
+        "w": 739,
+        "h": 325
+      },
+      "classList": [
+        "rounded-xl",
+        "border",
+        "border-border",
+        "bg-card",
+        "p-6",
+        "space-y-3"
+      ],
+      "computed": {
+        "display": "block",
+        "position": "static",
+        "fontFamily": "\"Public Sans\", -apple-system, BlinkMacSystemFont, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(15, 23, 42)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "borderTopWidth": "1px",
+        "borderTopStyle": "solid",
+        "borderTopColor": "rgb(226, 232, 240)",
+        "borderBottomWidth": "1px",
+        "borderBottomColor": "rgb(226, 232, 240)",
+        "borderRadius": "14px",
+        "boxShadow": "none",
+        "paddingTop": "24px",
+        "paddingRight": "24px",
+        "paddingBottom": "24px",
+        "paddingLeft": "24px",
+        "gap": "normal",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "animationTimingFunction": "ease",
+        "opacity": "1",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(15, 23, 42)",
+        "outlineOffset": "0px",
+        "cursor": "auto",
+        "transitionProperty": "all",
+        "transitionDuration": "0ms",
+        "transitionTimingFunction": "ease",
+        "transform": "none",
+        "backdropFilter": "none",
+        "outlineWidth": "3px",
+        "backgroundGradient": "none",
+        "colorHex": "#0f172a",
+        "backgroundColorHex": "#ffffff",
+        "borderTopColorHex": "#e2e8f0",
+        "borderBottomColorHex": "#e2e8f0",
+        "outlineColorHex": "#0f172a",
+        "boxShadowNorm": "none",
+        "borderRadiusNorm": "14px",
+        "fontFamilyPrimary": "Public Sans"
+      },
+      "states": {
+        "probed": false
+      },
+      "declared": {
+        "box-sizing": "border-box",
+        "margin": "0",
+        "padding": "calc(var(--spacing) * 6)",
+        "border": "0 solid",
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px",
+        "border-top-width": "1px",
+        "border-right-width": "1px",
+        "border-bottom-width": "1px",
+        "border-left-width": "1px",
+        "border-top-style": "solid",
+        "border-right-style": "solid",
+        "border-bottom-style": "solid",
+        "border-left-style": "solid",
+        "border-top-color": "currentcolor",
+        "border-right-color": "currentcolor",
+        "border-bottom-color": "currentcolor",
+        "border-left-color": "currentcolor",
+        "border-image-source": "none",
+        "border-image-slice": "100%",
+        "border-image-width": "1",
+        "border-image-outset": "0",
+        "border-image-repeat": "stretch",
+        "border-color": "var(--border)",
+        "border-radius": "calc(var(--radius) + 4px)",
+        "border-style": "var(--tw-border-style)",
+        "border-width": "1px",
+        "background-color": "var(--card)"
+      },
+      "inheritedCount": 10,
+      "classBuckets": {
+        "animation": [],
+        "transition": [],
+        "color": [
+          "bg-card"
+        ],
+        "border": [
+          "border",
+          "border-border"
+        ],
+        "radius": [
+          "rounded-xl"
+        ],
+        "shadow": [],
+        "spacing": [
+          "p-6",
+          "space-y-3"
+        ],
+        "typography": [],
+        "layout": [],
+        "stateVariants": [],
+        "other": []
+      }
+    },
+    {
+      "id": "uig_29ac2dea",
+      "primitiveType": "card_surface",
+      "tag": "div",
+      "role": null,
+      "hasPopup": null,
+      "count": 1,
+      "sampleLabels": [
+        "Subject: We received your application VC-AF81650B — Veritas "
+      ],
+      "sampleSelector": "[data-uig-id=\"uig_29ac2dea\"]",
+      "reactComponents": [
+        "EmailsTemplatesView",
+        "MotionDOMComponent",
+        "PopChildMeasure",
+        "PopChild",
+        "PresenceChild",
+        "AnimatePresence"
+      ],
+      "bbox": {
+        "x": 694,
+        "y": 607,
+        "w": 689,
+        "h": 247
+      },
+      "classList": [
+        "rounded-lg",
+        "border",
+        "border-border",
+        "bg-background",
+        "p-4",
+        "space-y-2.5",
+        "text-xs"
+      ],
+      "computed": {
+        "display": "block",
+        "position": "static",
+        "fontFamily": "\"Public Sans\", -apple-system, BlinkMacSystemFont, sans-serif",
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "lineHeight": "16px",
+        "letterSpacing": "normal",
+        "color": "rgb(15, 23, 42)",
+        "backgroundColor": "rgb(248, 250, 252)",
+        "borderTopWidth": "1px",
+        "borderTopStyle": "solid",
+        "borderTopColor": "rgb(226, 232, 240)",
+        "borderBottomWidth": "1px",
+        "borderBottomColor": "rgb(226, 232, 240)",
+        "borderRadius": "10px",
+        "boxShadow": "none",
+        "paddingTop": "16px",
+        "paddingRight": "16px",
+        "paddingBottom": "16px",
+        "paddingLeft": "16px",
+        "gap": "normal",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "animationTimingFunction": "ease",
+        "opacity": "1",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(15, 23, 42)",
+        "outlineOffset": "0px",
+        "cursor": "auto",
+        "transitionProperty": "all",
+        "transitionDuration": "0ms",
+        "transitionTimingFunction": "ease",
+        "transform": "none",
+        "backdropFilter": "none",
+        "outlineWidth": "3px",
+        "backgroundGradient": "none",
+        "colorHex": "#0f172a",
+        "backgroundColorHex": "#f8fafc",
+        "borderTopColorHex": "#e2e8f0",
+        "borderBottomColorHex": "#e2e8f0",
+        "outlineColorHex": "#0f172a",
+        "boxShadowNorm": "none",
+        "borderRadiusNorm": "10px",
+        "fontFamilyPrimary": "Public Sans"
+      },
+      "states": {
+        "probed": false
+      },
+      "declared": {
+        "box-sizing": "border-box",
+        "margin": "0",
+        "padding": "calc(var(--spacing) * 4)",
+        "border": "0 solid",
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px",
+        "border-top-width": "1px",
+        "border-right-width": "1px",
+        "border-bottom-width": "1px",
+        "border-left-width": "1px",
+        "border-top-style": "solid",
+        "border-right-style": "solid",
+        "border-bottom-style": "solid",
+        "border-left-style": "solid",
+        "border-top-color": "currentcolor",
+        "border-right-color": "currentcolor",
+        "border-bottom-color": "currentcolor",
+        "border-left-color": "currentcolor",
+        "border-image-source": "none",
+        "border-image-slice": "100%",
+        "border-image-width": "1",
+        "border-image-outset": "0",
+        "border-image-repeat": "stretch",
+        "border-color": "var(--border)",
+        "border-radius": "var(--radius)",
+        "border-style": "var(--tw-border-style)",
+        "border-width": "1px",
+        "background-color": "var(--background)",
+        "font-size": "var(--text-xs)",
+        "line-height": "var(--tw-leading, var(--text-xs--line-height))"
+      },
+      "inheritedCount": 11,
+      "classBuckets": {
+        "animation": [],
+        "transition": [],
+        "color": [
+          "bg-background"
+        ],
+        "border": [
+          "border",
+          "border-border"
+        ],
+        "radius": [
+          "rounded-lg"
+        ],
+        "shadow": [],
+        "spacing": [
+          "p-4",
+          "space-y-2.5"
+        ],
+        "typography": [
+          "text-xs"
+        ],
+        "layout": [],
+        "stateVariants": [],
+        "other": []
+      }
+    }
+  ],
+  "edges": [
+    {
+      "type": "contains",
+      "from": "uig_e4090af5",
+      "to": "uig_1bb0706a"
+    },
+    {
+      "type": "contains",
+      "from": "uig_e4090af5",
+      "to": "uig_e9efb91a"
+    },
+    {
+      "type": "contains",
+      "from": "uig_36f887b7",
+      "to": "uig_c411d23b"
+    },
+    {
+      "type": "contains",
+      "from": "uig_36f887b7",
+      "to": "uig_8f267771"
+    },
+    {
+      "type": "contains",
+      "from": "uig_8f267771",
+      "to": "uig_1ccf9684"
+    },
+    {
+      "type": "contains",
+      "from": "uig_36f887b7",
+      "to": "uig_c4e980af"
+    },
+    {
+      "type": "contains",
+      "from": "uig_36f887b7",
+      "to": "uig_ea60b1b5"
+    },
+    {
+      "type": "contains",
+      "from": "uig_36f887b7",
+      "to": "uig_1e96363b"
+    },
+    {
+      "type": "contains",
+      "from": "uig_33f882fe",
+      "to": "uig_29ac2dea"
+    }
+  ]
+}

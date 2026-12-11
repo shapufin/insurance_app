@@ -74,14 +74,20 @@ test("admin adds two fields by keyboard, publishes them, and the portal shows th
   await expect(page.getByRole("heading", { name: "Dizajneri i formularit" })).toBeVisible();
   await expect(page.getByText("Formulari nuk ka ende fusha.")).toBeVisible();
 
-  // Keyboard only: focus the palette entry, press Enter.
-  await page.getByRole("button", { name: /^Tekst\b/ }).focus();
+  // Keyboard only: open the add dialog, filter, and add the first result with the arrow keys.
+  await page.getByRole("button", { name: "Shto fushë", exact: true }).focus();
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("status").last()).toHaveText("Fusha u shtua dhe u zgjodh.");
+  const addDialog = page.getByRole("dialog");
+  await expect(addDialog.getByRole("textbox", { name: "Kërko fushat" })).toBeFocused();
+  await page.keyboard.type("tekst i shkurtër");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("builder-status")).toHaveText("Fusha u shtua dhe u zgjodh.");
   await page.getByRole("textbox", { name: "Titulli i pyetjes", exact: true }).fill("Emri i plotë");
   await page.getByRole("switch", { name: "Fushë e detyrueshme" }).click();
 
-  await page.getByRole("button", { name: /^Menu rënëse/ }).click();
+  await page.getByRole("button", { name: "Shto fushë", exact: true }).click();
+  await addDialog.getByRole("button", { name: /^Paketa shërbimi me çmim/ }).click();
   await page.getByRole("textbox", { name: "Titulli i pyetjes", exact: true }).fill("Mbulesa");
   const optionLabels = page.getByRole("textbox", { name: "Emërtimi i zgjedhjes", exact: true });
   await optionLabels.nth(0).fill("Bazë");
@@ -93,7 +99,7 @@ test("admin adds two fields by keyboard, publishes them, and the portal shows th
   // The publish bar counts the honest diff against the published version (none yet: two additions).
   await expect(page.getByText("2 ndryshime të pa publikuara")).toBeVisible();
   await page.getByRole("button", { name: "Ruaj draftin" }).click();
-  await expect(page.getByRole("status").last()).toHaveText("Drafti u ruajt.");
+  await expect(page.getByTestId("builder-status")).toHaveText("Drafti u ruajt.");
 
   await page.getByRole("button", { name: "Publiko drejtpërdrejt", exact: true }).click();
   const dialog = page.getByRole("dialog");
@@ -101,7 +107,7 @@ test("admin adds two fields by keyboard, publishes them, and the portal shows th
   await expect(dialog.getByText("Fushë e re: Mbulesa")).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath("publish-confirm-light.png") });
   await dialog.getByRole("button", { name: "Publiko ndryshimet" }).click();
-  await expect(page.getByRole("status").last()).toHaveText("Formulari u publikua.");
+  await expect(page.getByTestId("builder-status")).toHaveText("Formulari u publikua.");
   await expect(page.getByText("Versioni", { exact: false }).first()).toBeVisible();
 
   // A customer in a separate browser context sees the new fields without any restart.
@@ -152,7 +158,8 @@ test("admin edits client names and resets the password from the users screen", a
   await page.goto("/admin/users");
   const row = page.getByRole("row").filter({ hasText: targetEmail });
 
-  await row.getByRole("button", { name: "Ndrysho emrin" }).click();
+  await row.getByRole("button", { name: /Veprimet e llogarisë/ }).click();
+  await page.getByRole("menuitem", { name: "Ndrysho emrin" }).click();
   const editDialog = page.getByRole("dialog");
   await editDialog.getByLabel("Emri", { exact: true }).fill("Arta");
   await editDialog.getByLabel("Mbiemri").fill("Krasniqi");
@@ -160,7 +167,8 @@ test("admin edits client names and resets the password from the users screen", a
   await expect(editDialog).toHaveCount(0);
   await expect(row).toContainText("Arta Krasniqi");
 
-  await row.getByRole("button", { name: "Rivendos fjalëkalimin" }).click();
+  await row.getByRole("button", { name: /Veprimet e llogarisë/ }).click();
+  await page.getByRole("menuitem", { name: "Rivendos fjalëkalimin" }).click();
   const resetDialog = page.getByRole("dialog");
   await resetDialog.getByLabel("Fjalëkalimi i ri").fill("Brand-New-Client-2026!");
   await resetDialog.getByLabel("Konfirmo fjalëkalimin e ri").fill("Different-Password-2026!");
@@ -278,7 +286,7 @@ test("SMTP configuration is discoverable beside email templates", async ({ page 
   await expect(page.getByRole("heading", { name: "Konfigurimi i serverit SMTP" })).toHaveCount(0);
 });
 
-test("a submission opens in a wide sectioned dialog and supports approval email resend", async ({ page, browser }, testInfo) => {
+test("a submission opens in a right sheet and supports approval email resend", async ({ page, browser }, testInfo) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   // Publish a known schema through the admin API, so this test does not depend on the test above.
   await signIn(page, adminEmail);
@@ -336,7 +344,10 @@ test("a submission opens in a wide sectioned dialog and supports approval email 
   await expect(dialog.getByRole("heading", { name: submission.reference_code })).toBeVisible();
   await expect
     .poll(() => dialog.evaluate((node) => node.getBoundingClientRect().width))
-    .toBeGreaterThan(1024);
+    .toBeGreaterThan(720);
+  await expect
+    .poll(() => dialog.evaluate((node) => node.getBoundingClientRect().width))
+    .toBeLessThanOrEqual(800);
   await expect(dialog.getByRole("heading", { name: "Të dhënat e aplikantit" })).toBeVisible();
   await expect(dialog.getByRole("heading", { name: "Përgjigjet dhe çmimi" })).toBeVisible();
   await expect(dialog.getByRole("button", { name: "Ridërgo emailin" })).toBeDisabled();
@@ -344,6 +355,12 @@ test("a submission opens in a wide sectioned dialog and supports approval email 
   await expect.poll(() => dialog.evaluate((node) => node.contains(document.activeElement))).toBe(true);
   await page.screenshot({ path: testInfo.outputPath("submission-detail-1440-pending-light.png") });
   await expect(dialog.getByText("Pa shënime.")).toBeVisible();
+  const footerBox = await dialog.getByTestId("submission-persistent-actions").evaluate((node) => {
+    const rect = node.getBoundingClientRect();
+    return { top: rect.top, bottom: rect.bottom, viewportHeight: window.innerHeight };
+  });
+  expect(footerBox.bottom).toBeLessThanOrEqual(footerBox.viewportHeight);
+  expect(footerBox.top).toBeGreaterThanOrEqual(0);
   await dialog.getByRole("button", { name: "Mirato aplikimin" }).click();
   await expect(dialog.getByRole("button", { name: "Ridërgo emailin" })).toBeEnabled();
   await dialog.getByRole("button", { name: "Ridërgo emailin" }).click();
@@ -372,7 +389,7 @@ test("a submission opens in a wide sectioned dialog and supports approval email 
   await page.evaluate(() => (document.documentElement.dataset.theme = "light"));
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.getByRole("button", { name: "Mbyll" }).click();
-  await expect(page.getByRole("heading", { name: "Aplikimet dhe raportet" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Aplikimet & raportet PDF" })).toBeVisible();
 
   // The standalone route still renders for direct links.
   await page.goto(`/admin/submissions/${submission.id}`);
@@ -577,8 +594,8 @@ test("every admin screen renders its title, fits 360px, and the settings save pe
   expect(seededSettings.status()).toBe(200);
   await page.setViewportSize({ width: 360, height: 800 });
   const screens: [string, string][] = [
-    ["/admin", "Analitika e operacioneve"],
-    ["/admin/analytics", "Analitika"],
+    ["/admin", "Analitika operative"],
+    ["/admin/analytics", "Analitika operative"],
     ["/admin/users", "Lista e përdoruesve"],
     ["/admin/emails", "Verifikimi i email-eve dhe shabllonet"],
     ["/admin/logs", "Regjistrat e sistemit"],

@@ -47,6 +47,9 @@ class FormSchema(models.Model):
     description = models.TextField(blank=True, default="")
     design = models.CharField(max_length=40, choices=Design.choices, default=Design.CLASSIC)
     design_tokens = models.JSONField(default=dict)
+    translations = models.JSONField(default=dict, blank=True)
+    base_fee = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    pricing_version = models.PositiveSmallIntegerField(default=1)
     draft_revision = models.PositiveIntegerField(default=1)
     retired_at = models.DateTimeField(null=True, blank=True, db_index=True)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -71,12 +74,20 @@ class FormField(models.Model):
         RADIO = "radio", "Zgjedhje"
         CHECKBOX = "checkbox", "Kuti kontrolli"
         PRICE_TIER = "price_tier", "Nivel çmimi"
+        SIGNATURE = "signature", "Nënshkrim"
+        SECTION_DIVIDER = "section_divider", "Ndarës seksioni"
+        DATE_RANGE = "date_range", "Interval datash"
+        NUMBER_STEPPER = "number_stepper", "Sasia"
+        FORMULA_DISPLAY = "formula_display", "Vlera e llogaritur"
+        REPEATABLE_GROUP = "repeatable_group", "Grup i përsëritshëm"
+        FILE_UPLOAD = "file_upload", "Ngarkim skedari"
+        CONSENT = "consent", "Pëlqim"
 
     schema = models.ForeignKey(FormSchema, on_delete=models.CASCADE, related_name="fields")
     label = models.CharField(max_length=150)
     # Derived once from the label on creation, then fixed. Renaming a label keeps the key.
     field_key = models.CharField(max_length=40)
-    field_type = models.CharField(max_length=10, choices=FieldType.choices)
+    field_type = models.CharField(max_length=20, choices=FieldType.choices)
     required = models.BooleanField(default=False)
     position = models.PositiveIntegerField(default=0)
     is_active = models.BooleanField(default=True)
@@ -87,6 +98,10 @@ class FormField(models.Model):
     price_delta = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
     # [{value, label, price_delta, price_multiplier}] with money as strings. Only select, radio, price_tier use it.
     options = models.JSONField(default=list, blank=True, encoder=DjangoJSONEncoder)
+    config = models.JSONField(default=dict, blank=True, encoder=DjangoJSONEncoder)
+    translations = models.JSONField(default=dict, blank=True, encoder=DjangoJSONEncoder)
+    visibility_rule = models.JSONField(null=True, blank=True, encoder=DjangoJSONEncoder)
+    pricing_rule = models.JSONField(null=True, blank=True, encoder=DjangoJSONEncoder)
 
     class Meta:
         ordering: ClassVar[list[str]] = ["position", "id"]
@@ -106,6 +121,9 @@ class SchemaVersion(models.Model):
     description = models.TextField(blank=True, default="")
     design = models.CharField(max_length=40, default="classic")
     design_tokens = models.JSONField(default=dict)
+    translations = models.JSONField(default=dict, blank=True)
+    base_fee = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    pricing_version = models.PositiveSmallIntegerField(default=1)
     snapshot = models.JSONField()
     created_at = models.DateTimeField(auto_now_add=True)
 

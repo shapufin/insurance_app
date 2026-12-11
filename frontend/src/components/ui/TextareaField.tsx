@@ -9,7 +9,7 @@ import {
 } from "react";
 import { CircleAlert } from "lucide-react";
 import { cn } from "../../lib/cn";
-import { sq } from "../../lib/messages";
+import { useMessages } from "../../lib/locale";
 
 type Props = TextareaHTMLAttributes<HTMLTextAreaElement> & {
   label: string;
@@ -27,6 +27,7 @@ export const TextareaField = forwardRef<HTMLTextAreaElement, Props>(function Tex
   { label, error, hint, className, id, "aria-describedby": ariaDescribedBy, showCount, autoGrow = false, compact = false, maxLength, value, defaultValue, onChange, ...rest },
   ref,
 ) {
+  const m = useMessages();
   const generated = useId();
   const inputId = id ?? generated;
   const errorId = `${inputId}-error`;
@@ -52,9 +53,9 @@ export const TextareaField = forwardRef<HTMLTextAreaElement, Props>(function Tex
     const nextLength = event.currentTarget.value.length;
     setLength(nextLength);
     if (maxLength !== undefined && nextLength >= maxLength) {
-      setAnnouncement(sq.common.limitReached(nextLength, maxLength));
+      setAnnouncement(m.common.limitReached(nextLength, maxLength));
     } else if (maxLength !== undefined && length <= maxLength * 0.9 && nextLength > maxLength * 0.9) {
-      setAnnouncement(sq.common.limitApproaching(nextLength, maxLength));
+      setAnnouncement(m.common.limitApproaching(nextLength, maxLength));
     } else if (maxLength !== undefined && length >= maxLength && nextLength < maxLength) {
       setAnnouncement("");
     } else if (maxLength === undefined || nextLength <= maxLength * 0.9) {
@@ -116,7 +117,7 @@ export const TextareaField = forwardRef<HTMLTextAreaElement, Props>(function Tex
                 {maxLength !== undefined ? `${length}/${maxLength}` : length}
               </span>
               <span id={countDescriptionId} className="sr-only">
-                {maxLength !== undefined ? sq.common.characterCount(length, maxLength) : length}
+                {maxLength !== undefined ? m.common.characterCount(length, maxLength) : length}
               </span>
               <span id={countAnnouncementId} className="sr-only" aria-live="polite" aria-atomic="true">
                 {announcement}

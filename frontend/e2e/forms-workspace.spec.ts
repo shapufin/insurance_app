@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
+import { expect, test, type APIRequestContext, type Locator, type Page } from "@playwright/test";
 
 const API = process.env.E2E_API ?? "http://127.0.0.1:8123";
 const DEV_DB = process.env.APP_DEV_DB ?? "";
@@ -18,6 +18,11 @@ async function csrfHeaders(request: APIRequestContext): Promise<Record<string, s
   const state = await request.storageState();
   const token = state.cookies.find((c) => c.name === "csrftoken")?.value ?? "";
   return { "X-CSRFToken": token, "Content-Type": "application/json" };
+}
+
+async function fieldAction(page: Page, card: Locator, action: string): Promise<void> {
+  await card.getByRole("button", { name: "Veprime për fushën" }).click();
+  await page.getByRole("menuitem", { name: action }).click();
 }
 
 async function signIn(page: Page, email: string): Promise<void> {
@@ -234,7 +239,8 @@ test("editor supports visual actions, JSON validation/reset, zero-mutation Previ
   await expect(page.getByRole("heading", { level: 1, name: "Dizajneri i formularit" })).toBeVisible();
 
   // Add Text field, verify active toggle and label.
-  await page.getByRole("button", { name: /^Tekst\b/ }).click();
+  await page.getByRole("button", { name: "Shto fushë", exact: true }).click();
+  await page.getByRole("dialog").getByRole("button", { name: /^Tekst i shkurtër/ }).click();
   await page.getByRole("textbox", { name: "Titulli i pyetjes", exact: true }).fill("Emri");
   await page.getByRole("switch", { name: "Fushë e detyrueshme" }).click();
 
@@ -245,7 +251,8 @@ test("editor supports visual actions, JSON validation/reset, zero-mutation Previ
   await page.getByRole("switch", { name: "Fushë aktive" }).click();
 
   // Add Select field with option value, price delta, and multiplier.
-  await page.getByRole("button", { name: /^Menu rënëse/ }).click();
+  await page.getByRole("button", { name: "Shto fushë", exact: true }).click();
+  await page.getByRole("dialog").getByRole("button", { name: /^Paketa shërbimi me çmim/ }).click();
   await page.getByRole("textbox", { name: "Titulli i pyetjes", exact: true }).fill("Paketa");
   await page.getByRole("textbox", { name: "Emërtimi i zgjedhjes", exact: true }).nth(0).fill("Bazë");
   await page.getByRole("button", { name: "Më shumë cilësime" }).click();
@@ -262,27 +269,26 @@ test("editor supports visual actions, JSON validation/reset, zero-mutation Previ
 
   // Save draft, then duplicate and test insert-between + move + delete.
   await page.getByRole("button", { name: "Ruaj draftin" }).click();
-  await expect(page.getByRole("status").last()).toHaveText("Drafti u ruajt.");
+  await expect(page.getByTestId("builder-status")).toHaveText("Drafti u ruajt.");
 
   // Publish v1 so we can verify draft edits/deletions later leave v1 intact.
   await page.getByRole("button", { name: "Publiko drejtpërdrejt" }).click();
   const pubDialog = page.getByRole("dialog");
   await expect(pubDialog.getByText(/Auto Kasko -> Versioni 1/)).toBeVisible();
   await pubDialog.getByRole("button", { name: "Publiko ndryshimet" }).click();
-  await expect(page.getByRole("status").last()).toHaveText("Formulari u publikua.");
+  await expect(page.getByTestId("builder-status")).toHaveText("Formulari u publikua.");
 
   // Duplicate "Paketa", insert-between, then remove duplicated field.
-  await page.getByRole("button", { name: "Dubliko fushën" }).nth(1).click();
-  await expect(page.getByRole("status").last()).toHaveText("Fusha u dublikua.");
+  await fieldAction(page, page.locator("[data-canvas-card]").nth(1), "Dubliko fushën");
+  await expect(page.getByTestId("builder-status")).toHaveText("Fusha u dublikua.");
   await expect(page.getByRole("button", { name: /Paketa \(kopje\)/ })).toBeVisible();
 
   await page.getByRole("button", { name: "Shto fushë këtu" }).first().click();
-  await page.getByRole("button", { name: "Po ose jo", exact: true }).click();
+  await page.getByRole("dialog").getByRole("button", { name: /^Kuti zgjedhjeje shtesë/ }).click();
   await page.getByRole("textbox", { name: "Titulli i pyetjes", exact: true }).fill("Shtesë e përkohshme");
 
-  // Mode switching: Visual -> Të avancuara -> Skema JSON preserves unsaved draft, validates invalid JSON, resets cleanly.
-  await page.getByRole("button", { name: /Të avancuara/ }).click();
-  await page.getByRole("menuitem", { name: "Skema JSON" }).click();
+  // The Advanced tab opens JSON mode and preserves the unsaved draft.
+  await page.getByRole("tab", { name: /Të avancuara/ }).click();
   const jsonBox = page.getByLabel("JSON i skemës së fushave");
   await expect(jsonBox).toContainText("Shtesë e përkohshme");
 
@@ -297,11 +303,12 @@ test("editor supports visual actions, JSON validation/reset, zero-mutation Previ
 
   // Reset to saved draft restores clean saved fields.
   await page.getByRole("button", { name: "Rikthe draftin e ruajtur" }).click();
-  await expect(page.getByRole("status").last()).toHaveText("Drafti i ruajtur u rikthye.");
+  await expect(page.getByTestId("builder-status")).toHaveText("Drafti i ruajtur u rikthye.");
 
   // Preview mode: verify 0 API requests while switching to Preview, interacting, and submitting locally.
   await page.getByRole("tab", { name: "Vizuale" }).click();
-  await page.getByRole("button", { name: /^Tekst\b/ }).click();
+  await page.getByRole("button", { name: "Shto fushë", exact: true }).click();
+  await page.getByRole("dialog").getByRole("button", { name: /^Tekst i shkurtër/ }).click();
   await page.getByRole("textbox", { name: "Titulli i pyetjes", exact: true }).fill("Fushë parapamje");
 
   const previewRequests: string[] = [];
@@ -373,7 +380,7 @@ test("stale draft save returns 409 conflict while preserving local edits", async
 
   // Overwrite with local edits succeeds.
   await page.getByRole("button", { name: "Mbishkruaj me versionin tim" }).click();
-  await expect(page.getByRole("status").last()).toHaveText("Drafti u ruajt.");
+  await expect(page.getByTestId("builder-status")).toHaveText("Drafti u ruajt.");
   await expect(page.getByText("Konflikt i ruajtjes së draftit")).toHaveCount(0);
 });
 
@@ -389,13 +396,16 @@ test("form design and field rows can be configured and saved from the editor", a
 
   await page.goto(`/admin/forms/${formKey}`);
   await expect(page.getByRole("heading", { level: 1, name: "Dizajneri i formularit" })).toBeVisible();
-  await page.getByRole("button", { name: /^Tekst\b/ }).click();
+  await page.getByRole("button", { name: "Shto fushë", exact: true }).click();
+  await page.getByRole("dialog").getByRole("button", { name: /^Tekst i shkurtër/ }).click();
   await page.getByRole("textbox", { name: "Titulli i pyetjes", exact: true }).fill("Emri");
-  await page.getByRole("button", { name: /^Tekst\b/ }).click();
+  await page.getByRole("button", { name: "Shto fushë", exact: true }).click();
+  await page.getByRole("dialog").getByRole("button", { name: /^Tekst i shkurtër/ }).click();
   await page.getByRole("textbox", { name: "Titulli i pyetjes", exact: true }).fill("Mbiemri");
-  await page.getByRole("button", { name: "Bashko me fushën pas" }).click();
-  await expect(page.getByRole("status").last()).toHaveText("Fushat u bashkuan në një rresht.");
+  await fieldAction(page, page.locator("[data-canvas-card]").nth(0), "Bashko me fushën pas");
+  await expect(page.getByTestId("builder-status")).toHaveText("Fushat u bashkuan në një rresht.");
 
+  await page.getByRole("button", { name: "Cilësimet e formularit" }).click();
   await page.getByRole("button", { name: "Variant i ri" }).click();
   await page.getByRole("textbox", { name: "Çelësi i variantit" }).fill("warm");
   await page.getByRole("textbox", { name: "Titulli i variantit" }).fill("I ngrohtë");
@@ -419,8 +429,9 @@ test("form design and field rows can be configured and saved from the editor", a
         .evaluate((el) => getComputedStyle(el).backgroundColor),
     )
     .toBe("rgb(164, 91, 20)");
+  await page.getByRole("button", { name: "U krye" }).click();
   await page.getByRole("button", { name: "Ruaj draftin" }).click();
-  await expect(page.getByRole("status").last()).toHaveText("Drafti u ruajt.");
+  await expect(page.getByTestId("builder-status")).toHaveText("Drafti u ruajt.");
   await page.getByRole("tab", { name: "Parapamje" }).click();
   await expect(page.locator('form[data-form-surface="night"]')).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath("custom-form-design-preview.png"), fullPage: true });
@@ -599,7 +610,7 @@ test("portal shows only published forms, scopes quote/submit, and enforces immed
   const retireDialog = page.getByRole("dialog");
   await expect(retireDialog.getByText("Arkivo formularin?")).toBeVisible();
   await retireDialog.getByRole("button", { name: "Konfirmo arkivimin" }).click();
-  await expect(page.getByRole("status").last()).toHaveText("Formulari u arkivua.");
+  await expect(page.getByTestId("builder-status")).toHaveText("Formulari u arkivua.");
   await expect(page.getByText(/Ky formular është arkivuar/)).toBeVisible();
 
   // Portal catalogue removes retired form immediately.
@@ -644,14 +655,14 @@ test("template gallery seeds standard fields, profile updates prefill, and editi
   await expect(page.getByRole("button", { name: /03 Email/ })).toBeVisible();
   await expect(page.getByRole("button", { name: /04 Shteti/ })).toBeVisible();
 
-  // Adding the Emri preset a second time creates a suffixed key instead of duplicate_key error.
-  await page.getByRole("button", { name: /^Emri\b/ }).click();
-  await expect(page.getByText(/Dy fusha gjenerojnë të njëjtin çelës/)).toHaveCount(0);
-  await page.getByRole("button", { name: "Fshi fushën" }).last().click();
+  // A profile field appears once: the Emri preset is disabled while its field is in the form (q11, q16).
+  await page.getByRole("button", { name: "Shto fushë", exact: true }).click();
+  await expect(page.getByRole("dialog").getByRole("button", { name: /^Emri\b/ })).toBeDisabled();
+  await page.keyboard.press("Escape");
 
   await page.getByRole("button", { name: "Publiko drejtpërdrejt" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Publiko ndryshimet" }).click();
-  await expect(page.getByRole("status").last()).toHaveText("Formulari u publikua.");
+  await expect(page.getByTestId("builder-status")).toHaveText("Formulari u publikua.");
 
   // Provision a regular user, update their profile, and verify prefill on the published form.
   const userEmail = `ws.prefill.${run}@example.test`;
@@ -705,7 +716,9 @@ test("admin clones an existing form from the catalog", async ({ page }) => {
   await defaultRow.getByRole("button", { name: "Dubliko" }).click();
 
   await expect(page).toHaveURL(/\/admin\/forms\/default-kopje/);
-  await expect(page.getByRole("textbox", { name: "Titulli i formularit" })).toHaveValue(/Kopje e/);
+  await expect(
+    page.getByRole("tabpanel", { name: "Vizuale" }).getByRole("textbox", { name: "Titulli i formularit" }),
+  ).toHaveValue(/Kopje e/);
 });
 
 test("admin exports and restores site backup and toggles dynamic portal controls", async ({
@@ -735,4 +748,366 @@ test("admin exports and restores site backup and toggles dynamic portal controls
   await expect(page.getByText("Parapamja e rikthimit")).toBeVisible();
   await page.getByRole("button", { name: "Konfirmo rikthimin" }).click();
   await expect(page.getByText("Kopja rezervë u rikthye me sukses.")).toBeVisible();
+});
+
+test("a half-width field takes a neighbour inside its row, and each boundary shows one divider", async ({ page }) => {
+  const formKey = `ws-rowfill-${run}`;
+  await signIn(page, adminEmail);
+  const headers = await csrfHeaders(page.request);
+  const created = await page.request.post("/api/admin/forms", {
+    headers,
+    data: { title: "Rreshti i plotë", key: formKey, description: "" },
+  });
+  expect(created.status()).toBe(200);
+
+  await page.goto(`/admin/forms/${formKey}`);
+  await expect(page.getByRole("heading", { level: 1, name: "Dizajneri i formularit" })).toBeVisible();
+  const canvas = page.locator('section[aria-labelledby="canvas-title"]');
+
+  await canvas.getByRole("button", { name: "Shto fushë", exact: true }).click();
+  await page.getByRole("dialog").getByRole("button", { name: /^Tekst i shkurtër/ }).click();
+  await page.getByRole("textbox", { name: "Titulli i pyetjes", exact: true }).fill("Emri");
+  await page.getByRole("button", { name: "Gjysma", exact: true }).click();
+
+  // One half-width field: the row has room for one more field, offered inside the row.
+  await canvas.getByRole("button", { name: "Shto fushë në këtë rresht" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: /^Tekst i shkurtër/ }).click();
+  await expect(page.getByTestId("builder-status")).toHaveText("Fusha u shtua dhe u zgjodh.");
+  await page.getByRole("textbox", { name: "Titulli i pyetjes", exact: true }).fill("Mbiemri");
+  await expect(canvas.getByRole("button", { name: "Shto fushë në këtë rresht" })).toHaveCount(0);
+
+  // Dividers: one per boundary (before the row and after it), each with a unique id.
+  const ids = await canvas.locator('[id^="insert-trigger-"]').evaluateAll((els) => els.map((el) => el.id));
+  expect(ids).toHaveLength(2);
+  expect(new Set(ids).size).toBe(ids.length);
+
+  await page.getByRole("button", { name: "Ruaj draftin" }).click();
+  await expect(page.getByTestId("builder-status")).toHaveText("Drafti u ruajt.");
+  const saved = await page.request.get(`/api/admin/forms/${formKey}`);
+  const detail = await saved.json();
+  expect(detail.fields).toHaveLength(2);
+  expect(detail.fields[0].row_key).toBeTruthy();
+  expect(detail.fields[0].row_key).toBe(detail.fields[1].row_key);
+  expect(detail.fields.map((f: { col_span: number }) => f.col_span)).toEqual([6, 6]);
+});
+
+test("the add-field dialog searches, traps focus, and inserts at the divider it was opened from", async ({ page }) => {
+  const formKey = `ws-adddialog-${run}`;
+  await signIn(page, adminEmail);
+  const headers = await csrfHeaders(page.request);
+  const created = await page.request.post("/api/admin/forms", {
+    headers,
+    data: { title: "Dialog Test", key: formKey, description: "" },
+  });
+  expect(created.status()).toBe(200);
+
+  await page.goto(`/admin/forms/${formKey}`);
+  await expect(page.getByRole("heading", { level: 1, name: "Dizajneri i formularit" })).toBeVisible();
+  const canvas = page.locator('section[aria-labelledby="canvas-title"]');
+  const dialog = page.getByRole("dialog");
+
+  // The empty canvas opens the same dialog; Escape closes it and returns focus to the trigger.
+  const emptyTrigger = canvas.getByRole("button", { name: "Shto fushë", exact: true });
+  await emptyTrigger.click();
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("textbox", { name: "Kërko fushat" })).toBeFocused();
+  await expect(dialog.getByText("Në fund të formularit")).toBeVisible();
+
+  // Focus stays inside the dialog while tabbing.
+  for (let i = 0; i < 15; i += 1) await page.keyboard.press("Tab");
+  expect(await dialog.evaluate((el) => el.contains(document.activeElement))).toBe(true);
+
+  // A search with no match explains itself.
+  await dialog.getByRole("textbox", { name: "Kërko fushat" }).fill("zzz");
+  await expect(dialog.getByText("Asnjë fushë nuk përputhet")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(emptyTrigger).toBeFocused();
+
+  // Add two fields from the toolbar, then insert a checkbox between them from the divider.
+  const addType = async (name: RegExp, label: string) => {
+    await canvas.getByRole("button", { name: "Shto fushë", exact: true }).click();
+    await dialog.getByRole("button", { name }).click();
+    await page.getByRole("textbox", { name: "Titulli i pyetjes", exact: true }).fill(label);
+  };
+  await addType(/^Tekst i shkurtër/, "Fusha e parë");
+  await addType(/^Tekst i shkurtër/, "Fusha e dytë");
+
+  await canvas.locator("#insert-trigger-1").click();
+  await expect(dialog.getByText("Pas fushës 1")).toBeVisible();
+  await dialog.getByRole("button", { name: /^Kuti zgjedhjeje shtesë/ }).click();
+  await page.getByRole("textbox", { name: "Titulli i pyetjes", exact: true }).fill("Në mes");
+
+  await page.getByRole("button", { name: "Ruaj draftin" }).click();
+  await expect(page.getByTestId("builder-status")).toHaveText("Drafti u ruajt.");
+  const saved = await page.request.get(`/api/admin/forms/${formKey}`);
+  const detail = await saved.json();
+  expect(detail.fields.map((f: { label: string }) => f.label)).toEqual(["Fusha e parë", "Në mes", "Fusha e dytë"]);
+});
+
+test("admin language switch relabels the admin area, persists, and returns the page to Albanian when leaving", async ({ page }) => {
+  await signIn(page, adminEmail);
+  await page.goto("/admin/forms");
+  await expect(page.getByRole("heading", { level: 1, name: "Formularët e sigurimit" })).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("lang", "sq");
+
+  await page.getByRole("button", { name: "Kalo në anglisht" }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.getByRole("heading", { level: 1, name: "Insurance forms" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Create form" })).toBeVisible();
+  expect(await page.evaluate(() => window.localStorage.getItem("vc_locale"))).toBe("en");
+
+  await page.reload();
+  await expect(page.getByRole("heading", { level: 1, name: "Insurance forms" })).toBeVisible();
+
+  await page.getByRole("button", { name: "Switch to Albanian" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Formularët e sigurimit" })).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("lang", "sq");
+});
+
+// Real pointer drag: dnd-kit starts after 6px of movement, so a plain dragTo is not enough.
+async function pointerDrag(page: Page, from: Locator, to: Locator): Promise<void> {
+  await from.scrollIntoViewIfNeeded();
+  const start = (await from.boundingBox())!;
+  await page.mouse.move(start.x + start.width / 2, start.y + start.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(start.x + start.width / 2, start.y + start.height / 2 + 10, { steps: 3 });
+  const end = (await to.boundingBox())!;
+  await page.mouse.move(end.x + end.width / 2, end.y + end.height / 2, { steps: 12 });
+  await page.mouse.up();
+}
+
+test("fields drag into a row and out to a gap, a full row refuses, and the dialog protects the form", async ({ page }) => {
+  const formKey = `ws-drag-${run}`;
+  await page.setViewportSize({ width: 1440, height: 1600 });
+  await signIn(page, adminEmail);
+  const headers = await csrfHeaders(page.request);
+  const created = await page.request.post("/api/admin/forms", {
+    headers,
+    data: { title: "Zvarritje", key: formKey, description: "" },
+  });
+  expect(created.status()).toBe(200);
+  const detail = await created.json();
+  const field = (label: string, row_key: string, col_span: number) => ({
+    label,
+    field_type: "text",
+    required: false,
+    is_active: true,
+    row_key,
+    col_span,
+    price_delta: null,
+    options: [],
+  });
+  const seeded = await page.request.put(`/api/admin/forms/${formKey}/draft`, {
+    headers,
+    data: {
+      draft_revision: detail.draft_revision,
+      title: detail.title,
+      description: detail.description,
+      design: detail.design,
+      design_tokens: detail.design_tokens,
+      fields: [field("Alfa", "r1", 6), field("Beta", "", 12), field("Gama", "", 12)],
+    },
+  });
+  expect(seeded.status()).toBe(200);
+
+  await page.goto(`/admin/forms/${formKey}`);
+  const canvas = page.locator('section[aria-labelledby="canvas-title"]');
+  const row = canvas.locator("[data-row-slot]");
+  const cards = canvas.locator("[data-canvas-card]");
+  const handle = (label: string) =>
+    cards.filter({ hasText: label }).getByRole("button", { name: "Zvarrit për të renditur" });
+  const undo = page.getByRole("button", { name: "Zhbëj", exact: true });
+  await expect(row.locator("[data-canvas-card]")).toHaveCount(1);
+
+  // A full-width field dropped on a half row takes the other half.
+  await pointerDrag(page, handle("Gama"), row);
+  await expect(row.locator("[data-canvas-card]")).toHaveCount(2);
+  await expect(row.getByText("12/12")).toBeVisible();
+
+  // A full row refuses and says why.
+  await pointerDrag(page, handle("Beta"), row);
+  await expect(page.getByText("Rreshti është i plotë (12 nga 12)", { exact: false })).toBeVisible();
+  await expect(row.locator("[data-canvas-card]")).toHaveCount(2);
+
+  // Dropping a member on a gap takes it out; the lone survivor is full width again.
+  await pointerDrag(page, handle("Gama"), canvas.locator('[data-drop-gap="0"]'));
+  await expect(row).toHaveCount(0);
+  await expect(cards.first()).toContainText("Gama");
+  await undo.click();
+  await expect(row.locator("[data-canvas-card]")).toHaveCount(2);
+
+  // Duplicating a member keeps the row together.
+  await fieldAction(page, cards.filter({ hasText: "Alfa" }), "Dubliko fushën");
+  await expect(row.locator("[data-canvas-card]")).toHaveCount(2);
+  await expect(cards).toHaveCount(4);
+
+  // Search ignores diacritics, the row number counts rows, and Ctrl+Z stays out of the form.
+  await canvas.locator("#insert-trigger-0").click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("textbox", { name: "Kërko fushat" }).fill("shkurter");
+  const textOption = dialog.getByRole("button", { name: /^Tekst i shkurtër/ });
+  await expect(textOption).toBeVisible();
+  await textOption.focus();
+  await page.keyboard.press("Control+z");
+  await page.keyboard.press("Escape");
+  await expect(cards).toHaveCount(4);
+
+  await page.getByRole("button", { name: "Ruaj draftin" }).click();
+  await expect(page.getByText("Drafti u ruajt.")).toBeVisible();
+  const saved = await (await page.request.get(`/api/admin/forms/${formKey}`)).json();
+  expect(
+    saved.fields.map((f: { label: string; col_span: number }) => `${f.label}/${f.col_span}`),
+  ).toEqual(["Alfa/6", "Gama/6", "Alfa (kopje)/12", "Beta/12"]);
+});
+
+test("the sticky bar, card menu, form settings and the narrow field sheet work by keyboard", async ({ page }) => {
+  const formKey = `ws-chrome-${run}`;
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await signIn(page, adminEmail);
+  const headers = await csrfHeaders(page.request);
+  const created = await page.request.post("/api/admin/forms", {
+    headers,
+    data: { title: "Pamja e re", key: formKey, description: "" },
+  });
+  expect(created.status()).toBe(200);
+
+  await page.goto(`/admin/forms/${formKey}`);
+  const canvas = page.locator('section[aria-labelledby="canvas-title"]');
+  const cards = canvas.locator("[data-canvas-card]");
+  const dialog = page.getByRole("dialog");
+  const add = async (label: string) => {
+    await canvas.getByRole("button", { name: "Shto fushë", exact: true }).click();
+    await dialog.getByRole("button", { name: /^Tekst i shkurtër/ }).click();
+    await page.getByRole("textbox", { name: "Titulli i pyetjes", exact: true }).fill(label);
+  };
+  for (const label of ["Një", "Dy", "Tre", "Katër", "Pesë", "Gjashtë"]) await add(label);
+
+  // Save and Publish stay on screen after scrolling to the end, and a focused card is not under the bar.
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await expect(page.getByRole("button", { name: "Ruaj draftin" })).toBeInViewport();
+  const firstSelect = cards.first().locator("button[aria-pressed]");
+  await firstSelect.focus();
+  const bar = (await page.locator("[data-builder-bar]").boundingBox())!;
+  await expect.poll(async () => (await firstSelect.boundingBox())!.y).toBeGreaterThanOrEqual(bar.y + bar.height);
+
+  // The menu works from the keyboard and hands focus back to its trigger.
+  const trigger = cards.first().getByRole("button", { name: "Veprime për fushën" });
+  await trigger.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("menuitem", { name: "Lëviz lart" })).toHaveAttribute("data-disabled", "");
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+
+  // Deleting from the menu moves focus to the canvas heading.
+  await fieldAction(page, cards.filter({ hasText: "Gjashtë" }), "Fshi fushën");
+  await expect(cards).toHaveCount(5);
+  await expect(page.locator("#canvas-title")).toBeFocused();
+
+  // New widths, and the row actions in the inspector.
+  await firstSelect.click();
+  await page.getByRole("button", { name: "3/4", exact: true }).click();
+  await expect(canvas.locator("[data-row-slot]").getByText("9/12")).toBeVisible();
+  await page.getByRole("button", { name: "Nda në rresht të vetëm" }).click();
+  await expect(canvas.locator("[data-row-slot]")).toHaveCount(0);
+
+  // Form settings edit the same title the bar shows.
+  await page.getByRole("button", { name: "Cilësimet e formularit" }).click();
+  await dialog.getByRole("textbox", { name: "Titulli i formularit" }).fill("Titull nga cilësimet");
+  await dialog.getByRole("button", { name: "U krye" }).click();
+  await expect(page.getByRole("textbox", { name: "Titulli i formularit" })).toHaveValue("Titull nga cilësimet");
+
+  // Phone width: settings open in a sheet, Escape returns focus to the card, no sideways scroll.
+  await page.setViewportSize({ width: 360, height: 800 });
+  await expect(page.getByRole("textbox", { name: "Titulli i pyetjes", exact: true })).toHaveCount(0);
+  await firstSelect.click();
+  await expect(dialog.getByRole("textbox", { name: "Titulli i pyetjes", exact: true })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(firstSelect).toBeFocused();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+
+  // Adding on a phone lands in the sheet with the label focused.
+  await canvas.getByRole("button", { name: "Shto fushë", exact: true }).click();
+  await dialog.getByRole("button", { name: /^Tekst i shkurtër/ }).click();
+  await expect(page.getByRole("textbox", { name: "Titulli i pyetjes", exact: true })).toBeFocused();
+});
+
+// Albanian words that must not appear in English admin chrome. User-entered content and the client
+// preview are excluded by using English content and scanning outside the preview form.
+const SQ_MARKERS = /\b(Shto|Ruaj|Fshi|Anulo|Zgjidh|Kërko|Emri|Mbiemri|Telefon|Shteti|Rresht|Fushë|Publiko|Arkivo|Parapamje|Cilësime|Gabim|Duke|dhj)/;
+
+async function expectEnglishChrome(page: Page, where: string, root = "body"): Promise<void> {
+  const text = await page.locator(root).evaluate((scope) => {
+    const attributes = Array.from(scope.querySelectorAll("[aria-label], [title], [placeholder]")).flatMap((el) =>
+      ["aria-label", "title", "placeholder"].map((name) => el.getAttribute(name) ?? ""),
+    );
+    return [(scope as HTMLElement).innerText, ...attributes].join("\n");
+  });
+  expect(text.match(SQ_MARKERS)?.[0] ?? null, where).toBeNull();
+}
+
+test("english builder chrome has no Albanian, while the client view and the portal stay Albanian", async ({ page }) => {
+  const formKey = `ws-english-${run}`;
+  await signIn(page, adminEmail);
+  const headers = await csrfHeaders(page.request);
+  const created = await page.request.post("/api/admin/forms", {
+    headers,
+    data: { title: "Travel cover", key: formKey, description: "" },
+  });
+  expect(created.status()).toBe(200);
+
+  await page.goto("/admin/forms");
+  await page.getByRole("button", { name: "Kalo në anglisht" }).click();
+  await page.getByRole("button", { name: "Create form" }).first().click();
+  const dialog = page.getByRole("dialog");
+  // Only the dialog: the catalogue behind it lists titles that people typed.
+  await expectEnglishChrome(page, "create dialog", '[role="dialog"]');
+  // Template content stays in the portal language, so its key does too.
+  await dialog.getByRole("button", { name: /Motor insurance/ }).click();
+  await expect(dialog.getByRole("textbox", { name: "Form key" })).toHaveValue("sigurimi-auto");
+  await page.keyboard.press("Escape");
+
+  await page.goto(`/admin/forms/${formKey}`);
+  const canvas = page.locator('section[aria-labelledby="canvas-title"]');
+  await expect(page.getByRole("button", { name: "Form settings" })).toBeVisible();
+  await expectEnglishChrome(page, "empty builder");
+  await canvas.getByRole("button", { name: "Add field", exact: true }).click();
+  await expectEnglishChrome(page, "add dialog");
+  await dialog.getByRole("button", { name: /^Short text/ }).click();
+  await page.locator("#inspector-label").fill("Destination");
+  await canvas.getByRole("button", { name: "Field actions" }).click();
+  await expectEnglishChrome(page, "card menu");
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Form settings" }).click();
+  await expect(dialog.getByTestId("form-design-preview")).toBeVisible();
+  await expectEnglishChrome(page, "form settings");
+  await dialog.getByRole("button", { name: "Done" }).click();
+
+  await page.getByRole("button", { name: "Save draft" }).click();
+  await expect(page.getByTestId("builder-status")).toHaveText("The draft was saved.");
+  await page.getByRole("button", { name: "Publish now", exact: true }).click();
+  await expectEnglishChrome(page, "publish confirm");
+  await dialog.getByRole("button", { name: "Publish changes" }).click();
+  await expect(page.getByTestId("builder-status")).toHaveText("The form was published.");
+
+  await page.getByRole("tab", { name: "Preview" }).click();
+  await expect(page.getByText("Client view (Albanian)")).toBeVisible();
+  const clientView = page.locator('[data-client-view][lang="sq"]');
+  await expect(clientView.getByRole("button", { name: "Simulate submission (preview only)" })).toBeVisible();
+
+  await page.goto("/admin/forms");
+  await expect(page.getByRole("heading", { level: 1, name: "Insurance forms" })).toBeVisible();
+  await expect(page.getByText(/ (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}/).filter({ visible: true }).first()).toBeVisible();
+
+  // The portal ignores the admin switch.
+  await page.goto(`/forms/${formKey}`);
+  await expect(page.getByRole("button", { name: "Dorëzo aplikimin e sigurimit" })).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("lang", "sq");
+  await page.getByRole("button", { name: /^EN:/ }).click();
+  await expect(page.getByRole("button", { name: "Submit insurance application" })).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await page.goto("/admin/forms");
+  await expect(page.getByRole("heading", { level: 1, name: "Insurance forms" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^SQ:/ })).toBeVisible();
 });

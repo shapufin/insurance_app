@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, ApiError } from "../../../lib/api";
-import { sq } from "../../../lib/messages";
+import { useMessages } from "../../../lib/locale";
 import { Alert } from "../../../components/ui/Alert";
 import { Button } from "../../../components/ui/Button";
 import { Card } from "../../../components/ui/Card";
+import { Skeleton } from "../../../components/ui/Skeleton";
 import { SelectField } from "../../../components/ui/SelectField";
 import { TextField } from "../../../components/ui/TextField";
 import type { DesignTokens } from "./draft";
@@ -13,19 +14,22 @@ export type { DesignTokens } from "./draft";
 export type DesignVariant = { key: string; name: string; tokens: DesignTokens; is_builtin: boolean };
 
 const fallback: DesignTokens = { surface: "paper", accent: "blue", density: "comfortable", corners: "soft" };
-const t = sq.admin.form.designBuilder;
 
 export function FormDesignManager({
   selected,
+  tokens,
   onSelect,
   onTokensChange,
   disabled = false,
 }: {
   selected: string;
+  tokens: DesignTokens;
   onSelect: (key: string) => void;
-  onTokensChange?: (tokens: DesignTokens) => void;
+  onTokensChange: (tokens: DesignTokens) => void;
   disabled?: boolean;
 }) {
+  const m = useMessages();
+  const t = m.admin.form.designBuilder;
   const queryClient = useQueryClient();
   const variants = useQuery({
     queryKey: ["admin", "form-designs"],
@@ -33,7 +37,6 @@ export function FormDesignManager({
   });
   const [key, setKey] = useState("");
   const [name, setName] = useState("");
-  const [tokens, setTokens] = useState<DesignTokens>(fallback);
   const [message, setMessage] = useState<string | null>(null);
   const active = variants.data?.find((variant) => variant.key === selected);
 
@@ -41,9 +44,7 @@ export function FormDesignManager({
     if (!active) return;
     setKey(active.is_builtin ? "" : active.key);
     setName(active.is_builtin ? "" : active.name);
-    setTokens(active.tokens);
-    onTokensChange?.(active.tokens);
-  }, [active?.key, active?.name, active?.tokens]);
+  }, [active?.key, active?.name]);
 
   const save = useMutation({
     mutationFn: async () => {
@@ -71,18 +72,27 @@ export function FormDesignManager({
     onSelect("classic");
     setKey("");
     setName("");
-    setTokens(fallback);
-    onTokensChange?.(fallback);
+    onTokensChange(fallback);
     setMessage(null);
   };
   const changeToken = <K extends keyof DesignTokens>(field: K, value: DesignTokens[K]) => {
-    const next = { ...tokens, [field]: value };
-    setTokens(next);
-    onTokensChange?.(next);
+    onTokensChange({ ...tokens, [field]: value });
   };
 
-  if (variants.isPending) return <p className="text-sm text-text-secondary">{sq.admin.form.loading}</p>;
+  if (variants.isPending) {
+    return (
+      <div className="flex flex-col gap-3">
+        <p role="status" className="sr-only">{m.admin.form.loading}</p>
+        <Skeleton className="h-control w-full" />
+        <Skeleton className="h-24 w-full" />
+      </div>
+    );
+  }
   if (variants.isError) return <Alert>{t.loadError}</Alert>;
+
+  // Built-in variants are named by the catalogue; a custom variant keeps the name its author typed.
+  const designLabel = (item: DesignVariant) =>
+    item.is_builtin ? m.admin.form.designs[item.key as keyof typeof m.admin.form.designs].label : item.name;
 
   const options = (values: readonly string[]) =>
     values.map((value) => ({ value, label: t[value as keyof typeof t] as string }));
@@ -96,13 +106,11 @@ export function FormDesignManager({
         <div className="flex flex-wrap items-end gap-3">
           <div className="min-w-56 flex-1">
             <SelectField
-              label={sq.admin.form.metaDesign}
+              label={m.admin.form.metaDesign}
               value={selected}
               options={choices.map((variant) => ({
                 value: variant.key,
-                label: variant.is_builtin
-                  ? sq.admin.form.designs[variant.key as keyof typeof sq.admin.form.designs].label
-                  : variant.name,
+                label: designLabel(variant),
               }))}
               placeholder={t.select}
               disabled={disabled}
@@ -128,7 +136,7 @@ export function FormDesignManager({
           data-form-corners={tokens.corners}
         >
           <span className="form-design-swatch-accent" aria-hidden="true">Aa</span>
-          <span>{t.preview}: {name.trim() || active?.name || selected}</span>
+          <span>{t.preview}: {name.trim() || (active ? designLabel(active) : selected)}</span>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <Button type="button" loading={save.isPending} disabled={disabled || !canSave || save.isPending} onClick={() => { setMessage(null); save.mutate(); }}>

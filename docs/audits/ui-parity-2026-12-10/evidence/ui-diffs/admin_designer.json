@@ -1,0 +1,805 @@
+{
+  "meta": {
+    "sourceUrl": "http://127.0.0.1:3100/?view=admin_designer",
+    "targetUrl": "http://127.0.0.1:5173/admin/form",
+    "generatedAt": "2026-12-10T09:08:27.168Z",
+    "weightFormula": "max(visible mockup area, visible app area) x min(differing props + 4 per missing state, 4); visible = non-zero box and opacity not 0"
+  },
+  "missingKeyframes": [
+    "swipe-out-left",
+    "swipe-out-right",
+    "swipe-out-up",
+    "swipe-out-down",
+    "sonner-fade-in",
+    "sonner-fade-out",
+    "sonner-spin"
+  ],
+  "missingInTarget": [
+    {
+      "id": "uig_ea0d4d8e",
+      "primitiveType": "button",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_ee096b82",
+      "primitiveType": "button",
+      "label": "Form designer"
+    },
+    {
+      "id": "uig_00c413f2",
+      "primitiveType": "button",
+      "label": "Overview"
+    },
+    {
+      "id": "uig_665281f1",
+      "primitiveType": "card_surface",
+      "label": "ED"
+    },
+    {
+      "id": "uig_7cf5c035",
+      "primitiveType": "disclosure",
+      "label": "Reset demo"
+    },
+    {
+      "id": "uig_5a6b8dca",
+      "primitiveType": "button",
+      "label": "SQ"
+    },
+    {
+      "id": "uig_8ddcedbb",
+      "primitiveType": "button",
+      "label": ""
+    },
+    {
+      "id": "uig_a9bffc33",
+      "primitiveType": "button",
+      "label": "New application"
+    },
+    {
+      "id": "uig_198e5735",
+      "primitiveType": "card_surface",
+      "label": "Travel & Medical Shield · v3 New form Visual Live preview Pa"
+    },
+    {
+      "id": "uig_6e3e16bf",
+      "primitiveType": "select_trigger",
+      "label": "Travel & Medical Shield · v3"
+    },
+    {
+      "id": "uig_89450510",
+      "primitiveType": "card_surface",
+      "label": "Field palette Click any block to append it to your 12-column"
+    },
+    {
+      "id": "uig_c411d23b",
+      "primitiveType": "heading",
+      "label": "Field palette"
+    },
+    {
+      "id": "uig_0831f4bf",
+      "primitiveType": "button",
+      "label": "Short text Single-line applicant text or plate number"
+    },
+    {
+      "id": "uig_0eae1462",
+      "primitiveType": "card_surface",
+      "label": ""
+    },
+    {
+      "id": "uig_a8e6dfb0",
+      "primitiveType": "card_surface",
+      "label": "Travel & Medical Shield 14 fields · Base fee €12.00 Form set"
+    },
+    {
+      "id": "uig_23af732a",
+      "primitiveType": "heading",
+      "label": "Travel & Medical Shield"
+    },
+    {
+      "id": "uig_f6c0aa29",
+      "primitiveType": "card_surface",
+      "label": "ROW 12/12 Split row 01 First name Short text · Required · Sy"
+    },
+    {
+      "id": "uig_0eab06b0",
+      "primitiveType": "button",
+      "label": "Split row"
+    },
+    {
+      "id": "uig_7ce7a3b8",
+      "primitiveType": "disclosure",
+      "label": ""
+    },
+    {
+      "id": "uig_9e864e98",
+      "primitiveType": "button",
+      "label": "01 First name Short text · Required · Synced: firstName"
+    },
+    {
+      "id": "uig_0663ac32",
+      "primitiveType": "card_surface",
+      "label": ""
+    },
+    {
+      "id": "uig_9201ca5c",
+      "primitiveType": "button",
+      "label": "05 Email address Email · Required · Synced: email"
+    },
+    {
+      "id": "uig_f9dd299c",
+      "primitiveType": "card_surface",
+      "label": "Form configuration Select any field on the canvas to inspect"
+    },
+    {
+      "id": "uig_0a05ddfe",
+      "primitiveType": "heading",
+      "label": "Form configuration"
+    },
+    {
+      "id": "uig_c4e980af",
+      "primitiveType": "input",
+      "label": ""
+    },
+    {
+      "id": "uig_44e8eef5",
+      "primitiveType": "input",
+      "label": ""
+    },
+    {
+      "id": "uig_overlay_uig_6e3e16bf",
+      "primitiveType": "dropdown_menu",
+      "label": "Overlay for Travel & Medical Shield · v3"
+    }
+  ],
+  "extraInTarget": [
+    {
+      "id": "uig_8b064dbf",
+      "primitiveType": "link",
+      "label": "App"
+    },
+    {
+      "id": "uig_11428c89",
+      "primitiveType": "link",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_7565c2c2",
+      "primitiveType": "link",
+      "label": "Form designer"
+    },
+    {
+      "id": "uig_6d6ccdd9",
+      "primitiveType": "small_surface",
+      "label": "PA"
+    },
+    {
+      "id": "uig_cd9ee948",
+      "primitiveType": "button",
+      "label": "Sign out"
+    },
+    {
+      "id": "uig_5936d15c",
+      "primitiveType": "button",
+      "label": "SQ: Switch to Albanian"
+    },
+    {
+      "id": "uig_c600c2f2",
+      "primitiveType": "button",
+      "label": "Switch to dark mode"
+    },
+    {
+      "id": "uig_ee3864bf",
+      "primitiveType": "link",
+      "label": "New application"
+    },
+    {
+      "id": "uig_8526233d",
+      "primitiveType": "link",
+      "label": "Back to forms"
+    },
+    {
+      "id": "uig_4a7d942e",
+      "primitiveType": "heading",
+      "label": "Form designer"
+    },
+    {
+      "id": "uig_37e2634a",
+      "primitiveType": "input",
+      "label": "Form title"
+    },
+    {
+      "id": "uig_b35a2029",
+      "primitiveType": "small_surface",
+      "label": "default"
+    },
+    {
+      "id": "uig_cfd6cbd7",
+      "primitiveType": "button",
+      "label": "Archive the form"
+    },
+    {
+      "id": "uig_c7a8b7b4",
+      "primitiveType": "small_surface",
+      "label": "Designer view"
+    },
+    {
+      "id": "uig_b38995e3",
+      "primitiveType": "select_trigger",
+      "label": "Advanced"
+    },
+    {
+      "id": "uig_44f33cd3",
+      "primitiveType": "small_surface",
+      "label": "Draft"
+    },
+    {
+      "id": "uig_eb7c9f9e",
+      "primitiveType": "card_surface",
+      "label": "Add field"
+    },
+    {
+      "id": "uig_31243026",
+      "primitiveType": "heading",
+      "label": "Add field"
+    },
+    {
+      "id": "uig_9b42fbdc",
+      "primitiveType": "input",
+      "label": "Type a field name"
+    },
+    {
+      "id": "uig_b34db7c3",
+      "primitiveType": "heading",
+      "label": "STANDARD FIELDS"
+    },
+    {
+      "id": "uig_61f00f40",
+      "primitiveType": "button",
+      "label": "Add all five standard fields"
+    },
+    {
+      "id": "uig_79486932",
+      "primitiveType": "button",
+      "label": "First name Already in the form"
+    },
+    {
+      "id": "uig_f5143f83",
+      "primitiveType": "card_surface",
+      "label": "Client view 10"
+    },
+    {
+      "id": "uig_20bfa442",
+      "primitiveType": "heading",
+      "label": "Client view 10"
+    },
+    {
+      "id": "uig_ddd213d3",
+      "primitiveType": "button",
+      "label": "Add field here"
+    },
+    {
+      "id": "uig_ed43e929",
+      "primitiveType": "card_surface",
+      "label": "01 Emri Required Short text"
+    },
+    {
+      "id": "uig_aa0cd9ce",
+      "primitiveType": "button",
+      "label": "Drag to reorder"
+    },
+    {
+      "id": "uig_01f4f53c",
+      "primitiveType": "button",
+      "label": "01 Emri Required Short text"
+    },
+    {
+      "id": "uig_230097e1",
+      "primitiveType": "small_surface",
+      "label": "Required"
+    },
+    {
+      "id": "uig_7206140f",
+      "primitiveType": "select_trigger",
+      "label": "Field actions"
+    },
+    {
+      "id": "uig_c61338cb",
+      "primitiveType": "card_surface",
+      "label": "Settings Select a field to configure it."
+    },
+    {
+      "id": "uig_52a8121c",
+      "primitiveType": "heading",
+      "label": "Settings"
+    },
+    {
+      "id": "uig_overlay_uig_b38995e3",
+      "primitiveType": "dropdown_menu",
+      "label": "Overlay for Advanced"
+    },
+    {
+      "id": "uig_overlay_uig_7206140f",
+      "primitiveType": "dropdown_menu",
+      "label": "Overlay for Field actions"
+    }
+  ],
+  "top25Visible": [
+    "d1",
+    "d2",
+    "d3"
+  ],
+  "modernTouches": [],
+  "overlayPairs": 0,
+  "applyList": [
+    {
+      "weight": 16000,
+      "element": "Form settings",
+      "property": "transition-property",
+      "mockup": "all",
+      "app": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "suggestion": "—"
+    },
+    {
+      "weight": 16000,
+      "element": "Form settings",
+      "property": "gap",
+      "mockup": "8px",
+      "app": "6px",
+      "suggestion": "gap-[8px]"
+    },
+    {
+      "weight": 16000,
+      "element": "Form settings",
+      "property": "border-top-width",
+      "mockup": "0px",
+      "app": "1px",
+      "suggestion": "border-[0px]"
+    },
+    {
+      "weight": 16000,
+      "element": "Form settings",
+      "property": "color",
+      "mockup": "#475569",
+      "app": "#0f172a",
+      "suggestion": "text-[#475569]"
+    },
+    {
+      "weight": 16000,
+      "element": "Form settings",
+      "property": "background-color",
+      "mockup": "transparent",
+      "app": "#ffffff",
+      "suggestion": "bg-transparent"
+    },
+    {
+      "weight": 16000,
+      "element": "Form settings",
+      "property": "outline-color",
+      "mockup": "#475569",
+      "app": "#0f172a",
+      "suggestion": "outline-[#475569]"
+    },
+    {
+      "weight": 8832,
+      "element": "Publish now",
+      "property": "transition-property",
+      "mockup": "all",
+      "app": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "suggestion": "—"
+    },
+    {
+      "weight": 8832,
+      "element": "Publish now",
+      "property": "gap",
+      "mockup": "8px",
+      "app": "6px",
+      "suggestion": "gap-[8px]"
+    },
+    {
+      "weight": 7800,
+      "element": "Visual",
+      "property": "border-radius",
+      "mockup": "8px",
+      "app": "6px",
+      "suggestion": "rounded-[8px]"
+    },
+    {
+      "weight": 7800,
+      "element": "Visual",
+      "property": "box-shadow",
+      "mockup": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, 0 1px 2px #0000000d",
+      "app": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, 0 1px 2px #00000008",
+      "suggestion": "shadow-[transparent_0_0_0_0,_transparent_0_0_0_0,_transparent_0_0_0_0,_transparent_0_0_0_0,_0_1px_2px_#0000000d]"
+    },
+    {
+      "weight": 7800,
+      "element": "Visual",
+      "property": "transition-property",
+      "mockup": "all",
+      "app": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "suggestion": "—"
+    },
+    {
+      "weight": 7800,
+      "element": "Visual",
+      "property": "padding-top",
+      "mockup": "4px",
+      "app": "6px",
+      "suggestion": "pt-[4px]"
+    },
+    {
+      "weight": 7800,
+      "element": "Visual",
+      "property": "padding-right",
+      "mockup": "12px",
+      "app": "14px",
+      "suggestion": "pr-[12px]"
+    },
+    {
+      "weight": 7800,
+      "element": "Visual",
+      "property": "border-top-width",
+      "mockup": "0px",
+      "app": "1px",
+      "suggestion": "border-[0px]"
+    }
+  ],
+  "deltas": [
+    {
+      "primitiveType": "button",
+      "matchType": "exact",
+      "overlay": false,
+      "impact": 15,
+      "area": 4000,
+      "propCount": 13,
+      "weightFactor": 4,
+      "weight": 16000,
+      "mockupLabel": "Form settings",
+      "mockupSource": null,
+      "appLabel": "Form settings",
+      "appSource": null,
+      "appUsedAt": null,
+      "structuralDeltas": {
+        "styles": {
+          "transitionProperty": {
+            "mockup": "all",
+            "app": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to"
+          },
+          "gap": {
+            "mockup": "8px",
+            "app": "6px"
+          },
+          "borderTopWidth": {
+            "mockup": "0px",
+            "app": "1px"
+          },
+          "colorHex": {
+            "mockup": "#475569",
+            "app": "#0f172a",
+            "deltaRgba": 105
+          },
+          "backgroundColorHex": {
+            "mockup": "transparent",
+            "app": "#ffffff",
+            "deltaRgba": 999
+          },
+          "outlineColorHex": {
+            "mockup": "#475569",
+            "app": "#0f172a",
+            "deltaRgba": 105
+          }
+        },
+        "missingStates": [],
+        "stateValueDeltas": {
+          "hoverDiff": {
+            "mockup": {
+              "color": {
+                "from": "#475569",
+                "to": "#0f172a"
+              },
+              "backgroundColor": {
+                "from": "transparent",
+                "to": "#f1f5f9"
+              },
+              "outlineColor": {
+                "from": "#475569",
+                "to": "#0f172a"
+              }
+            },
+            "app": {
+              "backgroundColor": {
+                "from": "#ffffff",
+                "to": "#f1f5f9"
+              }
+            }
+          },
+          "focusDiff": {
+            "mockup": {
+              "boxShadow": {
+                "from": "none",
+                "to": "transparent 0 0 0 0, transparent 0 0 0 0, 0 0 0 2px #f8fafc, 0 0 0 4px #0f766e, transparent 0 0 0 0"
+              },
+              "outlineColor": {
+                "from": "#475569",
+                "to": "#101010"
+              },
+              "outlineWidth": {
+                "from": "3px",
+                "to": "1px"
+              }
+            },
+            "app": {
+              "boxShadow": {
+                "from": "none",
+                "to": "transparent 0 0 0 0, transparent 0 0 0 0, 0 0 0 2px #f8fafc, 0 0 0 4px #0f766e, transparent 0 0 0 0"
+              },
+              "outlineColor": {
+                "from": "#0f172a",
+                "to": "#101010"
+              },
+              "outlineWidth": {
+                "from": "3px",
+                "to": "1px"
+              }
+            }
+          }
+        },
+        "stateDiffs": {
+          "hoverDiff": {
+            "mockup": {
+              "color": {
+                "from": "#475569",
+                "to": "#0f172a"
+              },
+              "backgroundColor": {
+                "from": "transparent",
+                "to": "#f1f5f9"
+              },
+              "outlineColor": {
+                "from": "#475569",
+                "to": "#0f172a"
+              }
+            },
+            "app": {
+              "backgroundColor": {
+                "from": "#ffffff",
+                "to": "#f1f5f9"
+              }
+            }
+          },
+          "focusDiff": {
+            "mockup": {
+              "boxShadow": {
+                "from": "none",
+                "to": "transparent 0 0 0 0, transparent 0 0 0 0, 0 0 0 2px #f8fafc, 0 0 0 4px #0f766e, transparent 0 0 0 0"
+              },
+              "outlineColor": {
+                "from": "#475569",
+                "to": "#101010"
+              },
+              "outlineWidth": {
+                "from": "3px",
+                "to": "1px"
+              }
+            },
+            "app": {
+              "boxShadow": {
+                "from": "none",
+                "to": "transparent 0 0 0 0, transparent 0 0 0 0, 0 0 0 2px #f8fafc, 0 0 0 4px #0f766e, transparent 0 0 0 0"
+              },
+              "outlineColor": {
+                "from": "#0f172a",
+                "to": "#101010"
+              },
+              "outlineWidth": {
+                "from": "3px",
+                "to": "1px"
+              }
+            }
+          }
+        }
+      },
+      "contentDeltas": {
+        "count": {
+          "mockup": 1,
+          "app": 2
+        }
+      },
+      "layout": {
+        "widthShare": {
+          "mockup": 9,
+          "app": 16,
+          "delta": 7
+        }
+      },
+      "appReactChain": [
+        "Button",
+        "DialogTrigger",
+        "DialogContext",
+        "DialogProvider",
+        "Dialog",
+        "FormSettingsDialog"
+      ],
+      "id": "d1",
+      "rank": 1
+    },
+    {
+      "primitiveType": "button",
+      "matchType": "exact",
+      "overlay": false,
+      "impact": 3,
+      "area": 2944,
+      "propCount": 3,
+      "weightFactor": 3,
+      "weight": 8832,
+      "mockupLabel": "Publish now",
+      "mockupSource": null,
+      "appLabel": "Publish now",
+      "appSource": null,
+      "appUsedAt": null,
+      "structuralDeltas": {
+        "styles": {
+          "transitionProperty": {
+            "mockup": "all",
+            "app": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to"
+          },
+          "gap": {
+            "mockup": "8px",
+            "app": "6px"
+          }
+        },
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {
+        "count": {
+          "mockup": 1,
+          "app": 2
+        }
+      },
+      "layout": null,
+      "appReactChain": [
+        "Button",
+        "DialogTrigger",
+        "DialogContext",
+        "DialogProvider",
+        "Dialog",
+        "PublishBar"
+      ],
+      "id": "d2",
+      "rank": 2
+    },
+    {
+      "primitiveType": "tab",
+      "matchType": "scored(0.32)",
+      "overlay": false,
+      "impact": 11,
+      "area": 1950,
+      "propCount": 10,
+      "weightFactor": 4,
+      "weight": 7800,
+      "mockupLabel": "Visual",
+      "mockupSource": null,
+      "appLabel": "Visual",
+      "appSource": null,
+      "appUsedAt": null,
+      "structuralDeltas": {
+        "styles": {
+          "borderRadiusNorm": {
+            "mockup": "8px",
+            "app": "6px"
+          },
+          "boxShadowNorm": {
+            "mockup": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, 0 1px 2px #0000000d",
+            "app": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, 0 1px 2px #00000008"
+          },
+          "transitionProperty": {
+            "mockup": "all",
+            "app": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to"
+          },
+          "paddingTop": {
+            "mockup": "4px",
+            "app": "6px"
+          },
+          "paddingRight": {
+            "mockup": "12px",
+            "app": "14px"
+          },
+          "borderTopWidth": {
+            "mockup": "0px",
+            "app": "1px"
+          }
+        },
+        "missingStates": [],
+        "stateValueDeltas": {
+          "focusDiff": {
+            "mockup": {
+              "boxShadow": {
+                "from": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, 0 1px 2px #0000000d",
+                "to": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, 0 0 0 2px #0f766e, 0 1px 2px #0000000d"
+              },
+              "outlineColor": {
+                "from": "#0f172a",
+                "to": "#101010"
+              },
+              "outlineWidth": {
+                "from": "3px",
+                "to": "1px"
+              }
+            },
+            "app": {
+              "boxShadow": {
+                "from": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, 0 1px 2px #00000008",
+                "to": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, 0 0 0 2px #0f766e, 0 1px 2px #00000008"
+              },
+              "outlineColor": {
+                "from": "#0f172a",
+                "to": "#101010"
+              },
+              "outlineWidth": {
+                "from": "3px",
+                "to": "1px"
+              }
+            }
+          }
+        },
+        "stateDiffs": {
+          "focusDiff": {
+            "mockup": {
+              "boxShadow": {
+                "from": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, 0 1px 2px #0000000d",
+                "to": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, 0 0 0 2px #0f766e, 0 1px 2px #0000000d"
+              },
+              "outlineColor": {
+                "from": "#0f172a",
+                "to": "#101010"
+              },
+              "outlineWidth": {
+                "from": "3px",
+                "to": "1px"
+              }
+            },
+            "app": {
+              "boxShadow": {
+                "from": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, 0 1px 2px #00000008",
+                "to": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, 0 0 0 2px #0f766e, 0 1px 2px #00000008"
+              },
+              "outlineColor": {
+                "from": "#0f172a",
+                "to": "#101010"
+              },
+              "outlineWidth": {
+                "from": "3px",
+                "to": "1px"
+              }
+            }
+          }
+        }
+      },
+      "contentDeltas": {
+        "count": {
+          "mockup": 3,
+          "app": 2
+        }
+      },
+      "layout": {
+        "height": {
+          "mockup": 24,
+          "app": 30,
+          "delta": 6
+        }
+      },
+      "appReactChain": [
+        "FormBuilderPage",
+        "RouteId",
+        "IsDataRoute",
+        "Route",
+        "RenderedRoute",
+        "Outlet"
+      ],
+      "id": "d3",
+      "rank": 3
+    }
+  ]
+}

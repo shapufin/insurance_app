@@ -1,0 +1,546 @@
+{
+  "meta": {
+    "sourceUrl": "http://127.0.0.1:3000/?view=admin_applications",
+    "targetUrl": "http://127.0.0.1:5203/admin/submissions",
+    "generatedAt": "2026-12-10T15:50:21.205Z",
+    "weightFormula": "max(visible mockup area, visible app area) x min(differing props + 4 per missing state, 4); visible = non-zero box and opacity not 0"
+  },
+  "missingKeyframes": [
+    "swipe-out-left",
+    "swipe-out-right",
+    "swipe-out-up",
+    "swipe-out-down",
+    "sonner-fade-in",
+    "sonner-fade-out",
+    "sonner-spin"
+  ],
+  "missingInTarget": [
+    {
+      "id": "uig_ea0d4d8e",
+      "primitiveType": "button",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_ee096b82",
+      "primitiveType": "button",
+      "label": "Applications & PDF 4"
+    },
+    {
+      "id": "uig_00c413f2",
+      "primitiveType": "button",
+      "label": "Overview"
+    },
+    {
+      "id": "uig_665281f1",
+      "primitiveType": "card_surface",
+      "label": "ED"
+    },
+    {
+      "id": "uig_7cf5c035",
+      "primitiveType": "disclosure",
+      "label": "Reset demo"
+    },
+    {
+      "id": "uig_5a6b8dca",
+      "primitiveType": "button",
+      "label": "SQ"
+    },
+    {
+      "id": "uig_8ddcedbb",
+      "primitiveType": "button",
+      "label": ""
+    },
+    {
+      "id": "uig_a9bffc33",
+      "primitiveType": "button",
+      "label": "New application"
+    },
+    {
+      "id": "uig_46607d85",
+      "primitiveType": "button",
+      "label": "Under review (4)"
+    },
+    {
+      "id": "uig_87ba2ab8",
+      "primitiveType": "card_surface",
+      "label": "Reference Applicant Form Status Premium Submitted on Action "
+    },
+    {
+      "id": "uig_6837614b",
+      "primitiveType": "button",
+      "label": "Premium"
+    },
+    {
+      "id": "uig_11e7fd7c",
+      "primitiveType": "table_row",
+      "label": "VC-AF81650B Arta Krasniqi arta.krasniqi@example.test Travel "
+    }
+  ],
+  "extraInTarget": [
+    {
+      "id": "uig_8b064dbf",
+      "primitiveType": "link",
+      "label": "Veritas Cover"
+    },
+    {
+      "id": "uig_6f0be874",
+      "primitiveType": "link",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_bcf256fd",
+      "primitiveType": "link",
+      "label": "Applications & PDF 4"
+    },
+    {
+      "id": "uig_6d6ccdd9",
+      "primitiveType": "small_surface",
+      "label": "PA"
+    },
+    {
+      "id": "uig_bfdaf22b",
+      "primitiveType": "button",
+      "label": "Sign out"
+    },
+    {
+      "id": "uig_b1e0e6e7",
+      "primitiveType": "button",
+      "label": "SQ: Switch to Albanian"
+    },
+    {
+      "id": "uig_73228919",
+      "primitiveType": "button",
+      "label": "Switch to dark mode"
+    },
+    {
+      "id": "uig_0dfe319e",
+      "primitiveType": "link",
+      "label": "New application"
+    },
+    {
+      "id": "uig_c9f0e56c",
+      "primitiveType": "small_surface",
+      "label": "Status"
+    },
+    {
+      "id": "uig_808ccf2d",
+      "primitiveType": "card_surface",
+      "label": "Scrollable table"
+    },
+    {
+      "id": "uig_0f76e752",
+      "primitiveType": "table_header",
+      "label": "Applicant"
+    },
+    {
+      "id": "uig_f00f5000",
+      "primitiveType": "table_header",
+      "label": "Form"
+    },
+    {
+      "id": "uig_a2ee7e37",
+      "primitiveType": "table_header",
+      "label": "Submitted on"
+    },
+    {
+      "id": "uig_8fcee27b",
+      "primitiveType": "table_header",
+      "label": "Action"
+    },
+    {
+      "id": "uig_3b9320e9",
+      "primitiveType": "table_row",
+      "label": "VC-AF81650B Elira Berisha elira.berisha@example.test Formula"
+    },
+    {
+      "id": "uig_a3210946",
+      "primitiveType": "button",
+      "label": "VC-AF81650B"
+    },
+    {
+      "id": "uig_62e9cf57",
+      "primitiveType": "button",
+      "label": "Newer"
+    }
+  ],
+  "top25Visible": [
+    "d1",
+    "d2",
+    "d3",
+    "d4",
+    "d5",
+    "d6",
+    "d7"
+  ],
+  "modernTouches": [],
+  "overlayPairs": 1,
+  "applyList": [
+    {
+      "weight": 32256,
+      "element": "All published forms",
+      "property": "box-shadow",
+      "mockup": "none",
+      "app": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0",
+      "suggestion": "shadow-none"
+    },
+    {
+      "weight": 28620,
+      "element": "Overlay for All published forms",
+      "property": "item-count",
+      "mockup": 3,
+      "app": 2,
+      "suggestion": "—"
+    }
+  ],
+  "deltas": [
+    {
+      "primitiveType": "select_trigger",
+      "matchType": "select",
+      "overlay": false,
+      "impact": 9,
+      "area": 8064,
+      "propCount": 8,
+      "weightFactor": 4,
+      "weight": 32256,
+      "mockupLabel": "All published forms",
+      "mockupSource": "../Refactor insurance/src/components/ui/controls.tsx:76",
+      "appLabel": "All published forms",
+      "appSource": "frontend/src/components/shell/Sidebar.tsx:85",
+      "appUsedAt": "frontend/src/components/shell/Sidebar.tsx:85",
+      "structuralDeltas": {
+        "styles": {
+          "boxShadowNorm": {
+            "mockup": "none",
+            "app": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0"
+          }
+        },
+        "missingStates": [],
+        "stateValueDeltas": {
+          "focusDiff": {
+            "mockup": {
+              "borderTopColor": {
+                "from": "#cbd5e1",
+                "to": "#0f766e"
+              },
+              "boxShadow": {
+                "from": "none",
+                "to": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, 0 0 0 2px #0f756e66, transparent 0 0 0 0"
+              }
+            },
+            "app": {
+              "borderTopColor": {
+                "from": "#cbd5e1",
+                "to": "#0f766e"
+              },
+              "boxShadow": {
+                "from": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0",
+                "to": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, 0 0 0 2px #0f756e66, transparent 0 0 0 0"
+              },
+              "outlineColor": {
+                "from": "#0f172a",
+                "to": "#101010"
+              },
+              "outlineWidth": {
+                "from": "3px",
+                "to": "1px"
+              }
+            }
+          },
+          "openedOverlay": {
+            "mockup": {
+              "role": "listbox",
+              "text": "All published forms Travel & Medical Shield Border Vehicle Cover (Green Card)",
+              "itemCount": 3
+            },
+            "app": {
+              "role": "listbox",
+              "text": "All published forms Formulari i aplikimit",
+              "itemCount": 2
+            }
+          }
+        },
+        "stateDiffs": {
+          "focusDiff": {
+            "mockup": {
+              "borderTopColor": {
+                "from": "#cbd5e1",
+                "to": "#0f766e"
+              },
+              "boxShadow": {
+                "from": "none",
+                "to": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, 0 0 0 2px #0f756e66, transparent 0 0 0 0"
+              }
+            },
+            "app": {
+              "borderTopColor": {
+                "from": "#cbd5e1",
+                "to": "#0f766e"
+              },
+              "boxShadow": {
+                "from": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0",
+                "to": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, 0 0 0 2px #0f756e66, transparent 0 0 0 0"
+              },
+              "outlineColor": {
+                "from": "#0f172a",
+                "to": "#101010"
+              },
+              "outlineWidth": {
+                "from": "3px",
+                "to": "1px"
+              }
+            }
+          }
+        }
+      },
+      "contentDeltas": {},
+      "layout": {
+        "offsetX": {
+          "mockup": 912,
+          "app": 896,
+          "delta": -16
+        }
+      },
+      "appReactChain": [
+        "PopperAnchor",
+        "SelectTrigger",
+        "SelectContext",
+        "SelectProvider",
+        "SelectCollectionProviderContext",
+        "SelectCollectionProviderProvider"
+      ],
+      "id": "d1",
+      "rank": 1
+    },
+    {
+      "primitiveType": "dropdown_menu",
+      "matchType": "overlay-trigger",
+      "overlay": true,
+      "impact": 1,
+      "area": 28620,
+      "propCount": 1,
+      "weightFactor": 1,
+      "weight": 28620,
+      "mockupLabel": "Overlay for All published forms",
+      "mockupSource": "../Refactor insurance/src/components/ui/controls.tsx:104",
+      "appLabel": "Overlay for All published forms",
+      "appSource": "frontend/src/components/ui/SelectField.tsx:112",
+      "appUsedAt": "frontend/src/features/admin/overview/OverviewPages.tsx:114",
+      "structuralDeltas": {
+        "styles": {
+          "itemCount": {
+            "mockup": 3,
+            "app": 2
+          }
+        },
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {},
+      "layout": null,
+      "appReactChain": [],
+      "id": "d2",
+      "rank": 2
+    },
+    {
+      "primitiveType": "table_header",
+      "matchType": "exact",
+      "overlay": false,
+      "impact": 1,
+      "area": 5412,
+      "propCount": 1,
+      "weightFactor": 1,
+      "weight": 5412,
+      "mockupLabel": "Reference",
+      "mockupSource": "../Refactor insurance/src/views/ApplicationsView.tsx:22",
+      "appLabel": "Reference",
+      "appSource": "frontend/src/components/ui/Table.tsx:62",
+      "appUsedAt": "frontend/src/features/admin/submissions/AdminSubmissions.tsx:151",
+      "structuralDeltas": {
+        "styles": {},
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {
+        "count": {
+          "mockup": 4,
+          "app": 2
+        }
+      },
+      "layout": null,
+      "stateComparison": "skipped-unprobed",
+      "appReactChain": [
+        "Th",
+        "THead",
+        "Table",
+        "AdminSubmissionsPage",
+        "RouteId",
+        "IsDataRoute"
+      ],
+      "id": "d3",
+      "rank": 3
+    },
+    {
+      "primitiveType": "table_header",
+      "matchType": "exact",
+      "overlay": false,
+      "impact": 1,
+      "area": 4469,
+      "propCount": 1,
+      "weightFactor": 1,
+      "weight": 4469,
+      "mockupLabel": "Premium",
+      "mockupSource": "../Refactor insurance/src/views/ApplicationsView.tsx:22",
+      "appLabel": "Premium",
+      "appSource": "frontend/src/components/ui/Table.tsx:62",
+      "appUsedAt": "frontend/src/features/admin/submissions/AdminSubmissions.tsx:151",
+      "structuralDeltas": {
+        "styles": {},
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {
+        "count": {
+          "mockup": 3,
+          "app": 1
+        }
+      },
+      "layout": {
+        "offsetX": {
+          "mockup": 709,
+          "app": 699,
+          "delta": -10
+        }
+      },
+      "stateComparison": "skipped-unprobed",
+      "appReactChain": [
+        "Th",
+        "THead",
+        "Table",
+        "AdminSubmissionsPage",
+        "RouteId",
+        "IsDataRoute"
+      ],
+      "id": "d4",
+      "rank": 4
+    },
+    {
+      "primitiveType": "button",
+      "matchType": "exact",
+      "overlay": false,
+      "impact": 1,
+      "area": 1764,
+      "propCount": 1,
+      "weightFactor": 1,
+      "weight": 1764,
+      "mockupLabel": "All (10)",
+      "mockupSource": "../Refactor insurance/src/views/ApplicationsView.tsx:22",
+      "appLabel": "All (11)",
+      "appSource": "frontend/src/components/ui/Tabs.tsx:30",
+      "appUsedAt": "frontend/src/App.tsx:59",
+      "structuralDeltas": {
+        "styles": {},
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {
+        "count": {
+          "mockup": 1,
+          "app": 4
+        }
+      },
+      "layout": null,
+      "appReactChain": [
+        "SegmentedControl",
+        "AdminSubmissionsPage",
+        "RouteId",
+        "IsDataRoute",
+        "Route",
+        "RenderedRoute"
+      ],
+      "id": "d5",
+      "rank": 5
+    },
+    {
+      "primitiveType": "button",
+      "matchType": "exact",
+      "overlay": false,
+      "impact": 0,
+      "area": 4824,
+      "propCount": 0,
+      "weightFactor": 0,
+      "weight": 0,
+      "mockupLabel": "Export CSV",
+      "mockupSource": "../Refactor insurance/src/components/ui/button.tsx:39",
+      "appLabel": "Export CSV",
+      "appSource": "frontend/src/components/ui/Button.tsx:38",
+      "appUsedAt": "frontend/src/App.tsx:59",
+      "structuralDeltas": {
+        "styles": {},
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {},
+      "layout": {
+        "offsetY": {
+          "mockup": 20,
+          "app": 24,
+          "delta": 4
+        }
+      },
+      "appReactChain": [
+        "Button",
+        "PageHeader",
+        "AdminSubmissionsPage",
+        "RouteId",
+        "IsDataRoute",
+        "Route"
+      ],
+      "id": "d6",
+      "rank": 6
+    },
+    {
+      "primitiveType": "input",
+      "matchType": "exact",
+      "overlay": false,
+      "impact": 0,
+      "area": 9216,
+      "propCount": 0,
+      "weightFactor": 0,
+      "weight": 0,
+      "mockupLabel": "Search reference or applicant...",
+      "mockupSource": "../Refactor insurance/src/views/ApplicationsView.tsx:22",
+      "appLabel": "Search reference or applicant...",
+      "appSource": "frontend/src/App.tsx:59",
+      "appUsedAt": "frontend/src/App.tsx:59",
+      "structuralDeltas": {
+        "styles": {},
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {},
+      "layout": {
+        "offsetX": {
+          "mockup": 646,
+          "app": 632,
+          "delta": -14
+        }
+      },
+      "appReactChain": [
+        "AdminSubmissionsPage",
+        "RouteId",
+        "IsDataRoute",
+        "Route",
+        "RenderedRoute",
+        "Outlet"
+      ],
+      "id": "d7",
+      "rank": 7
+    }
+  ]
+}

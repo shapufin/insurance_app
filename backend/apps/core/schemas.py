@@ -16,6 +16,8 @@ SETTING_FIELDS = (
     "portal_headline",
     "portal_description",
     "support_email",
+    "brand_accent",
+    "currency_symbol",
     "currency_code",
     "reference_prefix",
     "reference_separator",
@@ -33,6 +35,8 @@ class SiteSettingsOut(Schema):
     portal_headline: str
     portal_description: str
     support_email: str
+    brand_accent: str
+    currency_symbol: str
     currency_code: str
     reference_prefix: str
     reference_separator: str
@@ -49,9 +53,12 @@ class SiteConfigOut(Schema):
     portal_headline: str
     portal_description: str
     support_email: str
+    brand_accent: str
+    currency_symbol: str
     currency_code: str
     submissions_enabled: bool
     maintenance_banner: str
+    private_uploads_enabled: bool = False
 
 
 class SiteSettingsIn(Schema):
@@ -61,6 +68,8 @@ class SiteSettingsIn(Schema):
     portal_headline: str = Field(default="", max_length=200)
     portal_description: str = Field(default="")
     support_email: str = Field(default="", max_length=254)
+    brand_accent: str = Field(default="#0F766E", pattern=r"^#(?:0F766E|047857|1E3A5F|3730A3)$")
+    currency_symbol: str = Field(default="€", min_length=1, max_length=8)
     currency_code: str = Field(default="EUR", min_length=3, max_length=3)
     reference_prefix: str = Field(default="APP", min_length=1, max_length=8)
     reference_separator: str = Field(default="-", pattern=r"^[-/.]?$")
@@ -89,6 +98,8 @@ def validate_site_settings_data(raw: Any) -> dict[str, Any]:
     currency = parsed.currency_code.strip().upper()
     if not re.fullmatch(r"[A-Z]{3}", currency):
         raise HttpError(422, "Monedha e shfaqjes duhet të jetë kod ISO 4217 me 3 shkronja.")
+    if not parsed.currency_symbol.strip():
+        raise HttpError(422, "Currency symbol is required.")
     prefix = parsed.reference_prefix.strip()
     if not prefix:
         raise HttpError(422, "Prefiksi i kodit të referencës është i detyrueshëm.")
@@ -102,6 +113,7 @@ def validate_site_settings_data(raw: Any) -> dict[str, Any]:
     data = parsed.model_dump()
     data["reference_prefix"] = prefix
     data["currency_code"] = currency
+    data["currency_symbol"] = parsed.currency_symbol.strip()
     return data
 
 

@@ -1,0 +1,525 @@
+{
+  "meta": {
+    "sourceUrl": "http://127.0.0.1:3100/?view=admin_identity",
+    "targetUrl": "http://127.0.0.1:5173/admin/settings",
+    "generatedAt": "2026-12-10T09:08:27.336Z",
+    "weightFormula": "max(visible mockup area, visible app area) x min(differing props + 4 per missing state, 4); visible = non-zero box and opacity not 0"
+  },
+  "missingKeyframes": [
+    "swipe-out-left",
+    "swipe-out-right",
+    "swipe-out-up",
+    "swipe-out-down",
+    "sonner-fade-in",
+    "sonner-fade-out",
+    "sonner-spin"
+  ],
+  "missingInTarget": [
+    {
+      "id": "uig_ea0d4d8e",
+      "primitiveType": "button",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_ee096b82",
+      "primitiveType": "button",
+      "label": "Site & identity"
+    },
+    {
+      "id": "uig_00c413f2",
+      "primitiveType": "button",
+      "label": "Overview"
+    },
+    {
+      "id": "uig_665281f1",
+      "primitiveType": "card_surface",
+      "label": "ED"
+    },
+    {
+      "id": "uig_7cf5c035",
+      "primitiveType": "disclosure",
+      "label": "Reset demo"
+    },
+    {
+      "id": "uig_5a6b8dca",
+      "primitiveType": "button",
+      "label": "SQ"
+    },
+    {
+      "id": "uig_8ddcedbb",
+      "primitiveType": "button",
+      "label": ""
+    },
+    {
+      "id": "uig_a9bffc33",
+      "primitiveType": "button",
+      "label": "New application"
+    },
+    {
+      "id": "uig_6f9c9d72",
+      "primitiveType": "heading",
+      "label": "Site & identity"
+    },
+    {
+      "id": "uig_c4e980af",
+      "primitiveType": "input",
+      "label": ""
+    },
+    {
+      "id": "uig_e9bce26d",
+      "primitiveType": "button",
+      "label": ""
+    },
+    {
+      "id": "uig_a482c5b7",
+      "primitiveType": "button",
+      "label": ""
+    },
+    {
+      "id": "uig_d9bf07e9",
+      "primitiveType": "textarea",
+      "label": "Complete your application in minutes with live premium calcu"
+    },
+    {
+      "id": "uig_544ef446",
+      "primitiveType": "input",
+      "label": ""
+    },
+    {
+      "id": "uig_b797a966",
+      "primitiveType": "input",
+      "label": ""
+    },
+    {
+      "id": "uig_193f1766",
+      "primitiveType": "tab",
+      "label": "Sign-in"
+    },
+    {
+      "id": "uig_438099d0",
+      "primitiveType": "card_surface",
+      "label": "Veritas Cover Underwriting & Policy Portal Fast, transparent"
+    },
+    {
+      "id": "uig_16d318f5",
+      "primitiveType": "heading",
+      "label": "Fast, transparent policy underwriting."
+    },
+    {
+      "id": "uig_9741be01",
+      "primitiveType": "card_surface",
+      "label": "client@domain.eu"
+    }
+  ],
+  "extraInTarget": [
+    {
+      "id": "uig_8b064dbf",
+      "primitiveType": "link",
+      "label": "App"
+    },
+    {
+      "id": "uig_11428c89",
+      "primitiveType": "link",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_7565c2c2",
+      "primitiveType": "link",
+      "label": "Site and identity"
+    },
+    {
+      "id": "uig_6d6ccdd9",
+      "primitiveType": "small_surface",
+      "label": "PA"
+    },
+    {
+      "id": "uig_cd9ee948",
+      "primitiveType": "button",
+      "label": "Sign out"
+    },
+    {
+      "id": "uig_5936d15c",
+      "primitiveType": "button",
+      "label": "SQ: Switch to Albanian"
+    },
+    {
+      "id": "uig_c600c2f2",
+      "primitiveType": "button",
+      "label": "Switch to dark mode"
+    },
+    {
+      "id": "uig_ee3864bf",
+      "primitiveType": "link",
+      "label": "New application"
+    },
+    {
+      "id": "uig_ddcb62fd",
+      "primitiveType": "heading",
+      "label": "Site and identity"
+    },
+    {
+      "id": "uig_6728680d",
+      "primitiveType": "input",
+      "label": ""
+    },
+    {
+      "id": "uig_f313b3c8",
+      "primitiveType": "textarea",
+      "label": ""
+    },
+    {
+      "id": "uig_3f8db6ce",
+      "primitiveType": "select_trigger",
+      "label": "Dash"
+    },
+    {
+      "id": "uig_8248c96e",
+      "primitiveType": "select_trigger",
+      "label": "None Dash Slash Dot"
+    },
+    {
+      "id": "uig_678d916a",
+      "primitiveType": "button",
+      "label": ""
+    },
+    {
+      "id": "uig_b4eead54",
+      "primitiveType": "badge_pill",
+      "label": ""
+    },
+    {
+      "id": "uig_d11dd8bb",
+      "primitiveType": "input",
+      "label": ""
+    },
+    {
+      "id": "uig_04f935ca",
+      "primitiveType": "small_surface",
+      "label": "Published"
+    },
+    {
+      "id": "uig_632290d3",
+      "primitiveType": "button",
+      "label": "Send test email"
+    },
+    {
+      "id": "uig_b31596a3",
+      "primitiveType": "input",
+      "label": ""
+    }
+  ],
+  "top25Visible": [
+    "d1",
+    "d2",
+    "d3",
+    "d4"
+  ],
+  "modernTouches": [],
+  "overlayPairs": 0,
+  "applyList": [
+    {
+      "weight": 812752,
+      "element": "Identity and navigation brand Applied across the sidebar, br → Identity and navigation brand Shown in the sidebar, the brow",
+      "property": "box-shadow",
+      "mockup": "none",
+      "app": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, 0 1px 2px #20202008, 0 1px 1px #00000005",
+      "suggestion": "shadow-none"
+    },
+    {
+      "weight": 812752,
+      "element": "Identity and navigation brand Applied across the sidebar, br → Identity and navigation brand Shown in the sidebar, the brow",
+      "property": "padding-top",
+      "mockup": "24px",
+      "app": "0px",
+      "suggestion": "pt-[24px]"
+    },
+    {
+      "weight": 812752,
+      "element": "Identity and navigation brand Applied across the sidebar, br → Identity and navigation brand Shown in the sidebar, the brow",
+      "property": "padding-right",
+      "mockup": "24px",
+      "app": "0px",
+      "suggestion": "pr-[24px]"
+    },
+    {
+      "weight": 603396,
+      "element": "Live brand preview Instant multi-surface render Sign-in Side → Live brand preview Published App Support contact:",
+      "property": "box-shadow",
+      "mockup": "none",
+      "app": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, 0 1px 2px #20202008, 0 1px 1px #00000005",
+      "suggestion": "shadow-none"
+    },
+    {
+      "weight": 603396,
+      "element": "Live brand preview Instant multi-surface render Sign-in Side → Live brand preview Published App Support contact:",
+      "property": "padding-top",
+      "mockup": "24px",
+      "app": "0px",
+      "suggestion": "pt-[24px]"
+    },
+    {
+      "weight": 603396,
+      "element": "Live brand preview Instant multi-surface render Sign-in Side → Live brand preview Published App Support contact:",
+      "property": "padding-right",
+      "mockup": "24px",
+      "app": "0px",
+      "suggestion": "pr-[24px]"
+    },
+    {
+      "weight": 24624,
+      "element": "Save site settings",
+      "property": "transition-property",
+      "mockup": "all",
+      "app": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "suggestion": "—"
+    },
+    {
+      "weight": 24624,
+      "element": "Save site settings",
+      "property": "padding-top",
+      "mockup": "8px",
+      "app": "0px",
+      "suggestion": "pt-[8px]"
+    }
+  ],
+  "deltas": [
+    {
+      "primitiveType": "card_surface",
+      "matchType": "scored(0.56)",
+      "overlay": false,
+      "impact": 4,
+      "area": 203188,
+      "propCount": 4,
+      "weightFactor": 4,
+      "weight": 812752,
+      "mockupLabel": "Identity and navigation brand Applied across the sidebar, br",
+      "mockupSource": null,
+      "appLabel": "Identity and navigation brand Shown in the sidebar, the brow",
+      "appSource": null,
+      "appUsedAt": null,
+      "structuralDeltas": {
+        "styles": {
+          "boxShadowNorm": {
+            "mockup": "none",
+            "app": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, 0 1px 2px #20202008, 0 1px 1px #00000005"
+          },
+          "paddingTop": {
+            "mockup": "24px",
+            "app": "0px"
+          },
+          "paddingRight": {
+            "mockup": "24px",
+            "app": "0px"
+          }
+        },
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {
+        "count": {
+          "mockup": 3,
+          "app": 6
+        }
+      },
+      "layout": {
+        "height": {
+          "mockup": 316,
+          "app": 254,
+          "delta": -62
+        }
+      },
+      "stateComparison": "skipped-unprobed",
+      "appReactChain": [
+        "Card",
+        "SettingsPage",
+        "RouteId",
+        "IsDataRoute",
+        "Route",
+        "RenderedRoute"
+      ],
+      "id": "d1",
+      "rank": 1
+    },
+    {
+      "primitiveType": "card_surface",
+      "matchType": "scored(0.51)",
+      "overlay": false,
+      "impact": 3,
+      "area": 201132,
+      "propCount": 3,
+      "weightFactor": 3,
+      "weight": 603396,
+      "mockupLabel": "Live brand preview Instant multi-surface render Sign-in Side",
+      "mockupSource": null,
+      "appLabel": "Live brand preview Published App Support contact:",
+      "appSource": null,
+      "appUsedAt": null,
+      "structuralDeltas": {
+        "styles": {
+          "boxShadowNorm": {
+            "mockup": "none",
+            "app": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, 0 1px 2px #20202008, 0 1px 1px #00000005"
+          },
+          "paddingTop": {
+            "mockup": "24px",
+            "app": "0px"
+          },
+          "paddingRight": {
+            "mockup": "24px",
+            "app": "0px"
+          }
+        },
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {},
+      "layout": {
+        "height": {
+          "mockup": 444,
+          "app": 205,
+          "delta": -239
+        }
+      },
+      "stateComparison": "skipped-unprobed",
+      "appReactChain": [
+        "Card",
+        "SettingsPage",
+        "RouteId",
+        "IsDataRoute",
+        "Route",
+        "RenderedRoute"
+      ],
+      "id": "d2",
+      "rank": 2
+    },
+    {
+      "primitiveType": "button",
+      "matchType": "exact",
+      "overlay": false,
+      "impact": 7,
+      "area": 6156,
+      "propCount": 4,
+      "weightFactor": 4,
+      "weight": 24624,
+      "mockupLabel": "Save site settings",
+      "mockupSource": null,
+      "appLabel": "Save site settings",
+      "appSource": null,
+      "appUsedAt": null,
+      "structuralDeltas": {
+        "styles": {
+          "transitionProperty": {
+            "mockup": "all",
+            "app": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to"
+          },
+          "paddingTop": {
+            "mockup": "8px",
+            "app": "0px"
+          }
+        },
+        "missingStates": [],
+        "stateValueDeltas": {
+          "hoverDiff": {
+            "mockup": {
+              "backgroundColor": {
+                "from": "#0f766e",
+                "to": "#10766ee6"
+              }
+            },
+            "app": {
+              "backgroundColor": {
+                "from": "#0f766e",
+                "to": "#0d5e58"
+              }
+            }
+          }
+        },
+        "stateDiffs": {
+          "hoverDiff": {
+            "mockup": {
+              "backgroundColor": {
+                "from": "#0f766e",
+                "to": "#10766ee6"
+              }
+            },
+            "app": {
+              "backgroundColor": {
+                "from": "#0f766e",
+                "to": "#0d5e58"
+              }
+            }
+          }
+        }
+      },
+      "contentDeltas": {
+        "count": {
+          "mockup": 1,
+          "app": 2
+        }
+      },
+      "layout": {
+        "offsetX": {
+          "mockup": 924,
+          "app": 948,
+          "delta": 24
+        },
+        "offsetY": {
+          "mockup": -85,
+          "app": -106,
+          "delta": -21
+        }
+      },
+      "appReactChain": [
+        "Button",
+        "PageHeader",
+        "SettingsPage",
+        "RouteId",
+        "IsDataRoute",
+        "Route"
+      ],
+      "id": "d3",
+      "rank": 3
+    },
+    {
+      "primitiveType": "heading",
+      "matchType": "exact",
+      "overlay": false,
+      "impact": 1,
+      "area": 11860,
+      "propCount": 1,
+      "weightFactor": 1,
+      "weight": 11860,
+      "mockupLabel": "Identity and navigation brand",
+      "mockupSource": null,
+      "appLabel": "Identity and navigation brand",
+      "appSource": null,
+      "appUsedAt": null,
+      "structuralDeltas": {
+        "styles": {},
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {
+        "count": {
+          "mockup": 4,
+          "app": 7
+        }
+      },
+      "layout": null,
+      "stateComparison": "skipped-unprobed",
+      "appReactChain": [
+        "Card",
+        "SettingsPage",
+        "RouteId",
+        "IsDataRoute",
+        "Route",
+        "RenderedRoute"
+      ],
+      "id": "d4",
+      "rank": 4
+    }
+  ]
+}

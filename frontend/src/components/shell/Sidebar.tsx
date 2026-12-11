@@ -1,57 +1,65 @@
 import { useEffect, useState } from "react";
 import { Dialog as DialogPrimitive } from "radix-ui";
+import { useQuery } from "@tanstack/react-query";
 import { NavLink, useMatch, useNavigate } from "react-router";
 import {
+  BarChart3,
+  FileSpreadsheet,
   FileText,
-  Files,
   Globe,
   House,
-  LayoutDashboard,
   List,
   LogOut,
   Mail,
   Palette,
-  ScrollText,
   Users,
   UserRoundCog,
   X,
   type LucideIcon,
 } from "lucide-react";
 import { useAuth } from "../../features/auth/AuthProvider";
-import { sq } from "../../lib/messages";
+import { api } from "../../lib/api";
+import { queryKeys } from "../../lib/queryKeys";
+import { useMessages } from "../../lib/locale";
+import type { AdminMessages } from "../../lib/messages.en";
 import { cn } from "../../lib/cn";
 import { BrandMark } from "../ui/BrandMark";
 import { Button } from "../ui/Button";
 import { IconButton } from "../ui/IconButton";
 
-type NavItem = { to: string; label: string; icon: LucideIcon; end?: boolean };
+type NavItem = { to: string; label: string; icon: LucideIcon; end?: boolean; count?: number };
 type NavGroup = { label: string; items: NavItem[] };
 
-// Admin group order and labels per PLAN.md P3 step 2 / mockup ADMIN_NAV. /admin/analytics is a
-// route but not a sidebar item (Q4); the analytics page stays reachable by URL.
-const ADMIN_ITEMS: NavItem[] = [
-  { to: "/admin", label: sq.admin.nav.dashboard, icon: LayoutDashboard, end: true },
-  { to: "/admin/submissions", label: sq.admin.nav.submissions, icon: Files },
-  { to: "/admin/forms", label: sq.admin.nav.form, icon: Palette },
-  { to: "/admin/settings", label: sq.admin.nav.settings, icon: Globe },
-  { to: "/admin/users", label: sq.admin.nav.users, icon: Users },
-  { to: "/admin/emails", label: sq.admin.nav.emails, icon: Mail },
-  { to: "/admin/logs", label: sq.admin.nav.logs, icon: ScrollText },
-];
+// Admin group order and labels exactly as in the mockup: Analytics first, then
+// Applications and PDF, Form designer, Site and identity, Users and access,
+// Emails and templates. System logs stays a route reachable from Settings (D1).
+function adminItemsFor(m: AdminMessages, underReview: number): NavItem[] {
+  return [
+    { to: "/admin", label: m.admin.nav.dashboard, icon: BarChart3, end: true },
+    { to: "/admin/submissions", label: m.admin.nav.submissions, icon: FileSpreadsheet, count: underReview },
+    { to: "/admin/forms", label: m.admin.nav.form, icon: Palette },
+    { to: "/admin/settings", label: m.admin.nav.settings, icon: Globe },
+    { to: "/admin/users", label: m.admin.nav.users, icon: Users },
+    { to: "/admin/emails", label: m.admin.nav.emails, icon: Mail },
+  ];
+}
+
 
 // Portal group: overview, published forms catalogue, own submissions, profile.
-const PORTAL_ITEMS: NavItem[] = [
-  { to: "/", label: sq.nav.overview, icon: House, end: true },
-  { to: "/forms", label: sq.nav.forms, icon: FileText },
-  { to: "/submissions", label: sq.nav.submissions, icon: List },
-  { to: "/profile", label: sq.nav.profile, icon: UserRoundCog },
+function portalItemsFor(m: AdminMessages): NavItem[] {
+  return [
+  { to: "/", label: m.nav.overview, icon: House, end: true },
+  { to: "/forms", label: m.nav.forms, icon: FileText },
+  { to: "/submissions", label: m.nav.submissions, icon: List },
+  { to: "/profile", label: m.nav.profile, icon: UserRoundCog },
 ];
+}
 
-function groupsFor(role: string | undefined): NavGroup[] {
-  const portalLabel = role === "admin" ? sq.nav.section_policyholder : sq.nav.section_workspace;
-  const portal: NavGroup = { label: portalLabel, items: PORTAL_ITEMS };
+function groupsFor(m: AdminMessages, role: string | undefined, underReview: number): NavGroup[] {
+  const portalLabel = role === "admin" ? m.nav.section_policyholder : m.nav.section_workspace;
+  const portal: NavGroup = { label: portalLabel, items: portalItemsFor(m) };
   if (role === "admin") {
-    return [{ label: sq.nav.section_admin, items: ADMIN_ITEMS }, portal];
+    return [{ label: m.nav.section_admin, items: adminItemsFor(m, underReview) }, portal];
   }
   return [portal];
 }
@@ -74,16 +82,21 @@ function NavEntry({ item, onNavigate }: { item: NavItem; onNavigate?: () => void
       className={({ isActive }) => {
         const active = isActive || (item.to === "/admin/forms" && onLegacyForm);
         return cn(
-          "flex h-control items-center gap-2.5 whitespace-nowrap rounded-md px-2.5 text-xs font-medium transition-colors duration-fast ease-standard motion-reduce:transition-none sm:h-control-sm",
+          "flex h-control items-center justify-between gap-2.5 whitespace-nowrap rounded-lg px-2.5 text-xs font-medium transition-colors duration-fast ease-standard motion-reduce:transition-none sm:h-control-sm",
           "focus-visible:outline-(length:--width-focus-ring) focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
           active
-            ? "bg-action-primary-tint text-action-primary"
+            ? "bg-surface-accent text-text-accent"
             : "text-text-secondary hover:bg-surface-subtle hover:text-text-primary",
         );
       }}
     >
-      <Icon aria-hidden="true" className="size-4 shrink-0" />
-      {item.label}
+      <span className="flex min-w-0 items-center gap-2.5">
+        <Icon aria-hidden="true" className="size-4 shrink-0" />
+        <span className="truncate">{item.label}</span>
+      </span>
+      {item.count ? (
+        <span className="font-mono text-[11px] tabular-nums opacity-80">{item.count}</span>
+      ) : null}
     </NavLink>
   );
 }
@@ -97,9 +110,18 @@ function SidebarBody({
   onNavigate?: () => void;
   onClose?: () => void;
 }) {
+  const m = useMessages();
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
+  // Under-review count for the Applications item, as in the mockup. Shares the
+  // overview query key so opening the admin area does not fetch the list twice.
+  const recent = useQuery({
+    queryKey: queryKeys.adminRecent,
+    queryFn: () => api<{ status: string }[]>("/api/submissions?scope=all&limit=100&offset=0"),
+    enabled: user?.role === "admin",
+  });
+  const underReview = recent.data?.filter((row) => row.status === "pending").length ?? 0;
 
   const onLogout = async () => {
     setBusy(true);
@@ -111,20 +133,20 @@ function SidebarBody({
     }
   };
 
-  const roleLabel = user?.role === "admin" ? sq.common.role_admin : sq.common.role_user;
+  const roleLabel = user?.role === "admin" ? m.common.role_admin : m.common.role_user;
 
   return (
     <>
       <div className="flex h-14 items-center justify-between gap-2 border-b border-border px-5">
         <BrandMark to={brandTo} size="sm" onClick={onNavigate} />
         {onClose ? (
-          <IconButton label={sq.common.close} icon={<X aria-hidden="true" className="size-4" />} onClick={onClose} />
+          <IconButton label={m.common.close} icon={<X aria-hidden="true" className="size-4" />} onClick={onClose} />
         ) : null}
       </div>
-      <nav aria-label={sq.nav.sidebar_label} className="flex flex-1 flex-col gap-6 overflow-y-auto px-3 py-4">
-        {groupsFor(user?.role).map((group) => (
+      <nav aria-label={m.nav.sidebar_label} className="flex flex-1 flex-col gap-6 overflow-y-auto px-3 py-4">
+        {groupsFor(m, user?.role, underReview).map((group) => (
           <div key={group.label} className="flex flex-col gap-0.5">
-            <p className="px-2.5 pb-1.5 text-xs font-medium text-text-muted">{group.label}</p>
+            <p className="px-2.5 pb-1.5 text-[11px] font-semibold text-text-secondary">{group.label}</p>
             {group.items.map((item) => (
               <NavEntry key={item.to} item={item} onNavigate={onNavigate} />
             ))}
@@ -155,7 +177,7 @@ function SidebarBody({
           loading={busy}
         >
           <LogOut aria-hidden="true" className="size-3.5" />
-          {sq.common.sign_out}
+          {m.common.sign_out}
         </Button>
       </div>
     </>
@@ -169,13 +191,16 @@ export function Sidebar({
   open,
   onOpenChange,
   brandTo = "/",
+  desktopHidden = false,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   brandTo?: string;
+  desktopHidden?: boolean;
 }) {
   // The drawer only exists below lg; if the viewport grows past the breakpoint while it is
   // open, close it so it does not linger over the desktop layout.
+  const m = useMessages();
   useEffect(() => {
     // 64rem mirrors Tailwind's lg breakpoint (the drawer is hidden from lg: up).
     const mq = window.matchMedia("(min-width: 64rem)");
@@ -188,7 +213,7 @@ export function Sidebar({
 
   return (
     <>
-      <aside className="sticky top-0 hidden h-dvh w-(--shell-sidebar-width) shrink-0 flex-col border-r border-border bg-surface lg:flex">
+      <aside className={cn("sticky top-0 hidden h-dvh w-(--shell-sidebar-width) shrink-0 flex-col border-r border-border bg-surface", !desktopHidden && "lg:flex")}>
         <SidebarBody brandTo={brandTo} />
       </aside>
       <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
@@ -211,7 +236,7 @@ export function Sidebar({
             }}
             className="fixed inset-y-0 left-0 z-50 flex h-full w-(--shell-drawer-width) max-w-(--shell-drawer-max-w) flex-col border-r border-border bg-surface focus:outline-none"
           >
-            <DialogPrimitive.Title className="sr-only">{sq.appName}</DialogPrimitive.Title>
+            <DialogPrimitive.Title className="sr-only">{m.appName}</DialogPrimitive.Title>
             <SidebarBody brandTo={brandTo} onNavigate={() => onOpenChange(false)} onClose={() => onOpenChange(false)} />
           </DialogPrimitive.Content>
         </DialogPrimitive.Portal>

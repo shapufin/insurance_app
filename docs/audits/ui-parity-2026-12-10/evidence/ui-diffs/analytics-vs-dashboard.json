@@ -1,0 +1,251 @@
+{
+  "meta": {
+    "sourceUrl": "http://127.0.0.1:3100/?view=admin_analytics",
+    "targetUrl": "http://127.0.0.1:5173/admin",
+    "generatedAt": "2026-12-10T09:04:11.918Z",
+    "weightFormula": "max(visible mockup area, visible app area) x min(differing props + 4 per missing state, 4); visible = non-zero box and opacity not 0"
+  },
+  "missingKeyframes": [
+    "swipe-out-left",
+    "swipe-out-right",
+    "swipe-out-up",
+    "swipe-out-down",
+    "sonner-fade-in",
+    "sonner-fade-out",
+    "sonner-spin"
+  ],
+  "missingInTarget": [
+    {
+      "id": "uig_ee096b82",
+      "primitiveType": "button",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_ea0d4d8e",
+      "primitiveType": "button",
+      "label": "Applications & PDF 4"
+    },
+    {
+      "id": "uig_00c413f2",
+      "primitiveType": "button",
+      "label": "Overview"
+    },
+    {
+      "id": "uig_665281f1",
+      "primitiveType": "card_surface",
+      "label": "ED"
+    },
+    {
+      "id": "uig_7cf5c035",
+      "primitiveType": "disclosure",
+      "label": "Reset demo"
+    },
+    {
+      "id": "uig_5a6b8dca",
+      "primitiveType": "button",
+      "label": "SQ"
+    },
+    {
+      "id": "uig_8ddcedbb",
+      "primitiveType": "button",
+      "label": ""
+    },
+    {
+      "id": "uig_a9bffc33",
+      "primitiveType": "button",
+      "label": "New application"
+    },
+    {
+      "id": "uig_6f9c9d72",
+      "primitiveType": "heading",
+      "label": "Operations analytics"
+    },
+    {
+      "id": "uig_ce91df2e",
+      "primitiveType": "button",
+      "label": "Open queue"
+    },
+    {
+      "id": "uig_9fd6c57c",
+      "primitiveType": "button",
+      "label": "Edit form"
+    },
+    {
+      "id": "uig_3f5a5908",
+      "primitiveType": "card_surface",
+      "label": "Written premium €4,341.75 €2,611.75 bound Under review 4 Awa"
+    },
+    {
+      "id": "uig_e6186263",
+      "primitiveType": "button",
+      "label": "2 signup requests pending"
+    },
+    {
+      "id": "uig_ab84936d",
+      "primitiveType": "card_surface",
+      "label": "Portfolio quote volume Submitted quote value versus approved"
+    },
+    {
+      "id": "uig_c411d23b",
+      "primitiveType": "heading",
+      "label": "Portfolio quote volume"
+    },
+    {
+      "id": "uig_ef300b2a",
+      "primitiveType": "button",
+      "label": "Volume (€)"
+    },
+    {
+      "id": "uig_ff4fece3",
+      "primitiveType": "button",
+      "label": "Applications"
+    },
+    {
+      "id": "uig_b901fdd7",
+      "primitiveType": "small_surface",
+      "label": "14D 30D All"
+    },
+    {
+      "id": "uig_212a18d9",
+      "primitiveType": "card_surface",
+      "label": "Underwriting mix Hover a segment to inspect share 83% Approv"
+    },
+    {
+      "id": "uig_acbb54e9",
+      "primitiveType": "badge_pill",
+      "label": ""
+    },
+    {
+      "id": "uig_8de337a9",
+      "primitiveType": "badge_pill",
+      "label": ""
+    },
+    {
+      "id": "uig_eac339b3",
+      "primitiveType": "card_surface",
+      "label": "Queue awaiting review Click any item to open the underwritin"
+    },
+    {
+      "id": "uig_a7952756",
+      "primitiveType": "disclosure",
+      "label": "View all"
+    },
+    {
+      "id": "uig_af7291f6",
+      "primitiveType": "button",
+      "label": "VC-309C2E6F · Driton Hoxha Travel & Medical Shield · 8 Dec 2"
+    }
+  ],
+  "extraInTarget": [
+    {
+      "id": "uig_8b064dbf",
+      "primitiveType": "link",
+      "label": "App"
+    },
+    {
+      "id": "uig_7565c2c2",
+      "primitiveType": "link",
+      "label": "Analitika"
+    },
+    {
+      "id": "uig_11428c89",
+      "primitiveType": "link",
+      "label": "Aplikimet dhe PDF"
+    },
+    {
+      "id": "uig_6d6ccdd9",
+      "primitiveType": "small_surface",
+      "label": "PA"
+    },
+    {
+      "id": "uig_cd9ee948",
+      "primitiveType": "button",
+      "label": "Dilni"
+    },
+    {
+      "id": "uig_5936d15c",
+      "primitiveType": "button",
+      "label": "EN: Kalo në anglisht"
+    },
+    {
+      "id": "uig_c600c2f2",
+      "primitiveType": "button",
+      "label": "Kalo në pamjen e errët"
+    },
+    {
+      "id": "uig_ee3864bf",
+      "primitiveType": "link",
+      "label": "Aplikim i ri"
+    },
+    {
+      "id": "uig_637fff48",
+      "primitiveType": "heading",
+      "label": "Analitika e operacioneve"
+    },
+    {
+      "id": "uig_f64b26dc",
+      "primitiveType": "link",
+      "label": "Shpërndarja sipas statusit"
+    },
+    {
+      "id": "uig_179e22cd",
+      "primitiveType": "link",
+      "label": "Ndrysho formularin"
+    },
+    {
+      "id": "uig_b3e384d9",
+      "primitiveType": "card_surface",
+      "label": "Përdorues të regjistruar 7 Në shqyrtim 4 Shkalla e miratimit"
+    },
+    {
+      "id": "uig_e7442a3d",
+      "primitiveType": "small_surface",
+      "label": "Në shqyrtim 4"
+    },
+    {
+      "id": "uig_0cf25768",
+      "primitiveType": "card_surface",
+      "label": "Portofoli: Ofertave (30 ditët e fundit) Vëllimi ditor i prim"
+    },
+    {
+      "id": "uig_31243026",
+      "primitiveType": "heading",
+      "label": "Portofoli: Ofertave (30 ditët e fundit)"
+    },
+    {
+      "id": "uig_648e8953",
+      "primitiveType": "table",
+      "label": "Portofoli: Ofertave (30 ditët e fundit). gjithsej: €6,181.00"
+    },
+    {
+      "id": "uig_c1302922",
+      "primitiveType": "table_row",
+      "label": "2026-11-11 €0.00"
+    },
+    {
+      "id": "uig_7d4bf654",
+      "primitiveType": "card_surface",
+      "label": "Statusi Në shqyrtim 4 Miratuar 5 Refuzuar 3 Statusi: Në shqy"
+    },
+    {
+      "id": "uig_20724b7f",
+      "primitiveType": "card_surface",
+      "label": "Radha në pritje të shqyrtimit Miratoni ose refuzoni menjëher"
+    },
+    {
+      "id": "uig_e8033cf7",
+      "primitiveType": "link",
+      "label": "Të gjitha aplikimet"
+    },
+    {
+      "id": "uig_be105175",
+      "primitiveType": "link",
+      "label": "VC-309C2E6F €414.00 2 dhj 2026, 21:35"
+    }
+  ],
+  "top25Visible": [],
+  "modernTouches": [],
+  "overlayPairs": 0,
+  "applyList": [],
+  "deltas": []
+}

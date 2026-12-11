@@ -19,15 +19,15 @@ const variants: Record<Variant, string> = {
   primary:
     "bg-action-primary text-action-primary-text hover:bg-action-primary-hover active:bg-action-primary-active",
   secondary:
-    "border border-border-strong bg-surface text-text-primary hover:bg-surface-subtle active:bg-border",
-  ghost: "text-text-primary hover:bg-surface-subtle active:bg-border",
+    "border border-border bg-surface text-text-primary hover:bg-surface-subtle active:bg-border",
+  ghost: "text-text-secondary hover:bg-surface-subtle hover:text-text-primary active:bg-border",
   destructive:
     "bg-feedback-destructive text-action-destructive-text hover:bg-feedback-destructive-hover active:bg-feedback-destructive-active",
 };
 
 // Heights: --control-height (2.75rem) at base for touch, the mockup step-down from sm: up.
 const sizes: Record<Size, string> = {
-  sm: "h-control gap-1.5 px-3 text-xs sm:h-control-sm",
+  sm: "h-control gap-2 px-3 text-xs sm:h-control-sm",
   md: "h-control gap-2 px-4 text-sm sm:h-control-md",
   lg: "h-control gap-2 px-5 text-sm sm:h-control-lg",
   icon: "size-control p-0 sm:size-control-md",
@@ -41,9 +41,9 @@ export const Button = forwardRef<HTMLButtonElement, Props>(function Button(
 ) {
   const Comp: ElementType = asChild ? Slot.Root : "button";
   const classNames = cn(
-    "inline-flex items-center rounded-md font-medium",
+    "inline-flex items-center rounded-lg font-medium",
     align === "start" ? "justify-start" : "justify-center",
-    "transition-colors duration-fast ease-standard motion-reduce:transition-none",
+    "transition-all duration-fast ease-standard motion-reduce:transition-none",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface-page",
     "disabled:cursor-not-allowed disabled:opacity-50",
     variants[variant],

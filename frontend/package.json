@@ -7,13 +7,13 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "typecheck": "tsc --noEmit",
+    "test:unit": "vitest run",
     "preview": "vite preview",
     "gen:api": "openapi-typescript openapi.json -o src/types/api.d.ts",
     "test:e2e": "playwright test"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
-    "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
     "@hookform/resolvers": "7.0.10",
     "@tanstack/react-query": "5.108.4",
@@ -32,9 +32,12 @@
     "@types/react": "19.2.0",
     "@types/react-dom": "19.2.0",
     "@vitejs/plugin-react": "6.3.0",
+    "axe-core": "^4.14.1",
+    "jsdom": "^31.0.1",
     "openapi-typescript": "7.13.0",
     "tailwindcss": "4.3.5",
     "typescript": "5.9.3",
-    "vite": "8.4.0"
+    "vite": "8.4.0",
+    "vitest": "^5.1.2"
   }
 }

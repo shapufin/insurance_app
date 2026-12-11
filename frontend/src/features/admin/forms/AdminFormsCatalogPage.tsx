@@ -4,8 +4,9 @@ import { Archive, Check, CheckCircle2, Copy, FilePenLine, FolderKanban, Plus, Se
 import { Link, useNavigate, useSearchParams } from "react-router";
 import type { components } from "../../../types/api";
 import { api, ApiError } from "../../../lib/api";
-import { formatDateTime } from "../../../lib/format";
-import { sq } from "../../../lib/messages";
+import { useDateTime } from "../../../lib/useDateTime";
+import { useMessages } from "../../../lib/locale";
+import type { AdminMessages } from "../../../lib/messages.en";
 import { queryKeys } from "../../../lib/queryKeys";
 import { Alert } from "../../../components/ui/Alert";
 import { Button } from "../../../components/ui/Button";
@@ -43,29 +44,31 @@ function slugifyFormKey(title: string): string {
   return slug.slice(0, 40).replace(/-+$/g, "");
 }
 
-function formStatusChip(status: "draft" | "published" | "retired") {
+function formStatusChip(m: AdminMessages, status: "draft" | "published" | "retired") {
   if (status === "published") {
     return (
       <StatusChip tone="success" icon={CheckCircle2}>
-        {sq.admin.form.state.published}
+        {m.admin.form.state.published}
       </StatusChip>
     );
   }
   if (status === "retired") {
     return (
       <StatusChip tone="neutral" icon={Archive}>
-        {sq.admin.form.state.retired}
+        {m.admin.form.state.retired}
       </StatusChip>
     );
   }
   return (
     <StatusChip tone="warning" icon={FilePenLine}>
-      <span className="text-text-primary">{sq.admin.form.state.draft}</span>
+      <span className="text-text-primary">{m.admin.form.state.draft}</span>
     </StatusChip>
   );
 }
 
 export function AdminFormsCatalogPage() {
+  const m = useMessages();
+  const formatDate = useDateTime();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -90,7 +93,7 @@ export function AdminFormsCatalogPage() {
   const [lifecycleAction, setLifecycleAction] = useState<LifecycleAction | null>(null);
   const [lifecycleError, setLifecycleError] = useState<string | null>(null);
   const [lifecycleNotice, setLifecycleNotice] = useState<string | null>(null);
-  const f = sq.admin.forms;
+  const f = m.admin.forms;
 
   useEffect(() => {
     setSearchInput(search);
@@ -159,7 +162,7 @@ export function AdminFormsCatalogPage() {
     onError: (err) => {
       setFormErrors((prev) => ({
         ...prev,
-        server: err instanceof ApiError ? err.message : sq.errors.generic,
+        server: err instanceof ApiError ? err.message : m.errors.generic,
       }));
     },
   });
@@ -200,7 +203,7 @@ export function AdminFormsCatalogPage() {
     onSuccess: async (action) => {
       setLifecycleAction(null);
       setLifecycleError(null);
-      setLifecycleNotice(action.kind === "delete" ? f.deleted : sq.admin.form.retired);
+      setLifecycleNotice(action.kind === "delete" ? f.deleted : m.admin.form.retired);
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: queryKeys.adminFormsRoot }),
         queryClient.invalidateQueries({ queryKey: queryKeys.adminForm(action.key) }),
@@ -278,8 +281,8 @@ export function AdminFormsCatalogPage() {
     const cleanTitle = title.trim();
     const cleanKey = (keyTouched ? keyInput : slugifyFormKey(cleanTitle)).trim().toLowerCase();
     const nextErrors: { title?: string; key?: string } = {};
-    if (!cleanTitle) nextErrors.title = sq.admin.forms.createDialog.titleRequired;
-    if (!cleanKey || !KEY_REGEX.test(cleanKey)) nextErrors.key = sq.admin.forms.createDialog.keyInvalid;
+    if (!cleanTitle) nextErrors.title = m.admin.forms.createDialog.titleRequired;
+    if (!cleanKey || !KEY_REGEX.test(cleanKey)) nextErrors.key = m.admin.forms.createDialog.keyInvalid;
     if (Object.keys(nextErrors).length > 0) {
       setFormErrors(nextErrors);
       return;
@@ -504,7 +507,12 @@ export function AdminFormsCatalogPage() {
       ) : null}
 
       {query.isSuccess && rows.length === 0 ? (
-        <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+        <div
+          tabIndex={0}
+          role="region"
+          aria-label={hasActiveFilter ? f.filteredEmptyTitle : f.emptyTitle}
+          className="overflow-x-auto rounded-lg border border-border bg-surface focus-visible:outline-2 focus-visible:outline-focus-ring"
+        >
           {hasActiveFilter ? (
             <EmptyState
               bare
@@ -554,15 +562,15 @@ export function AdminFormsCatalogPage() {
                           <p className="font-medium text-text-primary break-words">{row.title}</p>
                           <p className="font-mono text-xs text-text-muted break-all">{row.key}</p>
                         </div>
-                        {formStatusChip(row.status)}
+                        {formStatusChip(m, row.status)}
                       </div>
                       <dl className="grid grid-cols-2 gap-3 text-sm">
                         <div>
                           <dt className="text-xs text-text-secondary">{f.columns.version}</dt>
                           <dd className="font-mono tabular-nums text-text-primary">
                             {row.latest_version !== null
-                              ? sq.admin.form.version(row.latest_version)
-                              : sq.admin.form.noVersion}
+                              ? m.admin.form.version(row.latest_version)
+                              : m.admin.form.noVersion}
                             {" · "}
                             {f.fieldsCount(row.field_count)}
                           </dd>
@@ -570,7 +578,7 @@ export function AdminFormsCatalogPage() {
                         <div>
                           <dt className="text-xs text-text-secondary">{f.columns.updated}</dt>
                           <dd className="font-mono tabular-nums text-text-secondary">
-                            {formatDateTime(row.updated_at)}
+                            {formatDate(row.updated_at)}
                           </dd>
                         </div>
                       </dl>
@@ -626,19 +634,19 @@ export function AdminFormsCatalogPage() {
                       <span className="font-mono text-xs text-text-muted">{row.key}</span>
                     </div>
                   </Td>
-                  <Td>{formStatusChip(row.status)}</Td>
+                  <Td>{formStatusChip(m, row.status)}</Td>
                   <Td>
                     <div className="flex flex-col gap-0.5 text-xs">
                       <span className="font-mono tabular-nums text-text-primary">
                         {row.latest_version !== null
-                          ? sq.admin.form.version(row.latest_version)
-                          : sq.admin.form.noVersion}
+                          ? m.admin.form.version(row.latest_version)
+                          : m.admin.form.noVersion}
                       </span>
                       <span className="text-text-secondary">{f.fieldsCount(row.field_count)}</span>
                     </div>
                   </Td>
                   <Td className="hidden font-mono text-xs tabular-nums text-text-secondary md:table-cell">
-                    {formatDateTime(row.updated_at)}
+                    {formatDate(row.updated_at)}
                   </Td>
                   <Td numeric>
                     <div className="inline-flex items-center justify-end gap-2">
@@ -688,15 +696,15 @@ export function AdminFormsCatalogPage() {
           </Table>
 
           {page > 1 || hasMore || totalCount > rows.length ? (
-            <nav aria-label={sq.admin.submissions.page(page)} className="flex flex-wrap items-center justify-between gap-3">
+            <nav aria-label={m.admin.submissions.page(page)} className="flex flex-wrap items-center justify-between gap-3">
               <Button variant="secondary" size="sm" disabled={page <= 1} onClick={() => goToPage(page - 1)}>
-                {sq.admin.submissions.newer}
+                {m.admin.submissions.newer}
               </Button>
               <p className="font-mono text-sm tabular-nums text-text-secondary">
-                {sq.admin.submissions.page(page)} · {f.totalCount(totalCount)}
+                {m.admin.submissions.page(page)} · {f.totalCount(totalCount)}
               </p>
               <Button variant="secondary" size="sm" disabled={!hasMore} onClick={() => goToPage(page + 1)}>
-                {sq.admin.submissions.older}
+                {m.admin.submissions.older}
               </Button>
             </nav>
           ) : null}
@@ -715,18 +723,18 @@ export function AdminFormsCatalogPage() {
       >
         <Dialog.Content>
           <Dialog.Title>
-            {lifecycleAction?.kind === "delete" ? f.deleteTitle : sq.admin.form.retireConfirmTitle}
+            {lifecycleAction?.kind === "delete" ? f.deleteTitle : m.admin.form.retireConfirmTitle}
           </Dialog.Title>
           <Dialog.Description>
             {lifecycleAction?.kind === "delete"
               ? f.deleteBody(lifecycleAction.title)
-              : sq.admin.form.retireConfirmBody}
+              : m.admin.form.retireConfirmBody}
           </Dialog.Description>
           {lifecycleError ? <Alert>{lifecycleError}</Alert> : null}
           <div className="flex flex-wrap justify-end gap-2">
             <Dialog.Close asChild>
               <Button variant="secondary" disabled={lifecycleMutation.isPending}>
-                {sq.admin.form.confirmCancel}
+                {m.admin.form.confirmCancel}
               </Button>
             </Dialog.Close>
             <Button
@@ -737,7 +745,7 @@ export function AdminFormsCatalogPage() {
                 if (lifecycleAction) lifecycleMutation.mutate(lifecycleAction);
               }}
             >
-              {lifecycleAction?.kind === "delete" ? f.deleteConfirm : sq.admin.form.retireConfirmAction}
+              {lifecycleAction?.kind === "delete" ? f.deleteConfirm : m.admin.form.retireConfirmAction}
             </Button>
           </div>
         </Dialog.Content>

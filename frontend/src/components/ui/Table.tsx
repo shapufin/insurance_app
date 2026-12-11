@@ -1,5 +1,6 @@
 import type { HTMLAttributes, ReactNode, TdHTMLAttributes, ThHTMLAttributes } from "react";
 import { cn } from "../../lib/cn";
+import { useMessages } from "../../lib/locale";
 
 type TableProps = HTMLAttributes<HTMLTableElement> & {
   children: ReactNode;
@@ -7,9 +8,16 @@ type TableProps = HTMLAttributes<HTMLTableElement> & {
 
 // Shared table chrome: bordered card, horizontal scroll, header on --surface-inset,
 // row hover on --surface-subtle, numeric cells right-aligned mono. Callers keep their own min-w.
+// The wrapper is a keyboard-focusable named region so the scroll area is reachable without a pointer.
 export function Table({ className, children, ...rest }: TableProps) {
+  const m = useMessages();
   return (
-    <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+    <div
+      tabIndex={0}
+      role="region"
+      aria-label={m.table.scrollRegion}
+      className="overflow-x-auto rounded-lg border border-border bg-surface focus-visible:outline-2 focus-visible:outline-focus-ring"
+    >
       <table className={cn("w-full border-collapse text-start", className)} {...rest}>
         {children}
       </table>
@@ -56,7 +64,7 @@ export function Th({ numeric, className, children, ...rest }: ThHTMLAttributes<H
     <th
       scope="col"
       className={cn(
-        "bg-surface-inset px-4 py-2.5 text-xs font-medium text-text-secondary",
+        "bg-transparent px-5 py-3 text-xs font-bold text-text-secondary",
         numeric ? "text-end" : "text-start",
         className,
       )}
@@ -71,7 +79,7 @@ export function Td({ numeric, className, children, ...rest }: TdHTMLAttributes<H
   return (
     <td
       className={cn(
-        "px-4 py-2.5 text-sm text-text-primary",
+        "px-5 py-table-cell-y text-xs text-text-primary",
         numeric && "text-end font-mono tabular-nums",
         className,
       )}

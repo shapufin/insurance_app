@@ -1,0 +1,671 @@
+{
+  "meta": {
+    "sourceUrl": "http://127.0.0.1:3000/?uig_nav=admin_analytics",
+    "targetUrl": "http://127.0.0.1:5202/admin/analytics",
+    "generatedAt": "2026-12-10T15:15:00.044Z",
+    "weightFormula": "max(visible mockup area, visible app area) x min(differing props + 4 per missing state, 4); visible = non-zero box and opacity not 0"
+  },
+  "missingKeyframes": [
+    "swipe-out-left",
+    "swipe-out-right",
+    "swipe-out-up",
+    "swipe-out-down",
+    "sonner-fade-in",
+    "sonner-fade-out",
+    "sonner-spin"
+  ],
+  "missingInTarget": [
+    {
+      "id": "uig_ee096b82",
+      "primitiveType": "button",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_ea0d4d8e",
+      "primitiveType": "button",
+      "label": "Applications & PDF 4"
+    },
+    {
+      "id": "uig_00c413f2",
+      "primitiveType": "button",
+      "label": "Overview"
+    },
+    {
+      "id": "uig_665281f1",
+      "primitiveType": "card_surface",
+      "label": "ED"
+    },
+    {
+      "id": "uig_7cf5c035",
+      "primitiveType": "disclosure",
+      "label": "Reset demo"
+    },
+    {
+      "id": "uig_5a6b8dca",
+      "primitiveType": "button",
+      "label": "SQ"
+    },
+    {
+      "id": "uig_8ddcedbb",
+      "primitiveType": "button",
+      "label": ""
+    },
+    {
+      "id": "uig_a9bffc33",
+      "primitiveType": "button",
+      "label": "New application"
+    },
+    {
+      "id": "uig_ce91df2e",
+      "primitiveType": "button",
+      "label": "Open queue"
+    },
+    {
+      "id": "uig_9fd6c57c",
+      "primitiveType": "button",
+      "label": "Edit form"
+    },
+    {
+      "id": "uig_e6186263",
+      "primitiveType": "button",
+      "label": "2 signup requests pending"
+    },
+    {
+      "id": "uig_ef300b2a",
+      "primitiveType": "button",
+      "label": "Volume (€)"
+    },
+    {
+      "id": "uig_ff4fece3",
+      "primitiveType": "button",
+      "label": "Applications"
+    },
+    {
+      "id": "uig_a7952756",
+      "primitiveType": "disclosure",
+      "label": "View all"
+    },
+    {
+      "id": "uig_af7291f6",
+      "primitiveType": "button",
+      "label": "VC-309C2E6F · Driton Hoxha Travel & Medical Shield · 8 Dec 2"
+    }
+  ],
+  "extraInTarget": [
+    {
+      "id": "uig_8b064dbf",
+      "primitiveType": "link",
+      "label": "Veritas Cover"
+    },
+    {
+      "id": "uig_6f0be874",
+      "primitiveType": "link",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_6d6ccdd9",
+      "primitiveType": "small_surface",
+      "label": "PA"
+    },
+    {
+      "id": "uig_bfdaf22b",
+      "primitiveType": "button",
+      "label": "Sign out"
+    },
+    {
+      "id": "uig_b1e0e6e7",
+      "primitiveType": "button",
+      "label": "SQ: Switch to Albanian"
+    },
+    {
+      "id": "uig_73228919",
+      "primitiveType": "button",
+      "label": "Switch to dark mode"
+    },
+    {
+      "id": "uig_0dfe319e",
+      "primitiveType": "link",
+      "label": "New application"
+    },
+    {
+      "id": "uig_118f8e03",
+      "primitiveType": "link",
+      "label": "Open queue"
+    },
+    {
+      "id": "uig_df7fc1d0",
+      "primitiveType": "link",
+      "label": "Edit form"
+    },
+    {
+      "id": "uig_87feae59",
+      "primitiveType": "tab",
+      "label": "Volume (€)"
+    },
+    {
+      "id": "uig_648e8953",
+      "primitiveType": "table",
+      "label": "Portfolio quote volume: Submitted quotes, Approved bound 202"
+    },
+    {
+      "id": "uig_c1302922",
+      "primitiveType": "table_row",
+      "label": "2026-11-11 €0.00 €0.00"
+    },
+    {
+      "id": "uig_681a4cae",
+      "primitiveType": "link",
+      "label": "View all"
+    },
+    {
+      "id": "uig_cc6ecc16",
+      "primitiveType": "link",
+      "label": "VC-309C2E6F · Driton Hoxha Formulari i aplikimit · 2 Dec 202"
+    }
+  ],
+  "top25Visible": [
+    "d1",
+    "d2",
+    "d3",
+    "d4",
+    "d5",
+    "d6",
+    "d7",
+    "d8"
+  ],
+  "modernTouches": [
+    {
+      "prop": "transition",
+      "count": 1,
+      "elements": [
+        {
+          "label": "uig_8de337a9",
+          "primitiveType": "badge_pill",
+          "mockupSource": "../Refactor insurance/src/views/AnalyticsView.tsx:127",
+          "mockup": "300ms cubic-bezier(0.4, 0, 0.2, 1)",
+          "app": "0ms"
+        }
+      ]
+    }
+  ],
+  "overlayPairs": 0,
+  "applyList": [
+    {
+      "weight": 1121802,
+      "element": "Portfolio quote volume Submitted quote value versus approved",
+      "property": "box-shadow",
+      "mockup": "none",
+      "app": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, 0 1px 2px #20202008, 0 1px 1px #00000005",
+      "suggestion": "shadow-none"
+    },
+    {
+      "weight": 1121802,
+      "element": "Portfolio quote volume Submitted quote value versus approved",
+      "property": "padding-top",
+      "mockup": "24px",
+      "app": "0px",
+      "suggestion": "pt-[24px]"
+    },
+    {
+      "weight": 1121802,
+      "element": "Portfolio quote volume Submitted quote value versus approved",
+      "property": "padding-right",
+      "mockup": "24px",
+      "app": "0px",
+      "suggestion": "pr-[24px]"
+    },
+    {
+      "weight": 541926,
+      "element": "Underwriting mix Hover a segment to inspect share 83% Approv → Underwriting mix Hover a segment to inspect share 63% Approv",
+      "property": "box-shadow",
+      "mockup": "none",
+      "app": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, 0 1px 2px #20202008, 0 1px 1px #00000005",
+      "suggestion": "shadow-none"
+    },
+    {
+      "weight": 541926,
+      "element": "Underwriting mix Hover a segment to inspect share 83% Approv → Underwriting mix Hover a segment to inspect share 63% Approv",
+      "property": "padding-top",
+      "mockup": "24px",
+      "app": "0px",
+      "suggestion": "pt-[24px]"
+    },
+    {
+      "weight": 541926,
+      "element": "Underwriting mix Hover a segment to inspect share 83% Approv → Underwriting mix Hover a segment to inspect share 63% Approv",
+      "property": "padding-right",
+      "mockup": "24px",
+      "app": "0px",
+      "suggestion": "pr-[24px]"
+    },
+    {
+      "weight": 213172,
+      "element": "Queue awaiting review Click any item to open the underwritin",
+      "property": "box-shadow",
+      "mockup": "none",
+      "app": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, 0 1px 2px #20202008, 0 1px 1px #00000005",
+      "suggestion": "shadow-none"
+    },
+    {
+      "weight": 136640,
+      "element": "Written premium €4,341.75 €2,611.75 bound Under review 4 Awa → Written premium €6,181.00 €2,611.75 bound Under review 4 Awa",
+      "property": "border-radius",
+      "mockup": "14px",
+      "app": "10px",
+      "suggestion": "rounded-[14px]"
+    },
+    {
+      "weight": 5526,
+      "element": "uig_8de337a9 → uig_03d01804",
+      "property": "transition-duration",
+      "mockup": "300ms",
+      "app": "0ms",
+      "suggestion": "—"
+    },
+    {
+      "weight": 5526,
+      "element": "uig_8de337a9 → uig_03d01804",
+      "property": "transition-timing-function",
+      "mockup": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "app": "ease",
+      "suggestion": "—"
+    }
+  ],
+  "deltas": [
+    {
+      "primitiveType": "card_surface",
+      "matchType": "scored(0.65)",
+      "overlay": false,
+      "impact": 3,
+      "area": 373934,
+      "propCount": 3,
+      "weightFactor": 3,
+      "weight": 1121802,
+      "mockupLabel": "Portfolio quote volume Submitted quote value versus approved",
+      "mockupSource": "../Refactor insurance/src/views/AnalyticsView.tsx:127",
+      "appLabel": "Portfolio quote volume Submitted quote value versus approved",
+      "appSource": "frontend/src/components/ui/Card.tsx:16",
+      "appUsedAt": "frontend/src/App.tsx:46",
+      "structuralDeltas": {
+        "styles": {
+          "boxShadowNorm": {
+            "mockup": "none",
+            "app": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, 0 1px 2px #20202008, 0 1px 1px #00000005"
+          },
+          "paddingTop": {
+            "mockup": "24px",
+            "app": "0px"
+          },
+          "paddingRight": {
+            "mockup": "24px",
+            "app": "0px"
+          }
+        },
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {},
+      "layout": {
+        "height": {
+          "mockup": 506,
+          "app": 485,
+          "delta": -21
+        },
+        "offsetY": {
+          "mockup": 226,
+          "app": 222,
+          "delta": -4
+        }
+      },
+      "stateComparison": "skipped-unprobed",
+      "appReactChain": [
+        "Card",
+        "AnalyticsPage",
+        "RouteId",
+        "IsDataRoute",
+        "Route",
+        "RenderedRoute"
+      ],
+      "id": "d1",
+      "rank": 1
+    },
+    {
+      "primitiveType": "card_surface",
+      "matchType": "scored(0.65)",
+      "overlay": false,
+      "impact": 3,
+      "area": 180642,
+      "propCount": 3,
+      "weightFactor": 3,
+      "weight": 541926,
+      "mockupLabel": "Underwriting mix Hover a segment to inspect share 83% Approv",
+      "mockupSource": "../Refactor insurance/src/views/AnalyticsView.tsx:127",
+      "appLabel": "Underwriting mix Hover a segment to inspect share 63% Approv",
+      "appSource": "frontend/src/components/ui/Card.tsx:16",
+      "appUsedAt": "frontend/src/App.tsx:46",
+      "structuralDeltas": {
+        "styles": {
+          "boxShadowNorm": {
+            "mockup": "none",
+            "app": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, 0 1px 2px #20202008, 0 1px 1px #00000005"
+          },
+          "paddingTop": {
+            "mockup": "24px",
+            "app": "0px"
+          },
+          "paddingRight": {
+            "mockup": "24px",
+            "app": "0px"
+          }
+        },
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {},
+      "layout": {
+        "height": {
+          "mockup": 506,
+          "app": 485,
+          "delta": -21
+        },
+        "offsetY": {
+          "mockup": 226,
+          "app": 222,
+          "delta": -4
+        }
+      },
+      "stateComparison": "skipped-unprobed",
+      "appReactChain": [
+        "Card",
+        "AnalyticsPage",
+        "RouteId",
+        "IsDataRoute",
+        "Route",
+        "RenderedRoute"
+      ],
+      "id": "d2",
+      "rank": 2
+    },
+    {
+      "primitiveType": "card_surface",
+      "matchType": "scored(0.72)",
+      "overlay": false,
+      "impact": 1,
+      "area": 213172,
+      "propCount": 1,
+      "weightFactor": 1,
+      "weight": 213172,
+      "mockupLabel": "Queue awaiting review Click any item to open the underwritin",
+      "mockupSource": "../Refactor insurance/src/views/AnalyticsView.tsx:127",
+      "appLabel": "Queue awaiting review Click any item to open the underwritin",
+      "appSource": "frontend/src/App.tsx:46",
+      "appUsedAt": "frontend/src/App.tsx:46",
+      "structuralDeltas": {
+        "styles": {
+          "boxShadowNorm": {
+            "mockup": "none",
+            "app": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, 0 1px 2px #20202008, 0 1px 1px #00000005"
+          }
+        },
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {},
+      "layout": {
+        "height": {
+          "mockup": 322,
+          "app": 389,
+          "delta": 67
+        },
+        "offsetY": {
+          "mockup": 756,
+          "app": 731,
+          "delta": -25
+        }
+      },
+      "stateComparison": "skipped-unprobed",
+      "appReactChain": [
+        "AnalyticsPage",
+        "RouteId",
+        "IsDataRoute",
+        "Route",
+        "RenderedRoute",
+        "Outlet"
+      ],
+      "id": "d3",
+      "rank": 3
+    },
+    {
+      "primitiveType": "card_surface",
+      "matchType": "scored(0.62)",
+      "overlay": false,
+      "impact": 1,
+      "area": 136640,
+      "propCount": 1,
+      "weightFactor": 1,
+      "weight": 136640,
+      "mockupLabel": "Written premium €4,341.75 €2,611.75 bound Under review 4 Awa",
+      "mockupSource": "../Refactor insurance/src/views/AnalyticsView.tsx:127",
+      "appLabel": "Written premium €6,181.00 €2,611.75 bound Under review 4 Awa",
+      "appSource": "frontend/src/components/ui/KpiStrip.tsx:40",
+      "appUsedAt": "frontend/src/App.tsx:46",
+      "structuralDeltas": {
+        "styles": {
+          "borderRadiusNorm": {
+            "mockup": "14px",
+            "app": "10px"
+          }
+        },
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {},
+      "layout": {
+        "height": {
+          "mockup": 122,
+          "app": 114,
+          "delta": -8
+        },
+        "offsetY": {
+          "mockup": 80,
+          "app": 84,
+          "delta": 4
+        }
+      },
+      "stateComparison": "skipped-unprobed",
+      "appReactChain": [
+        "KpiStrip",
+        "AnalyticsPage",
+        "RouteId",
+        "IsDataRoute",
+        "Route",
+        "RenderedRoute"
+      ],
+      "id": "d4",
+      "rank": 4
+    },
+    {
+      "primitiveType": "badge_pill",
+      "matchType": "exact",
+      "overlay": false,
+      "impact": 3,
+      "area": 1842,
+      "propCount": 3,
+      "weightFactor": 3,
+      "weight": 5526,
+      "mockupLabel": "uig_8de337a9",
+      "mockupSource": "../Refactor insurance/src/views/AnalyticsView.tsx:127",
+      "appLabel": "uig_03d01804",
+      "appSource": "frontend/src/components/ui/Card.tsx:16",
+      "appUsedAt": "frontend/src/App.tsx:46",
+      "structuralDeltas": {
+        "styles": {
+          "transitionDuration": {
+            "mockup": "300ms",
+            "app": "0ms"
+          },
+          "transitionTimingFunction": {
+            "mockup": "cubic-bezier(0.4, 0, 0.2, 1)",
+            "app": "ease"
+          }
+        },
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {
+        "count": {
+          "mockup": 2,
+          "app": 1
+        }
+      },
+      "layout": {
+        "offsetY": {
+          "mockup": 665,
+          "app": 671,
+          "delta": 6
+        }
+      },
+      "stateComparison": "skipped-unprobed",
+      "appReactChain": [
+        "Card",
+        "AnalyticsPage",
+        "RouteId",
+        "IsDataRoute",
+        "Route",
+        "RenderedRoute"
+      ],
+      "id": "d5",
+      "rank": 5
+    },
+    {
+      "primitiveType": "badge_pill",
+      "matchType": "exact",
+      "overlay": false,
+      "impact": 1,
+      "area": 1842,
+      "propCount": 1,
+      "weightFactor": 1,
+      "weight": 1842,
+      "mockupLabel": "uig_acbb54e9",
+      "mockupSource": "../Refactor insurance/src/views/AnalyticsView.tsx:127",
+      "appLabel": "uig_738b8078",
+      "appSource": "frontend/src/components/ui/Card.tsx:16",
+      "appUsedAt": "frontend/src/App.tsx:46",
+      "structuralDeltas": {
+        "styles": {},
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {
+        "count": {
+          "mockup": 2,
+          "app": 1
+        }
+      },
+      "layout": {
+        "offsetY": {
+          "mockup": 665,
+          "app": 671,
+          "delta": 6
+        }
+      },
+      "stateComparison": "skipped-unprobed",
+      "appReactChain": [
+        "Card",
+        "AnalyticsPage",
+        "RouteId",
+        "IsDataRoute",
+        "Route",
+        "RenderedRoute"
+      ],
+      "id": "d6",
+      "rank": 6
+    },
+    {
+      "primitiveType": "heading",
+      "matchType": "exact",
+      "overlay": false,
+      "impact": 0,
+      "area": 9520,
+      "propCount": 0,
+      "weightFactor": 0,
+      "weight": 0,
+      "mockupLabel": "Portfolio quote volume",
+      "mockupSource": "../Refactor insurance/src/views/AnalyticsView.tsx:127",
+      "appLabel": "Portfolio quote volume",
+      "appSource": "frontend/src/components/ui/Card.tsx:16",
+      "appUsedAt": "frontend/src/App.tsx:46",
+      "structuralDeltas": {
+        "styles": {},
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {},
+      "layout": {
+        "offsetY": {
+          "mockup": 251,
+          "app": 247,
+          "delta": -4
+        }
+      },
+      "stateComparison": "skipped-unprobed",
+      "appReactChain": [
+        "Card",
+        "AnalyticsPage",
+        "RouteId",
+        "IsDataRoute",
+        "Route",
+        "RenderedRoute"
+      ],
+      "id": "d7",
+      "rank": 7
+    },
+    {
+      "primitiveType": "small_surface",
+      "matchType": "scored(0.75)",
+      "overlay": false,
+      "impact": 0,
+      "area": 4736,
+      "propCount": 0,
+      "weightFactor": 0,
+      "weight": 0,
+      "mockupLabel": "14D 30D All",
+      "mockupSource": "../Refactor insurance/src/views/AnalyticsView.tsx:127",
+      "appLabel": "14D 30D All",
+      "appSource": "frontend/src/components/ui/Tabs.tsx:10",
+      "appUsedAt": "frontend/src/features/admin/formBuilder/FormBuilderPage.tsx:912",
+      "structuralDeltas": {
+        "styles": {},
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {},
+      "layout": {
+        "offsetX": {
+          "mockup": 215,
+          "app": 223,
+          "delta": 8
+        }
+      },
+      "stateComparison": "skipped-unprobed",
+      "appReactChain": [
+        "RovingFocusGroupProvider",
+        "RovingFocusGroupImpl",
+        "RovingFocusGroupCollectionSlot.Slot",
+        "RovingFocusGroupCollectionSlot",
+        "RovingFocusGroupCollectionProviderProvider",
+        "RovingFocusGroupCollectionProvider"
+      ],
+      "id": "d8",
+      "rank": 8
+    }
+  ]
+}

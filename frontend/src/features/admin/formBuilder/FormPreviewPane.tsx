@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Info } from "lucide-react";
 import { Card } from "../../../components/ui/Card";
 import { useMoney } from "../../../lib/useMoney";
-import { sq } from "../../../lib/messages";
+import { ClientLanguage, useMessages } from "../../../lib/locale";
 import { DynamicFormGenerator } from "../../portal/DynamicFormGenerator";
 import { OPTION_TYPES, toPreviewSchema, type DraftField, type FormDesign } from "./draft";
 import type { DesignTokens } from "./FormDesignManager";
@@ -18,9 +18,10 @@ type Props = {
 };
 
 export function FormPreviewPane({ formKey, title, description, version, fields, design, designTokens }: Props) {
+  const m = useMessages();
   const money = useMoney();
   const [submittedNotice, setSubmittedNotice] = useState<string | null>(null);
-  const p = sq.admin.form.preview;
+  const p = m.admin.form.preview;
   const previewSchema = useMemo(
     () => toPreviewSchema(formKey, title, description, version, fields, design, designTokens),
     [formKey, title, description, version, fields, design, designTokens],
@@ -53,11 +54,13 @@ export function FormPreviewPane({ formKey, title, description, version, fields, 
         <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
           <Card className="lg:col-span-8" padding={5}>
             <div className="flex flex-col gap-4">
+              <p className="text-xs font-medium uppercase tracking-wide text-text-secondary">{p.clientView}</p>
               {submittedNotice ? (
                 <div className="rounded-md border border-border-strong bg-surface-subtle p-3 text-sm text-text-primary">
                   {submittedNotice}
                 </div>
               ) : null}
+              <ClientLanguage>
               <DynamicFormGenerator
                 key={schemaSignature}
                 schema={previewSchema}
@@ -72,6 +75,7 @@ export function FormPreviewPane({ formKey, title, description, version, fields, 
                 submitLabel={p.submitLabel}
                 enablePrefill={false}
               />
+              </ClientLanguage>
             </div>
           </Card>
 
@@ -83,7 +87,7 @@ export function FormPreviewPane({ formKey, title, description, version, fields, 
                 <ul className="flex flex-col divide-y divide-border text-sm">
                   {pricedFields.map((field) => (
                     <li key={field.uid} className="flex flex-col gap-1 py-2.5 first:pt-0 last:pb-0">
-                      <span className="font-medium text-text-primary">{field.label || sq.admin.form.label}</span>
+                      <span className="font-medium text-text-primary">{field.label || m.admin.form.label}</span>
                       {field.field_type === "checkbox" && field.price_delta ? (
                         <span className="font-mono text-xs tabular-nums text-text-secondary">
                           {`+${money(field.price_delta)}`}

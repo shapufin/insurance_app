@@ -1,0 +1,191 @@
+{
+  "meta": {
+    "sourceUrl": "http://localhost:3000/?view=refactor-mockup",
+    "targetUrl": "http://127.0.0.1:5203/",
+    "generatedAt": "2026-12-10T15:54:51.071Z",
+    "weightFormula": "max(visible mockup area, visible app area) x min(differing props + 4 per missing state, 4); visible = non-zero box and opacity not 0"
+  },
+  "missingKeyframes": [
+    "swipe-out-left",
+    "swipe-out-right",
+    "swipe-out-up",
+    "swipe-out-down",
+    "sonner-fade-in",
+    "sonner-fade-out",
+    "sonner-spin"
+  ],
+  "missingInTarget": [
+    {
+      "id": "uig_ea0d4d8e",
+      "primitiveType": "button",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_2c7754b4",
+      "primitiveType": "button",
+      "label": "Overview"
+    },
+    {
+      "id": "uig_00c413f2",
+      "primitiveType": "button",
+      "label": "Forms"
+    },
+    {
+      "id": "uig_665281f1",
+      "primitiveType": "card_surface",
+      "label": "ED"
+    },
+    {
+      "id": "uig_7cf5c035",
+      "primitiveType": "disclosure",
+      "label": "Reset demo"
+    },
+    {
+      "id": "uig_5a6b8dca",
+      "primitiveType": "button",
+      "label": "SQ"
+    },
+    {
+      "id": "uig_8ddcedbb",
+      "primitiveType": "button",
+      "label": ""
+    },
+    {
+      "id": "uig_a9bffc33",
+      "primitiveType": "button",
+      "label": "New application"
+    },
+    {
+      "id": "uig_10705509",
+      "primitiveType": "card_surface",
+      "label": "Veritas Cover · Client portal Fast, transparent policy under"
+    },
+    {
+      "id": "uig_dc8be4f7",
+      "primitiveType": "heading",
+      "label": "Fast, transparent policy underwriting."
+    },
+    {
+      "id": "uig_cc53b4ec",
+      "primitiveType": "disclosure",
+      "label": "New application"
+    },
+    {
+      "id": "uig_4c755ba0",
+      "primitiveType": "card_surface",
+      "label": "My applications 2 Approved policies 0 Available forms 2"
+    },
+    {
+      "id": "uig_eac339b3",
+      "primitiveType": "card_surface",
+      "label": "Recent submissions View all VC-3A4ECEEE · Travel & Medical S"
+    },
+    {
+      "id": "uig_c411d23b",
+      "primitiveType": "heading",
+      "label": "Recent submissions"
+    },
+    {
+      "id": "uig_c6fb695d",
+      "primitiveType": "button",
+      "label": "View all"
+    },
+    {
+      "id": "uig_ec96fd4f",
+      "primitiveType": "button",
+      "label": "VC-3A4ECEEE · Travel & Medical Shield 5 Dec 2026, 16:35 Unde"
+    }
+  ],
+  "extraInTarget": [
+    {
+      "id": "uig_8b064dbf",
+      "primitiveType": "link",
+      "label": "Veritas Cover"
+    },
+    {
+      "id": "uig_6f0be874",
+      "primitiveType": "link",
+      "label": "Analitika"
+    },
+    {
+      "id": "uig_bcf256fd",
+      "primitiveType": "link",
+      "label": "Përmbledhje"
+    },
+    {
+      "id": "uig_6d6ccdd9",
+      "primitiveType": "small_surface",
+      "label": "PA"
+    },
+    {
+      "id": "uig_bfdaf22b",
+      "primitiveType": "button",
+      "label": "Dilni"
+    },
+    {
+      "id": "uig_b1e0e6e7",
+      "primitiveType": "button",
+      "label": "EN: Kalo në anglisht"
+    },
+    {
+      "id": "uig_73228919",
+      "primitiveType": "button",
+      "label": "Kalo në pamjen e errët"
+    },
+    {
+      "id": "uig_0dfe319e",
+      "primitiveType": "link",
+      "label": "Aplikim i ri"
+    },
+    {
+      "id": "uig_36704a88",
+      "primitiveType": "card_surface",
+      "label": "Veritas Cover · Klient / Përmbledhje Mirë se u kthyet, Previ"
+    },
+    {
+      "id": "uig_ddcb62fd",
+      "primitiveType": "heading",
+      "label": "Mirë se u kthyet, Preview"
+    },
+    {
+      "id": "uig_93fa35ec",
+      "primitiveType": "link",
+      "label": "Aplikim i ri"
+    },
+    {
+      "id": "uig_911ba306",
+      "primitiveType": "card_surface",
+      "label": "Aplikimet e mia 0 Të gjitha kërkesat e regjistruara Polica t"
+    },
+    {
+      "id": "uig_31243026",
+      "primitiveType": "heading",
+      "label": "Veprimtaria e fundit"
+    },
+    {
+      "id": "uig_681a4cae",
+      "primitiveType": "link",
+      "label": "Shiko të gjitha"
+    },
+    {
+      "id": "uig_3ae94012",
+      "primitiveType": "badge_pill",
+      "label": ""
+    },
+    {
+      "id": "uig_e8339c46",
+      "primitiveType": "heading",
+      "label": "Ende nuk keni dërguar asnjë aplikim sigurimi"
+    },
+    {
+      "id": "uig_df7fc1d0",
+      "primitiveType": "link",
+      "label": "Fillo aplikimin e parë"
+    }
+  ],
+  "top25Visible": [],
+  "modernTouches": [],
+  "overlayPairs": 0,
+  "applyList": [],
+  "deltas": []
+}

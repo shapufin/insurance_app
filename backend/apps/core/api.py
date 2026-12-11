@@ -8,6 +8,7 @@ from ninja.errors import HttpError
 from apps.accounts.access import enforce_csrf, require_admin
 from apps.audit.services import record
 from apps.core.models import SiteSettings
+from apps.submissions.services.private_uploads import upload_policy_configured
 
 from .backup import MAX_BACKUP_BYTES, export_backup, restore_backup
 from .schemas import (
@@ -15,8 +16,8 @@ from .schemas import (
     SiteConfigOut,
     SiteSettingsIn,
     SiteSettingsOut,
-    validate_site_settings_data,
     validate_reference_counter_does_not_decrease,
+    validate_site_settings_data,
 )
 from .services import get_settings
 
@@ -93,9 +94,12 @@ def get_public_site_config(request: HttpRequest):
         portal_headline=settings.portal_headline,
         portal_description=settings.portal_description,
         support_email=settings.support_email,
+        brand_accent=settings.brand_accent,
+        currency_symbol=settings.currency_symbol,
         currency_code=settings.currency_code,
         submissions_enabled=settings.submissions_enabled,
         maintenance_banner=settings.maintenance_banner,
+        private_uploads_enabled=upload_policy_configured(),
     )
 
 

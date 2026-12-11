@@ -1,0 +1,582 @@
+{
+  "meta": {
+    "sourceUrl": "http://127.0.0.1:3100/?view=admin_users",
+    "targetUrl": "http://127.0.0.1:5173/admin/users",
+    "generatedAt": "2026-12-10T09:08:27.503Z",
+    "weightFormula": "max(visible mockup area, visible app area) x min(differing props + 4 per missing state, 4); visible = non-zero box and opacity not 0"
+  },
+  "missingKeyframes": [
+    "swipe-out-left",
+    "swipe-out-right",
+    "swipe-out-up",
+    "swipe-out-down",
+    "sonner-fade-in",
+    "sonner-fade-out",
+    "sonner-spin"
+  ],
+  "missingInTarget": [
+    {
+      "id": "uig_ea0d4d8e",
+      "primitiveType": "button",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_ee096b82",
+      "primitiveType": "button",
+      "label": "Users & access 2"
+    },
+    {
+      "id": "uig_00c413f2",
+      "primitiveType": "button",
+      "label": "Overview"
+    },
+    {
+      "id": "uig_665281f1",
+      "primitiveType": "card_surface",
+      "label": "ED"
+    },
+    {
+      "id": "uig_7cf5c035",
+      "primitiveType": "disclosure",
+      "label": "Reset demo"
+    },
+    {
+      "id": "uig_5a6b8dca",
+      "primitiveType": "button",
+      "label": "SQ"
+    },
+    {
+      "id": "uig_8ddcedbb",
+      "primitiveType": "button",
+      "label": ""
+    },
+    {
+      "id": "uig_a9bffc33",
+      "primitiveType": "button",
+      "label": "New application"
+    },
+    {
+      "id": "uig_6f9c9d72",
+      "primitiveType": "heading",
+      "label": "Users & access control"
+    },
+    {
+      "id": "uig_3f5a5908",
+      "primitiveType": "card_surface",
+      "label": "Total accounts 7 Privileged staff 4 3 active Pending signups"
+    },
+    {
+      "id": "uig_193f1766",
+      "primitiveType": "tab",
+      "label": "Directory (7)"
+    },
+    {
+      "id": "uig_d06526e3",
+      "primitiveType": "input",
+      "label": "Search by name or email..."
+    },
+    {
+      "id": "uig_0ccdfa22",
+      "primitiveType": "select_trigger",
+      "label": "All roles"
+    },
+    {
+      "id": "uig_87ba2ab8",
+      "primitiveType": "card_surface",
+      "label": "Account Role Status Last active Actions Enri Demnushi · You "
+    },
+    {
+      "id": "uig_ea8e2ee5",
+      "primitiveType": "table_row",
+      "label": "Enri Demnushi · You enridemnushi@gmail.com Super Admin Activ"
+    },
+    {
+      "id": "uig_9e2f887e",
+      "primitiveType": "select_trigger",
+      "label": "Account actions"
+    },
+    {
+      "id": "uig_6e4673dd",
+      "primitiveType": "card_surface",
+      "label": "Granular Payload RBAC matrix These four roles compile direct"
+    },
+    {
+      "id": "uig_0a05ddfe",
+      "primitiveType": "heading",
+      "label": "Granular Payload RBAC matrix"
+    },
+    {
+      "id": "uig_overlay_uig_0ccdfa22",
+      "primitiveType": "dropdown_menu",
+      "label": "Overlay for All roles"
+    },
+    {
+      "id": "uig_overlay_uig_9e2f887e",
+      "primitiveType": "dropdown_menu",
+      "label": "Overlay for Account actions"
+    }
+  ],
+  "extraInTarget": [
+    {
+      "id": "uig_8b064dbf",
+      "primitiveType": "link",
+      "label": "App"
+    },
+    {
+      "id": "uig_11428c89",
+      "primitiveType": "link",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_7565c2c2",
+      "primitiveType": "link",
+      "label": "User list"
+    },
+    {
+      "id": "uig_6d6ccdd9",
+      "primitiveType": "small_surface",
+      "label": "PA"
+    },
+    {
+      "id": "uig_cd9ee948",
+      "primitiveType": "button",
+      "label": "Sign out"
+    },
+    {
+      "id": "uig_5936d15c",
+      "primitiveType": "button",
+      "label": "SQ: Switch to Albanian"
+    },
+    {
+      "id": "uig_c600c2f2",
+      "primitiveType": "button",
+      "label": "Switch to dark mode"
+    },
+    {
+      "id": "uig_ee3864bf",
+      "primitiveType": "link",
+      "label": "New application"
+    },
+    {
+      "id": "uig_ddcb62fd",
+      "primitiveType": "heading",
+      "label": "User list"
+    },
+    {
+      "id": "uig_b3e384d9",
+      "primitiveType": "card_surface",
+      "label": "Total users 7 Administrators 4 Active administrators 3"
+    },
+    {
+      "id": "uig_dd353faf",
+      "primitiveType": "small_surface",
+      "label": "Total users 7"
+    },
+    {
+      "id": "uig_e7442a3d",
+      "primitiveType": "small_surface",
+      "label": "Administrators 4"
+    },
+    {
+      "id": "uig_808ccf2d",
+      "primitiveType": "card_surface",
+      "label": "Scrollable table"
+    },
+    {
+      "id": "uig_3b9320e9",
+      "primitiveType": "table_row",
+      "label": "Administrator admin@admin.com Administrator Active"
+    },
+    {
+      "id": "uig_7206140f",
+      "primitiveType": "select_trigger",
+      "label": "Account actions: Administrator"
+    },
+    {
+      "id": "uig_36704a88",
+      "primitiveType": "card_surface",
+      "label": "What each role can do Permissions are fixed per role and app"
+    },
+    {
+      "id": "uig_31243026",
+      "primitiveType": "heading",
+      "label": "What each role can do"
+    },
+    {
+      "id": "uig_overlay_uig_7206140f",
+      "primitiveType": "dropdown_menu",
+      "label": "Overlay for Account actions: Administrator"
+    }
+  ],
+  "top25Visible": [
+    "d1",
+    "d2",
+    "d3",
+    "d4",
+    "d5"
+  ],
+  "modernTouches": [],
+  "overlayPairs": 0,
+  "applyList": [
+    {
+      "weight": 71040,
+      "element": "Account",
+      "property": "font-weight",
+      "mockup": "700",
+      "app": "500",
+      "suggestion": "font-[700]"
+    },
+    {
+      "weight": 71040,
+      "element": "Account",
+      "property": "padding-top",
+      "mockup": "12px",
+      "app": "10px",
+      "suggestion": "pt-[12px]"
+    },
+    {
+      "weight": 71040,
+      "element": "Account",
+      "property": "padding-right",
+      "mockup": "20px",
+      "app": "16px",
+      "suggestion": "pr-[20px]"
+    },
+    {
+      "weight": 71040,
+      "element": "Account",
+      "property": "background-color",
+      "mockup": "transparent",
+      "app": "#f1f5f9",
+      "suggestion": "bg-transparent"
+    },
+    {
+      "weight": 24124,
+      "element": "Actions",
+      "property": "font-weight",
+      "mockup": "700",
+      "app": "500",
+      "suggestion": "font-[700]"
+    },
+    {
+      "weight": 24124,
+      "element": "Actions",
+      "property": "padding-top",
+      "mockup": "12px",
+      "app": "10px",
+      "suggestion": "pt-[12px]"
+    },
+    {
+      "weight": 24124,
+      "element": "Actions",
+      "property": "padding-right",
+      "mockup": "20px",
+      "app": "16px",
+      "suggestion": "pr-[20px]"
+    },
+    {
+      "weight": 24124,
+      "element": "Actions",
+      "property": "background-color",
+      "mockup": "transparent",
+      "app": "#f1f5f9",
+      "suggestion": "bg-transparent"
+    },
+    {
+      "weight": 12420,
+      "element": "Add user",
+      "property": "transition-property",
+      "mockup": "all",
+      "app": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "suggestion": "—"
+    },
+    {
+      "weight": 12420,
+      "element": "Add user",
+      "property": "padding-top",
+      "mockup": "8px",
+      "app": "0px",
+      "suggestion": "pt-[8px]"
+    }
+  ],
+  "deltas": [
+    {
+      "primitiveType": "table_header",
+      "matchType": "exact",
+      "overlay": false,
+      "impact": 5,
+      "area": 17760,
+      "propCount": 5,
+      "weightFactor": 4,
+      "weight": 71040,
+      "mockupLabel": "Account",
+      "mockupSource": null,
+      "appLabel": "Account",
+      "appSource": null,
+      "appUsedAt": null,
+      "structuralDeltas": {
+        "styles": {
+          "fontWeight": {
+            "mockup": "700",
+            "app": "500"
+          },
+          "paddingTop": {
+            "mockup": "12px",
+            "app": "10px"
+          },
+          "paddingRight": {
+            "mockup": "20px",
+            "app": "16px"
+          },
+          "backgroundColorHex": {
+            "mockup": "transparent",
+            "app": "#f1f5f9",
+            "deltaRgba": 999
+          }
+        },
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {
+        "count": {
+          "mockup": 4,
+          "app": 3
+        }
+      },
+      "layout": {
+        "widthShare": {
+          "mockup": 31,
+          "app": 43,
+          "delta": 12
+        },
+        "height": {
+          "mockup": 41,
+          "app": 37,
+          "delta": -4
+        }
+      },
+      "stateComparison": "skipped-unprobed",
+      "appReactChain": [
+        "Th",
+        "THead",
+        "Table",
+        "UsersPage",
+        "RouteId",
+        "IsDataRoute"
+      ],
+      "id": "d1",
+      "rank": 1
+    },
+    {
+      "primitiveType": "table_header",
+      "matchType": "exact",
+      "overlay": false,
+      "impact": 4,
+      "area": 6031,
+      "propCount": 4,
+      "weightFactor": 4,
+      "weight": 24124,
+      "mockupLabel": "Actions",
+      "mockupSource": null,
+      "appLabel": "Actions",
+      "appSource": null,
+      "appUsedAt": null,
+      "structuralDeltas": {
+        "styles": {
+          "fontWeight": {
+            "mockup": "700",
+            "app": "500"
+          },
+          "paddingTop": {
+            "mockup": "12px",
+            "app": "10px"
+          },
+          "paddingRight": {
+            "mockup": "20px",
+            "app": "16px"
+          },
+          "backgroundColorHex": {
+            "mockup": "transparent",
+            "app": "#f1f5f9",
+            "deltaRgba": 999
+          }
+        },
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {},
+      "layout": {
+        "height": {
+          "mockup": 41,
+          "app": 37,
+          "delta": -4
+        }
+      },
+      "stateComparison": "skipped-unprobed",
+      "appReactChain": [
+        "Th",
+        "THead",
+        "Table",
+        "UsersPage",
+        "RouteId",
+        "IsDataRoute"
+      ],
+      "id": "d2",
+      "rank": 2
+    },
+    {
+      "primitiveType": "button",
+      "matchType": "exact",
+      "overlay": false,
+      "impact": 6,
+      "area": 4140,
+      "propCount": 3,
+      "weightFactor": 3,
+      "weight": 12420,
+      "mockupLabel": "Add user",
+      "mockupSource": null,
+      "appLabel": "Add user",
+      "appSource": null,
+      "appUsedAt": null,
+      "structuralDeltas": {
+        "styles": {
+          "transitionProperty": {
+            "mockup": "all",
+            "app": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to"
+          },
+          "paddingTop": {
+            "mockup": "8px",
+            "app": "0px"
+          }
+        },
+        "missingStates": [],
+        "stateValueDeltas": {
+          "hoverDiff": {
+            "mockup": {
+              "backgroundColor": {
+                "from": "#0f766e",
+                "to": "#10766ee6"
+              }
+            },
+            "app": {
+              "backgroundColor": {
+                "from": "#0f766e",
+                "to": "#0d5e58"
+              }
+            }
+          }
+        },
+        "stateDiffs": {
+          "hoverDiff": {
+            "mockup": {
+              "backgroundColor": {
+                "from": "#0f766e",
+                "to": "#10766ee6"
+              }
+            },
+            "app": {
+              "backgroundColor": {
+                "from": "#0f766e",
+                "to": "#0d5e58"
+              }
+            }
+          }
+        }
+      },
+      "contentDeltas": {},
+      "layout": null,
+      "appReactChain": [
+        "Button",
+        "PageHeader",
+        "UsersPage",
+        "RouteId",
+        "IsDataRoute",
+        "Route"
+      ],
+      "id": "d3",
+      "rank": 3
+    },
+    {
+      "primitiveType": "table_header",
+      "matchType": "exact",
+      "overlay": false,
+      "impact": 0,
+      "area": 45838,
+      "propCount": 0,
+      "weightFactor": 0,
+      "weight": 0,
+      "mockupLabel": "Account Role Status Last active Actions",
+      "mockupSource": null,
+      "appLabel": "Account Role Status Actions",
+      "appSource": null,
+      "appUsedAt": null,
+      "structuralDeltas": {
+        "styles": {},
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {},
+      "layout": {
+        "height": {
+          "mockup": 41,
+          "app": 37,
+          "delta": -4
+        }
+      },
+      "stateComparison": "skipped-unprobed",
+      "appReactChain": [
+        "THead",
+        "Table",
+        "UsersPage",
+        "RouteId",
+        "IsDataRoute",
+        "Route"
+      ],
+      "id": "d4",
+      "rank": 4
+    },
+    {
+      "primitiveType": "table",
+      "matchType": "scored(0.76)",
+      "overlay": false,
+      "impact": 0,
+      "area": 522106,
+      "propCount": 0,
+      "weightFactor": 0,
+      "weight": 0,
+      "mockupLabel": "Account Role Status Last active Actions Enri Demnushi · You ",
+      "mockupSource": null,
+      "appLabel": "Account Role Status Actions Administrator admin@admin.com Ad",
+      "appSource": null,
+      "appUsedAt": null,
+      "structuralDeltas": {
+        "styles": {},
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {},
+      "layout": {
+        "height": {
+          "mockup": 467,
+          "app": 449,
+          "delta": -18
+        }
+      },
+      "stateComparison": "skipped-unprobed",
+      "appReactChain": [
+        "Table",
+        "UsersPage",
+        "RouteId",
+        "IsDataRoute",
+        "Route",
+        "RenderedRoute"
+      ],
+      "id": "d5",
+      "rank": 5
+    }
+  ]
+}

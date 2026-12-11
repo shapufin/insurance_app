@@ -1,7 +1,7 @@
 import { lazy, Suspense, type ReactNode } from "react";
 import { createBrowserRouter, Navigate, RouterProvider } from "react-router";
 import { RequireAuth } from "./features/auth/RequireAuth";
-import { sq } from "./lib/messages";
+import { bootLoadingText } from "./lib/locale";
 
 const LoginPage = lazy(() =>
   import("./features/auth/AuthScreens").then((m) => ({ default: m.LoginPage })),
@@ -43,9 +43,6 @@ const AdminShell = lazy(() =>
 const RequireAdmin = lazy(() =>
   import("./features/admin/AdminShell").then((m) => ({ default: m.RequireAdmin })),
 );
-const DashboardPage = lazy(() =>
-  import("./features/admin/overview/OverviewPages").then((m) => ({ default: m.DashboardPage })),
-);
 const AnalyticsPage = lazy(() =>
   import("./features/admin/overview/OverviewPages").then((m) => ({ default: m.AnalyticsPage })),
 );
@@ -83,7 +80,7 @@ const EmailsPage = lazy(() =>
 );
 
 function RouteFallback() {
-  return <p className="p-6 text-sm text-text-secondary">{sq.list.loading}</p>;
+  return <p className="p-6 text-sm text-text-secondary">{bootLoadingText(window.location.pathname)}</p>;
 }
 
 function withSuspense(node: ReactNode) {
@@ -122,7 +119,7 @@ const router = createBrowserRouter([
       </RequireAuth>
     ),
     children: [
-      { index: true, element: withSuspense(<DashboardPage />) },
+      { index: true, element: withSuspense(<AnalyticsPage />) },
       { path: "forms", element: withSuspense(<AdminFormsCatalogPage />) },
       { path: "forms/:key", element: withSuspense(<FormBuilderPage />) },
       { path: "form", element: withSuspense(<FormBuilderPage />) },

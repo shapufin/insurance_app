@@ -1,0 +1,186 @@
+{
+  "meta": {
+    "sourceUrl": "http://127.0.0.1:3100/?view=client_apply",
+    "targetUrl": "http://127.0.0.1:5173/forms/1",
+    "generatedAt": "2026-12-10T09:08:28.074Z",
+    "weightFormula": "max(visible mockup area, visible app area) x min(differing props + 4 per missing state, 4); visible = non-zero box and opacity not 0"
+  },
+  "missingKeyframes": [
+    "swipe-out-left",
+    "swipe-out-right",
+    "swipe-out-up",
+    "swipe-out-down",
+    "sonner-fade-in",
+    "sonner-fade-out",
+    "sonner-spin"
+  ],
+  "missingInTarget": [
+    {
+      "id": "uig_ea0d4d8e",
+      "primitiveType": "button",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_00c413f2",
+      "primitiveType": "button",
+      "label": "Overview"
+    },
+    {
+      "id": "uig_2c7754b4",
+      "primitiveType": "button",
+      "label": "Forms"
+    },
+    {
+      "id": "uig_665281f1",
+      "primitiveType": "card_surface",
+      "label": "ED"
+    },
+    {
+      "id": "uig_7cf5c035",
+      "primitiveType": "disclosure",
+      "label": "Reset demo"
+    },
+    {
+      "id": "uig_5a6b8dca",
+      "primitiveType": "button",
+      "label": "SQ"
+    },
+    {
+      "id": "uig_8ddcedbb",
+      "primitiveType": "button",
+      "label": ""
+    },
+    {
+      "id": "uig_a9bffc33",
+      "primitiveType": "button",
+      "label": "New application"
+    },
+    {
+      "id": "uig_18ab171a",
+      "primitiveType": "disclosure",
+      "label": "Back to forms"
+    },
+    {
+      "id": "uig_6f9c9d72",
+      "primitiveType": "heading",
+      "label": "Travel & Medical Shield"
+    },
+    {
+      "id": "uig_9c64ee9f",
+      "primitiveType": "table",
+      "label": "First name* From profile Change in profile Last name* From p"
+    },
+    {
+      "id": "uig_a95a06bf",
+      "primitiveType": "table_header",
+      "label": "First name* From profile Change in profile Last name* From p"
+    },
+    {
+      "id": "uig_c4e980af",
+      "primitiveType": "input",
+      "label": "e.g. Arta"
+    },
+    {
+      "id": "uig_7404cc67",
+      "primitiveType": "button",
+      "label": "Change in profile"
+    },
+    {
+      "id": "uig_5bc6426d",
+      "primitiveType": "select_trigger",
+      "label": "Select country"
+    },
+    {
+      "id": "uig_8248c96e",
+      "primitiveType": "select_trigger",
+      "label": "Albania Austria Belgium Croatia France Germany Greece Italy "
+    },
+    {
+      "id": "uig_1cd0e3d0",
+      "primitiveType": "heading",
+      "label": "Coverage period & plan tier"
+    },
+    {
+      "id": "uig_84fdcc3e",
+      "primitiveType": "input",
+      "label": "Coverage dates start"
+    },
+    {
+      "id": "uig_9ac2127e",
+      "primitiveType": "card_surface",
+      "label": "Live computed figure €48.00 baseFee + (days × tierDailyRate)"
+    },
+    {
+      "id": "uig_326448d2",
+      "primitiveType": "card_surface",
+      "label": "Sign here with mouse or touch"
+    },
+    {
+      "id": "uig_c6fb695d",
+      "primitiveType": "button",
+      "label": "Clear"
+    },
+    {
+      "id": "uig_fe03e2bf",
+      "primitiveType": "button",
+      "label": ""
+    },
+    {
+      "id": "uig_7cbfd1ed",
+      "primitiveType": "button",
+      "label": "Submit application"
+    },
+    {
+      "id": "uig_698b1d0f",
+      "primitiveType": "card_surface",
+      "label": "Real-time quote calculation €48.00 10 coverage days active P"
+    }
+  ],
+  "extraInTarget": [
+    {
+      "id": "uig_8b064dbf",
+      "primitiveType": "link",
+      "label": "App"
+    },
+    {
+      "id": "uig_11428c89",
+      "primitiveType": "link",
+      "label": "Analitika"
+    },
+    {
+      "id": "uig_7565c2c2",
+      "primitiveType": "link",
+      "label": "Formularët"
+    },
+    {
+      "id": "uig_6d6ccdd9",
+      "primitiveType": "small_surface",
+      "label": "PA"
+    },
+    {
+      "id": "uig_cd9ee948",
+      "primitiveType": "button",
+      "label": "Dilni"
+    },
+    {
+      "id": "uig_c600c2f2",
+      "primitiveType": "button",
+      "label": "Kalo në pamjen e errët"
+    },
+    {
+      "id": "uig_4448099e",
+      "primitiveType": "card_surface",
+      "label": "Ky formular nuk është më i disponueshëm për aplikime të reja"
+    },
+    {
+      "id": "uig_ee3864bf",
+      "primitiveType": "link",
+      "label": "Shiko të gjithë formularët"
+    }
+  ],
+  "top25Visible": [],
+  "modernTouches": [],
+  "overlayPairs": 0,
+  "applyList": [],
+  "deltas": []
+}

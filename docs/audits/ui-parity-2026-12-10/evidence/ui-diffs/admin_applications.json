@@ -1,0 +1,416 @@
+{
+  "meta": {
+    "sourceUrl": "http://127.0.0.1:3100/?view=admin_applications",
+    "targetUrl": "http://127.0.0.1:5173/admin/submissions",
+    "generatedAt": "2026-12-10T09:08:27.017Z",
+    "weightFormula": "max(visible mockup area, visible app area) x min(differing props + 4 per missing state, 4); visible = non-zero box and opacity not 0"
+  },
+  "missingKeyframes": [
+    "swipe-out-left",
+    "swipe-out-right",
+    "swipe-out-up",
+    "swipe-out-down",
+    "sonner-fade-in",
+    "sonner-fade-out",
+    "sonner-spin"
+  ],
+  "missingInTarget": [
+    {
+      "id": "uig_ea0d4d8e",
+      "primitiveType": "button",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_ee096b82",
+      "primitiveType": "button",
+      "label": "Applications & PDF 4"
+    },
+    {
+      "id": "uig_00c413f2",
+      "primitiveType": "button",
+      "label": "Overview"
+    },
+    {
+      "id": "uig_665281f1",
+      "primitiveType": "card_surface",
+      "label": "ED"
+    },
+    {
+      "id": "uig_7cf5c035",
+      "primitiveType": "disclosure",
+      "label": "Reset demo"
+    },
+    {
+      "id": "uig_5a6b8dca",
+      "primitiveType": "button",
+      "label": "SQ"
+    },
+    {
+      "id": "uig_8ddcedbb",
+      "primitiveType": "button",
+      "label": ""
+    },
+    {
+      "id": "uig_a9bffc33",
+      "primitiveType": "button",
+      "label": "New application"
+    },
+    {
+      "id": "uig_6f9c9d72",
+      "primitiveType": "heading",
+      "label": "Applications & PDF reports"
+    },
+    {
+      "id": "uig_ce91df2e",
+      "primitiveType": "button",
+      "label": "Export CSV"
+    },
+    {
+      "id": "uig_c06a746c",
+      "primitiveType": "button",
+      "label": "All (10)"
+    },
+    {
+      "id": "uig_46607d85",
+      "primitiveType": "button",
+      "label": "Under review (4)"
+    },
+    {
+      "id": "uig_d06526e3",
+      "primitiveType": "input",
+      "label": "Search reference or applicant..."
+    },
+    {
+      "id": "uig_0ccdfa22",
+      "primitiveType": "select_trigger",
+      "label": "All published forms"
+    },
+    {
+      "id": "uig_87ba2ab8",
+      "primitiveType": "card_surface",
+      "label": "Reference Applicant Form Status Premium Submitted on Action "
+    },
+    {
+      "id": "uig_68760ac1",
+      "primitiveType": "table",
+      "label": "Reference Applicant Form Status Premium Submitted on Action "
+    },
+    {
+      "id": "uig_961b1e9b",
+      "primitiveType": "table_header",
+      "label": "Reference Applicant Form Status Premium Submitted on Action"
+    },
+    {
+      "id": "uig_6837614b",
+      "primitiveType": "button",
+      "label": "Premium"
+    },
+    {
+      "id": "uig_11e7fd7c",
+      "primitiveType": "table_row",
+      "label": "VC-AF81650B Arta Krasniqi arta.krasniqi@example.test Travel "
+    },
+    {
+      "id": "uig_c6fb695d",
+      "primitiveType": "button",
+      "label": "Review"
+    },
+    {
+      "id": "uig_overlay_uig_0ccdfa22",
+      "primitiveType": "dropdown_menu",
+      "label": "Overlay for All published forms"
+    }
+  ],
+  "extraInTarget": [
+    {
+      "id": "uig_8b064dbf",
+      "primitiveType": "link",
+      "label": "App"
+    },
+    {
+      "id": "uig_11428c89",
+      "primitiveType": "link",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_7565c2c2",
+      "primitiveType": "link",
+      "label": "Applications and PDF"
+    },
+    {
+      "id": "uig_6d6ccdd9",
+      "primitiveType": "small_surface",
+      "label": "PA"
+    },
+    {
+      "id": "uig_cd9ee948",
+      "primitiveType": "button",
+      "label": "Sign out"
+    },
+    {
+      "id": "uig_5936d15c",
+      "primitiveType": "button",
+      "label": "SQ: Switch to Albanian"
+    },
+    {
+      "id": "uig_c600c2f2",
+      "primitiveType": "button",
+      "label": "Switch to dark mode"
+    },
+    {
+      "id": "uig_ee3864bf",
+      "primitiveType": "link",
+      "label": "New application"
+    },
+    {
+      "id": "uig_ddcb62fd",
+      "primitiveType": "heading",
+      "label": "Applications and reports"
+    },
+    {
+      "id": "uig_808ccf2d",
+      "primitiveType": "card_surface",
+      "label": "Scrollable table"
+    },
+    {
+      "id": "uig_494f5f11",
+      "primitiveType": "table",
+      "label": "Reference Status Premium Submitted on VC-AF81650B Miratuar €"
+    },
+    {
+      "id": "uig_961b1e9b",
+      "primitiveType": "table_header",
+      "label": "Reference Status Premium Submitted on"
+    },
+    {
+      "id": "uig_48cd5307",
+      "primitiveType": "table_header",
+      "label": "Submitted on"
+    },
+    {
+      "id": "uig_3b9320e9",
+      "primitiveType": "table_row",
+      "label": "VC-AF81650B Miratuar €736.00 2 Dec 2026, 21:35"
+    },
+    {
+      "id": "uig_aab5d445",
+      "primitiveType": "button",
+      "label": "VC-AF81650B"
+    },
+    {
+      "id": "uig_eaf9f5b0",
+      "primitiveType": "button",
+      "label": "Newer"
+    }
+  ],
+  "top25Visible": [
+    "d1",
+    "d2"
+  ],
+  "modernTouches": [],
+  "overlayPairs": 0,
+  "applyList": [
+    {
+      "weight": 40256,
+      "element": "Reference",
+      "property": "font-weight",
+      "mockup": "700",
+      "app": "500",
+      "suggestion": "font-[700]"
+    },
+    {
+      "weight": 40256,
+      "element": "Reference",
+      "property": "padding-top",
+      "mockup": "12px",
+      "app": "10px",
+      "suggestion": "pt-[12px]"
+    },
+    {
+      "weight": 40256,
+      "element": "Reference",
+      "property": "padding-right",
+      "mockup": "20px",
+      "app": "16px",
+      "suggestion": "pr-[20px]"
+    },
+    {
+      "weight": 40256,
+      "element": "Reference",
+      "property": "background-color",
+      "mockup": "transparent",
+      "app": "#f1f5f9",
+      "suggestion": "bg-transparent"
+    },
+    {
+      "weight": 29452,
+      "element": "Premium",
+      "property": "font-weight",
+      "mockup": "700",
+      "app": "500",
+      "suggestion": "font-[700]"
+    },
+    {
+      "weight": 29452,
+      "element": "Premium",
+      "property": "padding-top",
+      "mockup": "12px",
+      "app": "10px",
+      "suggestion": "pt-[12px]"
+    },
+    {
+      "weight": 29452,
+      "element": "Premium",
+      "property": "padding-right",
+      "mockup": "20px",
+      "app": "16px",
+      "suggestion": "pr-[20px]"
+    },
+    {
+      "weight": 29452,
+      "element": "Premium",
+      "property": "background-color",
+      "mockup": "transparent",
+      "app": "#f1f5f9",
+      "suggestion": "bg-transparent"
+    }
+  ],
+  "deltas": [
+    {
+      "primitiveType": "table_header",
+      "matchType": "exact",
+      "overlay": false,
+      "impact": 5,
+      "area": 10064,
+      "propCount": 5,
+      "weightFactor": 4,
+      "weight": 40256,
+      "mockupLabel": "Reference",
+      "mockupSource": null,
+      "appLabel": "Reference",
+      "appSource": null,
+      "appUsedAt": null,
+      "structuralDeltas": {
+        "styles": {
+          "fontWeight": {
+            "mockup": "700",
+            "app": "500"
+          },
+          "paddingTop": {
+            "mockup": "12px",
+            "app": "10px"
+          },
+          "paddingRight": {
+            "mockup": "20px",
+            "app": "16px"
+          },
+          "backgroundColorHex": {
+            "mockup": "transparent",
+            "app": "#f1f5f9",
+            "deltaRgba": 999
+          }
+        },
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {
+        "count": {
+          "mockup": 4,
+          "app": 2
+        }
+      },
+      "layout": {
+        "widthShare": {
+          "mockup": 11,
+          "app": 24,
+          "delta": 13
+        },
+        "height": {
+          "mockup": 41,
+          "app": 37,
+          "delta": -4
+        }
+      },
+      "stateComparison": "skipped-unprobed",
+      "appReactChain": [
+        "Th",
+        "THead",
+        "Table",
+        "AdminSubmissionsPage",
+        "RouteId",
+        "IsDataRoute"
+      ],
+      "id": "d1",
+      "rank": 1
+    },
+    {
+      "primitiveType": "table_header",
+      "matchType": "exact",
+      "overlay": false,
+      "impact": 5,
+      "area": 7363,
+      "propCount": 5,
+      "weightFactor": 4,
+      "weight": 29452,
+      "mockupLabel": "Premium",
+      "mockupSource": null,
+      "appLabel": "Premium",
+      "appSource": null,
+      "appUsedAt": null,
+      "structuralDeltas": {
+        "styles": {
+          "fontWeight": {
+            "mockup": "700",
+            "app": "500"
+          },
+          "paddingTop": {
+            "mockup": "12px",
+            "app": "10px"
+          },
+          "paddingRight": {
+            "mockup": "20px",
+            "app": "16px"
+          },
+          "backgroundColorHex": {
+            "mockup": "transparent",
+            "app": "#f1f5f9",
+            "deltaRgba": 999
+          }
+        },
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {
+        "count": {
+          "mockup": 3,
+          "app": 1
+        }
+      },
+      "layout": {
+        "widthShare": {
+          "mockup": 10,
+          "app": 18,
+          "delta": 8
+        },
+        "height": {
+          "mockup": 41,
+          "app": 37,
+          "delta": -4
+        }
+      },
+      "stateComparison": "skipped-unprobed",
+      "appReactChain": [
+        "Th",
+        "THead",
+        "Table",
+        "AdminSubmissionsPage",
+        "RouteId",
+        "IsDataRoute"
+      ],
+      "id": "d2",
+      "rank": 2
+    }
+  ]
+}

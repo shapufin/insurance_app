@@ -1,12 +1,13 @@
-import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useState, type CSSProperties, type ChangeEvent, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useLocation, useSearchParams } from "react-router";
-import { CircleAlert, CircleCheck, CircleSlash, Download, Info, KeyRound, Pencil, ScrollText, ShieldCheck, TriangleAlert, Upload, Users } from "lucide-react";
+import { CircleAlert, CircleCheck, CircleSlash, Download, Info, KeyRound, MoreHorizontal, Pencil, ScrollText, Search, ShieldCheck, ShieldOff, TriangleAlert, Upload, UserCheck, UserX, Users } from "lucide-react";
 import type { components } from "../../../types/api";
 import { api, ApiError } from "../../../lib/api";
-import { formatDateTime } from "../../../lib/format";
+import { useDateTime } from "../../../lib/useDateTime";
 import { queryKeys } from "../../../lib/queryKeys";
-import { sq } from "../../../lib/messages";
+import { useMessages } from "../../../lib/locale";
+import { useTheme } from "../../../lib/theme";
 import { useAuth } from "../../auth/AuthProvider";
 import { Alert } from "../../../components/ui/Alert";
 import { Button } from "../../../components/ui/Button";
@@ -14,6 +15,7 @@ import { Card } from "../../../components/ui/Card";
 import { Dialog } from "../../../components/ui/Dialog";
 import { EmptyState } from "../../../components/ui/EmptyState";
 import { KpiStrip } from "../../../components/ui/KpiStrip";
+import { Menu, type MenuItem } from "../../../components/ui/Menu";
 import { PageHeader } from "../../../components/ui/PageHeader";
 import { SelectField } from "../../../components/ui/SelectField";
 import { Skeleton } from "../../../components/ui/Skeleton";
@@ -22,6 +24,7 @@ import { Switch } from "../../../components/ui/Switch";
 import { Table, TBody, Td, THead, Th, Tr } from "../../../components/ui/Table";
 import { TextareaField } from "../../../components/ui/TextareaField";
 import { TextField } from "../../../components/ui/TextField";
+import { Tabs, TabsList, TabsTrigger } from "../../../components/ui/Tabs";
 
 type UserOut = components["schemas"]["UserOut"];
 type UserPageOut = components["schemas"]["AdminUserPageOut"];
@@ -33,9 +36,6 @@ type SmtpOut = components["schemas"]["SmtpOut"];
 type SmtpIn = components["schemas"]["SmtpIn"];
 type EmailLogOut = components["schemas"]["LogOut"];
 
-const u = sq.admin.screens.users;
-const l = sq.admin.screens.logs;
-const st = sq.admin.screens.settings;
 
 // Status is icon plus text in the shared chip; never carried by colour alone.
 function ActiveChip({ active, activeText, inactiveText }: { active: boolean; activeText: string; inactiveText: string }) {
@@ -55,6 +55,9 @@ function LevelChip({ level }: { level: string }) {
 
 
 export function UsersPage() {
+  const m = useMessages();
+  const u = m.admin.screens.users;
+  const dateTime = useDateTime();
   const queryClient = useQueryClient();
   const { user: currentUser } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -67,6 +70,8 @@ export function UsersPage() {
   });
   const [error, setError] = useState<string | null>(null);
   const [createOpen, setCreateOpen] = useState(false);
+  const [userSearch, setUserSearch] = useState("");
+  const [roleFilter, setRoleFilter] = useState<"all" | "admin" | "user">("all");
   const [createForm, setCreateForm] = useState({
     first_name: "",
     last_name: "",
@@ -229,6 +234,7 @@ export function UsersPage() {
                   <Td><Skeleton className="h-4 w-24" /></Td>
                   <Td><Skeleton className="h-4 w-20" /></Td>
                   <Td><Skeleton className="h-4 w-28" /></Td>
+                  <Td><Skeleton className="h-4 w-28" /></Td>
                 </Tr>
               ))}
             </TBody>
@@ -253,7 +259,12 @@ export function UsersPage() {
       {error ? <Alert>{error}</Alert> : null}
       {actionSuccess ? <p role="status" className="text-sm text-text-primary">{actionSuccess}</p> : null}
       {query.isSuccess && rows.length === 0 ? (
-        <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+        <div
+          tabIndex={0}
+          role="region"
+          aria-label={u.empty}
+          className="overflow-x-auto rounded-lg border border-border bg-surface focus-visible:outline-2 focus-visible:outline-focus-ring"
+        >
           <EmptyState bare icon={Users} title={u.empty} body={u.subtitle} />
         </div>
       ) : null}
@@ -266,23 +277,68 @@ export function UsersPage() {
               { label: u.activeAdminLabel, value: activeAdmins },
             ]}
           />
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div className="relative min-w-56 flex-1 sm:max-w-xs">
+              <Search
+                aria-hidden="true"
+                className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-text-muted"
+              />
+              <input
+                type="search"
+                aria-label={u.searchPlaceholder}
+                placeholder={u.searchPlaceholder}
+                value={userSearch}
+                onChange={(event) => setUserSearch(event.target.value)}
+                className="h-9 w-full rounded-md border border-border bg-surface pe-3 ps-9 text-sm text-text-primary placeholder:text-text-muted focus-visible:outline-2 focus-visible:outline-focus-ring"
+              />
+            </div>
+            <div className="w-44">
+              <SelectField
+                label={u.roleFilterLabel}
+                labelSrOnly
+                value={roleFilter}
+                placeholder={u.allRoles}
+                options={[
+                  { value: "all", label: u.allRoles },
+                  { value: "admin", label: u.roles.admin },
+                  { value: "user", label: u.roles.user },
+                ]}
+                onChange={(value) => setRoleFilter(value as "all" | "admin" | "user")}
+              />
+            </div>
+          </div>
+          {(() => {
+            const needle = userSearch.trim().toLowerCase();
+            const filteredRows = rows.filter((user) => {
+              if (roleFilter !== "all" && user.role !== roleFilter) return false;
+              if (!needle) return true;
+              return (
+                user.email.toLowerCase().includes(needle) ||
+                user.full_name.toLowerCase().includes(needle)
+              );
+            });
+            if (filteredRows.length === 0) {
+              return <EmptyState icon={Users} title={u.noMatches} body={u.subtitle} />;
+            }
+            return (
           <Table className="min-w-128">
             <THead>
               <Th>{u.columns.name}</Th>
               <Th>{u.columns.role}</Th>
               <Th>{u.columns.status}</Th>
-              <Th>{u.columns.action}</Th>
+              <Th>{u.columns.lastActive}</Th>
+              <Th className="text-end">{u.columns.action}</Th>
             </THead>
             <TBody>
-              {rows.map((user) => (
+              {filteredRows.map((user) => (
                 <Tr key={user.id}>
                   <Td>
                     <div className="flex flex-col gap-0.5">
-                      <span className="flex items-center gap-2 text-sm font-medium text-text-primary">
+                      <span className="flex items-center gap-1.5 text-sm font-medium text-text-primary">
                         {user.full_name || user.email}
                         {currentUser?.id === user.id ? (
-                          <span className="rounded border border-border px-1.5 py-0.5 text-xs font-medium text-text-secondary">
-                            {sq.common.you}
+                          <span className="text-xs font-medium text-action-primary">
+                            {`· ${m.common.you}`}
                           </span>
                         ) : null}
                       </span>
@@ -295,83 +351,102 @@ export function UsersPage() {
                   <Td>
                     <ActiveChip active={user.is_active} activeText={u.active} inactiveText={u.inactive} />
                   </Td>
-                  <Td>
-                    <div className="flex flex-wrap gap-2">
-                      {(() => {
-                        const isSelf = currentUser?.id === user.id;
-                        const isLastActiveAdmin = user.role === "admin" && user.is_active && activeAdmins <= 1;
-                        const isMutating = patch.isPending && patch.variables?.id === user.id;
-                        const blockDeactivate = user.is_active && (isSelf || isLastActiveAdmin);
-                        const blockDemote = user.role === "admin" && (isSelf || isLastActiveAdmin);
-                        return (
-                          <>
-                            <Button
-                              variant="secondary"
-                              size="sm"
-                              disabled={isMutating || updateName.isPending || reset.isPending}
-                              onClick={() => {
-                                setActionSuccess(null);
-                                setEditForm({ first_name: user.first_name, last_name: user.last_name });
-                                setEditError(null);
-                                setEditUser(user);
-                              }}
-                            >
-                              <Pencil aria-hidden="true" className="size-4" />
-                              {u.editName}
-                            </Button>
-                            {!isSelf ? (
-                              <Button
-                                variant="secondary"
-                                size="sm"
-                                disabled={isMutating || updateName.isPending || reset.isPending}
-                                onClick={() => {
+                  <Td className="text-text-secondary">{user.last_login ? dateTime(user.last_login) : "—"}</Td>
+                  <Td className="text-end">
+                    {(() => {
+                      const isSelf = currentUser?.id === user.id;
+                      const isLastActiveAdmin = user.role === "admin" && user.is_active && activeAdmins <= 1;
+                      const isMutating = patch.isPending && patch.variables?.id === user.id;
+                      const blockDeactivate = user.is_active && (isSelf || isLastActiveAdmin);
+                      const blockDemote = user.role === "admin" && (isSelf || isLastActiveAdmin);
+                      const busy = isMutating || updateName.isPending || reset.isPending;
+                      const items: MenuItem[] = [
+                        {
+                          label: u.editName,
+                          icon: Pencil,
+                          disabled: busy,
+                          onSelect: () => {
+                            setActionSuccess(null);
+                            setEditForm({ first_name: user.first_name, last_name: user.last_name });
+                            setEditError(null);
+                            setEditUser(user);
+                          },
+                        },
+                        ...(!isSelf
+                          ? [
+                              {
+                                label: u.resetPassword,
+                                icon: KeyRound,
+                                disabled: busy,
+                                onSelect: () => {
                                   setActionSuccess(null);
                                   setResetPassword("");
                                   setResetPasswordConfirm("");
                                   setResetPasswordConfirmError(null);
                                   setResetError(null);
                                   setResetUser(user);
-                                }}
-                              >
-                                <KeyRound aria-hidden="true" className="size-4" />
-                                {u.resetPassword}
-                              </Button>
-                            ) : null}
+                                },
+                              } satisfies MenuItem,
+                            ]
+                          : []),
+                        {
+                          label: user.is_active ? u.deactivate : u.activate,
+                          icon: user.is_active ? UserX : UserCheck,
+                          destructive: user.is_active,
+                          disabled: isMutating || blockDeactivate,
+                          onSelect: () =>
+                            user.is_active
+                              ? askDeactivate(user)
+                              : patch.mutate({ id: user.id, body: { is_active: true } }),
+                        },
+                        {
+                          label: user.role === "admin" ? u.makeUser : u.makeAdmin,
+                          icon: user.role === "admin" ? ShieldOff : ShieldCheck,
+                          disabled: isMutating || blockDemote,
+                          onSelect: () =>
+                            user.role === "admin"
+                              ? askDemote(user)
+                              : patch.mutate({ id: user.id, body: { role: "admin" } }),
+                        },
+                      ];
+                      return (
+                        <Menu
+                          items={items}
+                          trigger={
                             <Button
-                              variant="secondary"
-                              size="sm"
-                              loading={isMutating}
-                              disabled={isMutating || blockDeactivate}
-                              onClick={() =>
-                                user.is_active
-                                  ? askDeactivate(user)
-                                  : patch.mutate({ id: user.id, body: { is_active: true } })
-                              }
+                              size="icon"
+                              variant="ghost"
+                              aria-label={`${u.actionsLabel}: ${user.full_name || user.email}`}
+                              title={u.actionsLabel}
                             >
-                              {user.is_active ? u.deactivate : u.activate}
+                              <MoreHorizontal aria-hidden="true" className="size-4" />
                             </Button>
-                            <Button
-                              variant="secondary"
-                              size="sm"
-                              disabled={isMutating || blockDemote}
-                              onClick={() =>
-                                user.role === "admin"
-                                  ? askDemote(user)
-                                  : patch.mutate({ id: user.id, body: { role: "admin" } })
-                              }
-                            >
-                              {user.role === "admin" ? u.makeUser : u.makeAdmin}
-                            </Button>
-                          </>
-                        );
-                      })()}
-                    </div>
+                          }
+                        />
+                      );
+                    })()}
                   </Td>
                 </Tr>
               ))}
             </TBody>
           </Table>
+            );
+          })()}
         </>
+      ) : null}
+      {query.isSuccess ? (
+        <Card header={{ title: u.rolesTitle, description: u.rolesSub }}>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="flex flex-col gap-1 border-t border-border pt-3">
+              <p className="text-sm font-semibold text-text-primary">{u.roles.user}</p>
+              <p className="text-xs leading-relaxed text-text-secondary">{u.roleUserDesc}</p>
+            </div>
+            <div className="flex flex-col gap-1 border-t border-border pt-3">
+              <p className="text-sm font-semibold text-text-primary">{u.roles.admin}</p>
+              <p className="text-xs leading-relaxed text-text-secondary">{u.roleAdminDesc}</p>
+            </div>
+          </div>
+        </Card>
       ) : null}
 
       <Dialog.Root
@@ -564,6 +639,9 @@ export function UsersPage() {
 }
 
 export function LogsPage() {
+  const m = useMessages();
+  const formatDate = useDateTime();
+  const l = m.admin.screens.logs;
   const query = useQuery({ queryKey: queryKeys.adminLogs, queryFn: () => api<LogOut[]>("/api/admin/logs") });
   const rows = query.data ?? [];
 
@@ -592,10 +670,15 @@ export function LogsPage() {
       {query.isSuccess ? (
         <section aria-labelledby="logs-table-title" className="flex flex-col gap-3">
           <h2 id="logs-table-title" className="text-base font-semibold text-text-primary">
-            {sq.smtp.tab_logs}
+            {m.smtp.tab_logs}
           </h2>
           {rows.length === 0 ? (
-            <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+            <div
+              tabIndex={0}
+              role="region"
+              aria-label={l.empty}
+              className="overflow-x-auto rounded-lg border border-border bg-surface focus-visible:outline-2 focus-visible:outline-focus-ring"
+            >
               <EmptyState bare icon={ScrollText} title={l.empty} body={l.subtitle} />
             </div>
           ) : (
@@ -611,7 +694,7 @@ export function LogsPage() {
                 {rows.map((row) => (
                   <Tr key={row.id}>
                     <Td numeric className="whitespace-nowrap text-text-secondary">
-                      {formatDateTime(row.created_at)}
+                      {formatDate(row.created_at)}
                     </Td>
                     <Td>
                       <LevelChip level={row.level} />
@@ -631,6 +714,9 @@ export function LogsPage() {
 }
 
 export function SettingsPage() {
+  const m = useMessages();
+  const [theme] = useTheme();
+  const st = m.admin.screens.settings;
   const location = useLocation();
   const queryClient = useQueryClient();
   const query = useQuery({
@@ -639,6 +725,7 @@ export function SettingsPage() {
   });
   const [draft, setDraft] = useState<SiteSettings | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+  const [previewSurface, setPreviewSurface] = useState("signin");
   const [exporting, setExporting] = useState(false);
   const [backupMessage, setBackupMessage] = useState<{ tone: "status" | "alert"; text: string } | null>(null);
   const [pendingBundle, setPendingBundle] = useState<Record<string, unknown> | null>(null);
@@ -695,7 +782,7 @@ export function SettingsPage() {
       setRestorePreview(null);
       setBackupMessage({
         tone: "alert",
-        text: err instanceof ApiError ? err.message : sq.site.backup.restoreError,
+        text: err instanceof ApiError ? err.message : m.site.backup.restoreError,
       });
     },
   });
@@ -718,12 +805,12 @@ export function SettingsPage() {
         queryClient.invalidateQueries({ queryKey: ["forms"] }),
         queryClient.invalidateQueries({ queryKey: queryKeys.adminEmailTemplates }),
       ]);
-      setBackupMessage({ tone: "status", text: sq.site.backup.restoreSuccess });
+      setBackupMessage({ tone: "status", text: m.site.backup.restoreSuccess });
     },
     onError: (err) => {
       setBackupMessage({
         tone: "alert",
-        text: err instanceof ApiError ? err.message : sq.site.backup.restoreError,
+        text: err instanceof ApiError ? err.message : m.site.backup.restoreError,
       });
     },
   });
@@ -743,11 +830,11 @@ export function SettingsPage() {
       link.click();
       link.remove();
       URL.revokeObjectURL(url);
-      setBackupMessage({ tone: "status", text: sq.site.backup.exportSuccess });
+      setBackupMessage({ tone: "status", text: m.site.backup.exportSuccess });
     } catch (err) {
       setBackupMessage({
         tone: "alert",
-        text: err instanceof ApiError ? err.message : sq.site.backup.exportError,
+        text: err instanceof ApiError ? err.message : m.site.backup.exportError,
       });
     } finally {
       setExporting(false);
@@ -761,13 +848,13 @@ export function SettingsPage() {
     if (file.size > 2 * 1024 * 1024) {
       setPendingBundle(null);
       setRestorePreview(null);
-      setBackupMessage({ tone: "alert", text: sq.site.backup.restoreError });
+      setBackupMessage({ tone: "alert", text: m.site.backup.restoreError });
       return;
     }
     try {
       const parsed: unknown = JSON.parse(await file.text());
       if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-        setBackupMessage({ tone: "alert", text: sq.site.backup.invalidFile });
+        setBackupMessage({ tone: "alert", text: m.site.backup.invalidFile });
         return;
       }
       const bundle = parsed as Record<string, unknown>;
@@ -776,7 +863,7 @@ export function SettingsPage() {
     } catch {
       setPendingBundle(null);
       setRestorePreview(null);
-      setBackupMessage({ tone: "alert", text: sq.site.backup.invalidFile });
+      setBackupMessage({ tone: "alert", text: m.site.backup.invalidFile });
     }
   };
 
@@ -793,17 +880,27 @@ export function SettingsPage() {
       setDraft({ ...draft, [key]: event.target.value }),
   });
   const isDirty = query.data !== undefined && JSON.stringify(draft) !== JSON.stringify(query.data);
+  const previewBrandStyle = {
+    "--action-primary": draft.brand_accent,
+    "--action-primary-hover": `color-mix(in srgb, ${draft.brand_accent} 90%, transparent)`,
+    "--action-primary-active": `color-mix(in srgb, ${draft.brand_accent} 80%, transparent)`,
+    "--action-primary-text": "#FFFFFF",
+    "--action-primary-tint": `color-mix(in srgb, ${draft.brand_accent} 10%, transparent)`,
+    "--focus-ring": draft.brand_accent,
+    "--focus-ring-halo": `color-mix(in srgb, ${draft.brand_accent} 40%, transparent)`,
+    "--text-accent": theme === "dark" ? `color-mix(in srgb, ${draft.brand_accent} 45%, white)` : draft.brand_accent,
+  } as CSSProperties;
 
   return (
     <section aria-labelledby="settings-title" className="flex flex-col gap-6">
       <PageHeader
         id="settings-title"
-        title={sq.site.title}
-        description={sq.site.subtitle}
+        title={m.site.title}
+        description={m.site.subtitle}
         actions={
           <>
             <Button type="submit" form="site-settings-form" loading={save.isPending}>
-              {save.isPending ? st.saving : sq.site.save_btn}
+              {save.isPending ? st.saving : m.site.save_btn}
             </Button>
             {message ? (
               <p role={save.isError ? "alert" : "status"} className="text-sm text-text-primary">
@@ -815,38 +912,64 @@ export function SettingsPage() {
       />
       <form id="site-settings-form" onSubmit={onSubmit} className="grid gap-6 lg:grid-cols-12">
         <div className="flex flex-col gap-6 lg:col-span-7">
-          <Card header={{ title: sq.site.identity_title, description: sq.site.identity_sub }}>
+          <Card className="shadow-none" header={{ title: m.site.identity_title, description: m.site.identity_sub }}>
             <div className="grid gap-5 sm:grid-cols-2">
-              <TextField {...field("site_name")} label={sq.site.site_name} required />
-              <TextField {...field("site_tagline")} label={sq.site.tagline} />
-              <TextField {...field("support_email")} label={sq.site.support_email} type="email" />
-              <TextField {...field("footer_note")} label={sq.site.pdf_footer} />
+              <TextField {...field("site_name")} label={m.site.site_name} required />
+              <TextField {...field("site_tagline")} label={m.site.tagline} />
+              <TextField {...field("support_email")} label={m.site.support_email} type="email" />
+              <div className="flex flex-col gap-2">
+                <span id="brand-accent-label" className="text-sm font-medium text-text-primary">{st.fields.brand_accent}</span>
+                <div role="group" aria-labelledby="brand-accent-label" className="flex items-center gap-2">
+                  {[
+                    { value: "#0F766E", label: st.swatches.teal },
+                    { value: "#047857", label: st.swatches.emerald },
+                    { value: "#1E3A5F", label: st.swatches.slate },
+                    { value: "#3730A3", label: st.swatches.indigo },
+                  ].map((swatch) => (
+                    <button
+                      key={swatch.value}
+                      type="button"
+                      aria-label={swatch.label}
+                      aria-pressed={draft.brand_accent === swatch.value}
+                      title={swatch.label}
+                      onClick={() => setDraft({ ...draft, brand_accent: swatch.value })}
+                      className={`size-7 rounded-md border-2 transition-transform focus-visible:outline-2 focus-visible:outline-focus-ring ${draft.brand_accent === swatch.value ? "scale-105 border-text-primary" : "border-transparent"}`}
+                      style={{ backgroundColor: swatch.value }}
+                    />
+                  ))}
+                  <span className="ms-1 font-mono text-xs text-text-secondary">{draft.brand_accent}</span>
+                </div>
+              </div>
+              <div className="sm:col-span-2">
+                <TextField {...field("footer_note")} label={m.site.pdf_footer} />
+              </div>
             </div>
           </Card>
-          <Card header={{ title: sq.site.welcome_title, description: sq.site.welcome_sub }}>
+          <Card className="shadow-none" header={{ title: m.site.welcome_title, description: m.site.welcome_sub }}>
             <div className="grid gap-5 sm:grid-cols-2">
-              <TextField {...field("portal_headline")} label={sq.site.headline} />
-              <TextareaField {...field("portal_description")} label={sq.site.description} rows={2} compact />
+              <TextField {...field("portal_headline")} label={m.site.headline} />
+              <TextareaField {...field("portal_description")} label={m.site.description} rows={2} compact />
             </div>
           </Card>
-          <Card header={{ title: sq.site.currency_title, description: sq.site.currency_sub }}>
-            <div className="grid gap-5 sm:grid-cols-2">
-              <TextField {...field("currency_code")} label={sq.site.display_currency} required minLength={3} maxLength={3} />
-              <TextField {...field("reference_prefix")} label={sq.site.ref_prefix} maxLength={8} />
+          <Card className="shadow-none" header={{ title: m.site.currency_title, description: m.site.currency_sub }}>
+            <div className="grid gap-5 sm:grid-cols-3">
+              <TextField {...field("currency_symbol")} label={st.fields.currency_symbol} required maxLength={8} />
+              <TextField {...field("currency_code")} label={m.site.display_currency} required minLength={3} maxLength={3} />
+              <TextField {...field("reference_prefix")} label={m.site.ref_prefix} maxLength={8} />
           <SelectField
-            label={sq.site.ref_separator}
+            label={m.site.ref_separator}
             value={draft.reference_separator}
             options={[
-              { value: "", label: sq.site.ref_separator_none },
-              { value: "-", label: sq.site.ref_separator_dash },
-              { value: "/", label: sq.site.ref_separator_slash },
-              { value: ".", label: sq.site.ref_separator_dot },
+              { value: "", label: m.site.ref_separator_none },
+              { value: "-", label: m.site.ref_separator_dash },
+              { value: "/", label: m.site.ref_separator_slash },
+              { value: ".", label: m.site.ref_separator_dot },
             ]}
-            placeholder={sq.site.ref_separator}
+            placeholder={m.site.ref_separator}
             onChange={(value) => setDraft({ ...draft, reference_separator: value })}
           />
           <TextField
-            label={sq.site.ref_width}
+            label={m.site.ref_width}
             type="number"
             min={4}
             max={10}
@@ -854,8 +977,8 @@ export function SettingsPage() {
             onChange={(event) => setDraft({ ...draft, reference_width: Number(event.target.value) })}
           />
           <TextField
-            label={sq.site.ref_next}
-            hint={sq.site.ref_next_help}
+            label={m.site.ref_next}
+            hint={m.site.ref_next_help}
             type="number"
             min={query.data?.reference_next ?? 0}
             max={9999999999}
@@ -864,23 +987,23 @@ export function SettingsPage() {
           />
             </div>
         <p className="mt-5 rounded-md border border-border bg-surface-subtle px-4 py-3 text-sm text-text-primary" aria-live="polite">
-          <span className="text-text-secondary">{sq.site.ref_preview}: </span>
+          <span className="text-text-secondary">{m.site.ref_preview}: </span>
           <span className="font-mono font-semibold tabular-nums" data-testid="reference-preview">
             {`${draft.reference_prefix.trim()}${draft.reference_separator}${String(draft.reference_next).padStart(draft.reference_width, "0")}`}
           </span>
         </p>
         {draft.reference_next < (query.data?.reference_next ?? 0) ? (
-          <p role="alert" className="mt-2 text-sm text-feedback-error">{sq.site.ref_counter_error}</p>
+          <p role="alert" className="mt-2 text-sm text-feedback-error">{m.site.ref_counter_error}</p>
         ) : null}
           </Card>
-          <Card header={{ title: sq.site.controls_title, description: sq.site.controls_sub }}>
+          <Card className="shadow-none" header={{ title: m.site.controls_title, description: m.site.controls_sub }}>
             <div className="flex flex-col gap-5">
               <div className="flex items-start justify-between gap-4">
                 <div className="flex flex-col gap-1">
                   <label htmlFor="submissions-enabled-switch" className="text-sm font-medium text-text-primary">
-                    {sq.site.submissions_enabled}
+                    {m.site.submissions_enabled}
                   </label>
-                  <p className="text-xs text-text-secondary">{sq.site.submissions_enabled_help}</p>
+                  <p className="text-xs text-text-secondary">{m.site.submissions_enabled_help}</p>
                 </div>
                 <Switch
                   id="submissions-enabled-switch"
@@ -890,8 +1013,8 @@ export function SettingsPage() {
               </div>
               <TextareaField
                 {...field("maintenance_banner")}
-                label={sq.site.maintenance_banner}
-                hint={sq.site.maintenance_banner_help}
+                label={m.site.maintenance_banner}
+                hint={m.site.maintenance_banner_help}
                 rows={2}
                 compact
                 maxLength={300}
@@ -900,33 +1023,40 @@ export function SettingsPage() {
           </Card>
         </div>
         <div className="lg:col-span-5">
-          <Card
-            className="lg:sticky lg:top-20 lg:h-auto"
-            header={{
-              title: sq.site.preview_title,
-              description: (
-                <span className="inline-flex items-center rounded-sm border border-border-strong px-2 py-0.5 text-xs font-medium text-text-secondary">
-                  {isDirty ? sq.site.preview_unsaved : sq.site.preview_published}
-                </span>
-              ),
-            }}
-          >
+          <Card className="shadow-none lg:sticky lg:top-20 lg:h-auto" padding={6}>
             <div className="flex flex-col gap-4">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h2 className="text-sm font-semibold text-text-primary">{st.preview.title}</h2>
+                  <p className="text-xs text-text-secondary">{st.preview.subtitle}</p>
+                  <span className="mt-2 inline-flex items-center rounded-sm border border-border-strong px-2 py-0.5 text-xs font-medium text-text-secondary">
+                    {isDirty ? m.site.preview_unsaved : m.site.preview_published}
+                  </span>
+                </div>
+                <Tabs value={previewSurface} onValueChange={setPreviewSurface}>
+                  <TabsList aria-label={st.preview.title}>
+                    <TabsTrigger value="signin">{st.preview.signin}</TabsTrigger>
+                    <TabsTrigger value="sidebar">{st.preview.sidebar}</TabsTrigger>
+                    <TabsTrigger value="pdf">{st.preview.pdf}</TabsTrigger>
+                  </TabsList>
+                </Tabs>
+              </div>
               {!draft.submissions_enabled ? (
                 <StatusChip tone="warning" icon={TriangleAlert}>
-                  {sq.site.submissions_paused_badge}
+                  {m.site.submissions_paused_badge}
                 </StatusChip>
               ) : null}
               {draft.maintenance_banner.trim() ? (
                 <Alert><span className="whitespace-pre-line">{draft.maintenance_banner}</span></Alert>
               ) : null}
-              <div className="flex items-center gap-2.5 border-b border-border pb-4">
+              {previewSurface === "signin" ? <div style={previewBrandStyle} className="flex flex-col gap-4 rounded-lg border border-border bg-surface-subtle p-6">
+              <div className="flex items-center gap-2.5">
                 <span className="flex size-6 shrink-0 items-center justify-center rounded-sm bg-action-primary text-action-primary-text">
                   <ShieldCheck aria-hidden="true" className="size-3.5" />
                 </span>
                 <span className="flex min-w-0 flex-col">
                   <span className="truncate text-sm font-semibold text-text-primary">
-                    {draft.site_name.trim() === "" ? sq.appName : draft.site_name}
+                    {draft.site_name.trim() === "" ? m.appName : draft.site_name}
                   </span>
                   {draft.site_tagline.trim() === "" ? null : (
                     <span className="truncate text-xs text-text-muted">{draft.site_tagline}</span>
@@ -941,23 +1071,39 @@ export function SettingsPage() {
                 )}
                 <p className="whitespace-pre-line text-sm text-text-secondary">{draft.portal_description}</p>
               </div>
-              <p className="text-sm text-text-secondary">
-                <span className="font-medium text-text-primary">{sq.site.support_contact}:</span>{" "}
-                {draft.support_email}
-              </p>
-              {draft.footer_note.trim() === "" ? null : (
-                <p className="border-t border-border pt-3 text-xs text-text-muted">{draft.footer_note}</p>
-              )}
+              <div className="flex flex-col gap-2 pt-2">
+                <div className="flex h-8 items-center rounded-md border border-border bg-surface px-3 text-[11px] text-text-secondary">client@domain.eu</div>
+                <div className="flex h-8 items-center justify-center rounded-md bg-action-primary text-xs font-medium text-action-primary-text">{st.preview.continue}</div>
+              </div>
+              <p className="text-xs text-text-secondary">{st.preview.support}: <span className="font-mono">{draft.support_email || "—"}</span></p>
+              </div> : null}
+              {previewSurface === "sidebar" ? <div style={previewBrandStyle} className="overflow-hidden rounded-lg border border-border bg-surface-subtle">
+                <div className="flex items-center gap-2 border-b border-border bg-surface px-4 py-3">
+                  <span className="flex size-7 items-center justify-center rounded-md bg-action-primary text-action-primary-text"><ShieldCheck aria-hidden="true" className="size-4" /></span>
+                  <span className="text-sm font-semibold text-text-primary">{draft.site_name || m.appName}</span>
+                </div>
+                <div className="flex flex-col gap-1 p-3 text-sm text-text-secondary">
+                  {[m.nav.overview, m.nav.submissions, m.nav.profile].map((item, index) => <div key={item} className={`rounded-md px-3 py-2 ${index === 0 ? "bg-action-primary-tint font-medium text-action-primary" : ""}`}>{item}</div>)}
+                </div>
+              </div> : null}
+              {previewSurface === "pdf" ? <div style={previewBrandStyle} className="flex min-h-56 flex-col gap-4 rounded-lg border border-border bg-surface-subtle p-5">
+                <div className="flex items-center justify-between border-b border-border pb-3">
+                  <div className="flex items-center gap-2"><span className="flex size-7 items-center justify-center rounded-md bg-action-primary text-action-primary-text"><ShieldCheck aria-hidden="true" className="size-4" /></span><span className="text-sm font-semibold text-text-primary">{draft.site_name || m.appName}</span></div>
+                  <span className="font-mono text-xs text-text-secondary">APP-0000001</span>
+                </div>
+                <div><p className="text-xs text-text-secondary">{st.preview.quote}</p><p className="mt-1 font-mono text-xl font-semibold text-text-primary">{draft.currency_symbol}1,250.00</p></div>
+                {draft.footer_note.trim() ? <p className="mt-auto border-t border-border pt-3 text-xs text-text-secondary">{draft.footer_note}</p> : null}
+              </div> : null}
             </div>
           </Card>
         </div>
       </form>
-      <section id="smtp" aria-label={sq.smtp.title} tabIndex={-1} className="scroll-mt-16">
+      <section id="smtp" aria-label={m.smtp.title} tabIndex={-1} className="scroll-mt-16">
         <SmtpCard />
       </section>
-      <Card header={{ title: sq.site.backup.title, description: sq.site.backup.sub }}>
+      <Card header={{ title: m.site.backup.title, description: m.site.backup.sub }}>
         <div className="flex flex-col gap-4">
-          <p className="text-xs text-text-secondary">{sq.site.backup.note}</p>
+          <p className="text-xs text-text-secondary">{m.site.backup.note}</p>
           <div className="flex flex-wrap items-center gap-3">
             <Button
               type="button"
@@ -966,11 +1112,11 @@ export function SettingsPage() {
               onClick={handleExportBackup}
             >
               <Download aria-hidden="true" className="size-4" />
-              {exporting ? sq.site.backup.exporting : sq.site.backup.exportBtn}
+              {exporting ? m.site.backup.exporting : m.site.backup.exportBtn}
             </Button>
             <label className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-border-strong bg-surface px-3 py-2 text-sm font-medium text-text-primary transition-colors duration-fast ease-standard hover:bg-surface-subtle focus-within:ring-2 focus-within:ring-focus-ring">
               <Upload aria-hidden="true" className="size-4" />
-              <span>{sq.site.backup.restoreLabel}</span>
+              <span>{m.site.backup.restoreLabel}</span>
               <input
                 type="file"
                 accept="application/json,.json"
@@ -979,7 +1125,7 @@ export function SettingsPage() {
               />
             </label>
           </div>
-          <p className="text-xs text-text-muted">{sq.site.backup.restoreHint}</p>
+          <p className="text-xs text-text-muted">{m.site.backup.restoreHint}</p>
           {backupMessage ? (
             backupMessage.tone === "alert" ? (
               <Alert>{backupMessage.text}</Alert>
@@ -991,9 +1137,9 @@ export function SettingsPage() {
           ) : null}
           {restorePreview && pendingBundle ? (
             <div className="flex flex-col gap-3 rounded-md border border-border bg-surface-subtle p-4">
-              <p className="text-sm font-semibold text-text-primary">{sq.site.backup.previewTitle}</p>
+              <p className="text-sm font-semibold text-text-primary">{m.site.backup.previewTitle}</p>
               <p className="text-sm text-text-secondary">
-                {sq.site.backup.previewSummary(
+                {m.site.backup.previewSummary(
                   restorePreview.preview.forms_created,
                   restorePreview.preview.forms_updated,
                   restorePreview.preview.versions_added,
@@ -1007,7 +1153,7 @@ export function SettingsPage() {
                   ))}
                 </ul>
               ) : null}
-              <Alert>{sq.site.backup.restoreWarning}</Alert>
+              <Alert>{m.site.backup.restoreWarning}</Alert>
               <div className="flex flex-wrap gap-2">
                 <Button
                   type="button"
@@ -1015,7 +1161,7 @@ export function SettingsPage() {
                   loading={restoreMutation.isPending}
                   onClick={() => restoreMutation.mutate(restorePreview.bundle)}
                 >
-                  {restoreMutation.isPending ? sq.site.backup.restoring : sq.site.backup.confirmRestore}
+                  {restoreMutation.isPending ? m.site.backup.restoring : m.site.backup.confirmRestore}
                 </Button>
                 <Button
                   type="button"
@@ -1026,7 +1172,7 @@ export function SettingsPage() {
                     setRestorePreview(null);
                   }}
                 >
-                  {sq.site.backup.cancel}
+                  {m.site.backup.cancel}
                 </Button>
               </div>
             </div>
@@ -1038,6 +1184,7 @@ export function SettingsPage() {
 }
 
 export function SmtpCard() {
+  const m = useMessages();
   const queryClient = useQueryClient();
   const query = useQuery({
     queryKey: queryKeys.adminSmtp,
@@ -1076,10 +1223,10 @@ export function SmtpCard() {
         password: null,
       });
       setPassword("");
-      setMessage({ tone: "status", text: sq.smtp.saved });
+      setMessage({ tone: "status", text: m.smtp.saved });
     },
     onError: (err) =>
-      setMessage({ tone: "error", text: err instanceof ApiError ? err.message : sq.smtp.saveError }),
+      setMessage({ tone: "error", text: err instanceof ApiError ? err.message : m.smtp.saveError }),
   });
 
   const test = useMutation({
@@ -1089,19 +1236,19 @@ export function SmtpCard() {
         tone: log.status === "sent" || log.status === "captured" ? "status" : "error",
         text:
           log.status === "sent"
-            ? sq.smtp.testSent
+            ? m.smtp.testSent
             : log.status === "captured"
-              ? sq.smtp.testCaptured
-              : `${sq.smtp.testFailed} ${log.error_message}`.trim(),
+              ? m.smtp.testCaptured
+              : `${m.smtp.testFailed} ${log.error_message}`.trim(),
       });
     },
     onError: (err) =>
-      setMessage({ tone: "error", text: err instanceof ApiError ? err.message : sq.smtp.testFailed }),
+      setMessage({ tone: "error", text: err instanceof ApiError ? err.message : m.smtp.testFailed }),
   });
 
-  if (query.isError) return <Alert>{sq.smtp.loadError}</Alert>;
+  if (query.isError) return <Alert>{m.smtp.loadError}</Alert>;
   if (query.isPending || draft === null) {
-    return <p className="text-sm text-text-secondary">{sq.smtp.loading}</p>;
+    return <p className="text-sm text-text-secondary">{m.smtp.loading}</p>;
   }
 
   const dirty = password !== "" || JSON.stringify(draft) !== JSON.stringify({ ...query.data, password: null });
@@ -1114,25 +1261,25 @@ export function SmtpCard() {
   return (
     <Card
       header={{
-        title: sq.smtp.cardTitle,
-        description: sq.smtp.cardSub,
+        title: m.smtp.cardTitle,
+        description: m.smtp.cardSub,
       }}
     >
       <form onSubmit={onSubmit} className="flex flex-col gap-4">
         <div>
           <StatusChip tone={query.data?.has_password ? "success" : "neutral"} icon={query.data?.has_password ? CircleCheck : CircleSlash}>
-            {query.data?.has_password ? sq.smtp.passwordSet : sq.smtp.passwordEmpty}
+            {query.data?.has_password ? m.smtp.passwordSet : m.smtp.passwordEmpty}
           </StatusChip>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <TextField
-            label={sq.smtp.host}
+            label={m.smtp.host}
             value={draft.host}
             autoComplete="off"
             onChange={(event) => setDraft({ ...draft, host: event.target.value })}
           />
           <TextField
-            label={sq.smtp.port}
+            label={m.smtp.port}
             inputMode="numeric"
             value={String(draft.port)}
             onChange={(event) =>
@@ -1140,49 +1287,49 @@ export function SmtpCard() {
             }
           />
           <SelectField
-            label={sq.smtp.security}
+            label={m.smtp.security}
             value={draft.security}
             options={[
-              { value: "none", label: sq.smtp.securityNone },
-              { value: "starttls", label: sq.smtp.securityStarttls },
-              { value: "ssl", label: sq.smtp.securitySsl },
+              { value: "none", label: m.smtp.securityNone },
+              { value: "starttls", label: m.smtp.securityStarttls },
+              { value: "ssl", label: m.smtp.securitySsl },
             ]}
-            placeholder={sq.smtp.security}
+            placeholder={m.smtp.security}
             onChange={(value) => setDraft({ ...draft, security: value as SmtpIn["security"] })}
           />
           <TextField
-            label={sq.smtp.username}
+            label={m.smtp.username}
             value={draft.username}
             autoComplete="off"
             onChange={(event) => setDraft({ ...draft, username: event.target.value })}
           />
           <TextField
-            label={sq.smtp.fromEmail}
+            label={m.smtp.fromEmail}
             type="email"
             value={draft.from_email}
             onChange={(event) => setDraft({ ...draft, from_email: event.target.value })}
           />
           <TextField
-            label={sq.smtp.adminNotify}
+            label={m.smtp.adminNotify}
             type="email"
             value={draft.admin_notify_email}
             onChange={(event) => setDraft({ ...draft, admin_notify_email: event.target.value })}
           />
           <TextField
-            label={sq.smtp.password}
+            label={m.smtp.password}
             type="password"
             autoComplete="new-password"
-            hint={sq.smtp.passwordKeep}
+            hint={m.smtp.passwordKeep}
             value={password}
             onChange={(event) => setPassword(event.target.value)}
           />
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <Button type="submit" loading={save.isPending} disabled={!dirty}>
-            {save.isPending ? sq.smtp.saving : sq.smtp.save}
+            {save.isPending ? m.smtp.saving : m.smtp.save}
           </Button>
           <Button type="button" variant="secondary" loading={test.isPending} onClick={() => test.mutate()}>
-            {test.isPending ? sq.smtp.testing : sq.smtp.test}
+            {test.isPending ? m.smtp.testing : m.smtp.test}
           </Button>
           {message ? (
             message.tone === "error" ? (

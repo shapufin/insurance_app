@@ -1127,6 +1127,18 @@
               }
             }
           },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response",
+                  "type": "object"
+                }
+              }
+            }
+          },
           "422": {
             "description": "Unprocessable Content",
             "content": {
@@ -2009,6 +2021,78 @@
         }
       }
     },
+    "/api/uploads/stage": {
+      "post": {
+        "operationId": "apps_submissions_api_post_stage_upload",
+        "summary": "Post Stage Upload",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response",
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "submissions"
+        ]
+      }
+    },
     "/api/submissions/{submission_id}": {
       "get": {
         "operationId": "apps_submissions_api_get_submission",
@@ -2151,6 +2235,118 @@
           },
           "required": true
         }
+      }
+    },
+    "/api/submissions/{submission_id}/quote.pdf": {
+      "get": {
+        "operationId": "apps_submissions_api_get_submission_quote_pdf",
+        "summary": "Get Submission Quote Pdf",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "submission_id",
+            "schema": {
+              "title": "Submission Id",
+              "type": "integer"
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "inline",
+            "schema": {
+              "default": false,
+              "title": "Inline",
+              "type": "boolean"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response",
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "description": "Quote PDF for one readable submission. The total is the stored price, never a request value.",
+        "tags": [
+          "submissions"
+        ]
+      }
+    },
+    "/api/submissions/{submission_id}/attachments/{attachment_id}": {
+      "get": {
+        "operationId": "apps_submissions_api_get_submission_attachment",
+        "summary": "Get Submission Attachment",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "submission_id",
+            "schema": {
+              "title": "Submission Id",
+              "type": "integer"
+            },
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "attachment_id",
+            "schema": {
+              "title": "Attachment Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response",
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "submissions"
+        ]
       }
     },
     "/api/admin/submissions/{submission_id}": {
@@ -2844,6 +3040,86 @@
           "comms"
         ]
       }
+    },
+    "/api/ai/submissions/{submission_id}/summary": {
+      "post": {
+        "operationId": "apps_ai_api_post_submission_summary",
+        "summary": "Post Submission Summary",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "submission_id",
+            "schema": {
+              "title": "Submission Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SummaryOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response",
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "ai"
+        ]
+      }
     }
   },
   "components": {
@@ -2868,6 +3144,14 @@
           },
           "support_email": {
             "title": "Support Email",
+            "type": "string"
+          },
+          "brand_accent": {
+            "title": "Brand Accent",
+            "type": "string"
+          },
+          "currency_symbol": {
+            "title": "Currency Symbol",
             "type": "string"
           },
           "currency_code": {
@@ -2909,6 +3193,8 @@
           "portal_headline",
           "portal_description",
           "support_email",
+          "brand_accent",
+          "currency_symbol",
           "currency_code",
           "reference_prefix",
           "reference_separator",
@@ -2950,6 +3236,19 @@
             "default": "",
             "maxLength": 254,
             "title": "Support Email",
+            "type": "string"
+          },
+          "brand_accent": {
+            "default": "#0F766E",
+            "pattern": "^#(?:0F766E|047857|1E3A5F|3730A3)$",
+            "title": "Brand Accent",
+            "type": "string"
+          },
+          "currency_symbol": {
+            "default": "€",
+            "maxLength": 8,
+            "minLength": 1,
+            "title": "Currency Symbol",
             "type": "string"
           },
           "currency_code": {
@@ -3032,6 +3331,14 @@
             "title": "Support Email",
             "type": "string"
           },
+          "brand_accent": {
+            "title": "Brand Accent",
+            "type": "string"
+          },
+          "currency_symbol": {
+            "title": "Currency Symbol",
+            "type": "string"
+          },
           "currency_code": {
             "title": "Currency Code",
             "type": "string"
@@ -3043,6 +3350,11 @@
           "maintenance_banner": {
             "title": "Maintenance Banner",
             "type": "string"
+          },
+          "private_uploads_enabled": {
+            "default": false,
+            "title": "Private Uploads Enabled",
+            "type": "boolean"
           }
         },
         "required": [
@@ -3051,6 +3363,8 @@
           "portal_headline",
           "portal_description",
           "support_email",
+          "brand_accent",
+          "currency_symbol",
           "currency_code",
           "submissions_enabled",
           "maintenance_banner"
@@ -3160,6 +3474,18 @@
           "is_active": {
             "title": "Is Active",
             "type": "boolean"
+          },
+          "last_login": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Login"
           }
         },
         "required": [
@@ -3171,7 +3497,8 @@
           "phone",
           "country",
           "role",
-          "is_active"
+          "is_active",
+          "last_login"
         ],
         "title": "UserOut",
         "type": "object"
@@ -3532,6 +3859,40 @@
             },
             "title": "Options",
             "type": "array"
+          },
+          "config": {
+            "additionalProperties": true,
+            "title": "Config",
+            "type": "object"
+          },
+          "translations": {
+            "additionalProperties": true,
+            "title": "Translations",
+            "type": "object"
+          },
+          "visibility_rule": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Visibility Rule"
+          },
+          "pricing_rule": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pricing Rule"
           }
         },
         "required": [
@@ -3575,6 +3936,17 @@
               }
             ],
             "title": "Price Multiplier"
+          },
+          "rate_per_day": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate Per Day"
           }
         },
         "required": [
@@ -3613,6 +3985,21 @@
             },
             "title": "Design Tokens",
             "type": "object"
+          },
+          "translations": {
+            "additionalProperties": true,
+            "title": "Translations",
+            "type": "object"
+          },
+          "base_fee": {
+            "default": "0.00",
+            "title": "Base Fee",
+            "type": "string"
+          },
+          "pricing_version": {
+            "default": 1,
+            "title": "Pricing Version",
+            "type": "integer"
           },
           "schema_version_id": {
             "title": "Schema Version Id",
@@ -3694,6 +4081,40 @@
             },
             "title": "Options",
             "type": "array"
+          },
+          "config": {
+            "additionalProperties": true,
+            "title": "Config",
+            "type": "object"
+          },
+          "translations": {
+            "additionalProperties": true,
+            "title": "Translations",
+            "type": "object"
+          },
+          "visibility_rule": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Visibility Rule"
+          },
+          "pricing_rule": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pricing Rule"
           }
         },
         "required": [
@@ -3733,6 +4154,21 @@
             },
             "title": "Design Tokens",
             "type": "object"
+          },
+          "translations": {
+            "additionalProperties": true,
+            "title": "Translations",
+            "type": "object"
+          },
+          "base_fee": {
+            "default": "0.00",
+            "title": "Base Fee",
+            "type": "string"
+          },
+          "pricing_version": {
+            "default": 1,
+            "title": "Pricing Version",
+            "type": "integer"
           },
           "is_retired": {
             "title": "Is Retired",
@@ -3802,19 +4238,8 @@
             "type": "string"
           },
           "field_type": {
-            "enum": [
-              "text",
-              "email",
-              "phone",
-              "country",
-              "number",
-              "date",
-              "boolean",
-              "select",
-              "radio",
-              "checkbox",
-              "price_tier"
-            ],
+            "maxLength": 20,
+            "minLength": 1,
             "title": "Field Type",
             "type": "string"
           },
@@ -4188,6 +4613,21 @@
             "title": "Design Tokens",
             "type": "object"
           },
+          "translations": {
+            "additionalProperties": true,
+            "title": "Translations",
+            "type": "object"
+          },
+          "base_fee": {
+            "default": "0.00",
+            "title": "Base Fee",
+            "type": "string"
+          },
+          "pricing_version": {
+            "default": 1,
+            "title": "Pricing Version",
+            "type": "integer"
+          },
           "published_design_tokens": {
             "additionalProperties": {
               "type": "string"
@@ -4333,6 +4773,21 @@
             },
             "title": "Fields",
             "type": "array"
+          },
+          "translations": {
+            "additionalProperties": true,
+            "title": "Translations",
+            "type": "object"
+          },
+          "base_fee": {
+            "default": "0.00",
+            "title": "Base Fee",
+            "type": "string"
+          },
+          "pricing_version": {
+            "default": 1,
+            "title": "Pricing Version",
+            "type": "integer"
           }
         },
         "required": [
@@ -4371,19 +4826,8 @@
             "type": "string"
           },
           "field_type": {
-            "enum": [
-              "text",
-              "email",
-              "phone",
-              "country",
-              "number",
-              "date",
-              "boolean",
-              "select",
-              "radio",
-              "checkbox",
-              "price_tier"
-            ],
+            "maxLength": 20,
+            "minLength": 1,
             "title": "Field Type",
             "type": "string"
           },
@@ -4424,6 +4868,40 @@
             },
             "title": "Options",
             "type": "array"
+          },
+          "config": {
+            "additionalProperties": true,
+            "title": "Config",
+            "type": "object"
+          },
+          "translations": {
+            "additionalProperties": true,
+            "title": "Translations",
+            "type": "object"
+          },
+          "visibility_rule": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Visibility Rule"
+          },
+          "pricing_rule": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pricing Rule"
           }
         },
         "required": [
@@ -4465,6 +4943,17 @@
               }
             ],
             "title": "Price Multiplier"
+          },
+          "rate_per_day": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate Per Day"
           }
         },
         "required": [
@@ -4523,6 +5012,40 @@
                 "type": "null"
               }
             ]
+          },
+          "translations": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Translations"
+          },
+          "base_fee": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Base Fee"
+          },
+          "pricing_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pricing Version"
           }
         },
         "required": [
@@ -4587,6 +5110,40 @@
             },
             "title": "Fields",
             "type": "array"
+          },
+          "translations": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Translations"
+          },
+          "base_fee": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Base Fee"
+          },
+          "pricing_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pricing Version"
           }
         },
         "required": [
@@ -4708,6 +5265,11 @@
             "title": "Description",
             "type": "string"
           },
+          "translations": {
+            "additionalProperties": true,
+            "title": "Translations",
+            "type": "object"
+          },
           "latest_version": {
             "title": "Latest Version",
             "type": "integer"
@@ -4720,6 +5282,16 @@
             "format": "date-time",
             "title": "Published At",
             "type": "string"
+          },
+          "base_fee": {
+            "default": "0.00",
+            "title": "Base Fee",
+            "type": "string"
+          },
+          "field_count": {
+            "default": 0,
+            "title": "Field Count",
+            "type": "integer"
           }
         },
         "required": [
@@ -4789,12 +5361,64 @@
               }
             ],
             "title": "Form Key"
+          },
+          "locale": {
+            "default": "sq",
+            "enum": [
+              "sq",
+              "en"
+            ],
+            "title": "Locale",
+            "type": "string"
           }
         },
         "required": [
           "schema_version_id"
         ],
         "title": "QuoteIn",
+        "type": "object"
+      },
+      "ConsentEvidenceOut": {
+        "properties": {
+          "field_key": {
+            "title": "Field Key",
+            "type": "string"
+          },
+          "accepted_text": {
+            "title": "Accepted Text",
+            "type": "string"
+          },
+          "locale": {
+            "enum": [
+              "sq",
+              "en"
+            ],
+            "title": "Locale",
+            "type": "string"
+          },
+          "schema_version_id": {
+            "title": "Schema Version Id",
+            "type": "integer"
+          },
+          "schema_version": {
+            "title": "Schema Version",
+            "type": "integer"
+          },
+          "accepted_at": {
+            "format": "date-time",
+            "title": "Accepted At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "field_key",
+          "accepted_text",
+          "locale",
+          "schema_version_id",
+          "schema_version",
+          "accepted_at"
+        ],
+        "title": "ConsentEvidenceOut",
         "type": "object"
       },
       "FieldValueOut": {
@@ -4818,6 +5442,24 @@
             "default": "",
             "title": "Display Value",
             "type": "string"
+          },
+          "config": {
+            "additionalProperties": true,
+            "title": "Config",
+            "type": "object"
+          },
+          "translations": {
+            "additionalProperties": true,
+            "title": "Translations",
+            "type": "object"
+          },
+          "options": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Options",
+            "type": "array"
           }
         },
         "required": [
@@ -4826,6 +5468,45 @@
           "field_type"
         ],
         "title": "FieldValueOut",
+        "type": "object"
+      },
+      "SubmissionAttachmentOut": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "field_key": {
+            "title": "Field Key",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "size_bytes": {
+            "title": "Size Bytes",
+            "type": "integer"
+          },
+          "content_type": {
+            "title": "Content Type",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "field_key",
+          "name",
+          "size_bytes",
+          "content_type",
+          "created_at"
+        ],
+        "title": "SubmissionAttachmentOut",
         "type": "object"
       },
       "SubmissionOut": {
@@ -4889,6 +5570,20 @@
             "title": "Values",
             "type": "object"
           },
+          "consent_evidence": {
+            "items": {
+              "$ref": "#/components/schemas/ConsentEvidenceOut"
+            },
+            "title": "Consent Evidence",
+            "type": "array"
+          },
+          "attachments": {
+            "items": {
+              "$ref": "#/components/schemas/SubmissionAttachmentOut"
+            },
+            "title": "Attachments",
+            "type": "array"
+          },
           "field_values": {
             "items": {
               "$ref": "#/components/schemas/FieldValueOut"
@@ -4938,6 +5633,15 @@
             "additionalProperties": true,
             "title": "Values",
             "type": "object"
+          },
+          "locale": {
+            "default": "sq",
+            "enum": [
+              "sq",
+              "en"
+            ],
+            "title": "Locale",
+            "type": "string"
           }
         },
         "title": "SubmissionEditIn",
@@ -5231,6 +5935,24 @@
           }
         },
         "title": "SmtpIn",
+        "type": "object"
+      },
+      "SummaryOut": {
+        "properties": {
+          "submission_id": {
+            "title": "Submission Id",
+            "type": "integer"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "submission_id",
+          "summary"
+        ],
+        "title": "SummaryOut",
         "type": "object"
       }
     }

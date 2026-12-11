@@ -1,7 +1,6 @@
 The fonts in this directory are licensed under the SIL Open Font License,
 Version 1.1:
 
-  DM Sans (dm-sans-normal-400-700.woff2)
   JetBrains Mono (jetbrains-mono-400-600.woff2)
   Plus Jakarta Sans (plus-jakarta-sans-500-700.woff2)
 

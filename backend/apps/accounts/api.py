@@ -1,4 +1,5 @@
 import re
+from datetime import datetime
 from typing import Literal
 
 from axes.exceptions import AxesBackendPermissionDenied
@@ -38,6 +39,7 @@ class UserOut(Schema):
     country: str
     role: str
     is_active: bool
+    last_login: datetime | None
 
     @staticmethod
     def of(user: User) -> UserOut:
@@ -51,6 +53,7 @@ class UserOut(Schema):
             country=user.country,
             role=user.role,
             is_active=user.is_active,
+            last_login=user.last_login,
         )
 
 

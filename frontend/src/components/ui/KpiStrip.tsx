@@ -8,6 +8,10 @@ export type KpiItem = {
   value: ReactNode;
   sub?: ReactNode;
   tone?: KpiTone;
+  // Optional colour for the sub line (the mockup marks "awaiting decision" amber).
+  subTone?: KpiTone;
+  // Optional inline trend visual, placed to the right of the value block.
+  spark?: ReactNode;
 };
 
 const valueTones: Record<KpiTone, string> = {
@@ -37,22 +41,29 @@ export function KpiStrip({ items, className }: { items: KpiItem[]; className?: s
   return (
     <div
       className={cn(
-        "grid grid-cols-1 overflow-hidden rounded-lg border border-border bg-surface sm:grid-cols-2 lg:grid-cols-4",
+        "grid grid-cols-1 overflow-hidden rounded-xl border border-border bg-surface sm:grid-cols-2 lg:grid-cols-4",
         className,
       )}
     >
       {items.map((item, index) => (
-        <div key={index} className={cn("flex flex-col gap-1 bg-surface p-4", cellBorders(index, items.length))}>
-          <span className="text-xs text-text-secondary">{item.label}</span>
-          <span
-            className={cn(
-              "font-mono text-2xl tabular-nums",
-              item.tone ? valueTones[item.tone] : "text-text-primary",
-            )}
-          >
-            {item.value}
+        <div key={index} className={cn("flex items-end justify-between gap-3 bg-surface p-5", cellBorders(index, items.length))}>
+          <span className="flex min-w-0 flex-col gap-1">
+            <span className="text-xs font-medium text-text-secondary">{item.label}</span>
+            <span
+              className={cn(
+                "font-mono text-2xl tabular-nums",
+                item.tone ? valueTones[item.tone] : "text-text-primary",
+              )}
+            >
+              {item.value}
+            </span>
+            {item.sub ? (
+              <span className={cn("font-mono text-xs", item.subTone ? valueTones[item.subTone] : "text-text-muted")}>
+                {item.sub}
+              </span>
+            ) : null}
           </span>
-          {item.sub ? <span className="font-mono text-xs text-text-muted">{item.sub}</span> : null}
+          {item.spark ? <span className="shrink-0">{item.spark}</span> : null}
         </div>
       ))}
     </div>

@@ -1,18 +1,22 @@
-// P0 copy-alignment gate (PLAN.md G6). Loads src/lib/messages.ts, evaluates the `sq`
-// catalogue, and checks every "Recommended value" row of SETUP/ui-refactor/03-screen-specs.md
-// section 4. Prints each missing value and a final `missing: <n>` line; exit 1 when n > 0.
+// P0 copy-alignment gate. Loads src/lib/messages.ts, evaluates the `sq`
+// catalogue, and checks the curated expectations below. Prints each missing
+// value and a final `missing: <n>` line; exit 1 when n > 0.
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import ts from "typescript";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const source = readFileSync(join(here, "..", "src", "lib", "messages.ts"), "utf8");
 
-// messages.ts is TypeScript; the only annotations are function parameter types.
-const js = source
-  .replace(/export const sq =/, "const sq =")
-  .replace(/: (string|number|boolean)(?=[,)])/g, "");
-const sq = new Function(`${js}; return sq;`)();
+// messages.ts is TypeScript. The compiler already in devDependencies strips the
+// type annotations reliably; a regex cannot cope with destructured typed params.
+const { outputText } = ts.transpileModule(source, {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+});
+const exportsObj = {};
+new Function("exports", outputText)(exportsObj);
+const sq = exportsObj.sq;
 
 const get = (path) => path.split(".").reduce((o, k) => (o == null ? o : o[k]), sq);
 
@@ -47,15 +51,11 @@ const EXPECTED = [
   ["status.pending", "Në shqyrtim"],
   ["admin.nav.dashboard", "Analitika"],
   ["admin.nav.form", "Dizajneri i formularit"],
-  ["admin.nav.submissions", "Aplikimet dhe PDF"],
-  ["admin.nav.users", "Lista e përdoruesve"],
-  ["admin.nav.emails", "Email-et dhe shabllonet"],
+  ["admin.nav.submissions", "Aplikimet & PDF"],
+  ["admin.nav.users", "Përdoruesit & rolet"],
+  ["admin.nav.emails", "Email & shabllonet"],
   ["admin.nav.logs", "Regjistrat e sistemit"],
-  ["admin.nav.settings", "Faqja dhe identiteti"],
-  ["admin.screens.dashboard.title", "Analitika e operacioneve"],
-  ["admin.screens.dashboard.subtitle", "Vëllimi i portofolit në kohë reale, radha e shqyrtimit dhe gjendja e njoftimeve me email."],
-  ["admin.screens.dashboard.viewAll", "Të gjitha aplikimet"],
-  ["admin.screens.dashboard.empty", "Të gjitha aplikimet e dorëzuara janë shqyrtuar."],
+  ["admin.nav.settings", "Identiteti i portalit"],
   ["admin.screens.users.title", "Lista e përdoruesve"],
   ["admin.screens.users.subtitle", "Regjistroni klientë ose administratorë të rinj, aktivizoni ose çaktivizoni llogari dhe ndryshoni rolet."],
   ["admin.screens.users.columns.name", "Llogaria"],
@@ -112,8 +112,8 @@ const EXPECTED = [
   ["admin.form.typeNames.radio", "Zgjedhje e shumëfishtë"],
   ["admin.form.typeNames.price_tier", "Paketa shërbimi me çmim"],
   ["admin.form.typeNames.textarea", "Paragraf / Shënime"],
-  ["admin.submissions.title", "Aplikimet dhe raportet"],
-  ["admin.submissions.subtitle", "Shqyrtoni aplikimet e të siguruarve, vendosni statusin dhe eksportoni raporte PDF ose CSV."],
+  ["admin.submissions.title", "Aplikimet & raportet PDF"],
+  ["admin.submissions.subtitle", "Shqyrtoni aplikimet e të siguruarve, menaxhoni vendimet dhe eksportoni oferta PDF ose CSV."],
   ["admin.submissions.empty", "Nuk ka aplikime për të shfaqur."],
   ["admin.submissions.columns.price", "Primi"],
   ["admin.submissions.columns.created", "Dorëzuar më"],

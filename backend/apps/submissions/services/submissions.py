@@ -23,13 +23,14 @@ from apps.core.services import REFERENCE_MAX_LENGTH, format_reference, get_setti
 from apps.forms.models import FormSchema, SchemaVersion
 from apps.forms.services import (
     DEFAULT_SCHEMA_KEY,
+    RETIRED_FORM_MESSAGE,
     get_schema_by_key,
     latest_version,
     lock_form_schema,
 )
-from apps.submissions.models import Submission
+from apps.submissions.models import Submission, SubmissionUpload
 
-from .pricing import CHECKED_VALUES, Quote, calculate_quote
+from .pricing import CHECKED_VALUES, Quote, _visible, calculate_quote
 
 STALE_MESSAGE = "Formulari u ndryshua. Rifreskoni faqen dhe provoni përsëri."
 RETIRED_MESSAGE = "Ky formular është arkivuar dhe nuk pranon më aplikime të reja."
@@ -45,7 +46,7 @@ def quote_for(version: SchemaVersion, values: dict[str, Any]) -> Quote:
 
     Totals above the column limit are refused here, so quote and submit can never disagree (Postgres would 500).
     """
-    quote = calculate_quote(version.snapshot, values)
+    quote = calculate_quote(version.snapshot, values, version.base_fee)
     if quote.total > MAX_TOTAL:
         raise HttpError(422, "Çmimi tejkalon kufirin maksimal. Kontrolloni zgjedhjet.")
     return quote
@@ -112,10 +113,35 @@ def _next_reference_code() -> str:
 _PHONE_RE = re.compile(r"^[+\d][\d\s().-]{5,24}$")
 _COUNTRY_RE = re.compile(r"^[A-Z]{2}$")
 _NUMBER_RE = re.compile(r"^-?\d+(\.\d+)?$")
+_SIGNATURE_DATA_URL_RE = re.compile(r"^data:image/(?:png|jpeg);base64,")
 MAX_TEXT_ANSWER_LENGTH = 5000
+MAX_SIGNATURE_ANSWER_LENGTH = 60000
+MAX_SIGNATURE_TYPED_LENGTH = 150
 
 
-def _validate_and_filter_values(version: SchemaVersion, values: dict[str, Any]) -> dict[str, Any]:
+def _validate_signature_answer(label: str, text: str) -> None:
+    """A signature is a png/jpeg data URL (up to 60000 chars) or a typed name (up to 150)."""
+    if text.startswith("data:"):
+        if not _SIGNATURE_DATA_URL_RE.match(text):
+            raise HttpError(422, f"Fusha '{label}' ka një nënshkrim me imazh të pavlefshëm.")
+        if len(text) > MAX_SIGNATURE_ANSWER_LENGTH:
+            raise HttpError(
+                422, f"Fusha '{label}' nuk mund të kalojë {MAX_SIGNATURE_ANSWER_LENGTH} karaktere."
+            )
+    elif len(text) > MAX_SIGNATURE_TYPED_LENGTH:
+        raise HttpError(
+            422, f"Fusha '{label}' nuk mund të kalojë {MAX_SIGNATURE_TYPED_LENGTH} karaktere."
+        )
+
+
+def _validate_and_filter_values(
+    version: SchemaVersion,
+    values: dict[str, Any],
+    *,
+    enforce_required: bool = True,
+    upload_owner: User | None = None,
+    existing_submission: Submission | None = None,
+) -> dict[str, Any]:
     cleaned: dict[str, Any] = {}
     for field in version.snapshot or []:
         if not field.get("is_active", True):
@@ -124,24 +150,126 @@ def _validate_and_filter_values(version: SchemaVersion, values: dict[str, Any]) 
         if not key:
             continue
         ftype = field.get("field_type")
+        if ftype == "file_upload" and key in values and values[key] not in (None, "", []) and not _visible(field, values):
+            raise HttpError(422, "A hidden upload field cannot receive a file.")
+        if ftype in ("section_divider", "formula_display"):
+            continue
+        if not _visible(field, values):
+            continue
         label = field.get("label") or key
         required = bool(field.get("required"))
         has_key = key in values
         raw = values.get(key)
 
+        if ftype == "date_range":
+            if raw in (None, "", {}):
+                if required and enforce_required:
+                    raise HttpError(422, f"Fusha '{label}' është e detyrueshme.")
+                continue
+            if not isinstance(raw, dict) or not isinstance(raw.get("start"), str) or not isinstance(raw.get("end"), str):
+                raise HttpError(422, f"Fusha '{label}' duhet të përmbajë datën e fillimit dhe të mbarimit.")
+            try:
+                start, end = date.fromisoformat(raw["start"]), date.fromisoformat(raw["end"])
+            except ValueError as exc:
+                raise HttpError(422, f"Fusha '{label}' nuk ka një interval të vlefshëm.") from exc
+            days = (end - start).days + 1
+            max_days = (field.get("config") or {}).get("max_days")
+            if days < 1 or (isinstance(max_days, int) and days > max_days):
+                raise HttpError(422, f"Fusha '{label}' ka një interval jashtë kufirit të lejuar.")
+            cleaned[key] = {"start": start.isoformat(), "end": end.isoformat()}
+            continue
+
+        if ftype == "number_stepper":
+            if raw in (None, ""):
+                if required and enforce_required:
+                    raise HttpError(422, f"Fusha '{label}' është e detyrueshme.")
+                continue
+            try:
+                number = Decimal(str(raw))
+            except Exception as exc:
+                raise HttpError(422, f"Fusha '{label}' duhet të jetë numër i vlefshëm.") from exc
+            config = field.get("config") or {}
+            minimum, maximum = Decimal(str(config.get("min", 0))), Decimal(str(config.get("max", 999999)))
+            step = Decimal(str(config.get("step", 1)))
+            if not number.is_finite() or step <= 0 or number < minimum or number > maximum or (number - minimum) % step != 0:
+                raise HttpError(422, f"Fusha '{label}' është jashtë kufijve të lejuar.")
+            cleaned[key] = format(number.normalize(), "f")
+            continue
+
+        if ftype == "repeatable_group":
+            if raw in (None, ""):
+                raw = []
+            config = field.get("config") or {}
+            if not isinstance(raw, list) or len(raw) > int(config.get("max_items", 100)):
+                raise HttpError(422, f"Fusha '{label}' ka një numër rreshtash të pavlefshëm.")
+            if required and enforce_required and not raw:
+                raise HttpError(422, f"Fusha '{label}' është e detyrueshme.")
+            children = config.get("children", [])
+            allowed_children = {child.get("field_key"): child for child in children if isinstance(child, dict)}
+            normalized_rows = []
+            for row in raw:
+                if not isinstance(row, dict) or set(row) - set(allowed_children):
+                    raise HttpError(422, f"Fusha '{label}' përmban kolona të pavlefshme.")
+                normalized_row = {}
+                for child_key, child in allowed_children.items():
+                    value = row.get(child_key, "")
+                    if enforce_required and child.get("required") and (value is None or str(value).strip() == ""):
+                        raise HttpError(422, f"Fusha '{label}' ka rresht pa {child.get('label', child_key)}.")
+                    if not isinstance(value, str) or len(value) > MAX_TEXT_ANSWER_LENGTH:
+                        raise HttpError(422, f"Fusha '{label}' ka tekst tepër të gjatë.")
+                    normalized_row[child_key] = value.strip()
+                normalized_rows.append(normalized_row)
+            cleaned[key] = normalized_rows
+            continue
+
+        if ftype == "file_upload":
+            if raw not in (None, "", []):
+                upload = (
+                    SubmissionUpload.objects.filter(
+                        token=raw,
+                        owner=upload_owner,
+                        schema_version=version,
+                        field_key=key,
+                        submission__isnull=True,
+                        expires_at__gt=timezone.now(),
+                    ).first()
+                    if upload_owner is not None and isinstance(raw, str)
+                    else None
+                )
+                if upload is None:
+                    raise HttpError(422, "The uploaded file is invalid or expired.")
+                cleaned[key] = str(upload.token)
+            elif required and enforce_required:
+                has_existing = existing_submission is not None and existing_submission.uploads.filter(field_key=key).exists()
+                if not has_existing:
+                    raise HttpError(422, "A clean scanned file is required.")
+            continue
+
+        if ftype == "consent":
+            consented = raw is True or (isinstance(raw, str) and raw.strip().lower() in CHECKED_VALUES)
+            if required and enforce_required and not consented:
+                raise HttpError(422, f"Fusha '{label}' është e detyrueshme.")
+            if has_key:
+                cleaned[key] = consented
+            continue
+
         if ftype in ("boolean", "checkbox"):
             is_checked = raw is True or (isinstance(raw, str) and raw.strip().lower() in CHECKED_VALUES)
-            if required and not is_checked:
+            if required and enforce_required and not is_checked:
                 raise HttpError(422, f"Fusha '{label}' është e detyrueshme.")
             if has_key:
                 cleaned[key] = is_checked
             continue
 
         text = raw.strip() if isinstance(raw, str) else ""
-        if len(text) > MAX_TEXT_ANSWER_LENGTH:
-            raise HttpError(422, f"Fusha '{label}' nuk mund të kalojë {MAX_TEXT_ANSWER_LENGTH} karaktere.")
+        if ftype == "signature":
+            _validate_signature_answer(label, text)
+        elif len(text) > MAX_TEXT_ANSWER_LENGTH:
+            raise HttpError(
+                422, f"Fusha '{label}' nuk mund të kalojë {MAX_TEXT_ANSWER_LENGTH} karaktere."
+            )
         if not text:
-            if required:
+            if required and enforce_required:
                 raise HttpError(422, f"Fusha '{label}' është e detyrueshme.")
             if has_key:
                 cleaned[key] = ""
@@ -174,8 +302,36 @@ def _validate_and_filter_values(version: SchemaVersion, values: dict[str, Any]) 
     return cleaned
 
 
+def _consent_evidence(
+    version: SchemaVersion, values: dict[str, Any], locale: str, existing: list[dict[str, Any]] | None = None
+) -> list[dict[str, Any]]:
+    """Capture the accepted, version-pinned wording as immutable submission evidence."""
+    evidence = list(existing or [])
+    localized_locale = locale if locale in {"sq", "en"} else "sq"
+    for field in version.snapshot or []:
+        if not isinstance(field, dict) or field.get("field_type") != "consent":
+            continue
+        key = str(field.get("field_key") or "")
+        if not key or values.get(key) is not True:
+            continue
+        translated = (field.get("translations") or {}).get(localized_locale, {})
+        config = field.get("config") or {}
+        text = str(translated.get("consent_text") or config.get("consent_text") or field.get("label") or "")
+        if any(item.get("field_key") == key and item.get("accepted_text") == text and item.get("locale") == localized_locale for item in evidence):
+            continue
+        evidence.append({
+            "field_key": key,
+            "accepted_text": text,
+            "locale": localized_locale,
+            "schema_version_id": version.pk,
+            "schema_version": version.number,
+            "accepted_at": timezone.now().isoformat(),
+        })
+    return evidence
+
+
 def create_submission(
-    user: User, version_id: int, values: dict[str, Any], form_key: str | None = None
+    user: User, version_id: int, values: dict[str, Any], form_key: str | None = None, locale: str = "sq"
 ) -> Submission:
     """Serialize with form mutations, re-check availability and version, price server-side, and store."""
     target_key = form_key if form_key is not None else DEFAULT_SCHEMA_KEY
@@ -184,16 +340,42 @@ def create_submission(
         raise HttpError(503, "Aplikimet e reja janë pezulluar përkohësisht.")
     with lock_form_schema(target_key) as locked:
         version = resolve_current_version_locked(locked, version_id)
-        cleaned_values = _validate_and_filter_values(version, values)
+        cleaned_values = _validate_and_filter_values(version, values, upload_owner=user)
         quote = quote_for(version, cleaned_values)
+        staged: list[SubmissionUpload] = []
+        stored_values = dict(cleaned_values)
+        for field in version.snapshot or []:
+            if field.get("field_type") != "file_upload":
+                continue
+            key = str(field.get("field_key") or "")
+            token = cleaned_values.get(key)
+            if not token:
+                continue
+            upload = SubmissionUpload.objects.select_for_update().filter(
+                token=token,
+                owner=user,
+                schema_version=version,
+                field_key=key,
+                submission__isnull=True,
+                expires_at__gt=timezone.now(),
+            ).first()
+            if upload is None:
+                raise HttpError(422, "The uploaded file is invalid, expired, or already used.")
+            staged.append(upload)
+            stored_values.pop(key, None)
         submission = Submission.objects.create(
             schema_version=version,
             user=user,
             reference_code=_next_reference_code(),
-            values=cleaned_values,
+            values=stored_values,
+            consent_evidence=_consent_evidence(version, cleaned_values, locale),
             calculated_price=quote.total,
             price_breakdown=quote.breakdown,
         )
+        for upload in staged:
+            upload.submission = submission
+            upload.expires_at = None
+            upload.save(update_fields=["submission", "expires_at"])
         record(
             user,
             "submissions",
@@ -209,7 +391,7 @@ def create_submission(
     return submission
 
 
-def update_pending_values(user: User, submission_id: int, values: dict[str, Any]) -> Submission:
+def update_pending_values(user: User, submission_id: int, values: dict[str, Any], locale: str = "sq") -> Submission:
     """Owner edits a pending submission. Repriced against its own pinned version, never the latest."""
     with transaction.atomic():
         locked = _or_404(
@@ -219,12 +401,19 @@ def update_pending_values(user: User, submission_id: int, values: dict[str, Any]
         )
         if locked.status != Submission.Status.PENDING:
             raise HttpError(409, NOT_PENDING_MESSAGE)
-        cleaned_values = _validate_and_filter_values(locked.schema_version, values)
+        if locked.schema_version.schema.retired_at is not None:
+            raise HttpError(409, RETIRED_FORM_MESSAGE)
+        cleaned_values = _validate_and_filter_values(
+            locked.schema_version, values, existing_submission=locked
+        )
         quote = quote_for(locked.schema_version, cleaned_values)
         locked.values = cleaned_values
+        locked.consent_evidence = _consent_evidence(
+            locked.schema_version, cleaned_values, locale, locked.consent_evidence
+        )
         locked.calculated_price = quote.total
         locked.price_breakdown = quote.breakdown
-        locked.save(update_fields=["values", "calculated_price", "price_breakdown", "updated_at"])
+        locked.save(update_fields=["values", "consent_evidence", "calculated_price", "price_breakdown", "updated_at"])
         record(
             user,
             "submissions",

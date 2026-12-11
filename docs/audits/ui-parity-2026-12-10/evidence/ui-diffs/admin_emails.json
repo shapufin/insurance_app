@@ -1,0 +1,226 @@
+{
+  "meta": {
+    "sourceUrl": "http://127.0.0.1:3100/?view=admin_emails",
+    "targetUrl": "http://127.0.0.1:5173/admin/emails",
+    "generatedAt": "2026-12-10T09:08:27.654Z",
+    "weightFormula": "max(visible mockup area, visible app area) x min(differing props + 4 per missing state, 4); visible = non-zero box and opacity not 0"
+  },
+  "missingKeyframes": [
+    "swipe-out-left",
+    "swipe-out-right",
+    "swipe-out-up",
+    "swipe-out-down",
+    "sonner-fade-in",
+    "sonner-fade-out",
+    "sonner-spin"
+  ],
+  "missingInTarget": [
+    {
+      "id": "uig_ea0d4d8e",
+      "primitiveType": "button",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_ee096b82",
+      "primitiveType": "button",
+      "label": "Emails & templates"
+    },
+    {
+      "id": "uig_00c413f2",
+      "primitiveType": "button",
+      "label": "Overview"
+    },
+    {
+      "id": "uig_665281f1",
+      "primitiveType": "card_surface",
+      "label": "ED"
+    },
+    {
+      "id": "uig_7cf5c035",
+      "primitiveType": "disclosure",
+      "label": "Reset demo"
+    },
+    {
+      "id": "uig_5a6b8dca",
+      "primitiveType": "button",
+      "label": "SQ"
+    },
+    {
+      "id": "uig_8ddcedbb",
+      "primitiveType": "button",
+      "label": ""
+    },
+    {
+      "id": "uig_a9bffc33",
+      "primitiveType": "button",
+      "label": "New application"
+    },
+    {
+      "id": "uig_6f9c9d72",
+      "primitiveType": "heading",
+      "label": "Emails & templates"
+    },
+    {
+      "id": "uig_9fd6c57c",
+      "primitiveType": "button",
+      "label": "Save template"
+    },
+    {
+      "id": "uig_e4090af5",
+      "primitiveType": "card_surface",
+      "label": "Application received application_received Active Policy appr"
+    },
+    {
+      "id": "uig_1bb0706a",
+      "primitiveType": "button",
+      "label": "Application received application_received Active"
+    },
+    {
+      "id": "uig_e9efb91a",
+      "primitiveType": "button",
+      "label": "Policy approved & PDF ready application_approved Active"
+    },
+    {
+      "id": "uig_36f887b7",
+      "primitiveType": "card_surface",
+      "label": "Application received Hook: application_received Auto-send Su"
+    },
+    {
+      "id": "uig_c411d23b",
+      "primitiveType": "heading",
+      "label": "Application received"
+    },
+    {
+      "id": "uig_8f267771",
+      "primitiveType": "button",
+      "label": ""
+    },
+    {
+      "id": "uig_1ccf9684",
+      "primitiveType": "badge_pill",
+      "label": ""
+    },
+    {
+      "id": "uig_c4e980af",
+      "primitiveType": "input",
+      "label": ""
+    },
+    {
+      "id": "uig_ea60b1b5",
+      "primitiveType": "button",
+      "label": "{{applicantName}}"
+    },
+    {
+      "id": "uig_1e96363b",
+      "primitiveType": "textarea",
+      "label": "Hello {{applicantName}}, Thank you for submitting {{formTitl"
+    },
+    {
+      "id": "uig_33f882fe",
+      "primitiveType": "card_surface",
+      "label": "Rendered sample preview Subject: We received your applicatio"
+    },
+    {
+      "id": "uig_29ac2dea",
+      "primitiveType": "card_surface",
+      "label": "Subject: We received your application VC-AF81650B — Veritas "
+    }
+  ],
+  "extraInTarget": [
+    {
+      "id": "uig_8b064dbf",
+      "primitiveType": "link",
+      "label": "App"
+    },
+    {
+      "id": "uig_11428c89",
+      "primitiveType": "link",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_7565c2c2",
+      "primitiveType": "link",
+      "label": "Emails and templates"
+    },
+    {
+      "id": "uig_6d6ccdd9",
+      "primitiveType": "small_surface",
+      "label": "PA"
+    },
+    {
+      "id": "uig_cd9ee948",
+      "primitiveType": "button",
+      "label": "Sign out"
+    },
+    {
+      "id": "uig_5936d15c",
+      "primitiveType": "button",
+      "label": "SQ: Switch to Albanian"
+    },
+    {
+      "id": "uig_c600c2f2",
+      "primitiveType": "button",
+      "label": "Switch to dark mode"
+    },
+    {
+      "id": "uig_ee3864bf",
+      "primitiveType": "link",
+      "label": "New application"
+    },
+    {
+      "id": "uig_ddcb62fd",
+      "primitiveType": "heading",
+      "label": "Email checks and templates"
+    },
+    {
+      "id": "uig_0951f06c",
+      "primitiveType": "card_surface",
+      "label": "The SMTP configuration is managed in Settings. Open SMTP set"
+    },
+    {
+      "id": "uig_f64b26dc",
+      "primitiveType": "link",
+      "label": "Open SMTP settings"
+    },
+    {
+      "id": "uig_32b2773c",
+      "primitiveType": "tab",
+      "label": "Delivery checks (32)"
+    },
+    {
+      "id": "uig_808ccf2d",
+      "primitiveType": "card_surface",
+      "label": "Scrollable table"
+    },
+    {
+      "id": "uig_5b29fc5b",
+      "primitiveType": "table",
+      "label": "Recipient Subject Delivery status Date and time elira.berish"
+    },
+    {
+      "id": "uig_961b1e9b",
+      "primitiveType": "table_header",
+      "label": "Recipient Subject Delivery status Date and time"
+    },
+    {
+      "id": "uig_80b7bd9e",
+      "primitiveType": "table_header",
+      "label": "Recipient"
+    },
+    {
+      "id": "uig_5aec8fcb",
+      "primitiveType": "table_header",
+      "label": "Date and time"
+    },
+    {
+      "id": "uig_3b9320e9",
+      "primitiveType": "table_row",
+      "label": "elira.berisha@example.test Aplikimi VC-AF81650B: Miratuar Lo"
+    }
+  ],
+  "top25Visible": [],
+  "modernTouches": [],
+  "overlayPairs": 0,
+  "applyList": [],
+  "deltas": []
+}

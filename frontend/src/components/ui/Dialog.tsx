@@ -3,7 +3,11 @@ import { Dialog as DialogPrimitive } from "radix-ui";
 import { cn } from "../../lib/cn";
 
 type DialogContentProps = ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & {
-  size?: "default" | "wide";
+  size?: "default" | "panel" | "wide";
+  // Center floats a modal; right pins a full-height drawer to the right edge.
+  // Kept as a variant because cn() only joins classes, so a className override
+  // cannot reliably beat the base positioning utilities.
+  position?: "center" | "right";
 };
 
 // Modal variant only, self-portaling: <Dialog.Content> renders overlay + box.
@@ -13,18 +17,22 @@ export const Dialog = {
   Trigger: DialogPrimitive.Trigger,
   Close: DialogPrimitive.Close,
   Content: forwardRef<HTMLDivElement, DialogContentProps>(
-    function Content({ className, children, size = "default", ...rest }, ref) {
+    function Content({ className, children, size = "default", position = "center", ...rest }, ref) {
       return (
         <DialogPrimitive.Portal>
           <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-surface-scrim" />
           <DialogPrimitive.Content
             ref={ref}
             className={cn(
-              "fixed inset-x-4 top-1/2 z-50 mx-auto flex max-h-[var(--dialog-max-h)] -translate-y-1/2 flex-col overflow-y-auto rounded-lg border border-border bg-surface text-text-primary shadow-pop",
+              "fixed z-50 flex flex-col border border-border bg-surface text-text-primary shadow-pop focus:outline-none",
+              position === "center" &&
+                "inset-x-4 top-1/2 mx-auto max-h-[var(--dialog-max-h)] -translate-y-1/2 overflow-y-auto rounded-xl",
+              position === "right" &&
+                "inset-y-0 left-4 right-4 h-dvh w-auto max-h-none translate-y-0 sm:left-auto sm:right-0 sm:w-full sm:rounded-none sm:border-y-0 sm:border-r-0",
               size === "default" && "max-w-lg gap-4 p-6",
+              size === "panel" && "max-w-2xl gap-0 overflow-hidden p-0",
               size === "wide" &&
                 "max-w-[var(--dialog-wide)] gap-0 overflow-hidden p-0",
-              "focus:outline-none",
               className,
             )}
             {...rest}

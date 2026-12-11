@@ -1,0 +1,603 @@
+{
+  "meta": {
+    "sourceUrl": "http://127.0.0.1:5203/?uig=admin_identity",
+    "targetUrl": "http://127.0.0.1:5204/admin/settings",
+    "generatedAt": "2026-12-10T18:04:08.156Z",
+    "weightFormula": "max(visible mockup area, visible app area) x min(differing props + 4 per missing state, 4); visible = non-zero box and opacity not 0"
+  },
+  "missingKeyframes": [
+    "swipe-out-left",
+    "swipe-out-right",
+    "swipe-out-up",
+    "swipe-out-down",
+    "sonner-fade-in",
+    "sonner-fade-out",
+    "sonner-spin"
+  ],
+  "missingInTarget": [
+    {
+      "id": "uig_ea0d4d8e",
+      "primitiveType": "button",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_ee096b82",
+      "primitiveType": "button",
+      "label": "Site & identity"
+    },
+    {
+      "id": "uig_00c413f2",
+      "primitiveType": "button",
+      "label": "Overview"
+    },
+    {
+      "id": "uig_665281f1",
+      "primitiveType": "card_surface",
+      "label": "ED"
+    },
+    {
+      "id": "uig_7cf5c035",
+      "primitiveType": "disclosure",
+      "label": "Reset demo"
+    },
+    {
+      "id": "uig_5a6b8dca",
+      "primitiveType": "button",
+      "label": "SQ"
+    },
+    {
+      "id": "uig_8ddcedbb",
+      "primitiveType": "button",
+      "label": ""
+    },
+    {
+      "id": "uig_a9bffc33",
+      "primitiveType": "button",
+      "label": "New application"
+    },
+    {
+      "id": "uig_6f9c9d72",
+      "primitiveType": "heading",
+      "label": "Site & identity"
+    },
+    {
+      "id": "uig_c4e980af",
+      "primitiveType": "input",
+      "label": ""
+    },
+    {
+      "id": "uig_e9bce26d",
+      "primitiveType": "button",
+      "label": ""
+    },
+    {
+      "id": "uig_a482c5b7",
+      "primitiveType": "button",
+      "label": ""
+    },
+    {
+      "id": "uig_d9bf07e9",
+      "primitiveType": "textarea",
+      "label": "Complete your application in minutes with live premium calcu"
+    },
+    {
+      "id": "uig_544ef446",
+      "primitiveType": "input",
+      "label": ""
+    },
+    {
+      "id": "uig_b797a966",
+      "primitiveType": "input",
+      "label": ""
+    },
+    {
+      "id": "uig_438099d0",
+      "primitiveType": "card_surface",
+      "label": "Veritas Cover Underwriting & Policy Portal Fast, transparent"
+    },
+    {
+      "id": "uig_16d318f5",
+      "primitiveType": "heading",
+      "label": "Fast, transparent policy underwriting."
+    }
+  ],
+  "extraInTarget": [
+    {
+      "id": "uig_8b064dbf",
+      "primitiveType": "link",
+      "label": "Veritas Cover"
+    },
+    {
+      "id": "uig_6f0be874",
+      "primitiveType": "link",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_bcf256fd",
+      "primitiveType": "link",
+      "label": "Site & identity"
+    },
+    {
+      "id": "uig_6d6ccdd9",
+      "primitiveType": "small_surface",
+      "label": "PA"
+    },
+    {
+      "id": "uig_bfdaf22b",
+      "primitiveType": "button",
+      "label": "Sign out"
+    },
+    {
+      "id": "uig_b1e0e6e7",
+      "primitiveType": "button",
+      "label": "SQ: Switch to Albanian"
+    },
+    {
+      "id": "uig_73228919",
+      "primitiveType": "button",
+      "label": "Switch to dark mode"
+    },
+    {
+      "id": "uig_0dfe319e",
+      "primitiveType": "link",
+      "label": "New application"
+    },
+    {
+      "id": "uig_ddcb62fd",
+      "primitiveType": "heading",
+      "label": "Site and identity"
+    },
+    {
+      "id": "uig_6728680d",
+      "primitiveType": "input",
+      "label": ""
+    },
+    {
+      "id": "uig_e0c63ed5",
+      "primitiveType": "button",
+      "label": "Deep Teal"
+    },
+    {
+      "id": "uig_5e732dba",
+      "primitiveType": "button",
+      "label": "Alpine Emerald"
+    },
+    {
+      "id": "uig_f313b3c8",
+      "primitiveType": "textarea",
+      "label": ""
+    },
+    {
+      "id": "uig_c5f53829",
+      "primitiveType": "select_trigger",
+      "label": "Dash"
+    },
+    {
+      "id": "uig_8248c96e",
+      "primitiveType": "select_trigger",
+      "label": "None Dash Slash Dot"
+    },
+    {
+      "id": "uig_678d916a",
+      "primitiveType": "button",
+      "label": ""
+    },
+    {
+      "id": "uig_b4eead54",
+      "primitiveType": "badge_pill",
+      "label": ""
+    },
+    {
+      "id": "uig_d11dd8bb",
+      "primitiveType": "input",
+      "label": ""
+    },
+    {
+      "id": "uig_383a6f56",
+      "primitiveType": "small_surface",
+      "label": "Published"
+    },
+    {
+      "id": "uig_dab018ca",
+      "primitiveType": "card_surface",
+      "label": "Veritas Cover client@domain.eu Continue to portal Support: —"
+    },
+    {
+      "id": "uig_36704a88",
+      "primitiveType": "card_surface",
+      "label": "SMTP server configuration Credentials are stored encrypted a"
+    },
+    {
+      "id": "uig_11f073e6",
+      "primitiveType": "button",
+      "label": "Send test email"
+    },
+    {
+      "id": "uig_b31596a3",
+      "primitiveType": "input",
+      "label": ""
+    }
+  ],
+  "top25Visible": [
+    "d1",
+    "d2",
+    "d3",
+    "d4",
+    "d5"
+  ],
+  "modernTouches": [],
+  "overlayPairs": 0,
+  "applyList": [
+    {
+      "weight": 869336,
+      "element": "Identity and navigation brand Applied across the sidebar, br → Identity and navigation brand Shown in the sidebar, the brow",
+      "property": "box-shadow",
+      "mockup": "none",
+      "app": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0",
+      "suggestion": "shadow-none"
+    },
+    {
+      "weight": 869336,
+      "element": "Identity and navigation brand Applied across the sidebar, br → Identity and navigation brand Shown in the sidebar, the brow",
+      "property": "padding-top",
+      "mockup": "24px",
+      "app": "0px",
+      "suggestion": "pt-[24px]"
+    },
+    {
+      "weight": 869336,
+      "element": "Identity and navigation brand Applied across the sidebar, br → Identity and navigation brand Shown in the sidebar, the brow",
+      "property": "padding-right",
+      "mockup": "24px",
+      "app": "0px",
+      "suggestion": "pr-[24px]"
+    },
+    {
+      "weight": 603396,
+      "element": "Live brand preview Instant multi-surface render Sign-in Side → Live brand preview Instant multi-surface render Published Si",
+      "property": "box-shadow",
+      "mockup": "none",
+      "app": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0",
+      "suggestion": "shadow-none"
+    },
+    {
+      "weight": 603396,
+      "element": "Live brand preview Instant multi-surface render Sign-in Side → Live brand preview Instant multi-surface render Published Si",
+      "property": "padding-top",
+      "mockup": "24px",
+      "app": "0px",
+      "suggestion": "pt-[24px]"
+    },
+    {
+      "weight": 603396,
+      "element": "Live brand preview Instant multi-surface render Sign-in Side → Live brand preview Instant multi-surface render Published Si",
+      "property": "padding-right",
+      "mockup": "24px",
+      "app": "0px",
+      "suggestion": "pr-[24px]"
+    },
+    {
+      "weight": 18468,
+      "element": "Save site settings",
+      "property": "padding-top",
+      "mockup": "8px",
+      "app": "0px",
+      "suggestion": "pt-[8px]"
+    },
+    {
+      "weight": 11296,
+      "element": "client@domain.eu",
+      "property": "font-size",
+      "mockup": "11px",
+      "app": "12px",
+      "suggestion": "text-[11px]"
+    }
+  ],
+  "deltas": [
+    {
+      "primitiveType": "card_surface",
+      "matchType": "scored(0.56)",
+      "overlay": false,
+      "impact": 4,
+      "area": 217334,
+      "propCount": 4,
+      "weightFactor": 4,
+      "weight": 869336,
+      "mockupLabel": "Identity and navigation brand Applied across the sidebar, br",
+      "mockupSource": "../Refactor insurance/src/views/SiteIdentityView.tsx:17",
+      "appLabel": "Identity and navigation brand Shown in the sidebar, the brow",
+      "appSource": "frontend/src/components/ui/Card.tsx:16",
+      "appUsedAt": "frontend/src/App.tsx:75",
+      "structuralDeltas": {
+        "styles": {
+          "boxShadowNorm": {
+            "mockup": "none",
+            "app": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0"
+          },
+          "paddingTop": {
+            "mockup": "24px",
+            "app": "0px"
+          },
+          "paddingRight": {
+            "mockup": "24px",
+            "app": "0px"
+          }
+        },
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {
+        "count": {
+          "mockup": 3,
+          "app": 4
+        }
+      },
+      "layout": {
+        "widthShare": {
+          "mockup": 100,
+          "app": 57,
+          "delta": -43
+        },
+        "height": {
+          "mockup": 316,
+          "app": 338,
+          "delta": 22
+        }
+      },
+      "stateComparison": "skipped-unprobed",
+      "appReactChain": [
+        "Card",
+        "SettingsPage",
+        "RouteId",
+        "IsDataRoute",
+        "Route",
+        "RenderedRoute"
+      ],
+      "id": "d1",
+      "rank": 1
+    },
+    {
+      "primitiveType": "card_surface",
+      "matchType": "scored(0.54)",
+      "overlay": false,
+      "impact": 3,
+      "area": 201132,
+      "propCount": 3,
+      "weightFactor": 3,
+      "weight": 603396,
+      "mockupLabel": "Live brand preview Instant multi-surface render Sign-in Side",
+      "mockupSource": "../Refactor insurance/src/views/SiteIdentityView.tsx:17",
+      "appLabel": "Live brand preview Instant multi-surface render Published Si",
+      "appSource": "frontend/src/components/ui/Card.tsx:16",
+      "appUsedAt": "frontend/src/App.tsx:75",
+      "structuralDeltas": {
+        "styles": {
+          "boxShadowNorm": {
+            "mockup": "none",
+            "app": "transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0, transparent 0 0 0 0"
+          },
+          "paddingTop": {
+            "mockup": "24px",
+            "app": "0px"
+          },
+          "paddingRight": {
+            "mockup": "24px",
+            "app": "0px"
+          }
+        },
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {},
+      "layout": {
+        "widthShare": {
+          "mockup": 70,
+          "app": 40,
+          "delta": -30
+        },
+        "height": {
+          "mockup": 444,
+          "app": 350,
+          "delta": -94
+        }
+      },
+      "stateComparison": "skipped-unprobed",
+      "appReactChain": [
+        "Card",
+        "SettingsPage",
+        "RouteId",
+        "IsDataRoute",
+        "Route",
+        "RenderedRoute"
+      ],
+      "id": "d2",
+      "rank": 2
+    },
+    {
+      "primitiveType": "button",
+      "matchType": "exact",
+      "overlay": false,
+      "impact": 6,
+      "area": 6156,
+      "propCount": 3,
+      "weightFactor": 3,
+      "weight": 18468,
+      "mockupLabel": "Save site settings",
+      "mockupSource": "../Refactor insurance/src/views/SiteIdentityView.tsx:17",
+      "appLabel": "Save site settings",
+      "appSource": "frontend/src/components/ui/Button.tsx:38",
+      "appUsedAt": "frontend/src/App.tsx:75",
+      "structuralDeltas": {
+        "styles": {
+          "paddingTop": {
+            "mockup": "8px",
+            "app": "0px"
+          }
+        },
+        "missingStates": [],
+        "stateValueDeltas": {
+          "hoverDiff": {
+            "mockup": {
+              "backgroundColor": {
+                "from": "#0f766e",
+                "to": "#10766ee6"
+              }
+            },
+            "app": {
+              "backgroundColor": {
+                "from": "#0f766e",
+                "to": "#0d6861"
+              }
+            }
+          }
+        },
+        "stateDiffs": {
+          "hoverDiff": {
+            "mockup": {
+              "backgroundColor": {
+                "from": "#0f766e",
+                "to": "#10766ee6"
+              }
+            },
+            "app": {
+              "backgroundColor": {
+                "from": "#0f766e",
+                "to": "#0d6861"
+              }
+            }
+          }
+        }
+      },
+      "contentDeltas": {
+        "count": {
+          "mockup": 1,
+          "app": 2
+        }
+      },
+      "layout": {
+        "widthShare": {
+          "mockup": 27,
+          "app": 13,
+          "delta": -14
+        },
+        "offsetX": {
+          "mockup": 924,
+          "app": 948,
+          "delta": 24
+        },
+        "offsetY": {
+          "mockup": -85,
+          "app": -106,
+          "delta": -21
+        }
+      },
+      "appReactChain": [
+        "Button",
+        "PageHeader",
+        "SettingsPage",
+        "RouteId",
+        "IsDataRoute",
+        "Route"
+      ],
+      "id": "d3",
+      "rank": 3
+    },
+    {
+      "primitiveType": "heading",
+      "matchType": "exact",
+      "overlay": false,
+      "impact": 1,
+      "area": 11860,
+      "propCount": 1,
+      "weightFactor": 1,
+      "weight": 11860,
+      "mockupLabel": "Identity and navigation brand",
+      "mockupSource": "../Refactor insurance/src/views/SiteIdentityView.tsx:17",
+      "appLabel": "Identity and navigation brand",
+      "appSource": "frontend/src/components/ui/Card.tsx:16",
+      "appUsedAt": "frontend/src/App.tsx:75",
+      "structuralDeltas": {
+        "styles": {},
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {
+        "count": {
+          "mockup": 4,
+          "app": 7
+        }
+      },
+      "layout": {
+        "widthShare": {
+          "mockup": 92,
+          "app": 53,
+          "delta": -39
+        }
+      },
+      "stateComparison": "skipped-unprobed",
+      "appReactChain": [
+        "Card",
+        "SettingsPage",
+        "RouteId",
+        "IsDataRoute",
+        "Route",
+        "RenderedRoute"
+      ],
+      "id": "d4",
+      "rank": 4
+    },
+    {
+      "primitiveType": "card_surface",
+      "matchType": "exact",
+      "overlay": false,
+      "impact": 1,
+      "area": 11296,
+      "propCount": 1,
+      "weightFactor": 1,
+      "weight": 11296,
+      "mockupLabel": "client@domain.eu",
+      "mockupSource": "../Refactor insurance/src/views/SiteIdentityView.tsx:17",
+      "appLabel": "client@domain.eu",
+      "appSource": "frontend/src/components/ui/Card.tsx:16",
+      "appUsedAt": "frontend/src/features/admin/ops/OpsPages.tsx:714",
+      "structuralDeltas": {
+        "styles": {
+          "fontSize": {
+            "mockup": "11px",
+            "app": "12px"
+          }
+        },
+        "missingStates": [],
+        "stateValueDeltas": {},
+        "stateDiffs": {}
+      },
+      "contentDeltas": {},
+      "layout": {
+        "widthShare": {
+          "mockup": 55,
+          "app": 32,
+          "delta": -23
+        },
+        "offsetY": {
+          "mockup": 260,
+          "app": 171,
+          "delta": -89
+        }
+      },
+      "stateComparison": "skipped-unprobed",
+      "appReactChain": [
+        "Card",
+        "SettingsPage",
+        "RouteId",
+        "IsDataRoute",
+        "Route",
+        "RenderedRoute"
+      ],
+      "id": "d5",
+      "rank": 5
+    }
+  ]
+}
