@@ -554,6 +554,9 @@ def _finish_clone(
         fields=fields,
         design=source.design,
         design_tokens=source.design_tokens,
+        translations=source.translations,
+        base_fee=source.base_fee,
+        pricing_version=source.pricing_version,
     )
     record(
         actor,

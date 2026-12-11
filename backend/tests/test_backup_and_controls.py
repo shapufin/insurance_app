@@ -150,6 +150,34 @@ def test_backup_restore_rejects_invalid_bundle(admin: Client) -> None:
 
 
 @pytest.mark.django_db
+def test_clone_keeps_pricing_and_translations(admin: Client) -> None:
+    """Audit C1: cloning a priced form must not make it free or drop its translations."""
+    from decimal import Decimal
+
+    from apps.forms.models import FormSchema
+
+    created = call(
+        admin,
+        "post",
+        "/api/admin/forms",
+        {"title": "Priced", "key": "priced", "description": "", "fields": []},
+    )
+    assert created.status_code == 200
+    FormSchema.objects.filter(key="priced").update(
+        base_fee=Decimal("12.50"),
+        pricing_version=2,
+        translations={"en": {"title": "Priced EN"}},
+    )
+
+    cloned = call(admin, "post", "/api/admin/forms/priced/clone", {})
+    assert cloned.status_code == 200
+    copy = FormSchema.objects.get(key=cloned.json()["key"])
+    assert copy.base_fee == Decimal("12.50")
+    assert copy.pricing_version == 2
+    assert copy.translations == {"en": {"title": "Priced EN"}}
+
+
+@pytest.mark.django_db
 def test_clone_form_copies_fields_and_generates_unique_keys(admin: Client) -> None:
     created = call(
         admin,

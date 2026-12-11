@@ -58,6 +58,7 @@ import {
   type FormDesign,
   type DesignTokens,
   type FormMetaDraft,
+  metaFromDetail,
   type FormPublishOut,
 } from "./draft";
 
@@ -261,12 +262,7 @@ export function FormBuilderPage() {
     queryClient.setQueryData(queryKeys.adminForm(formKey), detail);
     const nextFields = fromServer(detail);
     resetFields(nextFields);
-    setMeta({
-      title: detail.title,
-      description: detail.description,
-      design: (detail.design ?? "classic") as FormDesign,
-      design_tokens: detail.design_tokens as DesignTokens,
-    });
+    setMeta(metaFromDetail(detail));
     setJsonText(toDraftJson(nextFields));
     setJsonErrors([]);
     setSelectedUid(null);

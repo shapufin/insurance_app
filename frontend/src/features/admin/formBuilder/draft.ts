@@ -347,6 +347,28 @@ export function toPayload(
   };
 }
 
+// Rebuilds the full meta from a saved server detail. Every field the server
+// stores must come back here, or the next save overwrites it (audit C1).
+export function metaFromDetail(detail: {
+  title: string;
+  description: string;
+  design: string | null;
+  design_tokens?: unknown;
+  base_fee: string;
+  pricing_version: number;
+  translations?: unknown;
+}): FormMetaDraft {
+  return {
+    title: detail.title,
+    description: detail.description,
+    design: (detail.design ?? "classic") as FormDesign,
+    design_tokens: detail.design_tokens as DesignTokens,
+    base_fee: detail.base_fee,
+    pricing_version: detail.pricing_version,
+    translations: (detail.translations ?? {}) as Record<string, Record<string, string>>,
+  };
+}
+
 export function signature(fields: DraftField[], meta?: FormMetaDraft): string {
   return JSON.stringify({
     meta: meta
