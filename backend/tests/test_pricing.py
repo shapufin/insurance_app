@@ -127,3 +127,21 @@ def test_negative_half_cent_adjustment_rounds_half_up_away_from_zero() -> None:
         {"kind": "adjustment", "amount": "-0.01", "selection": "N (1.5x)"},
     ]
     assert str(quote.total) == "0.00"
+
+
+def test_fractional_units_reconcile_breakdown_with_total() -> None:
+    fields = [fld("n1", "number_stepper", 1), fld("n2", "number_stepper", 2)]
+    fields[0]["pricing_rule"] = {"mode": "per_unit", "amount": "10.01"}
+    fields[1]["pricing_rule"] = {"mode": "per_unit", "amount": "10.01"}
+    quote = calculate_quote(fields, {"n1": "1.5", "n2": "1.5"})
+    assert quote.total == Decimal("30.04")
+    assert sum(Decimal(line["amount"]) for line in quote.breakdown) == quote.total
+
+
+def test_stacked_multipliers_reconcile_breakdown_with_total() -> None:
+    fields = [
+        fld("a", "select", 1, options=[opt("a1", "A", "1.01", "1.5")]),
+        fld("b", "select", 2, options=[opt("b1", "B", "0.00", "1.5")]),
+    ]
+    quote = calculate_quote(fields, {"a": "a1", "b": "b1"})
+    assert sum(Decimal(line["amount"]) for line in quote.breakdown) == quote.total

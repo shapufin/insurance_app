@@ -45,6 +45,16 @@ def _line(kind: str, amount: Decimal, selection: str) -> dict[str, str]:
     return {"kind": kind, "amount": str(_cents(amount)), "selection": selection}
 
 
+def _add(total: Decimal, delta: Decimal) -> tuple[Decimal, Decimal]:
+    """Add one delta to the running total and return (new total, displayed line amount).
+
+    The line amount is the rounded difference of the running total, so every printed
+    breakdown line adds up to the printed total instead of drifting a cent apart.
+    """
+    new_total = _cents(total + delta)
+    return new_total, new_total - total
+
+
 def _visible(field: Mapping[str, Any], values: Mapping[str, Any]) -> bool:
     rule = field.get("visibility_rule") or {}
     if not rule or rule.get("enabled") is False:
@@ -116,16 +126,16 @@ def calculate_quote(
             rule = field.get("pricing_rule") or {}
             daily_rate = _opt_money(option.get("rate_per_day")) or _opt_money(rule.get("amount", rule.get("rate")))
             if delta not in (None, 0) and not (rule.get("mode") == "per_day_option" and daily_rate is not None):
-                subtotal += delta
+                subtotal, shown = _add(subtotal, delta)
                 kind = "base" if field_type == "price_tier" else "addon"
-                breakdown.append(_line(kind, delta, option["label"]))
+                breakdown.append(_line(kind, shown, option["label"]))
             if rule.get("mode") == "per_day_option":
                 day_count = date_ranges.get(rule.get("dateRangeFieldKey"), 0) or next(iter(date_ranges.values()), 0)
                 rate = daily_rate
                 delta = (rate or ZERO) * day_count
                 if delta > 0:
-                    subtotal += delta
-                    breakdown.append(_line("addon", delta, f"{option['label']} ({day_count} days)"))
+                    subtotal, shown = _add(subtotal, delta)
+                    breakdown.append(_line("addon", shown, f"{option['label']} ({day_count} days)"))
             multiplier = _opt_money(option.get("price_multiplier"))
             if multiplier is not None and multiplier > 0 and multiplier != 1:
                 factors.append((multiplier, option["label"]))
@@ -133,8 +143,8 @@ def calculate_quote(
             checked = selected in CHECKED_VALUES
             delta = _opt_money(field.get("price_delta"))
             if checked and delta not in (None, 0):
-                subtotal += delta
-                breakdown.append(_line("addon", delta, "Included"))
+                subtotal, shown = _add(subtotal, delta)
+                breakdown.append(_line("addon", shown, "Included"))
 
         rule = field.get("pricing_rule") or {}
         mode = rule.get("mode")
@@ -163,16 +173,16 @@ def calculate_quote(
                 detail = f"{len(items) if isinstance(items, list) else 0} items"
         if units > 0:
             delta = amount * units
-            subtotal += delta
-            breakdown.append(_line("addon", delta, f"{field.get('label', field['field_key'])} ({detail})"))
+            subtotal, shown = _add(subtotal, delta)
+            breakdown.append(_line("addon", shown, f"{field.get('label', field['field_key'])} ({detail})"))
 
     total = subtotal
     for factor, label in factors:
-        next_total = total * factor
-        diff = _cents(next_total - total)
+        next_total = _cents(total * factor)
+        diff = next_total - total
         total = next_total
         if diff != 0:
-            shown = format(factor.normalize(), "f")
-            breakdown.append(_line("adjustment", diff, f"{label} ({shown}x)"))
+            shown_factor = format(factor.normalize(), "f")
+            breakdown.append(_line("adjustment", diff, f"{label} ({shown_factor}x)"))
 
     return Quote(total=_cents(max(total, ZERO)), breakdown=breakdown)
