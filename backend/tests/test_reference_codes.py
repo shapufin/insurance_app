@@ -2,9 +2,9 @@ import json
 from typing import Any
 
 import pytest
-from django.test import Client
 from django.db import IntegrityError, transaction
 from django.db.models.fields import NOT_PROVIDED
+from django.test import Client
 
 from apps.accounts.models import User
 from apps.core.models import SiteSettings

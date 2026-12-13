@@ -52,6 +52,7 @@ class OptionIn(Schema):
     price_delta: str | None = None
     price_multiplier: str | None = None
     rate_per_day: str | None = None
+    duration_days: int | None = None
 
 
 class DesignTokensIn(Schema):
@@ -93,6 +94,7 @@ class StrictOptionIn(Schema):
     price_delta: str | None = None
     price_multiplier: str | None = None
     rate_per_day: str | None = None
+    duration_days: int | None = None
 
 
 class FieldOut(Schema):

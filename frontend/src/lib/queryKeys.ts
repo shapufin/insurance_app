@@ -10,6 +10,7 @@ export const queryKeys = {
   adminFormsRoot: ["admin", "forms"] as const,
   adminForms: (params: { search: string; status: string; page: number }) =>
     ["admin", "forms", params.search, params.status, params.page] as const,
+  adminFormOptions: (search: string) => ["admin", "forms", "options", search] as const,
   adminForm: (key: string) => ["admin", "form", key] as const,
   portalFormsRoot: ["portal", "forms"] as const,
   portalForms: (page: number) => ["portal", "forms", page] as const,

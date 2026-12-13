@@ -14,7 +14,11 @@ import { PageHeader } from "../../components/ui/PageHeader";
 import { Card } from "../../components/ui/Card";
 import { Table, TBody, Td, THead, Th, Tr } from "../../components/ui/Table";
 import { SubmissionStatus } from "./SubmissionStatus";
-import { SubmissionFieldValue, submissionFieldRows } from "./SubmissionFieldValue";
+import { submissionFieldRows } from "./SubmissionFieldValue";
+import { quotePdfUrl } from "./quotePdf";
+import { AnswerList } from "./answers/AnswerList";
+import { ConsentEvidenceList } from "./answers/ConsentEvidenceList";
+import { PriceBreakdownList } from "./answers/PriceBreakdownList";
 
 type SubmissionOut = components["schemas"]["SubmissionOut"];
 
@@ -30,6 +34,7 @@ export function isPriced(price: string | null | undefined): boolean {
 
 export function SubmissionsListPage() {
   const m = useMessages();
+  const [locale] = useLocale();
   const formatDate = useDateTime();
   const money = useMoney();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -112,7 +117,7 @@ export function SubmissionsListPage() {
                     </dl>
                     {isPriced(row.calculated_price) ? (
                       <Button asChild variant="ghost" size="sm">
-                        <a href={`/api/submissions/${row.id}/quote.pdf`} target="_blank" rel="noreferrer">
+                        <a href={quotePdfUrl(row.id, locale)} target="_blank" rel="noreferrer">
                           <Printer aria-hidden="true" className="size-3.5" />
                           {m.table.quotePdf}
                         </a>
@@ -132,7 +137,7 @@ export function SubmissionsListPage() {
                 <Td className="text-end">
                   {isPriced(row.calculated_price) ? (
                     <Button asChild variant="ghost" size="sm">
-                      <a href={`/api/submissions/${row.id}/quote.pdf`} target="_blank" rel="noreferrer">
+                      <a href={quotePdfUrl(row.id, locale)} target="_blank" rel="noreferrer">
                         <Printer aria-hidden="true" className="size-3.5" />
                         {m.table.quotePdf}
                       </a>
@@ -189,7 +194,7 @@ export function SubmissionDetailPage() {
   }
 
   const submission = query.data;
-  const { annualPremium, breakdown, included, kinds } = m.admin.submissions.detail;
+  const { annualPremium } = m.admin.submissions.detail;
   return (
     <article className="flex flex-col gap-6">
       <Link
@@ -220,7 +225,7 @@ export function SubmissionDetailPage() {
 
       {isPriced(submission.calculated_price) ? (
         <Button asChild variant="secondary" size="sm" className="w-fit">
-          <a href={`/api/submissions/${submission.id}/quote.pdf`} target="_blank" rel="noreferrer">
+          <a href={quotePdfUrl(submission.id, locale)} target="_blank" rel="noreferrer">
             {m.detail.quotePdf}
           </a>
         </Button>
@@ -230,56 +235,25 @@ export function SubmissionDetailPage() {
         </Button>
       )}
 
-      <Card header={{ title: m.detail.values }}>
-        <dl className="flex flex-col gap-3">
-          {submissionFieldRows(submission, locale).map((field) => (
-            <div key={field.key} className="grid grid-cols-12 gap-x-4 gap-y-1">
-              <dt className="col-span-12 min-w-0 break-words text-sm text-text-secondary sm:col-span-5">{field.label}</dt>
-              <dd className="col-span-12 min-w-0 break-words text-sm text-text-primary sm:col-span-7">
-                <SubmissionFieldValue
-                  field={field}
-                  empty={m.detail.emptyValue}
-                  signatureAlt={m.detail.signatureAlt}
-                  downloadAttachment={m.detail.downloadAttachment}
-                />
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </Card>
+      <section className="flex flex-col gap-3" aria-label={m.detail.values}>
+        <h2 className="text-sm font-semibold text-text-primary">{m.detail.values}</h2>
+        <AnswerList
+          rows={submissionFieldRows(submission, locale)}
+          emptyText={m.detail.emptyValue}
+          signatureAlt={m.detail.signatureAlt}
+          downloadAttachment={m.detail.downloadAttachment}
+        />
+      </section>
 
       {(submission.consent_evidence ?? []).length > 0 ? (
         <Card header={{ title: m.detail.consentEvidence }}>
-          <ul className="flex flex-col gap-4">
-            {(submission.consent_evidence ?? []).map((evidence, index) => (
-              <li key={`${evidence.field_key}-${index}`} className="flex flex-col gap-1">
-                <p className="text-sm font-medium text-text-primary">{evidence.accepted_text}</p>
-                <p className="text-xs text-text-secondary">
-                  {m.detail.consentAccepted} Â· {evidence.locale.toUpperCase()} Â· {m.admin.form.version(evidence.schema_version)} Â· {formatDate(evidence.accepted_at)}
-                </p>
-              </li>
-            ))}
-          </ul>
+          <ConsentEvidenceList evidence={submission.consent_evidence ?? []} />
         </Card>
       ) : null}
 
       {submission.price_breakdown.length > 0 ? (
-        <Card header={{ title: breakdown }}>
-          <ul className="flex flex-col divide-y divide-border">
-            {submission.price_breakdown.map((line, index) => (
-              <li
-                key={index}
-                className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm first:pt-0 last:pb-0"
-              >
-                <span className="min-w-0 break-words text-text-primary">
-                  {line.kind === "base" ? kinds.option : kinds[line.kind as keyof typeof kinds] ?? line.kind}
-                  {" · "}
-                  {line.selection === "Included" ? included : line.selection}
-                </span>
-                <span className="font-mono tabular-nums text-text-primary">{money(line.amount)}</span>
-              </li>
-            ))}
-          </ul>
+        <Card header={{ title: m.admin.submissions.detail.breakdown }}>
+          <PriceBreakdownList lines={submission.price_breakdown} />
         </Card>
       ) : null}
     </article>

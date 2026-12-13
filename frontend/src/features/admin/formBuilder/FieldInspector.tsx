@@ -5,6 +5,7 @@ import { useMessages } from "../../../lib/locale";
 import { Button } from "../../../components/ui/Button";
 import { IconButton } from "../../../components/ui/IconButton";
 import { SelectField } from "../../../components/ui/SelectField";
+import { SegmentedControl } from "../../../components/ui/Tabs";
 import { Switch } from "../../../components/ui/Switch";
 import { TextField } from "../../../components/ui/TextField";
 import {
@@ -13,6 +14,7 @@ import {
   profileLinkFor,
   OPTION_TYPES,
   deriveClientFieldKey,
+  isDurationValid,
   isMoneyValid,
   isMultiplierValid,
   normalizeMoney,
@@ -74,6 +76,7 @@ export function FieldInspector({
 }: Props) {
   const m = useMessages();
   const [showMore, setShowMore] = useState(false);
+  const [tab, setTab] = useState<"properties" | "logic">("properties");
   const prevUidRef = useRef<string | null>(field?.uid ?? null);
   const prevAdvErrRef = useRef(false);
 
@@ -117,6 +120,7 @@ export function FieldInspector({
     }
     if (hasAdvancedError && !prevAdvErrRef.current) {
       setShowMore(true);
+      setTab("properties");
     }
     prevAdvErrRef.current = hasAdvancedError;
   }, [field?.uid, hasAdvancedError]);
@@ -169,6 +173,31 @@ export function FieldInspector({
 
   const moreOpen = showMore;
 
+  const patchTranslation = (locale: "en", key: string, value: string) => {
+    const current = field.translations ?? {};
+    const localeMap = { ...(current[locale] ?? {}) };
+    if (value.trim() === "") delete localeMap[key];
+    else localeMap[key] = value;
+    const next: Record<string, Record<string, string>> = { ...current, [locale]: localeMap };
+    if (Object.keys(localeMap).length === 0) {
+      const { [locale]: _empty, ...rest } = next;
+      onPatch({ translations: rest });
+      return;
+    }
+    onPatch({ translations: next });
+  };
+
+  const patchHelper = (value: string, locale: "sq" | "en") => {
+    if (locale === "en") {
+      patchTranslation("en", "helper_text", value);
+      return;
+    }
+    const config = { ...(field.config ?? {}) };
+    if (value.trim() === "") delete config.helper_text;
+    else config.helper_text = value;
+    onPatch({ config });
+  };
+
   return (
     <aside aria-labelledby="inspector-title" className="min-w-0 rounded-xl border border-border bg-surface p-5">
       <div className="flex flex-col gap-5">
@@ -180,6 +209,17 @@ export function FieldInspector({
           {field.label.trim() === "" ? m.admin.form.label : field.label}
         </h2>
 
+        <SegmentedControl
+          label={m.admin.form.inspectorTabs}
+          value={tab}
+          options={[
+            { value: "properties", label: m.admin.form.tabProperties },
+            { value: "logic", label: m.admin.form.tabLogic },
+          ]}
+          onValueChange={(value) => setTab(value === "logic" ? "logic" : "properties")}
+        />
+
+        {tab === "properties" ? (
         <div className="flex flex-col gap-4">
           <TextField
             id="inspector-label"
@@ -194,6 +234,27 @@ export function FieldInspector({
                   ? m.admin.form.duplicateKeyError
                   : undefined
             }
+          />
+          <TextField
+            label={m.admin.form.labelEn}
+            value={String(field.translations?.en?.label ?? "")}
+            disabled={readOnly}
+            onChange={(event) => patchTranslation("en", "label", event.target.value)}
+            hint={m.admin.form.labelEnHint}
+          />
+          <TextField
+            label={m.admin.form.helperText}
+            value={String(field.config?.helper_text ?? "")}
+            maxLength={300}
+            disabled={readOnly}
+            onChange={(event) => patchHelper(event.target.value, "sq")}
+          />
+          <TextField
+            label={m.admin.form.helperTextEn}
+            value={String(field.translations?.en?.helper_text ?? "")}
+            maxLength={300}
+            disabled={readOnly}
+            onChange={(event) => patchHelper(event.target.value, "en")}
           />
           <SelectField
             label={m.admin.form.fieldType}
@@ -279,8 +340,9 @@ export function FieldInspector({
             </fieldset>
           ) : null}
         </div>
+        ) : null}
 
-        {hasOptions ? (
+        {tab === "properties" && hasOptions ? (
           <section aria-labelledby="options-title" className="flex flex-col gap-3 border-t border-border pt-4">
             <h3 id="options-title" className="text-sm font-semibold text-text-primary">
               {m.admin.form.options}
@@ -288,6 +350,11 @@ export function FieldInspector({
             {error === "options" && field.options.length === 0 ? (
               <p role="alert" className="text-sm text-feedback-error">
                 {m.admin.form.optionsEmpty}
+              </p>
+            ) : null}
+            {error === "duration" ? (
+              <p role="alert" className="text-sm text-feedback-error">
+                {m.admin.form.optionDurationInvalid}
               </p>
             ) : null}
             <ul className="flex flex-col gap-3">
@@ -345,14 +412,29 @@ export function FieldInspector({
                         error={multInvalid ? m.admin.form.optionMultiplierInvalid : undefined}
                       />
                     </div>
-                    <TextField
-                      label={m.admin.form.optionDailyRate}
-                      inputMode="decimal"
-                      disabled={readOnly}
-                      value={option.rate_per_day ?? ""}
-                      onChange={(event) => onOptionPatch(index, { rate_per_day: event.target.value })}
-                      error={isMoneyValid(option.rate_per_day ?? null) ? undefined : m.admin.form.priceInvalid}
-                    />
+                    <div className="grid grid-cols-2 items-start gap-2">
+                      <TextField
+                        label={m.admin.form.optionDailyRate}
+                        inputMode="decimal"
+                        disabled={readOnly}
+                        value={option.rate_per_day ?? ""}
+                        onChange={(event) => onOptionPatch(index, { rate_per_day: event.target.value })}
+                        error={isMoneyValid(option.rate_per_day ?? null) ? undefined : m.admin.form.priceInvalid}
+                      />
+                      <TextField
+                        label={m.admin.form.optionDuration}
+                        inputMode="numeric"
+                        disabled={readOnly}
+                        placeholder="5"
+                        value={option.duration_days ?? ""}
+                        onChange={(event) => onOptionPatch(index, { duration_days: event.target.value })}
+                        error={
+                          isDurationValid(option.duration_days)
+                            ? undefined
+                            : m.admin.form.optionDurationInvalid
+                        }
+                      />
+                    </div>
                     {option.price_delta?.trim() || option.price_multiplier?.trim() ? (
                       <div className="flex items-center gap-2">
                         {option.price_delta?.trim() ? <MoneyEffect raw={option.price_delta} /> : null}
@@ -374,7 +456,8 @@ export function FieldInspector({
           </section>
         ) : null}
 
-        <section aria-labelledby="logic-title" className="flex flex-col gap-3 border-t border-border pt-4">
+        {tab === "logic" ? (
+        <section aria-labelledby="logic-title" className="flex flex-col gap-3">
           <h3 id="logic-title" className="text-sm font-semibold text-text-primary">{m.admin.form.pricingRule}</h3>
           {pricingModes.length > 1 ? (
             <SelectField
@@ -404,6 +487,33 @@ export function FieldInspector({
               options={[{ value: "", label: m.admin.form.noPricing }, ...availableFields.filter((item) => item.field_type === "date_range").map((item) => ({ value: item.field_key ?? deriveClientFieldKey(item.label), label: item.label }))]}
               onChange={(dateRangeFieldKey) => onPatch({ pricing_rule: { ...(field.pricing_rule ?? {}), dateRangeFieldKey } })}
             />
+          ) : null}
+          {field.field_type === "date_range" ? (
+            <div className="flex flex-col gap-3 border-t border-border pt-3">
+              <h3 className="text-sm font-semibold text-text-primary">{m.admin.form.autoEndTitle}</h3>
+              <SelectField
+                label={m.admin.form.autoEndFrom}
+                placeholder={m.admin.form.autoEndNone}
+                value={String(field.config?.auto_end_field_key ?? "")}
+                disabled={readOnly}
+                options={[
+                  { value: "", label: m.admin.form.autoEndNone },
+                  ...availableFields
+                    .filter((item) => item.uid !== field.uid && OPTION_TYPES.includes(item.field_type))
+                    .map((item) => ({
+                      value: item.field_key ?? deriveClientFieldKey(item.label),
+                      label: item.label,
+                    })),
+                ]}
+                onChange={(autoEndFieldKey) => {
+                  const config = { ...(field.config ?? {}) };
+                  if (autoEndFieldKey) config.auto_end_field_key = autoEndFieldKey;
+                  else delete config.auto_end_field_key;
+                  onPatch({ config });
+                }}
+              />
+              <p className="text-xs text-text-secondary">{m.admin.form.autoEndHint}</p>
+            </div>
           ) : null}
           <h3 className="border-t border-border pt-3 text-sm font-semibold text-text-primary">{m.admin.form.conditionalVisibility}</h3>
           <Switch
@@ -447,7 +557,9 @@ export function FieldInspector({
             </>
           ) : null}
         </section>
+        ) : null}
 
+        {tab === "properties" ? (
         <div className="border-t border-border pt-3">
           <Button
             variant="ghost"
@@ -506,6 +618,7 @@ export function FieldInspector({
             </div>
           ) : null}
         </div>
+        ) : null}
       </div>
     </aside>
   );

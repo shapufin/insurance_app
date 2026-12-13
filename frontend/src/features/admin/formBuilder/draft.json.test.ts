@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseDraftJson } from "./draft";
+import { parseDraftJson, serializeFields } from "./draft";
 import { en } from "../../../lib/messages.en";
 import { sq } from "../../../lib/messages";
 
@@ -34,6 +34,37 @@ describe("draft JSON import messages follow the active language", () => {
     const text = json([{ label: "Emri", field_type: "text", required: true }]);
     const result = parseDraftJson(text, [], [], en.admin.form.json);
     expect(result.ok).toBe(true);
+  });
+
+  it("round trips a package duration and the date-range link", () => {
+    const text = json([
+      {
+        label: "Paketa",
+        field_type: "select",
+        options: [{ value: "basic", label: "Basic", duration_days: 5 }],
+      },
+      { label: "Datat", field_type: "date_range", config: { auto_end_field_key: "paketa" } },
+    ]);
+    const result = parseDraftJson(text, [], [], en.admin.form.json);
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.fields[0].options[0].duration_days).toBe("5");
+      expect(result.fields[1].config).toMatchObject({ auto_end_field_key: "paketa" });
+      expect(serializeFields(result.fields)[0].options[0].duration_days).toBe(5);
+    }
+  });
+
+  it("rejects an out-of-range duration with the option's value in the message", () => {
+    const text = json([
+      {
+        label: "Paketa",
+        field_type: "select",
+        options: [{ value: "basic", label: "Basic", duration_days: 0 }],
+      },
+    ]);
+    const result = parseDraftJson(text, [], [], en.admin.form.json);
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.errors[0]).toBe("Field #1: the duration of option 'basic' is not valid.");
   });
 
   it("round trips the versioned mockup field rules and per-day option pricing", () => {

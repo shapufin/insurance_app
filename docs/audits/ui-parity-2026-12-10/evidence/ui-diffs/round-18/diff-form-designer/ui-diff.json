@@ -1,0 +1,346 @@
+{
+  "meta": {
+    "sourceUrl": "http://127.0.0.1:3112/?ui_nav=admin_form_builder&ui_theme=light",
+    "targetUrl": "http://127.0.0.1:5173/admin/forms/default",
+    "generatedAt": "2026-12-12T11:02:05.885Z",
+    "weightFormula": "max(visible mockup area, visible app area) x min(differing props + 4 per missing state, 4); visible = non-zero box and opacity not 0"
+  },
+  "missingKeyframes": [
+    "swipe-out-left",
+    "swipe-out-right",
+    "swipe-out-up",
+    "swipe-out-down",
+    "sonner-fade-in",
+    "sonner-fade-out",
+    "sonner-spin"
+  ],
+  "missingInTarget": [
+    {
+      "id": "uig_1749fb07",
+      "primitiveType": "button",
+      "label": "Analytics"
+    },
+    {
+      "id": "uig_81741721",
+      "primitiveType": "button",
+      "label": "Form Designer"
+    },
+    {
+      "id": "uig_d206473a",
+      "primitiveType": "card_surface",
+      "label": "WA"
+    },
+    {
+      "id": "uig_1006ed2b",
+      "primitiveType": "button",
+      "label": "Sign Out"
+    },
+    {
+      "id": "uig_f7e71e7c",
+      "primitiveType": "card_surface",
+      "label": "Language switcher"
+    },
+    {
+      "id": "uig_85689dff",
+      "primitiveType": "button",
+      "label": "EN"
+    },
+    {
+      "id": "uig_669bc05d",
+      "primitiveType": "button",
+      "label": "SQ"
+    },
+    {
+      "id": "uig_fd2b3a0b",
+      "primitiveType": "button",
+      "label": "Switch to dark mode"
+    },
+    {
+      "id": "uig_20be6d59",
+      "primitiveType": "button",
+      "label": "New Application"
+    },
+    {
+      "id": "uig_a4b63718",
+      "primitiveType": "heading",
+      "label": "Form Designer"
+    },
+    {
+      "id": "uig_b5e91b1d",
+      "primitiveType": "button",
+      "label": "All Synced"
+    },
+    {
+      "id": "uig_dcc8ea69",
+      "primitiveType": "card_surface",
+      "label": "Visual Designer (10) Test Live Form JSON & Database Sync"
+    },
+    {
+      "id": "uig_7dc45b71",
+      "primitiveType": "button",
+      "label": "Visual Designer (10)"
+    },
+    {
+      "id": "uig_96920ded",
+      "primitiveType": "button",
+      "label": "Test Live Form"
+    },
+    {
+      "id": "uig_3741aeb6",
+      "primitiveType": "disclosure",
+      "label": "01 · Short Text · Auto-filled · Required First Name* Edit Sy"
+    },
+    {
+      "id": "uig_9e5e5be7",
+      "primitiveType": "disclosure",
+      "label": "01 · Short Text · Auto-filled · Required First Name* Edit"
+    },
+    {
+      "id": "uig_90bcb512",
+      "primitiveType": "heading",
+      "label": "First Name*"
+    },
+    {
+      "id": "uig_e4ca5cd4",
+      "primitiveType": "disclosure",
+      "label": "Edit"
+    },
+    {
+      "id": "uig_360dca10",
+      "primitiveType": "button",
+      "label": "Edit"
+    },
+    {
+      "id": "uig_58848c31",
+      "primitiveType": "disclosure",
+      "label": "Move up"
+    },
+    {
+      "id": "uig_3f4c0a57",
+      "primitiveType": "button",
+      "label": "Duplicate"
+    },
+    {
+      "id": "uig_c970ad79",
+      "primitiveType": "button",
+      "label": "Delete"
+    },
+    {
+      "id": "uig_53129719",
+      "primitiveType": "card_surface",
+      "label": "Synced from profile"
+    },
+    {
+      "id": "uig_f03b55fc",
+      "primitiveType": "button",
+      "label": "Insert question here"
+    },
+    {
+      "id": "uig_bee41241",
+      "primitiveType": "card_surface",
+      "label": "Commercial Property & Liability $640.00"
+    },
+    {
+      "id": "uig_dfa58da2",
+      "primitiveType": "disclosure",
+      "label": "Dropdown Menu $500 Low Deductible (1.15x) (1.15x) · $1,000 S"
+    },
+    {
+      "id": "uig_1e0a1c68",
+      "primitiveType": "disclosure",
+      "label": "Dropdown Menu"
+    },
+    {
+      "id": "uig_38ae4949",
+      "primitiveType": "card_surface",
+      "label": "Add-On Checkbox +$95.00"
+    },
+    {
+      "id": "uig_3d27ce9b",
+      "primitiveType": "card_surface",
+      "label": "—"
+    },
+    {
+      "id": "uig_da6319ea",
+      "primitiveType": "button",
+      "label": "Add Another Question"
+    }
+  ],
+  "extraInTarget": [
+    {
+      "id": "uig_b1e0e6e7",
+      "primitiveType": "button",
+      "label": "EN: Kalo në anglisht"
+    },
+    {
+      "id": "uig_73228919",
+      "primitiveType": "button",
+      "label": "Kalo në pamjen e errët"
+    },
+    {
+      "id": "uig_0dfe319e",
+      "primitiveType": "link",
+      "label": "Aplikim i ri"
+    },
+    {
+      "id": "uig_60a69321",
+      "primitiveType": "link",
+      "label": "Kthehu te formularët"
+    },
+    {
+      "id": "uig_93b0b9dd",
+      "primitiveType": "select_trigger",
+      "label": "Zgjidh formularin"
+    },
+    {
+      "id": "uig_36e12c50",
+      "primitiveType": "input",
+      "label": "Titulli i formularit"
+    },
+    {
+      "id": "uig_b35a2029",
+      "primitiveType": "small_surface",
+      "label": "default"
+    },
+    {
+      "id": "uig_c650af72",
+      "primitiveType": "button",
+      "label": "Cilësimet e formularit"
+    },
+    {
+      "id": "uig_791efbba",
+      "primitiveType": "button",
+      "label": "Arkivo formularin"
+    },
+    {
+      "id": "uig_4a7d942e",
+      "primitiveType": "heading",
+      "label": "Dizajneri i formularit"
+    },
+    {
+      "id": "uig_a93b046f",
+      "primitiveType": "tab",
+      "label": "Vizuale"
+    },
+    {
+      "id": "uig_e0ba2100",
+      "primitiveType": "tab",
+      "label": "Të avancuara"
+    },
+    {
+      "id": "uig_62e9cf57",
+      "primitiveType": "button",
+      "label": "Ruaj draftin"
+    },
+    {
+      "id": "uig_5158691c",
+      "primitiveType": "button",
+      "label": "Publiko drejtpërdrejt"
+    },
+    {
+      "id": "uig_9fb2f9cc",
+      "primitiveType": "small_surface",
+      "label": "Draft"
+    },
+    {
+      "id": "uig_d02d1e80",
+      "primitiveType": "card_surface",
+      "label": "Shto fushë"
+    },
+    {
+      "id": "uig_31243026",
+      "primitiveType": "heading",
+      "label": "Shto fushë"
+    },
+    {
+      "id": "uig_9b42fbdc",
+      "primitiveType": "input",
+      "label": "Shkruaj emrin e fushës"
+    },
+    {
+      "id": "uig_b34db7c3",
+      "primitiveType": "heading",
+      "label": "FUSHAT STANDARDE"
+    },
+    {
+      "id": "uig_4b6b50d3",
+      "primitiveType": "button",
+      "label": "Shto të pesë fushat standarde"
+    },
+    {
+      "id": "uig_79486932",
+      "primitiveType": "button",
+      "label": "Emri Tashmë në formular"
+    },
+    {
+      "id": "uig_6b9e2bd4",
+      "primitiveType": "card_surface",
+      "label": "Formulari i aplikimit"
+    },
+    {
+      "id": "uig_52a8121c",
+      "primitiveType": "heading",
+      "label": "Formulari i aplikimit"
+    },
+    {
+      "id": "uig_ecccfef5",
+      "primitiveType": "button",
+      "label": "Shto fushë këtu"
+    },
+    {
+      "id": "uig_e3acc141",
+      "primitiveType": "card_surface",
+      "label": "01 Emri Tekst i shkurtër E detyrueshme"
+    },
+    {
+      "id": "uig_1b0b5655",
+      "primitiveType": "button",
+      "label": "Zvarrit për të renditur"
+    },
+    {
+      "id": "uig_26bf38bc",
+      "primitiveType": "button",
+      "label": "01 Emri Tekst i shkurtër E detyrueshme"
+    },
+    {
+      "id": "uig_8eccbe5a",
+      "primitiveType": "small_surface",
+      "label": "E detyrueshme"
+    },
+    {
+      "id": "uig_2039c6b2",
+      "primitiveType": "select_trigger",
+      "label": "Veprime për fushën"
+    },
+    {
+      "id": "uig_0fec36a4",
+      "primitiveType": "card_surface",
+      "label": "Konfigurimi i formularit"
+    },
+    {
+      "id": "uig_4262cca9",
+      "primitiveType": "heading",
+      "label": "Konfigurimi i formularit"
+    },
+    {
+      "id": "uig_6728680d",
+      "primitiveType": "input",
+      "label": ""
+    },
+    {
+      "id": "uig_817e2fbf",
+      "primitiveType": "input",
+      "label": ""
+    },
+    {
+      "id": "uig_overlay_uig_2039c6b2",
+      "primitiveType": "dropdown_menu",
+      "label": "Overlay for Veprime për fushën"
+    }
+  ],
+  "top25Visible": [],
+  "modernTouches": [],
+  "overlayPairs": 0,
+  "applyList": [],
+  "deltas": []
+}

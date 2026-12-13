@@ -395,6 +395,7 @@ def test_draft_concurrency_foreign_duplicate_ids_and_validation_bounds(
                             "label": "Pro",
                             "price_delta": "120.50",
                             "price_multiplier": "1.15",
+                            "duration_days": 5,
                         }
                     ],
                 },
@@ -411,6 +412,7 @@ def test_draft_concurrency_foreign_duplicate_ids_and_validation_bounds(
     body_a = save_a.json()
     assert body_a["draft_revision"] == 2
     assert body_a["fields"][0]["options"][0]["price_multiplier"] == "1.15"
+    assert body_a["fields"][0]["options"][0]["duration_days"] == 5
     assert body_a["fields"][1]["is_active"] is False
     field_a_id = body_a["fields"][0]["id"]
 
@@ -531,6 +533,26 @@ def test_draft_concurrency_foreign_duplicate_ids_and_validation_bounds(
             },
         )
         assert resp.status_code == 422, bad_mult
+
+    for bad_duration in [0, -1, 366]:
+        resp = call(
+            admin_client,
+            "put",
+            "/api/admin/forms/form-b/draft",
+            {
+                "draft_revision": 1,
+                "fields": [
+                    {
+                        "label": "Paketa",
+                        "field_type": "select",
+                        "options": [
+                            {"value": "a", "label": "A", "duration_days": bad_duration}
+                        ],
+                    }
+                ],
+            },
+        )
+        assert resp.status_code == 422, bad_duration
 
     # >100 options on one field -> 422.
     too_many_opts = [{"value": f"v{i}", "label": f"Opt {i}"} for i in range(101)]

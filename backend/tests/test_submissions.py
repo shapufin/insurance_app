@@ -130,6 +130,65 @@ def test_versioned_base_fee_and_daily_rule_quote_matches_submission(ana: Client)
 
 
 @pytest.mark.django_db
+def test_draft_quote_prices_the_live_draft_and_matches_the_published_quote(
+    admin_client: Client, ana: Client
+) -> None:
+    created = call(
+        admin_client,
+        "post",
+        "/api/admin/forms",
+        {
+            "title": "Kuota draft",
+            "key": "kuota-draft",
+            "fields": [
+                {
+                    "field_key": "travel_dates",
+                    "label": "Travel dates",
+                    "field_type": "date_range",
+                    "required": True,
+                    "config": {"max_days": 14},
+                    "pricing_rule": {"mode": "per_day_flat", "amount": "2.50"},
+                }
+            ],
+            "base_fee": "12.00",
+            "pricing_version": 2,
+        },
+    )
+    assert created.status_code == 200
+    detail = created.json()
+    values = {"travel_dates": {"start": "2026-12-10", "end": "2026-12-11"}}
+
+    # The preview prices the draft itself and does not enforce required fields.
+    preview = call(admin_client, "post", "/api/admin/forms/kuota-draft/draft-quote", {"values": values})
+    assert preview.status_code == 200
+    assert preview.json()["total"] == "17.00"
+    empty = call(admin_client, "post", "/api/admin/forms/kuota-draft/draft-quote", {"values": {}})
+    assert empty.status_code == 200
+    assert empty.json()["total"] == "12.00"
+
+    published = call(
+        admin_client,
+        "post",
+        "/api/admin/forms/kuota-draft/publish",
+        {"draft_revision": detail["draft_revision"], "expected_latest_version": None},
+    )
+    assert published.status_code == 200
+    live = call(admin_client, "get", "/api/forms/kuota-draft").json()
+    real = call(
+        ana,
+        "post",
+        "/api/quote",
+        {"form_key": "kuota-draft", "schema_version_id": live["schema_version_id"], "values": values},
+    )
+    assert real.status_code == 200
+    assert real.json()["total"] == preview.json()["total"]
+
+    # Draft pricing is admin-only, and an unknown form is a 404.
+    assert call(ana, "post", "/api/admin/forms/kuota-draft/draft-quote", {"values": values}).status_code == 403
+    assert call(admin_client, "post", "/api/admin/forms/nuk-ekziston/draft-quote", {"values": {}}).status_code == 404
+
+
+@pytest.mark.django_db
 def test_hidden_required_field_is_not_validated_or_stored(ana: Client) -> None:
     version = make_version(
         [

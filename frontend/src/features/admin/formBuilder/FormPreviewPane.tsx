@@ -1,11 +1,18 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Info } from "lucide-react";
 import { Card } from "../../../components/ui/Card";
+import { api } from "../../../lib/api";
+import { QUOTE_DEBOUNCE_MS } from "../../../lib/config";
 import { useMoney } from "../../../lib/useMoney";
+import { useDebounced } from "../../../lib/useDebounced";
 import { ClientLanguage, useMessages } from "../../../lib/locale";
-import { DynamicFormGenerator } from "../../portal/DynamicFormGenerator";
-import { OPTION_TYPES, toPreviewSchema, type DraftField, type FormDesign } from "./draft";
+import type { components } from "../../../types/api";
+import { DynamicFormGenerator, type FormValues } from "../../portal/DynamicFormGenerator";
+import { toPreviewSchema, type DraftField, type FormDesign } from "./draft";
 import type { DesignTokens } from "./FormDesignManager";
+
+type DraftQuoteOut = components["schemas"]["DraftQuoteOut"];
 
 type Props = {
   formKey: string;
@@ -21,23 +28,31 @@ export function FormPreviewPane({ formKey, title, description, version, fields, 
   const m = useMessages();
   const money = useMoney();
   const [submittedNotice, setSubmittedNotice] = useState<string | null>(null);
+  const [values, setValues] = useState<FormValues>({});
   const p = m.admin.form.preview;
   const previewSchema = useMemo(
     () => toPreviewSchema(formKey, title, description, version, fields, design, designTokens),
     [formKey, title, description, version, fields, design, designTokens],
   );
   const schemaSignature = useMemo(() => JSON.stringify(previewSchema.fields), [previewSchema.fields]);
-  const pricedFields = useMemo(
-    () =>
-      fields.filter(
-        (f) =>
-          f.is_active &&
-          ((f.field_type === "checkbox" && f.price_delta) ||
-            (OPTION_TYPES.includes(f.field_type) &&
-              f.options.some((o) => o.price_delta || o.price_multiplier))),
-      ),
-    [fields],
-  );
+  const debouncedValues = useDebounced(values, QUOTE_DEBOUNCE_MS);
+
+  useEffect(() => {
+    setValues({});
+  }, [schemaSignature]);
+
+  // Real server quote against the unsaved draft: same validation and pricing as a submission.
+  const quoteQuery = useQuery({
+    queryKey: ["admin", "form-draft-quote", formKey, schemaSignature, debouncedValues],
+    enabled: fields.length > 0,
+    queryFn: () =>
+      api<DraftQuoteOut>(`/api/admin/forms/${encodeURIComponent(formKey)}/draft-quote`, {
+        method: "POST",
+        body: JSON.stringify({ values: debouncedValues }),
+      }),
+    retry: false,
+    placeholderData: (previous) => previous,
+  });
 
   return (
     <div className="flex flex-col gap-4">
@@ -61,59 +76,49 @@ export function FormPreviewPane({ formKey, title, description, version, fields, 
                 </div>
               ) : null}
               <ClientLanguage>
-              <DynamicFormGenerator
-                key={schemaSignature}
-                schema={previewSchema}
-                onValuesChange={() => {
-                  // Local preview state only: zero quote API calls.
-                }}
-                onSubmit={() => {
-                  // Local validation check only: zero submission API calls.
-                  setSubmittedNotice(p.submittedLocal);
-                }}
-                submitting={false}
-                submitLabel={p.submitLabel}
-                enablePrefill={false}
-              />
+                <DynamicFormGenerator
+                  key={schemaSignature}
+                  schema={previewSchema}
+                  onValuesChange={(next) => setValues(next)}
+                  onSubmit={() => {
+                    // Local validation check only: zero submission API calls.
+                    setSubmittedNotice(p.submittedLocal);
+                  }}
+                  submitting={false}
+                  submitLabel={p.submitLabel}
+                  enablePrefill={false}
+                />
               </ClientLanguage>
             </div>
           </Card>
 
-          <aside className="lg:col-span-4" aria-label={p.pricingTitle}>
-            <Card padding={5} header={{ title: p.pricingTitle, description: p.pricingNote }}>
-              {pricedFields.length === 0 ? (
-                <p className="text-sm text-text-secondary">{p.pricingEmpty}</p>
+          <aside className="lg:col-span-4" aria-label={m.admin.form.quoteTitle}>
+            <Card padding={5} header={{ title: m.admin.form.quoteTitle, description: m.admin.form.quoteNote }}>
+              {quoteQuery.isError ? (
+                <p className="text-sm text-feedback-error">{m.admin.form.quoteError}</p>
+              ) : quoteQuery.data ? (
+                <div className="flex flex-col gap-3">
+                  <p className="font-mono text-2xl font-semibold tabular-nums text-text-primary">
+                    {money(quoteQuery.data.total)}
+                  </p>
+                  <p aria-live="polite" className="min-h-4 text-xs text-text-secondary">
+                    {quoteQuery.isFetching ? m.admin.form.quoteCalculating : ""}
+                  </p>
+                  {quoteQuery.data.breakdown.length > 0 ? (
+                    <ul className="flex flex-col divide-y divide-border text-sm">
+                      {quoteQuery.data.breakdown.map((line, index) => (
+                        <li key={index} className="flex justify-between gap-3 py-2 first:pt-0 last:pb-0">
+                          <span className="min-w-0 break-words text-text-secondary">{line.selection}</span>
+                          <span className="shrink-0 font-mono tabular-nums text-text-primary">{money(line.amount)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </div>
               ) : (
-                <ul className="flex flex-col divide-y divide-border text-sm">
-                  {pricedFields.map((field) => (
-                    <li key={field.uid} className="flex flex-col gap-1 py-2.5 first:pt-0 last:pb-0">
-                      <span className="font-medium text-text-primary">{field.label || m.admin.form.label}</span>
-                      {field.field_type === "checkbox" && field.price_delta ? (
-                        <span className="font-mono text-xs tabular-nums text-text-secondary">
-                          {`+${money(field.price_delta)}`}
-                        </span>
-                      ) : (
-                        <ul className="flex flex-col gap-0.5 text-xs text-text-secondary">
-                          {field.options
-                            .filter((o) => o.price_delta || o.price_multiplier)
-                            .map((opt, idx) => (
-                              <li key={idx} className="flex justify-between gap-2">
-                                <span className="min-w-0 truncate">{opt.label || opt.value}</span>
-                                <span className="shrink-0 font-mono tabular-nums">
-                                  {[
-                                    opt.price_delta ? money(opt.price_delta) : null,
-                                    opt.price_multiplier ? `${opt.price_multiplier}x` : null,
-                                  ]
-                                    .filter(Boolean)
-                                    .join(" · ")}
-                                </span>
-                              </li>
-                            ))}
-                        </ul>
-                      )}
-                    </li>
-                  ))}
-                </ul>
+                <p className="text-sm text-text-secondary">
+                  {quoteQuery.isFetching ? m.admin.form.quoteCalculating : m.admin.form.quoteNote}
+                </p>
               )}
             </Card>
           </aside>

@@ -18,6 +18,7 @@ import { FieldCanvas } from "./FieldCanvas";
 import { FieldPalette } from "./FieldPalette";
 import type { DesignVariant } from "./FormDesignManager";
 import { FormSettingsDialog } from "./FormSettingsDialog";
+import { FormSwitcher } from "./FormSwitcher";
 import { FieldInspector } from "./FieldInspector";
 import { AddFieldDialog, type AddTarget } from "./AddFieldDialog";
 import { FormPreviewPane } from "./FormPreviewPane";
@@ -139,7 +140,6 @@ export function FormBuilderPage() {
     // Refetch would replace the saved baseline under unsaved local edits. Refetch only on explicit actions.
     refetchOnWindowFocus: false,
   });
-
   const [loadedKey, setLoadedKey] = useState<string | null>(null);
   const [pendingSplitUid, setPendingSplitUid] = useState<string | null>(null);
   const [fieldState, setFieldState] = useState<HistoryState>(EMPTY_HISTORY);
@@ -841,6 +841,11 @@ export function FormBuilderPage() {
           </Link>
         </div>
         <div className="mt-1 flex min-h-8 flex-wrap items-center gap-2">
+          <FormSwitcher
+            currentKey={formKey}
+            currentTitle={meta.title.trim() || serverData.title}
+            disabled={busy !== "idle"}
+          />
           <input
             aria-label={f.metaTitle}
             aria-invalid={metaTitleInvalid || undefined}

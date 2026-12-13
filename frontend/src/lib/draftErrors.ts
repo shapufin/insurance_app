@@ -32,6 +32,7 @@ export type DraftErrorParams = {
   optionLabelMissing: { n: number };
   optionPriceInvalid: { value: string };
   optionMultiplierInvalid: { value: string };
+  optionDurationInvalid: { value: string };
   typeNoOptions: { type: string };
   rowsNotContiguous: undefined;
   rowOverflow: undefined;

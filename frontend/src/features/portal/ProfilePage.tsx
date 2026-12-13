@@ -11,7 +11,9 @@ import { Alert } from "../../components/ui/Alert";
 import { Button } from "../../components/ui/Button";
 import { Card } from "../../components/ui/Card";
 import { Dialog } from "../../components/ui/Dialog";
+import { SelectField } from "../../components/ui/SelectField";
 import { TextField } from "../../components/ui/TextField";
+import { COUNTRIES } from "../../lib/countries";
 
 type ProfileIn = components["schemas"]["ProfileIn"];
 
@@ -31,6 +33,7 @@ export function ProfilePage() {
   const [firstName, setFirstName] = useState(initialName.firstName);
   const [lastName, setLastName] = useState(initialName.lastName);
   const [phone, setPhone] = useState(user?.phone ?? "");
+  const [country, setCountry] = useState(user?.country ?? "");
   const [syncedUserId, setSyncedUserId] = useState<number | null>(user?.id ?? null);
 
   useEffect(() => {
@@ -40,6 +43,7 @@ export function ProfilePage() {
       setFirstName(name.firstName);
       setLastName(name.lastName);
       setPhone(user.phone);
+      setCountry(user.country ?? "");
     }
   }, [user, syncedUserId]);
   const [profileMessage, setProfileMessage] = useState<string | null>(null);
@@ -54,6 +58,7 @@ export function ProfilePage() {
       setFirstName(name.firstName);
       setLastName(name.lastName);
       setPhone(updated.phone);
+      setCountry(updated.country ?? "");
       setProfileError(null);
       setProfileMessage(m.profile.saved);
     },
@@ -67,7 +72,8 @@ export function ProfilePage() {
   const profileDirty =
     firstName.trim() !== savedName.firstName ||
     lastName.trim() !== savedName.lastName ||
-    phone.trim() !== (user?.phone ?? "");
+    phone.trim() !== (user?.phone ?? "") ||
+    country !== (user?.country ?? "");
   const unsaved = profileDirty;
   const blocker = useBlocker(unsaved);
 
@@ -109,7 +115,7 @@ export function ProfilePage() {
               first_name: firstName.trim(),
               last_name: lastName.trim(),
               phone: trimmedPhone,
-              country: user?.country ?? "",
+              country,
             });
           }}
         >
@@ -148,6 +154,15 @@ export function ProfilePage() {
               placeholder={m.profile.phone_placeholder}
               value={phone}
               onChange={(event) => setPhone(event.target.value)}
+            />
+            <SelectField
+              label={m.profile.country}
+              labelClassName="text-xs"
+              value={country}
+              options={COUNTRIES}
+              placeholder={m.profile.country_placeholder}
+              onChange={setCountry}
+              searchable
             />
           </div>
           {profileError ? <Alert>{profileError}</Alert> : null}

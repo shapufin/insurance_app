@@ -14,6 +14,7 @@ import { SelectField } from "../../components/ui/SelectField";
 import { SignaturePad } from "../../components/ui/SignaturePad";
 import { TextField } from "../../components/ui/TextField";
 import { useAuth } from "../auth/AuthProvider";
+import { autoEndDate, durationForSelection } from "./autoEndDate";
 
 export type PublishedSchema = components["schemas"]["PublishedOut"];
 export type SchemaField = components["schemas"]["FieldOut"];
@@ -249,6 +250,7 @@ export function DynamicFormGenerator({
 
   const { errors, dirtyFields, isDirty } = form.formState;
   const lastQuotedSchemaRef = useRef<string | null>(null);
+  const autoEndInputsRef = useRef<Record<string, { start: string; source: string; days: number }>>({});
 
   useEffect(() => {
     onDirtyChange?.(isDirty);
@@ -276,6 +278,34 @@ export function DynamicFormGenerator({
     window.addEventListener("beforeunload", onBeforeUnload);
     return () => window.removeEventListener("beforeunload", onBeforeUnload);
   }, [enablePrefill, isDirty]);
+
+  // A linked package prefills the end date whenever the start date or package
+  // changes. A manual end-date edit is kept because it changes neither input.
+  useEffect(() => {
+    for (const field of fields) {
+      if (field.field_type !== "date_range") continue;
+      const sourceKey = String(field.config?.auto_end_field_key ?? "");
+      if (!sourceKey) continue;
+      const range = watchedValues[field.field_key] as { start?: string; end?: string } | undefined;
+      const start = range?.start ?? "";
+      const source = String(watchedValues[sourceKey] ?? "");
+      const days = durationForSelection(fields, sourceKey, watchedValues[sourceKey]);
+      if (!start || days === 0) continue;
+      const previous = autoEndInputsRef.current[field.field_key];
+      if (previous && previous.start === start && previous.source === source && previous.days === days) {
+        continue;
+      }
+      autoEndInputsRef.current[field.field_key] = { start, source, days };
+      const end = autoEndDate(start, days);
+      if (end && end !== range?.end) {
+        form.setValue(
+          field.field_key,
+          { start, end },
+          { shouldDirty: false, shouldTouch: false, shouldValidate: false },
+        );
+      }
+    }
+  }, [fields, form, watchedValues]);
 
   const hintIdFor = (name: string) => `${baseId}-hint-${name}`;
 
@@ -321,9 +351,15 @@ export function DynamicFormGenerator({
           const name = field.field_key;
           const fieldTranslations = field.translations?.[locale] as Record<string, string> | undefined;
           const label = String(fieldTranslations?.label ?? field.label);
+          const helperText = String(fieldTranslations?.helper_text ?? field.config?.helper_text ?? "").trim();
           const error = errors[name]?.message as string | undefined;
           const showHint = prefilledKeys.has(name) && !dirtyFields[name];
           const cell = gridSpanClass[field.col_span] ?? gridSpanClass[12];
+          const autoEndSourceKey =
+            field.field_type === "date_range" ? String(field.config?.auto_end_field_key ?? "") : "";
+          const autoEndDays = autoEndSourceKey
+            ? durationForSelection(fields, autoEndSourceKey, watchedValues[autoEndSourceKey])
+            : 0;
 
           let content: ReactNode;
           if (field.field_type === "section_divider") {
@@ -332,14 +368,19 @@ export function DynamicFormGenerator({
             content = <div className="rounded-md border border-border bg-surface-subtle p-4"><p className="text-sm font-medium text-text-primary">{label}</p><p className="mt-1 text-xs text-text-secondary">{String(field.config?.description_sq ?? field.config?.description ?? m.form.calculatedByServer)}</p>{calculatedTotal ? <p className="mt-3 font-mono text-xl font-semibold tabular-nums text-text-primary">{calculatedTotal}</p> : null}</div>;
           } else if (field.field_type === "date_range") {
             content = (
-              <Controller
-                control={form.control}
-                name={name}
-                render={({ field: controlled }) => {
-                  const value = controlled.value && typeof controlled.value === "object" ? controlled.value as { start?: string; end?: string } : {};
-                  return <fieldset className="grid grid-cols-1 gap-3 sm:grid-cols-2"><legend className="mb-2 text-xs font-medium text-text-primary">{label}{field.required ? " *" : ""}</legend><TextField label={m.form.dateFrom} labelClassName="text-xs" type="date" required={field.required} value={value.start ?? ""} onChange={(event) => controlled.onChange({ ...value, start: event.target.value })} error={error} /><TextField label={m.form.dateTo} labelClassName="text-xs" type="date" required={field.required} min={value.start} value={value.end ?? ""} onChange={(event) => controlled.onChange({ ...value, end: event.target.value })} /></fieldset>;
-                }}
-              />
+              <div className="flex flex-col gap-1">
+                <Controller
+                  control={form.control}
+                  name={name}
+                  render={({ field: controlled }) => {
+                    const value = controlled.value && typeof controlled.value === "object" ? controlled.value as { start?: string; end?: string } : {};
+                    return <fieldset className="grid grid-cols-1 gap-3 sm:grid-cols-2"><legend className="mb-2 text-xs font-medium text-text-primary">{label}{field.required ? " *" : ""}</legend><TextField label={m.form.dateFrom} labelClassName="text-xs" type="date" required={field.required} value={value.start ?? ""} onChange={(event) => controlled.onChange({ ...value, start: event.target.value })} error={error} /><TextField label={m.form.dateTo} labelClassName="text-xs" type="date" required={field.required} min={value.start} value={value.end ?? ""} onChange={(event) => controlled.onChange({ ...value, end: event.target.value })} /></fieldset>;
+                  }}
+                />
+                {autoEndDays > 0 ? (
+                  <p className="text-xs text-text-secondary">{m.form.autoEndHint(autoEndDays)}</p>
+                ) : null}
+              </div>
             );
           } else if (field.field_type === "repeatable_group") {
             const children = Array.isArray(field.config?.children) ? field.config.children as Array<{ field_key: string; label: string; required?: boolean }> : [];
@@ -457,7 +498,13 @@ export function DynamicFormGenerator({
                     value={typeof controlled.value === "string" ? controlled.value : ""}
                     onChange={controlled.onChange}
                     placeholder={m.form.selectPlaceholder}
-                    options={(field.options ?? []).map((o) => ({ value: o.value, label: o.label }))}
+                    options={(field.options ?? []).map((o) => ({
+                      value: o.value,
+                      label:
+                        Number(o.duration_days ?? 0) > 0
+                          ? `${o.label} (${m.form.durationDays(Number(o.duration_days))})`
+                          : o.label,
+                    }))}
                     required={field.required}
                     error={error}
                   />
@@ -521,6 +568,7 @@ export function DynamicFormGenerator({
           return (
             <div key={name} className={cell}>
               {content}
+              {helperText ? <p className="mt-1 text-xs text-text-secondary">{helperText}</p> : null}
             </div>
           );
         })}

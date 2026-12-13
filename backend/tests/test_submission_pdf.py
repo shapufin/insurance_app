@@ -152,6 +152,88 @@ def test_quote_pdf_folds_non_latin1_characters_to_ascii(
 
 
 @pytest.mark.django_db
+def test_quote_pdf_renders_the_policy_schedule_sections(
+    ana: Client, version: SchemaVersion
+) -> None:
+    created = call(
+        ana,
+        "post",
+        "/api/submissions",
+        {"schema_version_id": version.pk, "values": {"paketa": "basic"}},
+    )
+    submission_id = created.json()["id"]
+    text = pdf_text(ana, submission_id)
+
+    # Header, party blocks and the itemized premium table from the mockup schedule.
+    # Core PDF fonts fold accents, so the extracted text is ASCII.
+    assert "Grafiku i ofert" in text
+    assert "Mbajtesi i polices" in text
+    assert "Produkti dhe statusi" in text
+    assert "Grafiku i detajuar i primit" in text
+    assert "Perberesi" in text
+    assert "Baza e llogaritjes" in text
+    assert "Primi total i pagueshem" in text
+    assert "100.00 EUR" in text
+    # Answers stay dynamic: the submitted field label and its chosen option are printed.
+    assert "Paketa" in text
+    assert "Baze" in text
+    assert "Â" not in text
+
+
+@pytest.mark.django_db
+def test_quote_pdf_follows_the_requested_locale(ana: Client, version: SchemaVersion) -> None:
+    created = call(
+        ana,
+        "post",
+        "/api/submissions",
+        {"schema_version_id": version.pk, "values": {"paketa": "basic"}},
+    )
+    response = ana.get(f"/api/submissions/{created.json()['id']}/quote.pdf?locale=en")
+    assert response.status_code == 200
+    reader = pypdf.PdfReader(io.BytesIO(response.content))
+    text = "\n".join(page.extract_text() or "" for page in reader.pages)
+
+    assert "Policy quote schedule" in text
+    assert "Policyholder" in text
+    assert "Itemized premium schedule" in text
+    assert "Total payable premium" in text
+    assert "Application details" in text
+    assert "Grafiku" not in text
+
+
+@pytest.mark.django_db
+def test_quote_pdf_repeats_the_footer_on_every_page(ana: Client, euro_user: User) -> None:
+    fields = [
+        fld(f"field_{index}", "text", index, is_active=True)
+        for index in range(40)
+    ]
+    version = SchemaVersion.objects.create(
+        schema=FormSchema.objects.get(key="default"), number=2, snapshot=fields
+    )
+    values = {f"field_{index}": "A long answer that wraps across the page. " * 4 for index in range(40)}
+    submission = Submission.objects.create(
+        schema_version=version,
+        user=euro_user,
+        reference_code="APP-MULTI",
+        values=values,
+        calculated_price="12.00",
+        price_breakdown=[{"kind": "base", "amount": "12.00", "selection": "Policy base issuance"}],
+    )
+    client = Client()
+    call(client, "post", "/api/auth/login", {"email": "euro@example.com", "password": PW})
+    response = client.get(f"/api/submissions/{submission.pk}/quote.pdf")
+    assert response.status_code == 200
+    reader = pypdf.PdfReader(io.BytesIO(response.content))
+    pages = [page.extract_text() or "" for page in reader.pages]
+
+    assert len(pages) >= 2
+    for page in pages:
+        assert "APP-MULTI" in page
+        assert "Faqja" in page
+    assert "Detajet e aplikimit" in "\n".join(pages)
+
+
+@pytest.mark.django_db
 def test_quote_pdf_inline_allows_same_origin_framing_while_download_stays_deny(
     ana: Client, version: SchemaVersion
 ) -> None:

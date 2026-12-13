@@ -9,6 +9,7 @@ import { useMoney } from "../../lib/useMoney";
 import { queryKeys } from "../../lib/queryKeys";
 import { useLocale, useMessages } from "../../lib/locale";
 import { useSiteConfig } from "../../lib/useSiteConfig";
+import { useDebounced } from "../../lib/useDebounced";
 import { Alert } from "../../components/ui/Alert";
 import { Button } from "../../components/ui/Button";
 import { Card } from "../../components/ui/Card";
@@ -25,15 +26,6 @@ async function fetchFormSchema(formKey: string): Promise<PublishedSchema | null>
     if (error instanceof ApiError && error.status === 404) return null;
     throw error;
   }
-}
-
-function useDebounced<T>(value: T, delayMs: number): T {
-  const [debounced, setDebounced] = useState(value);
-  useEffect(() => {
-    const timer = window.setTimeout(() => setDebounced(value), delayMs);
-    return () => window.clearTimeout(timer);
-  }, [value, delayMs]);
-  return debounced;
 }
 
 export function NewSubmissionPage() {

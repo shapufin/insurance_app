@@ -26,6 +26,7 @@ MAX_MONEY_ABS = Decimal("99999999.99")
 MAX_MULTIPLIER = Decimal(1000)
 MAX_FIELDS_PER_FORM = 500
 MAX_OPTIONS_PER_FIELD = 100
+MAX_OPTION_DURATION_DAYS = 365
 MAX_LABEL_LENGTH = 150
 MAX_TITLE_LENGTH = 150
 MAX_DESCRIPTION_LENGTH = 500
@@ -285,6 +286,15 @@ def _normalize_options(raw_options: list[dict[str, Any]]) -> list[dict[str, Any]
         rate_per_day = _money(raw.get("rate_per_day"))
         if rate_per_day is not None and rate_per_day < 0:
             raise HttpError(422, "Daily rate must be non-negative.")
+        duration_days = raw.get("duration_days")
+        if duration_days is not None:
+            if isinstance(duration_days, bool) or not isinstance(duration_days, int):
+                raise HttpError(422, "Duration must be a whole number of days.")
+            if not 1 <= duration_days <= MAX_OPTION_DURATION_DAYS:
+                raise HttpError(
+                    422,
+                    f"Duration must be between 1 and {MAX_OPTION_DURATION_DAYS} days.",
+                )
         options.append(
             {
                 "value": value,
@@ -292,6 +302,7 @@ def _normalize_options(raw_options: list[dict[str, Any]]) -> list[dict[str, Any]
                 "price_delta": _text(_money(raw.get("price_delta"))),
                 "price_multiplier": _text(multiplier),
                 "rate_per_day": _text(rate_per_day),
+                "duration_days": duration_days,
             }
         )
     return options

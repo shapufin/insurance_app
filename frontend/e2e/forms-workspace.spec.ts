@@ -324,7 +324,8 @@ test("editor supports visual actions, JSON validation/reset, zero-mutation Previ
   await expect(page.getByText("Parapamje: forma kaloi validimin lokal, por nuk u dorëzua dhe nuk u ruajt.")).toBeVisible();
 
   page.off("request", onReq);
-  expect(previewRequests).toEqual([]);
+  // draft-quote is a read-only POST that prices the unsaved draft; nothing may mutate.
+  expect(previewRequests.filter((request) => !request.includes("/draft-quote"))).toEqual([]);
 
   // Switching back to Visual preserves the unsaved field, and published v1 in portal does NOT include it.
   await page.getByRole("tab", { name: "Vizuale" }).click();
@@ -580,7 +581,7 @@ test("portal shows only published forms, scopes quote/submit, and enforces immed
   expect((await userPage.request.get(`/api/forms/${draftKey}`)).status()).toBe(404);
 
   await userPage.goto("/forms");
-  await expect(userPage.getByRole("heading", { level: 1, name: "Formularët e disponueshëm" })).toBeVisible();
+  await expect(userPage.getByRole("heading", { level: 1, name: "Formularët" })).toBeVisible();
   await expect(userPage.getByText("Sigurimi Udhëtimi")).toBeVisible();
   await expect(userPage.getByText("Draft Sekret")).toHaveCount(0);
 
@@ -683,7 +684,7 @@ test("template gallery seeds standard fields, profile updates prefill, and editi
   await userPage.getByRole("textbox", { name: "Numri i telefonit" }).fill("+355 69 123 4567");
   await userPage.getByRole("combobox", { name: "Shteti" }).click();
   await userPage.getByRole("option", { name: "Shqipëri" }).click();
-  await userPage.getByRole("button", { name: "Ruaj ndryshimet e profilit" }).click();
+  await userPage.getByRole("button", { name: "Ruaj profilin" }).click();
   await expect(userPage.getByRole("status")).toHaveText("Profili u përditësua.");
 
   await userPage.goto(`/forms/${tplKey}`);
@@ -1110,4 +1111,64 @@ test("english builder chrome has no Albanian, while the client view and the port
   await page.goto("/admin/forms");
   await expect(page.getByRole("heading", { level: 1, name: "Insurance forms" })).toBeVisible();
   await expect(page.getByRole("button", { name: /^SQ:/ })).toBeVisible();
+});
+
+test("a package duration prefills the end date and recalculates only when its inputs change", async ({
+  page,
+}) => {
+  const formKey = `ws-autoend-${run}`;
+  await signIn(page, adminEmail);
+  const headers = await csrfHeaders(page.request);
+  const created = await page.request.post("/api/admin/forms", {
+    headers,
+    data: {
+      title: "Auto end date",
+      key: formKey,
+      fields: [
+        {
+          label: "Paketa",
+          field_type: "select",
+          required: true,
+          options: [
+            { value: "five", label: "Pesë ditë", duration_days: 5 },
+            { value: "ten", label: "Dhjetë ditë", duration_days: 10 },
+          ],
+        },
+        {
+          label: "Datat",
+          field_type: "date_range",
+          required: true,
+          config: { auto_end_field_key: "paketa" },
+        },
+      ],
+    },
+  });
+  expect(created.status()).toBe(200);
+  const detail = await created.json();
+  const published = await page.request.post(`/api/admin/forms/${formKey}/publish`, {
+    headers,
+    data: { draft_revision: detail.draft_revision, expected_latest_version: null },
+  });
+  expect(published.status()).toBe(200);
+
+  await page.goto(`/forms/${formKey}`);
+  const start = page.getByLabel("Data e fillimit");
+  const end = page.getByLabel("Data e mbarimit");
+  await start.fill("2026-12-15");
+
+  await page.getByRole("combobox", { name: "Paketa" }).click();
+  await page.getByRole("option", { name: /Pesë ditë/ }).click();
+  // A 5 day package includes the start day: 15, 16, 17, 18, 19.
+  await expect(end).toHaveValue("2026-12-19");
+  await expect(page.getByText(/u plotësua nga paketa: 5 ditë/)).toBeVisible();
+
+  await page.getByRole("combobox", { name: "Paketa" }).click();
+  await page.getByRole("option", { name: /Dhjetë ditë/ }).click();
+  await expect(end).toHaveValue("2026-12-24");
+
+  // A manual edit stays until the start date or package changes again.
+  await end.fill("2026-12-31");
+  await expect(end).toHaveValue("2026-12-31");
+  await start.fill("2027-01-01");
+  await expect(end).toHaveValue("2027-01-10");
 });

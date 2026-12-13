@@ -93,6 +93,9 @@ function detailSummary(m: AdminMessages, field: DraftField, money: (amount: stri
   } else if (field.field_type === "checkbox" && field.price_delta) {
     parts.push(`+${money(field.price_delta)}`);
   }
+  if (field.field_type === "date_range" && field.config?.auto_end_field_key) {
+    parts.push(m.admin.form.autoEndBadge);
+  }
   return parts.join(" · ");
 }
 

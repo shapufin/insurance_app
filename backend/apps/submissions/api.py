@@ -1,5 +1,6 @@
 import json
 from datetime import datetime, timedelta
+from types import SimpleNamespace
 from typing import Any, Literal, cast
 
 from django.http import FileResponse, HttpRequest, HttpResponse
@@ -11,11 +12,12 @@ from pydantic import Field
 from apps.accounts.access import current_user, enforce_csrf, require_admin
 from apps.comms.models import EmailLog, EmailTemplate
 from apps.comms.sending import send_submission_template
+from apps.forms.services import field_to_dict, get_schema_by_key
 
 from .access import editable_submission, is_admin, listable_submissions, readable_submission
 from .models import Submission, SubmissionUpload
 from .services.pdf import render_quote_pdf
-from .services.pricing import _visible
+from .services.pricing import _visible, calculate_quote
 from .services.private_uploads import MAX_UPLOAD_BYTES, private_storage, stage_upload
 from .services.submissions import (
     _validate_and_filter_values,
@@ -50,6 +52,15 @@ class QuoteIn(Schema):
 class QuoteOut(Schema):
     form_key: str
     schema_version_id: int
+    total: str
+    breakdown: list[dict[str, str]]
+
+
+class DraftQuoteIn(Schema):
+    values: dict[str, Any] = Field(default_factory=dict)
+
+
+class DraftQuoteOut(Schema):
     total: str
     breakdown: list[dict[str, str]]
 
@@ -272,6 +283,31 @@ def post_quote(request: HttpRequest, payload: QuoteIn):
     )
 
 
+@router.post(
+    "/admin/forms/{key}/draft-quote",
+    response={200: DraftQuoteOut, 401: dict, 403: dict, 404: dict, 422: dict},
+)
+def post_draft_quote(request: HttpRequest, key: str, payload: DraftQuoteIn):
+    """Price draft values against the current draft fields for the builder's live preview.
+
+    The same validation and pricing functions as the real quote run, so the preview
+    cannot drift from what a submission would charge. Nothing is stored.
+    """
+    admin = require_admin(request)
+    _check_answer_payload_size(request)
+    schema = get_schema_by_key(key)
+    fields = [
+        field_to_dict(field, position)
+        for position, field in enumerate(schema.fields.order_by("position", "id"))
+    ]
+    version = cast(Any, SimpleNamespace(snapshot=fields))
+    cleaned = _validate_and_filter_values(
+        version, payload.values, enforce_required=False, upload_owner=admin
+    )
+    quote = calculate_quote(fields, cleaned, schema.base_fee)
+    return DraftQuoteOut(total=str(quote.total), breakdown=quote.breakdown)
+
+
 @router.get("/submissions", response={200: list[SubmissionOut], 401: dict, 403: dict, 422: dict})
 def list_submissions(
     request: HttpRequest,
@@ -357,10 +393,15 @@ def get_submission(request: HttpRequest, submission_id: int):
 
 
 @router.get("/submissions/{submission_id}/quote.pdf", response={401: dict, 404: dict})
-def get_submission_quote_pdf(request: HttpRequest, submission_id: int, inline: bool = Query(False)):
+def get_submission_quote_pdf(
+    request: HttpRequest,
+    submission_id: int,
+    inline: bool = Query(False),
+    locale: Literal["sq", "en"] = Query("sq"),
+):
     """Quote PDF for one readable submission. The total is the stored price, never a request value."""
     submission = readable_submission(request, submission_id)
-    response = HttpResponse(render_quote_pdf(submission), content_type="application/pdf")
+    response = HttpResponse(render_quote_pdf(submission, locale), content_type="application/pdf")
     disposition = "inline" if inline else "attachment"
     response["Content-Disposition"] = f'{disposition}; filename="quote-{submission.reference_code}.pdf"'
     if inline:

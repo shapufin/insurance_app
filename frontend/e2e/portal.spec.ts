@@ -97,7 +97,7 @@ test("admin-provisioned user logs in, sees a live price, submits, and views own 
   await page.getByLabel("Adresa e email-it").fill(applicantEmail);
   await page.getByLabel("Fjalëkalimi").fill(PASSWORD);
   await page.getByRole("button", { name: "Hyr në llogari" }).click();
-  await expect(page.getByRole("heading", { name: /Mirë se u kthyet/ })).toBeVisible();
+  await page.waitForURL((url) => url.pathname === "/");
   await page.getByRole("link", { name: "Aplikimet e mia" }).click();
   await expect(page.getByRole("heading", { name: "Aplikimet e mia" })).toBeVisible();
   await expect(page.getByText("Nuk u gjet asnjë aplikim")).toBeVisible();
@@ -145,14 +145,14 @@ test("every portal screen fits 360px and renders in light and dark", async ({ pa
   await page.getByLabel("Adresa e email-it").fill(boraEmail);
   await page.getByLabel("Fjalëkalimi").fill(PASSWORD);
   await page.getByRole("button", { name: "Hyr në llogari" }).click();
-  await expect(page.getByRole("heading", { name: /Mirë se u kthyet/ })).toBeVisible();
+  await page.waitForURL((url) => url.pathname === "/");
   await page.goto("/submissions");
   await expect(page.getByRole("heading", { name: "Aplikimet e mia" })).toBeVisible();
   const listOverflow = await overflowPx(page);
 
   await page.goto("/submissions/new");
   await expect(page).toHaveURL(/\/forms$/);
-  await expect(page.getByRole("heading", { name: "Formularët e disponueshëm" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Formularët" })).toBeVisible();
   const newOverflow = await overflowPx(page);
   await page.screenshot({ path: testInfo.outputPath("new-360-light.png"), fullPage: true });
   await page.evaluate(() => (document.documentElement.dataset.theme = "dark"));

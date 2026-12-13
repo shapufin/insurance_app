@@ -573,6 +573,29 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/forms/{key}/draft-quote": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Draft Quote
+         * @description Price draft values against the current draft fields for the builder's live preview.
+         *
+         *     The same validation and pricing functions as the real quote run, so the preview
+         *     cannot drift from what a submission would charge. Nothing is stored.
+         */
+        post: operations["apps_submissions_api_post_draft_quote"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/submissions": {
         parameters: {
             query?: never;
@@ -815,23 +838,6 @@ export interface paths {
         put?: never;
         /** Post Smtp Test */
         post: operations["apps_comms_api_post_smtp_test"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/ai/submissions/{submission_id}/summary": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Post Submission Summary */
-        post: operations["apps_ai_api_post_submission_summary"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1195,6 +1201,8 @@ export interface components {
             price_multiplier?: string | null;
             /** Rate Per Day */
             rate_per_day?: string | null;
+            /** Duration Days */
+            duration_days?: number | null;
         };
         /** PublishedOut */
         PublishedOut: {
@@ -1632,6 +1640,8 @@ export interface components {
             price_multiplier?: string | null;
             /** Rate Per Day */
             rate_per_day?: string | null;
+            /** Duration Days */
+            duration_days?: number | null;
         };
         /** FormMetaPatchIn */
         FormMetaPatchIn: {
@@ -1771,6 +1781,22 @@ export interface components {
              * @enum {string}
              */
             locale: "sq" | "en";
+        };
+        /** DraftQuoteOut */
+        DraftQuoteOut: {
+            /** Total */
+            total: string;
+            /** Breakdown */
+            breakdown: {
+                [key: string]: string;
+            }[];
+        };
+        /** DraftQuoteIn */
+        DraftQuoteIn: {
+            /** Values */
+            values?: {
+                [key: string]: unknown;
+            };
         };
         /** ConsentEvidenceOut */
         ConsentEvidenceOut: {
@@ -2026,13 +2052,6 @@ export interface components {
             admin_notify_email: string;
             /** Password */
             password?: string | null;
-        };
-        /** SummaryOut */
-        SummaryOut: {
-            /** Submission Id */
-            submission_id: number;
-            /** Summary */
-            summary: string;
         };
     };
     responses: never;
@@ -3489,6 +3508,76 @@ export interface operations {
             };
         };
     };
+    apps_submissions_api_post_draft_quote: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DraftQuoteIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DraftQuoteOut"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
     apps_submissions_api_list_submissions: {
         parameters: {
             query?: {
@@ -3798,6 +3887,7 @@ export interface operations {
         parameters: {
             query?: {
                 inline?: boolean;
+                locale?: "sq" | "en";
             };
             header?: never;
             path: {
@@ -4430,72 +4520,6 @@ export interface operations {
             };
             /** @description Forbidden */
             403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
-                };
-            };
-        };
-    };
-    apps_ai_api_post_submission_summary: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                submission_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SummaryOut"];
-                };
-            };
-            /** @description Unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
-                };
-            };
-            /** @description Forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
-                };
-            };
-            /** @description Service Unavailable */
-            503: {
                 headers: {
                     [name: string]: unknown;
                 };

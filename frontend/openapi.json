@@ -1840,6 +1840,97 @@
         }
       }
     },
+    "/api/admin/forms/{key}/draft-quote": {
+      "post": {
+        "operationId": "apps_submissions_api_post_draft_quote",
+        "summary": "Post Draft Quote",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DraftQuoteOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response",
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "description": "Price draft values against the current draft fields for the builder's live preview.\n\nThe same validation and pricing functions as the real quote run, so the preview\ncannot drift from what a submission would charge. Nothing is stored.",
+        "tags": [
+          "submissions"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DraftQuoteIn"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
     "/api/submissions": {
       "get": {
         "operationId": "apps_submissions_api_list_submissions",
@@ -2258,6 +2349,20 @@
               "default": false,
               "title": "Inline",
               "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "locale",
+            "schema": {
+              "default": "sq",
+              "enum": [
+                "sq",
+                "en"
+              ],
+              "title": "Locale",
+              "type": "string"
             },
             "required": false
           }
@@ -3038,86 +3143,6 @@
         },
         "tags": [
           "comms"
-        ]
-      }
-    },
-    "/api/ai/submissions/{submission_id}/summary": {
-      "post": {
-        "operationId": "apps_ai_api_post_submission_summary",
-        "summary": "Post Submission Summary",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "submission_id",
-            "schema": {
-              "title": "Submission Id",
-              "type": "integer"
-            },
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SummaryOut"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "additionalProperties": true,
-                  "title": "Response",
-                  "type": "object"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "additionalProperties": true,
-                  "title": "Response",
-                  "type": "object"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not Found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "additionalProperties": true,
-                  "title": "Response",
-                  "type": "object"
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "Service Unavailable",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "additionalProperties": true,
-                  "title": "Response",
-                  "type": "object"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "ai"
         ]
       }
     }
@@ -3947,6 +3972,17 @@
               }
             ],
             "title": "Rate Per Day"
+          },
+          "duration_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Days"
           }
         },
         "required": [
@@ -4954,6 +4990,17 @@
               }
             ],
             "title": "Rate Per Day"
+          },
+          "duration_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Days"
           }
         },
         "required": [
@@ -5376,6 +5423,41 @@
           "schema_version_id"
         ],
         "title": "QuoteIn",
+        "type": "object"
+      },
+      "DraftQuoteOut": {
+        "properties": {
+          "total": {
+            "title": "Total",
+            "type": "string"
+          },
+          "breakdown": {
+            "items": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "title": "Breakdown",
+            "type": "array"
+          }
+        },
+        "required": [
+          "total",
+          "breakdown"
+        ],
+        "title": "DraftQuoteOut",
+        "type": "object"
+      },
+      "DraftQuoteIn": {
+        "properties": {
+          "values": {
+            "additionalProperties": true,
+            "title": "Values",
+            "type": "object"
+          }
+        },
+        "title": "DraftQuoteIn",
         "type": "object"
       },
       "ConsentEvidenceOut": {
@@ -5935,24 +6017,6 @@
           }
         },
         "title": "SmtpIn",
-        "type": "object"
-      },
-      "SummaryOut": {
-        "properties": {
-          "submission_id": {
-            "title": "Submission Id",
-            "type": "integer"
-          },
-          "summary": {
-            "title": "Summary",
-            "type": "string"
-          }
-        },
-        "required": [
-          "submission_id",
-          "summary"
-        ],
-        "title": "SummaryOut",
         "type": "object"
       }
     }

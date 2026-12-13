@@ -39,6 +39,8 @@ export type DraftOption = {
   price_delta: string | null;
   price_multiplier: string | null;
   rate_per_day?: string | null;
+  // Days of cover the option includes. The date range uses it to prefill its end date.
+  duration_days?: string | null;
 };
 
 export type DraftField = {
@@ -84,6 +86,7 @@ export type FieldErrorKind =
   | "money"
   | "options"
   | "multiplier"
+  | "duration"
   | "duplicate_key"
   | "layout";
 
@@ -146,7 +149,14 @@ const ALLOWED_FIELD_KEYS = new Set([
   "pricing_rule",
 ]);
 
-const ALLOWED_OPTION_KEYS = new Set(["value", "label", "price_delta", "price_multiplier", "rate_per_day"]);
+const ALLOWED_OPTION_KEYS = new Set([
+  "value",
+  "label",
+  "price_delta",
+  "price_multiplier",
+  "rate_per_day",
+  "duration_days",
+]);
 
 export function deriveClientFieldKey(label: string): string {
   const folded = label.normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
@@ -169,6 +179,19 @@ export function isMultiplierValid(raw: string | null): boolean {
   if (!MULTIPLIER.test(trimmed)) return false;
   const num = Number(trimmed);
   return Number.isFinite(num) && num > 0 && num <= 1000;
+}
+
+// A package duration is a whole number of days, or empty when the option has none.
+export function isDurationValid(raw: string | null | undefined): boolean {
+  if (raw === null || raw === undefined || raw.trim() === "") return true;
+  if (!/^\d{1,3}$/.test(raw.trim())) return false;
+  const num = Number(raw.trim());
+  return Number.isInteger(num) && num >= 1 && num <= 365;
+}
+
+export function parseDuration(raw: string | null | undefined): number | null {
+  if (!isDurationValid(raw) || raw === null || raw === undefined || raw.trim() === "") return null;
+  return Number(raw.trim());
 }
 
 // "25" and "25.5" become "25.00" and "25.50", so an edit that changes nothing is not a change.
@@ -213,6 +236,7 @@ export function fromServer(draft: AdminFormDetail): DraftField[] {
       price_delta: o.price_delta ?? null,
       price_multiplier: o.price_multiplier ?? null,
       rate_per_day: o.rate_per_day ?? null,
+      duration_days: o.duration_days === null || o.duration_days === undefined ? null : String(o.duration_days),
     })),
     config: f.config ?? {},
     translations: (f.translations ?? {}) as Record<string, Record<string, string>>,
@@ -240,8 +264,8 @@ export function newField(type: FieldType, label: string): DraftField {
     price_delta: null,
     options: OPTION_TYPES.includes(type)
       ? [
-          { value: newUid().slice(0, 12), label: "", price_delta: null, price_multiplier: null, rate_per_day: null },
-          { value: newUid().slice(0, 12), label: "", price_delta: null, price_multiplier: null, rate_per_day: null },
+          { value: newUid().slice(0, 12), label: "", price_delta: null, price_multiplier: null, rate_per_day: null, duration_days: null },
+          { value: newUid().slice(0, 12), label: "", price_delta: null, price_multiplier: null, rate_per_day: null, duration_days: null },
         ]
       : [],
     config:
@@ -320,6 +344,7 @@ export function serializeFields(fields: DraftField[]) {
           price_delta: normalizeMoney(o.price_delta),
           price_multiplier: normalizeMultiplier(o.price_multiplier),
           rate_per_day: normalizeMoney(o.rate_per_day ?? null),
+          duration_days: parseDuration(o.duration_days),
         }))
       : [],
     config: f.config ?? {},
@@ -420,6 +445,8 @@ export function validate(fields: DraftField[]): Record<string, FieldErrorKind> {
         errors[f.uid] = "money";
       } else if (f.options.some((o) => !isMultiplierValid(o.price_multiplier))) {
         errors[f.uid] = "multiplier";
+      } else if (f.options.some((o) => !isDurationValid(o.duration_days))) {
+        errors[f.uid] = "duration";
       }
     }
   }
@@ -715,12 +742,21 @@ export function parseDraftJson(
           errs.push(prefix + say("optionPriceInvalid", { value: optVal }));
           return;
         }
+        const rawDuration =
+          rawOpt.duration_days === undefined || rawOpt.duration_days === null
+            ? null
+            : String(rawOpt.duration_days);
+        if (!isDurationValid(rawDuration)) {
+          errs.push(prefix + say("optionDurationInvalid", { value: optVal }));
+          return;
+        }
         options.push({
           value: optVal,
           label: rawOpt.label,
           price_delta: rawDelta,
           price_multiplier: rawMult,
           rate_per_day: rawRate,
+          duration_days: rawDuration,
         });
       }
     } else if (Array.isArray(entry.options) && entry.options.length > 0) {
@@ -862,6 +898,7 @@ export function toPreviewSchema(
               price_delta: normalizeMoney(o.price_delta),
               price_multiplier: normalizeMultiplier(o.price_multiplier),
               rate_per_day: normalizeMoney(o.rate_per_day ?? null),
+              duration_days: parseDuration(o.duration_days),
             }))
           : [],
         config: f.config ?? {},
@@ -1126,6 +1163,7 @@ function normalizeOption(o: DraftOption) {
     ...o,
     price_delta: normalizeMoney(o.price_delta),
     price_multiplier: normalizeMultiplier(o.price_multiplier),
+    duration_days: o.duration_days?.trim() || null,
   };
 }
 
@@ -1134,6 +1172,7 @@ function optionKey(o: {
   label: string;
   price_delta?: string | null;
   price_multiplier?: string | null;
+  duration_days?: string | number | null;
 }) {
-  return `${o.value.trim()}|${o.label.trim()}|${o.price_delta ?? ""}|${o.price_multiplier ?? ""}`;
+  return `${o.value.trim()}|${o.label.trim()}|${o.price_delta ?? ""}|${o.price_multiplier ?? ""}|${o.duration_days ?? ""}`;
 }

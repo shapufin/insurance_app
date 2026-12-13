@@ -1,5 +1,8 @@
 import type { components } from "../../types/api";
 import { useMessages } from "../../lib/locale";
+import { AttachmentList } from "./answers/AttachmentList";
+import { DateRangeValue } from "./answers/DateRangeValue";
+import { RepeatableGroupTable } from "./answers/RepeatableGroupTable";
 
 type FieldValueOut = components["schemas"]["FieldValueOut"];
 
@@ -13,14 +16,19 @@ export type SubmissionFieldRow = {
   translations?: Record<string, unknown>;
   options?: Array<Record<string, unknown>>;
   submission_id?: number;
-  attachments?: Array<{ id: number; name: string }>;
+  attachments?: Array<{ id: number; name: string; size_bytes?: number }>;
 };
 
 type SubmissionLike = {
   values: Record<string, unknown>;
   field_values?: FieldValueOut[];
   id?: number;
-  attachments?: Array<{ id: number; field_key: string; name: string }>;
+  attachments?: Array<{
+    id: number;
+    field_key: string;
+    name: string;
+    size_bytes?: number;
+  }>;
 };
 
 // field_values carries the label the applicant saw; raw values only have keys.
@@ -29,10 +37,6 @@ export function submissionFieldRows(row: SubmissionLike, locale: "sq" | "en" = "
     return row.field_values.map((field) => {
       const translated = field.translations?.[locale] as Record<string, unknown> | undefined;
       let display = field.display_value;
-      if (field.field_type === "date_range" && field.value && typeof field.value === "object") {
-        const range = field.value as { start?: string; end?: string };
-        display = [range.start, range.end].filter(Boolean).join(" – ");
-      }
       if (["select", "radio", "price_tier"].includes(field.field_type) && typeof field.value === "string") {
         const option = field.options?.find((item) => item.value === field.value);
         const localizedOptions = translated?.options as Record<string, string> | undefined;
@@ -43,7 +47,10 @@ export function submissionFieldRows(row: SubmissionLike, locale: "sq" | "en" = "
         label: typeof translated?.label === "string" ? translated.label : field.label,
         display_value: display,
         submission_id: row.id,
-        attachments: row.attachments?.filter((attachment) => attachment.field_key === field.key) ?? [],
+        attachments:
+          row.attachments
+            ?.filter((attachment) => attachment.field_key === field.key)
+            .map(({ id, name, size_bytes }) => ({ id, name, size_bytes })) ?? [],
       };
     });
   }
@@ -90,7 +97,7 @@ export function SubmissionFieldValue({
   signatureAlt: string;
   downloadAttachment?: (name: string) => string;
 }) {
-  const { form } = useMessages();
+  const m = useMessages();
   const src = signatureImageSource(field);
   if (src) {
     return (
@@ -101,48 +108,45 @@ export function SubmissionFieldValue({
       />
     );
   }
-  if (field.field_type === "file_upload" && field.attachments?.length && field.submission_id) {
+  if (
+    field.field_type === "file_upload" &&
+    field.attachments?.length &&
+    field.submission_id
+  ) {
     return (
-      <ul className="flex flex-col gap-1">
-        {field.attachments.map((attachment) => (
-          <li key={attachment.id}>
-            <a
-              className="font-medium text-action-primary underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-focus-ring"
-              href={`/api/submissions/${field.submission_id}/attachments/${attachment.id}`}
-              aria-label={downloadAttachment?.(attachment.name) ?? attachment.name}
-            >
-              {attachment.name}
-            </a>
-          </li>
-        ))}
-      </ul>
+      <AttachmentList
+        submissionId={field.submission_id}
+        attachments={field.attachments}
+        downloadAttachment={downloadAttachment}
+      />
     );
   }
   if (field.field_type === "repeatable_group" && Array.isArray(field.value)) {
     const children = (field.config?.children as Array<{ field_key?: string; label?: string }> | undefined) ?? [];
     return (
-      <ul className="flex flex-col gap-3">
-        {field.value.map((item, index) => {
-          const values = item && typeof item === "object" ? item as Record<string, unknown> : {};
-          return (
-            <li key={index} className="rounded-md border border-border bg-surface-subtle p-3">
-              <p className="mb-2 text-xs font-semibold text-text-secondary">{form.addPerson} {index + 1}</p>
-              <dl className="flex flex-col gap-1">
-                {children.map((child) => (
-                  <div key={child.field_key} className="flex flex-wrap gap-x-2 text-sm">
-                    <dt className="text-text-secondary">{child.label ?? child.field_key}:</dt>
-                    <dd className="text-text-primary">{String(values[child.field_key ?? ""] ?? "")}</dd>
-                  </div>
-                ))}
-              </dl>
-            </li>
-          );
-        })}
-      </ul>
+      <RepeatableGroupTable
+        caption={field.label}
+        children={children}
+        rows={field.value as Array<Record<string, unknown>>}
+      />
     );
   }
-  if ((field.field_type === "boolean" || field.field_type === "checkbox" || field.field_type === "consent") && typeof field.value === "boolean") {
-    return <>{field.value ? form.choice.yes : form.choice.no}</>;
+  if (
+    field.field_type === "date_range" &&
+    field.value &&
+    typeof field.value === "object"
+  ) {
+    const range = field.value as { start?: string; end?: string };
+    return <DateRangeValue start={range.start} end={range.end} />;
+  }
+  if (field.field_type === "consent" && typeof field.value === "boolean") {
+    return <>{field.value ? m.detail.consentConfirmed : m.detail.consentNotConfirmed}</>;
+  }
+  if (
+    (field.field_type === "boolean" || field.field_type === "checkbox") &&
+    typeof field.value === "boolean"
+  ) {
+    return <>{field.value ? m.form.choice.yes : m.form.choice.no}</>;
   }
   return <>{field.display_value || String(field.value ?? "") || empty}</>;
 }

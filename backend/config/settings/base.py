@@ -19,7 +19,6 @@ INSTALLED_APPS = [
     "apps.audit",
     "apps.comms",
     "apps.core",
-    "apps.ai",
 ]
 
 MIDDLEWARE = [
@@ -117,9 +116,3 @@ MAILERS = {
     "captured": LOCMEM_MAILER,
 }  # "default" is required by Django (mail.W001)
 
-# ---- ai (Stage 1 Task 2) ----
-# The model key comes only from the server environment and is never exposed in a response.
-AI_MODEL_API_KEY = os.environ.get("AI_MODEL_API_KEY", "")
-AI_MODEL_BASE_URL = os.environ.get("AI_MODEL_BASE_URL", "https://api.openai.com/v1")
-AI_MODEL_NAME = os.environ.get("AI_MODEL_NAME", "gpt-4o-mini")
-AI_MODEL_TIMEOUT = 30

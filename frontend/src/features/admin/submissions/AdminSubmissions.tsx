@@ -1,6 +1,6 @@
 import { useEffect, useId, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowDown, ArrowLeft, Download, Eye, FileText, Inbox, Printer, Search, Sparkles, Trash2, X } from "lucide-react";
+import { ArrowDown, ArrowLeft, Download, Eye, FileText, Inbox, Printer, Search, Trash2, X } from "lucide-react";
 import { Link, useParams, useSearchParams } from "react-router";
 import type { components } from "../../../types/api";
 import { api, ApiError } from "../../../lib/api";
@@ -8,7 +8,6 @@ import { useDateTime } from "../../../lib/useDateTime";
 import { useMoney } from "../../../lib/useMoney";
 import { queryKeys } from "../../../lib/queryKeys";
 import { useLocale, useMessages } from "../../../lib/locale";
-import type { AdminMessages } from "../../../lib/messages.en";
 import { Alert } from "../../../components/ui/Alert";
 import { Button } from "../../../components/ui/Button";
 import { Card } from "../../../components/ui/Card";
@@ -22,109 +21,15 @@ import { Table, TBody, Td, THead, Th, Tr } from "../../../components/ui/Table";
 import { SegmentedControl, Tabs, TabsList, TabsTrigger } from "../../../components/ui/Tabs";
 import { TextareaField } from "../../../components/ui/TextareaField";
 import { SubmissionStatus } from "../../submissions/SubmissionStatus";
-import {
-  SubmissionFieldValue,
-  submissionFieldRows,
-} from "../../submissions/SubmissionFieldValue";
+import { submissionFieldRows } from "../../submissions/SubmissionFieldValue";
+import { quotePdfUrl } from "../../submissions/quotePdf";
+import { AnswerList } from "../../submissions/answers/AnswerList";
+import { ConsentEvidenceList } from "../../submissions/answers/ConsentEvidenceList";
+import { PriceBreakdownList } from "../../submissions/answers/PriceBreakdownList";
 import { ReviewPdfCertificate } from "./ReviewPdfCertificate";
 
 type SubmissionOut = components["schemas"]["SubmissionOut"];
 type ApprovalEmailDeliveryOut = components["schemas"]["ApprovalEmailDeliveryOut"];
-
-// The AI summary route is newer than the committed OpenAPI snapshot, so its shape is declared here.
-type SubmissionSummaryOut = {
-  submission_id: number;
-  summary: string;
-};
-
-type SummaryState =
-  | { status: "idle" }
-  | { status: "loading" }
-  | { status: "success"; text: string }
-  | { status: "error"; message: string };
-
-type SummaryQueryLike = {
-  isFetching: boolean;
-  isError: boolean;
-  error: unknown;
-  data?: SubmissionSummaryOut;
-};
-
-type ReviewToolsMessages = AdminMessages["admin"]["submissions"]["detail"]["reviewTools"];
-
-// Derived view state for the summary query. isFetching (not isPending) drives
-// loading so a retry after a failure shows the spinner again, and the error
-// branch surfaces the server message with a fix hint; 403 and 404 get their own copy.
-export function toSummaryState(
-  requested: boolean,
-  query: SummaryQueryLike,
-  rt: ReviewToolsMessages,
-): SummaryState {
-  if (!requested) return { status: "idle" };
-  if (query.isFetching) return { status: "loading" };
-  if (query.isError) {
-    if (query.error instanceof ApiError) {
-      if (query.error.status === 403) return { status: "error", message: rt.summaryErrorForbidden };
-      if (query.error.status === 404) return { status: "error", message: rt.summaryErrorNotFound };
-      return { status: "error", message: `${query.error.message} ${rt.summaryErrorFix}` };
-    }
-    return { status: "error", message: `${rt.summaryError} ${rt.summaryErrorFix}` };
-  }
-  return { status: "success", text: query.data?.summary ?? "" };
-}
-
-export function quotePdfUrl(id: number): string {
-  return `/api/submissions/${id}/quote.pdf`;
-}
-
-// Presentational review tools: both actions are real buttons/links, keyboard reachable with a visible focus ring.
-export function SubmissionReviewTools({
-  pdfUrl,
-  summary,
-  onSummarise,
-}: {
-  pdfUrl: string;
-  summary: SummaryState;
-  onSummarise: () => void;
-}) {
-  const m = useMessages();
-  const labels = m.admin.submissions.detail.reviewTools;
-  const loading = summary.status === "loading";
-  return (
-    <section
-      aria-label={labels.heading}
-      className="flex flex-col gap-3 rounded-lg border border-border bg-surface-subtle p-3"
-    >
-      <div className="flex flex-wrap items-center gap-2">
-        <Button
-          variant="secondary"
-          loading={loading}
-          onClick={onSummarise}
-        >
-          <Sparkles aria-hidden="true" className="size-4" />
-          {loading ? labels.summarising : labels.summarise}
-        </Button>
-        <Button variant="secondary" asChild>
-          <a href={pdfUrl} target="_blank" rel="noreferrer">
-            <FileText aria-hidden="true" className="size-4" />
-            {labels.pdf}
-          </a>
-        </Button>
-      </div>
-      <div aria-live="polite" className="flex flex-col gap-2">
-        {summary.status === "success" ? (
-          <div data-testid="submission-summary" className="flex flex-col gap-1">
-            <h3 className="text-sm font-semibold text-text-primary">{labels.summaryTitle}</h3>
-            <p className="whitespace-pre-line break-words text-sm text-text-secondary">
-              {summary.text}
-            </p>
-          </div>
-        ) : null}
-        {summary.status === "error" ? <Alert>{summary.message}</Alert> : null}
-      </div>
-    </section>
-  );
-}
 
 function invalidateSubmission(
   queryClient: ReturnType<typeof useQueryClient>,
@@ -617,25 +522,6 @@ function SubmissionDetailPanel({
   const approved = row.status === "approved";
   const busy = review.isPending || remove.isPending || resend.isPending;
 
-  const [summaryRequested, setSummaryRequested] = useState(false);
-  const summaryQuery = useQuery({
-    queryKey: ["ai", "submission-summary", row.id],
-    queryFn: () =>
-      api<SubmissionSummaryOut>(`/api/ai/submissions/${row.id}/summary`, {
-        method: "POST",
-        body: "{}",
-      }),
-    enabled: summaryRequested,
-    retry: false,
-  });
-
-  const summary = toSummaryState(summaryRequested, summaryQuery, d.reviewTools);
-
-  const requestSummary = () => {
-    if (summaryRequested) void summaryQuery.refetch();
-    else setSummaryRequested(true);
-  };
-
   const [tab, setTab] = useState<"review" | "pdf">("review");
 
   useEffect(() => {
@@ -644,7 +530,7 @@ function SubmissionDetailPanel({
 
   const handlePrintPdf = () => {
     setTab("pdf");
-    window.open(`${quotePdfUrl(row.id)}?inline=1`, "_blank", "noopener,noreferrer");
+    window.open(quotePdfUrl(row.id, locale, true), "_blank", "noopener,noreferrer");
   };
 
   const fieldRows = submissionFieldRows(row, locale);
@@ -686,11 +572,6 @@ function SubmissionDetailPanel({
           <ReviewPdfCertificate row={row} />
         ) : (
           <div className="flex flex-col gap-5">
-            <SubmissionReviewTools
-              pdfUrl={quotePdfUrl(row.id)}
-              summary={summary}
-              onSummarise={requestSummary}
-            />
         <Card fill={!inDialog} header={{ title: d.applicant }}>
           <div className="grid gap-3 text-sm sm:grid-cols-2">
             <p className="flex min-w-0 flex-col gap-1">
@@ -716,64 +597,32 @@ function SubmissionDetailPanel({
           </div>
         </Card>
 
-        <Card fill={!inDialog} header={{ title: d.answersAndPrice }}>
-          <div className="flex flex-col gap-5">
-            <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span className="text-sm text-text-secondary">{d.annualPremium}</span>
-              <span className="font-mono text-2xl font-semibold text-action-primary">
-                {money(row.calculated_price)}
-              </span>
-            </p>
-            <section className="flex flex-col gap-3" aria-label={d.values}>
-              <h3 className="text-sm font-semibold text-text-primary">{d.values}</h3>
-              <dl className="flex flex-col gap-3">
-                {fieldRows.map((field, index) => (
-                  <div key={`${field.key}-${index}`} className="grid grid-cols-12 gap-x-4">
-                    <dt className="col-span-12 min-w-0 break-words text-sm text-text-secondary sm:col-span-5">
-                      {field.label}
-                    </dt>
-                    <dd className="col-span-12 min-w-0 break-words text-sm text-text-primary sm:col-span-7">
-                      <SubmissionFieldValue
-                        field={field}
-                        empty={d.emptyValue}
-                        signatureAlt={d.signatureAlt}
-                        downloadAttachment={m.detail.downloadAttachment}
-                      />
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-            <section className="flex flex-col gap-3 border-t border-border pt-4" aria-label={d.breakdown}>
-              <h3 className="text-sm font-semibold text-text-primary">{d.breakdown}</h3>
-              <ul className="flex flex-col divide-y divide-border">
-                {row.price_breakdown.map((line, index) => (
-                  <li key={index} className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm first:pt-0 last:pb-0">
-                    <span className="text-text-primary">
-                      {line.kind === "base" ? d.kinds.option : d.kinds[line.kind as keyof typeof d.kinds] ?? line.kind}
-                      {" · "}
-                      {line.selection === "Included" ? d.included : line.selection}
-                    </span>
-                    <span className="font-mono tabular-nums text-text-primary">{money(line.amount)}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          </div>
-        </Card>
+        <section className="flex flex-col gap-5" aria-label={d.answersAndPrice}>
+          <h2 className="font-display text-base font-semibold text-text-primary">{d.answersAndPrice}</h2>
+          <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span className="text-sm text-text-secondary">{d.annualPremium}</span>
+            <span className="font-mono text-2xl font-semibold text-action-primary">
+              {money(row.calculated_price)}
+            </span>
+          </p>
+          <section className="flex flex-col gap-3" aria-label={d.values}>
+            <h3 className="text-sm font-semibold text-text-primary">{d.values}</h3>
+            <AnswerList
+              rows={fieldRows}
+              emptyText={d.emptyValue}
+              signatureAlt={d.signatureAlt}
+              downloadAttachment={m.detail.downloadAttachment}
+            />
+          </section>
+          <section className="flex flex-col gap-3 border-t border-border pt-4" aria-label={d.breakdown}>
+            <h3 className="text-sm font-semibold text-text-primary">{d.breakdown}</h3>
+            <PriceBreakdownList lines={row.price_breakdown} />
+          </section>
+        </section>
 
         {(row.consent_evidence ?? []).length > 0 ? (
           <Card fill={!inDialog} header={{ title: m.detail.consentEvidence }}>
-            <ul className="flex flex-col gap-4">
-              {(row.consent_evidence ?? []).map((evidence, index) => (
-                <li key={`${evidence.field_key}-${index}`} className="flex flex-col gap-1">
-                  <p className="text-sm font-medium text-text-primary">{evidence.accepted_text}</p>
-                  <p className="text-xs text-text-secondary">
-                    {m.detail.consentAccepted} Â· {evidence.locale.toUpperCase()} Â· {m.admin.form.version(evidence.schema_version)} Â· {formatDate(evidence.accepted_at)}
-                  </p>
-                </li>
-              ))}
-            </ul>
+            <ConsentEvidenceList evidence={row.consent_evidence ?? []} />
           </Card>
         ) : null}
 
