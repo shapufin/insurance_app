@@ -23,6 +23,10 @@ node_modules/
 backend/media/
 *.log
 
+# Deployment secrets and TLS material (mounted at runtime, never commit)
+deploy/secrets/
+deploy/certs/
+
 # Stray Windows reserved-name artifact (breaks recursive tooling, never commit)
 backend/nul
 
